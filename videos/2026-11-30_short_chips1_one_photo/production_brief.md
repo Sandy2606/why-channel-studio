@@ -1,7 +1,7 @@
 # Production brief: CHIPS · 1/6 · One photo, seven jobs
 
 Rules revision: why-channel-studio main @ `fba4c5b71932a907b2fc592edee108e15f52d007` (the CHIPS season files were never pushed; see Decisions).
-Status: **script v1, waiting for the user's approval (WF-01 step 4).** No voices, no renders.
+Status: **NOT ADOPTED (user, Nov 27, 2026).** The approved Short 1 (EN 1:16.5 / TE 1:25.5 preview, voices, music and SFX already paid for) stays the narrative and timing reference; this session upgrades visuals only. This draft is kept as a record and must not be voiced.
 
 ## Decisions (the user's words, dated)
 | Date | Decision | Scope |
