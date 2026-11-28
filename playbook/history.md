@@ -977,6 +977,11 @@ Channel: "Why?" (YouTube @WhyEveryQuestionHasaStory, Instagram @whyeveryquestion
 - [DR1 v3 · EVIDENCE] **Delhi Rain 1/6 v3 (Nov 14), round 2 after the user's review of v2:** rewind from TODAY 2026 to 1957 replaces the zoom out of the board; the painting develops and opens with soft edges; subtitles move per chunk to free space; spacing fixed; India → Delhi-region map with Survey of India boundaries (DataMeet), an India inset and an India Gate landmark; small subscribe/follow reminders about every 30 s at the user's request (conflicts with FMT-04; rule change pending approval). Delivered for final review, not published.
 
 ## TEST (lessons awaiting approval)
+- [BAG v1 · TEST] Generated footage: decide the shot list from the Telugu voice durations before generating; it let every shot play at 0.90–1.03× with no visible slow motion.
+- [BAG v1 · TEST] When an AI clip shows a fact (tag number), fix it with a code overlay tracked on the white region (contour fill, not pixel count, because the barcode breaks the blob); where two white objects touch (tag + boarding pass), cut to a code panel instead.
+- [BAG v1 · TEST] Overlays keyed to source-clip times must clamp to the shot that contains them; an end time outside the trimmed shot silently dropped two overlays until checked.
+- [BAG v1 · TEST] Code explanation panels need continuous gentle motion (grid drift, float, pulses); static panels tripped freezedetect for 2–3 s.
+
 
 - [GS5 · TEST] Evidence exhibits: one primary document at a time with clean cuts; a large key term (≈90 px) first, then the document, then a small source line (≥24 px); a manuscript shown alone and labelled before any translated quote, never a translation over the manuscript; web clippings captured narrow (≈430 CSS px at 2.4×) and cropped on whole lines; a stand-in object labelled "illustrative example, not the excavated original".
 - [GS5 · TEST] DROP: wind as streaks only (use large direction arrows); routes and wind at the same visual weight.

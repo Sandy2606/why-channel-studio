@@ -1,0 +1,301 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Archivo Black,82,&H00EAF1F4,&H00EAF1F4,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,6,3,5,50,50,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:00.31,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}You{\c&H00EAF1F4} hand over
+Dialogue: 0,0:00:00.31,0:00:00.53,Cap,,0,0,0,,{\pos(540,1446)}You {\c&H0024B2FF}hand{\c&H00EAF1F4} over
+Dialogue: 0,0:00:00.53,0:00:00.77,Cap,,0,0,0,,{\pos(540,1446)}You hand {\c&H0024B2FF}over{\c&H00EAF1F4}
+Dialogue: 0,0:00:00.77,0:00:00.95,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}your{\c&H00EAF1F4} suitcase…
+Dialogue: 0,0:00:00.95,0:00:01.47,Cap,,0,0,0,,{\pos(540,1446)}your {\c&H0024B2FF}suitcase…{\c&H00EAF1F4}
+Dialogue: 0,0:00:01.47,0:00:02.13,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}and{\c&H00EAF1F4} in seconds,
+Dialogue: 0,0:00:02.13,0:00:02.27,Cap,,0,0,0,,{\pos(540,1446)}and {\c&H0024B2FF}in{\c&H00EAF1F4} seconds,
+Dialogue: 0,0:00:02.27,0:00:02.77,Cap,,0,0,0,,{\pos(540,1446)}and in {\c&H0024B2FF}seconds,{\c&H00EAF1F4}
+Dialogue: 0,0:00:02.77,0:00:03.25,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}it's{\c&H00EAF1F4} gone.
+Dialogue: 0,0:00:03.25,0:00:03.68,Cap,,0,0,0,,{\pos(540,1446)}it's {\c&H0024B2FF}gone.{\c&H00EAF1F4}
+Dialogue: 0,0:00:04.07,0:00:04.15,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}Out{\c&H00EAF1F4} of thousands
+Dialogue: 0,0:00:04.15,0:00:04.27,Cap,,0,0,0,,{\pos(540,1446)}Out {\c&H0024B2FF}of{\c&H00EAF1F4} thousands
+Dialogue: 0,0:00:04.27,0:00:04.77,Cap,,0,0,0,,{\pos(540,1446)}Out of {\c&H0024B2FF}thousands{\c&H00EAF1F4}
+Dialogue: 0,0:00:04.77,0:00:05.01,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}of{\c&H00EAF1F4} bags here,
+Dialogue: 0,0:00:05.01,0:00:05.27,Cap,,0,0,0,,{\pos(540,1446)}of {\c&H0024B2FF}bags{\c&H00EAF1F4} here,
+Dialogue: 0,0:00:05.27,0:00:05.74,Cap,,0,0,0,,{\pos(540,1446)}of bags {\c&H0024B2FF}here,{\c&H00EAF1F4}
+Dialogue: 0,0:00:05.85,0:00:06.01,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}how{\c&H00EAF1F4} does yours
+Dialogue: 0,0:00:06.01,0:00:06.21,Cap,,0,0,0,,{\pos(540,1446)}how {\c&H0024B2FF}does{\c&H00EAF1F4} yours
+Dialogue: 0,0:00:06.21,0:00:06.49,Cap,,0,0,0,,{\pos(540,1446)}how does {\c&H0024B2FF}yours{\c&H00EAF1F4}
+Dialogue: 0,0:00:06.49,0:00:06.75,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}end{\c&H00EAF1F4} up on
+Dialogue: 0,0:00:06.75,0:00:06.89,Cap,,0,0,0,,{\pos(540,1446)}end {\c&H0024B2FF}up{\c&H00EAF1F4} on
+Dialogue: 0,0:00:06.89,0:00:07.01,Cap,,0,0,0,,{\pos(540,1446)}end up {\c&H0024B2FF}on{\c&H00EAF1F4}
+Dialogue: 0,0:00:07.01,0:00:07.15,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}the{\c&H00EAF1F4} same plane
+Dialogue: 0,0:00:07.15,0:00:07.39,Cap,,0,0,0,,{\pos(540,1446)}the {\c&H0024B2FF}same{\c&H00EAF1F4} plane
+Dialogue: 0,0:00:07.39,0:00:07.61,Cap,,0,0,0,,{\pos(540,1446)}the same {\c&H0024B2FF}plane{\c&H00EAF1F4}
+Dialogue: 0,0:00:07.61,0:00:07.79,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}as{\c&H00EAF1F4} you?
+Dialogue: 0,0:00:07.79,0:00:08.18,Cap,,0,0,0,,{\pos(540,1446)}as {\c&H0024B2FF}you?{\c&H00EAF1F4}
+Dialogue: 0,0:00:08.53,0:00:09.01,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}Come,{\c&H00EAF1F4} let's follow
+Dialogue: 0,0:00:09.01,0:00:09.29,Cap,,0,0,0,,{\pos(540,1446)}Come, {\c&H0024B2FF}let's{\c&H00EAF1F4} follow
+Dialogue: 0,0:00:09.29,0:00:09.49,Cap,,0,0,0,,{\pos(540,1446)}Come, let's {\c&H0024B2FF}follow{\c&H00EAF1F4}
+Dialogue: 0,0:00:09.49,0:00:09.90,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}it.{\c&H00EAF1F4}
+Dialogue: 0,0:00:10.13,0:00:10.27,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}The{\c&H00EAF1F4} journey starts
+Dialogue: 0,0:00:10.27,0:00:10.47,Cap,,0,0,0,,{\pos(540,1446)}The {\c&H0024B2FF}journey{\c&H00EAF1F4} starts
+Dialogue: 0,0:00:10.47,0:00:10.83,Cap,,0,0,0,,{\pos(540,1446)}The journey {\c&H0024B2FF}starts{\c&H00EAF1F4}
+Dialogue: 0,0:00:10.83,0:00:11.07,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}with{\c&H00EAF1F4} something you've
+Dialogue: 0,0:00:11.07,0:00:11.41,Cap,,0,0,0,,{\pos(540,1446)}with {\c&H0024B2FF}something{\c&H00EAF1F4} you've
+Dialogue: 0,0:00:11.41,0:00:11.85,Cap,,0,0,0,,{\pos(540,1446)}with something {\c&H0024B2FF}you've{\c&H00EAF1F4}
+Dialogue: 0,0:00:11.85,0:00:12.29,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}probably{\c&H00EAF1F4} never looked
+Dialogue: 0,0:00:12.29,0:00:12.77,Cap,,0,0,0,,{\pos(540,1446)}probably {\c&H0024B2FF}never{\c&H00EAF1F4} looked
+Dialogue: 0,0:00:12.77,0:00:13.05,Cap,,0,0,0,,{\pos(540,1446)}probably never {\c&H0024B2FF}looked{\c&H00EAF1F4}
+Dialogue: 0,0:00:13.05,0:00:13.23,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}at{\c&H00EAF1F4} twice.
+Dialogue: 0,0:00:13.23,0:00:13.74,Cap,,0,0,0,,{\pos(540,1446)}at {\c&H0024B2FF}twice.{\c&H00EAF1F4}
+Dialogue: 0,0:00:14.19,0:00:14.33,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}This{\c&H00EAF1F4} little sticker.
+Dialogue: 0,0:00:14.33,0:00:14.63,Cap,,0,0,0,,{\pos(540,1446)}This {\c&H0024B2FF}little{\c&H00EAF1F4} sticker.
+Dialogue: 0,0:00:14.63,0:00:15.18,Cap,,0,0,0,,{\pos(540,1446)}This little {\c&H0024B2FF}sticker.{\c&H00EAF1F4}
+Dialogue: 0,0:00:15.47,0:00:15.65,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}Its{\c&H00EAF1F4} barcode carries
+Dialogue: 0,0:00:15.65,0:00:16.11,Cap,,0,0,0,,{\pos(540,1446)}Its {\c&H0024B2FF}barcode{\c&H00EAF1F4} carries
+Dialogue: 0,0:00:16.11,0:00:16.47,Cap,,0,0,0,,{\pos(540,1446)}Its barcode {\c&H0024B2FF}carries{\c&H00EAF1F4}
+Dialogue: 0,0:00:16.47,0:00:16.67,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}a{\c&H00EAF1F4} 10-digit number
+Dialogue: 0,0:00:16.67,0:00:17.11,Cap,,0,0,0,,{\pos(540,1446)}a {\c&H0024B2FF}10-digit{\c&H00EAF1F4} number
+Dialogue: 0,0:00:17.11,0:00:17.53,Cap,,0,0,0,,{\pos(540,1446)}a 10-digit {\c&H0024B2FF}number{\c&H00EAF1F4}
+Dialogue: 0,0:00:17.53,0:00:17.83,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}that{\c&H00EAF1F4} ties this
+Dialogue: 0,0:00:17.83,0:00:18.11,Cap,,0,0,0,,{\pos(540,1446)}that {\c&H0024B2FF}ties{\c&H00EAF1F4} this
+Dialogue: 0,0:00:18.11,0:00:18.33,Cap,,0,0,0,,{\pos(540,1446)}that ties {\c&H0024B2FF}this{\c&H00EAF1F4}
+Dialogue: 0,0:00:18.33,0:00:18.73,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}suitcase{\c&H00EAF1F4} to your
+Dialogue: 0,0:00:18.73,0:00:18.97,Cap,,0,0,0,,{\pos(540,1446)}suitcase {\c&H0024B2FF}to{\c&H00EAF1F4} your
+Dialogue: 0,0:00:18.97,0:00:19.21,Cap,,0,0,0,,{\pos(540,1446)}suitcase to {\c&H0024B2FF}your{\c&H00EAF1F4}
+Dialogue: 0,0:00:19.21,0:00:19.43,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}name{\c&H00EAF1F4} and your
+Dialogue: 0,0:00:19.43,0:00:19.81,Cap,,0,0,0,,{\pos(540,1446)}name {\c&H0024B2FF}and{\c&H00EAF1F4} your
+Dialogue: 0,0:00:19.81,0:00:19.99,Cap,,0,0,0,,{\pos(540,1446)}name and {\c&H0024B2FF}your{\c&H00EAF1F4}
+Dialogue: 0,0:00:19.99,0:00:20.27,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}flight.{\c&H00EAF1F4}
+Dialogue: 0,0:00:20.27,0:00:20.57,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}But{\c&H00EAF1F4} before it
+Dialogue: 0,0:00:20.57,0:00:20.87,Cap,,0,0,0,,{\pos(540,1446)}But {\c&H0024B2FF}before{\c&H00EAF1F4} it
+Dialogue: 0,0:00:20.87,0:00:21.17,Cap,,0,0,0,,{\pos(540,1446)}But before {\c&H0024B2FF}it{\c&H00EAF1F4}
+Dialogue: 0,0:00:21.17,0:00:21.47,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}goes{\c&H00EAF1F4} anywhere near
+Dialogue: 0,0:00:21.47,0:00:22.05,Cap,,0,0,0,,{\pos(540,1446)}goes {\c&H0024B2FF}anywhere{\c&H00EAF1F4} near
+Dialogue: 0,0:00:22.05,0:00:22.27,Cap,,0,0,0,,{\pos(540,1446)}goes anywhere {\c&H0024B2FF}near{\c&H00EAF1F4}
+Dialogue: 0,0:00:22.27,0:00:22.45,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}a{\c&H00EAF1F4} plane,
+Dialogue: 0,0:00:22.45,0:00:22.84,Cap,,0,0,0,,{\pos(540,1446)}a {\c&H0024B2FF}plane,{\c&H00EAF1F4}
+Dialogue: 0,0:00:23.17,0:00:23.25,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}it{\c&H00EAF1F4} has to
+Dialogue: 0,0:00:23.25,0:00:23.43,Cap,,0,0,0,,{\pos(540,1446)}it {\c&H0024B2FF}has{\c&H00EAF1F4} to
+Dialogue: 0,0:00:23.43,0:00:23.57,Cap,,0,0,0,,{\pos(540,1446)}it has {\c&H0024B2FF}to{\c&H00EAF1F4}
+Dialogue: 0,0:00:23.57,0:00:23.73,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}get{\c&H00EAF1F4} past this
+Dialogue: 0,0:00:23.73,0:00:23.97,Cap,,0,0,0,,{\pos(540,1446)}get {\c&H0024B2FF}past{\c&H00EAF1F4} this
+Dialogue: 0,0:00:23.97,0:00:24.33,Cap,,0,0,0,,{\pos(540,1446)}get past {\c&H0024B2FF}this{\c&H00EAF1F4}
+Dialogue: 0,0:00:24.33,0:00:24.86,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}machine.{\c&H00EAF1F4}
+Dialogue: 0,0:00:25.25,0:00:25.37,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}A{\c&H00EAF1F4} CT scanner
+Dialogue: 0,0:00:25.37,0:00:25.49,Cap,,0,0,0,,{\pos(540,1446)}A {\c&H0024B2FF}CT{\c&H00EAF1F4} scanner
+Dialogue: 0,0:00:25.49,0:00:26.05,Cap,,0,0,0,,{\pos(540,1446)}A CT {\c&H0024B2FF}scanner{\c&H00EAF1F4}
+Dialogue: 0,0:00:26.05,0:00:26.41,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}builds{\c&H00EAF1F4} a 3D
+Dialogue: 0,0:00:26.41,0:00:26.61,Cap,,0,0,0,,{\pos(540,1446)}builds {\c&H0024B2FF}a{\c&H00EAF1F4} 3D
+Dialogue: 0,0:00:26.61,0:00:26.99,Cap,,0,0,0,,{\pos(540,1446)}builds a {\c&H0024B2FF}3D{\c&H00EAF1F4}
+Dialogue: 0,0:00:26.99,0:00:27.27,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}image{\c&H00EAF1F4} of everything
+Dialogue: 0,0:00:27.27,0:00:27.49,Cap,,0,0,0,,{\pos(540,1446)}image {\c&H0024B2FF}of{\c&H00EAF1F4} everything
+Dialogue: 0,0:00:27.49,0:00:28.01,Cap,,0,0,0,,{\pos(540,1446)}image of {\c&H0024B2FF}everything{\c&H00EAF1F4}
+Dialogue: 0,0:00:28.01,0:00:28.43,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}inside{\c&H00EAF1F4} and checks
+Dialogue: 0,0:00:28.43,0:00:28.91,Cap,,0,0,0,,{\pos(540,1446)}inside {\c&H0024B2FF}and{\c&H00EAF1F4} checks
+Dialogue: 0,0:00:28.91,0:00:29.09,Cap,,0,0,0,,{\pos(540,1446)}inside and {\c&H0024B2FF}checks{\c&H00EAF1F4}
+Dialogue: 0,0:00:29.09,0:00:29.31,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}it{\c&H00EAF1F4} for explosives.
+Dialogue: 0,0:00:29.31,0:00:29.47,Cap,,0,0,0,,{\pos(540,1446)}it {\c&H0024B2FF}for{\c&H00EAF1F4} explosives.
+Dialogue: 0,0:00:29.47,0:00:30.06,Cap,,0,0,0,,{\pos(540,1446)}it for {\c&H0024B2FF}explosives.{\c&H00EAF1F4}
+Dialogue: 0,0:00:30.53,0:00:30.67,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}If{\c&H00EAF1F4} anything looks
+Dialogue: 0,0:00:30.67,0:00:30.97,Cap,,0,0,0,,{\pos(540,1446)}If {\c&H0024B2FF}anything{\c&H00EAF1F4} looks
+Dialogue: 0,0:00:30.97,0:00:31.27,Cap,,0,0,0,,{\pos(540,1446)}If anything {\c&H0024B2FF}looks{\c&H00EAF1F4}
+Dialogue: 0,0:00:31.27,0:00:32.11,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}odd,{\c&H00EAF1F4} an officer
+Dialogue: 0,0:00:32.11,0:00:32.17,Cap,,0,0,0,,{\pos(540,1446)}odd, {\c&H0024B2FF}an{\c&H00EAF1F4} officer
+Dialogue: 0,0:00:32.17,0:00:32.45,Cap,,0,0,0,,{\pos(540,1446)}odd, an {\c&H0024B2FF}officer{\c&H00EAF1F4}
+Dialogue: 0,0:00:32.45,0:00:32.73,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}takes{\c&H00EAF1F4} a closer
+Dialogue: 0,0:00:32.73,0:00:32.91,Cap,,0,0,0,,{\pos(540,1446)}takes {\c&H0024B2FF}a{\c&H00EAF1F4} closer
+Dialogue: 0,0:00:32.91,0:00:33.17,Cap,,0,0,0,,{\pos(540,1446)}takes a {\c&H0024B2FF}closer{\c&H00EAF1F4}
+Dialogue: 0,0:00:33.17,0:00:33.62,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}look.{\c&H00EAF1F4}
+Dialogue: 0,0:00:33.95,0:00:34.55,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}Sometimes,{\c&H00EAF1F4} they even
+Dialogue: 0,0:00:34.55,0:00:34.85,Cap,,0,0,0,,{\pos(540,1446)}Sometimes, {\c&H0024B2FF}they{\c&H00EAF1F4} even
+Dialogue: 0,0:00:34.85,0:00:35.09,Cap,,0,0,0,,{\pos(540,1446)}Sometimes, they {\c&H0024B2FF}even{\c&H00EAF1F4}
+Dialogue: 0,0:00:35.09,0:00:35.31,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}call{\c&H00EAF1F4} the owner
+Dialogue: 0,0:00:35.31,0:00:35.47,Cap,,0,0,0,,{\pos(540,1446)}call {\c&H0024B2FF}the{\c&H00EAF1F4} owner
+Dialogue: 0,0:00:35.47,0:00:35.71,Cap,,0,0,0,,{\pos(540,1446)}call the {\c&H0024B2FF}owner{\c&H00EAF1F4}
+Dialogue: 0,0:00:35.71,0:00:35.97,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}to{\c&H00EAF1F4} open it.
+Dialogue: 0,0:00:35.97,0:00:36.19,Cap,,0,0,0,,{\pos(540,1446)}to {\c&H0024B2FF}open{\c&H00EAF1F4} it.
+Dialogue: 0,0:00:36.19,0:00:36.58,Cap,,0,0,0,,{\pos(540,1446)}to open {\c&H0024B2FF}it.{\c&H00EAF1F4}
+Dialogue: 0,0:00:36.87,0:00:37.03,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}Once{\c&H00EAF1F4} it's cleared,
+Dialogue: 0,0:00:37.03,0:00:37.25,Cap,,0,0,0,,{\pos(540,1446)}Once {\c&H0024B2FF}it's{\c&H00EAF1F4} cleared,
+Dialogue: 0,0:00:37.25,0:00:37.72,Cap,,0,0,0,,{\pos(540,1446)}Once it's {\c&H0024B2FF}cleared,{\c&H00EAF1F4}
+Dialogue: 0,0:00:38.03,0:00:38.15,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}your{\c&H00EAF1F4} suitcase joins
+Dialogue: 0,0:00:38.15,0:00:38.47,Cap,,0,0,0,,{\pos(540,1446)}your {\c&H0024B2FF}suitcase{\c&H00EAF1F4} joins
+Dialogue: 0,0:00:38.47,0:00:38.89,Cap,,0,0,0,,{\pos(540,1446)}your suitcase {\c&H0024B2FF}joins{\c&H00EAF1F4}
+Dialogue: 0,0:00:38.89,0:00:39.13,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}what{\c&H00EAF1F4} looks like
+Dialogue: 0,0:00:39.13,0:00:39.39,Cap,,0,0,0,,{\pos(540,1446)}what {\c&H0024B2FF}looks{\c&H00EAF1F4} like
+Dialogue: 0,0:00:39.39,0:00:39.63,Cap,,0,0,0,,{\pos(540,1446)}what looks {\c&H0024B2FF}like{\c&H00EAF1F4}
+Dialogue: 0,0:00:39.63,0:00:39.81,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}a{\c&H00EAF1F4} giant highway.
+Dialogue: 0,0:00:39.81,0:00:40.19,Cap,,0,0,0,,{\pos(540,1446)}a {\c&H0024B2FF}giant{\c&H00EAF1F4} highway.
+Dialogue: 0,0:00:40.19,0:00:40.49,Cap,,0,0,0,,{\pos(540,1446)}a giant {\c&H0024B2FF}highway.{\c&H00EAF1F4}
+Dialogue: 0,0:00:40.49,0:00:40.79,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}Except{\c&H00EAF1F4} nobody's driving.
+Dialogue: 0,0:00:40.79,0:00:42.27,Cap,,0,0,0,,{\pos(540,1446)}Except {\c&H0024B2FF}nobody's{\c&H00EAF1F4} driving.
+Dialogue: 0,0:00:42.27,0:00:42.76,Cap,,0,0,0,,{\pos(540,1446)}Except nobody's {\c&H0024B2FF}driving.{\c&H00EAF1F4}
+Dialogue: 0,0:00:43.25,0:00:43.35,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}So{\c&H00EAF1F4} how does
+Dialogue: 0,0:00:43.35,0:00:43.77,Cap,,0,0,0,,{\pos(540,1446)}So {\c&H0024B2FF}how{\c&H00EAF1F4} does
+Dialogue: 0,0:00:43.77,0:00:43.93,Cap,,0,0,0,,{\pos(540,1446)}So how {\c&H0024B2FF}does{\c&H00EAF1F4}
+Dialogue: 0,0:00:43.93,0:00:44.05,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}it{\c&H00EAF1F4} know where
+Dialogue: 0,0:00:44.05,0:00:44.25,Cap,,0,0,0,,{\pos(540,1446)}it {\c&H0024B2FF}know{\c&H00EAF1F4} where
+Dialogue: 0,0:00:44.25,0:00:44.41,Cap,,0,0,0,,{\pos(540,1446)}it know {\c&H0024B2FF}where{\c&H00EAF1F4}
+Dialogue: 0,0:00:44.41,0:00:44.57,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}to{\c&H00EAF1F4} turn?
+Dialogue: 0,0:00:44.57,0:00:44.98,Cap,,0,0,0,,{\pos(540,1446)}to {\c&H0024B2FF}turn?{\c&H00EAF1F4}
+Dialogue: 0,0:00:45.39,0:00:45.55,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}At{\c&H00EAF1F4} Delhi's Terminal
+Dialogue: 0,0:00:45.55,0:00:45.97,Cap,,0,0,0,,{\pos(540,1446)}At {\c&H0024B2FF}Delhi's{\c&H00EAF1F4} Terminal
+Dialogue: 0,0:00:45.97,0:00:46.17,Cap,,0,0,0,,{\pos(540,1446)}At Delhi's {\c&H0024B2FF}Terminal{\c&H00EAF1F4}
+Dialogue: 0,0:00:46.17,0:00:47.03,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}1,{\c&H00EAF1F4} this system
+Dialogue: 0,0:00:47.03,0:00:47.27,Cap,,0,0,0,,{\pos(540,1446)}1, {\c&H0024B2FF}this{\c&H00EAF1F4} system
+Dialogue: 0,0:00:47.27,0:00:47.63,Cap,,0,0,0,,{\pos(540,1446)}1, this {\c&H0024B2FF}system{\c&H00EAF1F4}
+Dialogue: 0,0:00:47.63,0:00:47.85,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}can{\c&H00EAF1F4} move 6,000
+Dialogue: 0,0:00:47.85,0:00:48.11,Cap,,0,0,0,,{\pos(540,1446)}can {\c&H0024B2FF}move{\c&H00EAF1F4} 6,000
+Dialogue: 0,0:00:48.11,0:00:49.07,Cap,,0,0,0,,{\pos(540,1446)}can move {\c&H0024B2FF}6,000{\c&H00EAF1F4}
+Dialogue: 0,0:00:49.07,0:00:49.33,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}bags{\c&H00EAF1F4} an hour.
+Dialogue: 0,0:00:49.33,0:00:49.61,Cap,,0,0,0,,{\pos(540,1446)}bags {\c&H0024B2FF}an{\c&H00EAF1F4} hour.
+Dialogue: 0,0:00:49.61,0:00:50.04,Cap,,0,0,0,,{\pos(540,1446)}bags an {\c&H0024B2FF}hour.{\c&H00EAF1F4}
+Dialogue: 0,0:00:50.31,0:00:50.41,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}A{\c&H00EAF1F4} scanner reads
+Dialogue: 0,0:00:50.41,0:00:50.71,Cap,,0,0,0,,{\pos(540,1446)}A {\c&H0024B2FF}scanner{\c&H00EAF1F4} reads
+Dialogue: 0,0:00:50.71,0:00:51.07,Cap,,0,0,0,,{\pos(540,1446)}A scanner {\c&H0024B2FF}reads{\c&H00EAF1F4}
+Dialogue: 0,0:00:51.07,0:00:51.29,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}your{\c&H00EAF1F4} tag…
+Dialogue: 0,0:00:51.29,0:00:51.80,Cap,,0,0,0,,{\pos(540,1446)}your {\c&H0024B2FF}tag…{\c&H00EAF1F4}
+Dialogue: 0,0:00:52.11,0:00:52.21,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}a{\c&H00EAF1F4} tray tilts…
+Dialogue: 0,0:00:52.21,0:00:52.47,Cap,,0,0,0,,{\pos(540,1446)}a {\c&H0024B2FF}tray{\c&H00EAF1F4} tilts…
+Dialogue: 0,0:00:52.47,0:00:53.01,Cap,,0,0,0,,{\pos(540,1446)}a tray {\c&H0024B2FF}tilts…{\c&H00EAF1F4}
+Dialogue: 0,0:00:53.01,0:00:53.47,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}and{\c&H00EAF1F4} your suitcase
+Dialogue: 0,0:00:53.47,0:00:53.61,Cap,,0,0,0,,{\pos(540,1446)}and {\c&H0024B2FF}your{\c&H00EAF1F4} suitcase
+Dialogue: 0,0:00:53.61,0:00:53.95,Cap,,0,0,0,,{\pos(540,1446)}and your {\c&H0024B2FF}suitcase{\c&H00EAF1F4}
+Dialogue: 0,0:00:53.95,0:00:54.33,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}turns{\c&H00EAF1F4} one way,
+Dialogue: 0,0:00:54.33,0:00:54.65,Cap,,0,0,0,,{\pos(540,1446)}turns {\c&H0024B2FF}one{\c&H00EAF1F4} way,
+Dialogue: 0,0:00:54.65,0:00:54.99,Cap,,0,0,0,,{\pos(540,1446)}turns one {\c&H0024B2FF}way,{\c&H00EAF1F4}
+Dialogue: 0,0:00:54.99,0:00:55.31,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}while{\c&H00EAF1F4} the bag
+Dialogue: 0,0:00:55.31,0:00:55.47,Cap,,0,0,0,,{\pos(540,1446)}while {\c&H0024B2FF}the{\c&H00EAF1F4} bag
+Dialogue: 0,0:00:55.47,0:00:55.71,Cap,,0,0,0,,{\pos(540,1446)}while the {\c&H0024B2FF}bag{\c&H00EAF1F4}
+Dialogue: 0,0:00:55.71,0:00:55.99,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}right{\c&H00EAF1F4} behind it
+Dialogue: 0,0:00:55.99,0:00:56.37,Cap,,0,0,0,,{\pos(540,1446)}right {\c&H0024B2FF}behind{\c&H00EAF1F4} it
+Dialogue: 0,0:00:56.37,0:00:56.57,Cap,,0,0,0,,{\pos(540,1446)}right behind {\c&H0024B2FF}it{\c&H00EAF1F4}
+Dialogue: 0,0:00:56.57,0:00:56.79,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}goes{\c&H00EAF1F4} another.
+Dialogue: 0,0:00:56.79,0:00:57.26,Cap,,0,0,0,,{\pos(540,1446)}goes {\c&H0024B2FF}another.{\c&H00EAF1F4}
+Dialogue: 0,0:00:57.63,0:00:57.79,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}At{\c&H00EAF1F4} the end
+Dialogue: 0,0:00:57.79,0:00:57.91,Cap,,0,0,0,,{\pos(540,1446)}At {\c&H0024B2FF}the{\c&H00EAF1F4} end
+Dialogue: 0,0:00:57.91,0:00:58.09,Cap,,0,0,0,,{\pos(540,1446)}At the {\c&H0024B2FF}end{\c&H00EAF1F4}
+Dialogue: 0,0:00:58.09,0:00:58.21,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}of{\c&H00EAF1F4} its route,
+Dialogue: 0,0:00:58.21,0:00:58.39,Cap,,0,0,0,,{\pos(540,1446)}of {\c&H0024B2FF}its{\c&H00EAF1F4} route,
+Dialogue: 0,0:00:58.39,0:00:58.90,Cap,,0,0,0,,{\pos(540,1446)}of its {\c&H0024B2FF}route,{\c&H00EAF1F4}
+Dialogue: 0,0:00:59.15,0:00:59.37,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}handlers{\c&H00EAF1F4} scan it
+Dialogue: 0,0:00:59.37,0:00:59.73,Cap,,0,0,0,,{\pos(540,1446)}handlers {\c&H0024B2FF}scan{\c&H00EAF1F4} it
+Dialogue: 0,0:00:59.73,0:00:59.87,Cap,,0,0,0,,{\pos(540,1446)}handlers scan {\c&H0024B2FF}it{\c&H00EAF1F4}
+Dialogue: 0,0:00:59.87,0:01:00.21,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}again{\c&H00EAF1F4} and drive
+Dialogue: 0,0:01:00.21,0:01:00.51,Cap,,0,0,0,,{\pos(540,1446)}again {\c&H0024B2FF}and{\c&H00EAF1F4} drive
+Dialogue: 0,0:01:00.51,0:01:00.81,Cap,,0,0,0,,{\pos(540,1446)}again and {\c&H0024B2FF}drive{\c&H00EAF1F4}
+Dialogue: 0,0:01:00.81,0:01:01.11,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}it{\c&H00EAF1F4} out to
+Dialogue: 0,0:01:01.11,0:01:01.41,Cap,,0,0,0,,{\pos(540,1446)}it {\c&H0024B2FF}out{\c&H00EAF1F4} to
+Dialogue: 0,0:01:01.41,0:01:01.71,Cap,,0,0,0,,{\pos(540,1446)}it out {\c&H0024B2FF}to{\c&H00EAF1F4}
+Dialogue: 0,0:01:01.71,0:01:02.01,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}your{\c&H00EAF1F4} plane.
+Dialogue: 0,0:01:02.01,0:01:02.19,Cap,,0,0,0,,{\pos(540,1446)}your {\c&H0024B2FF}plane.{\c&H00EAF1F4}
+Dialogue: 0,0:01:02.19,0:01:02.24,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}So{\c&H00EAF1F4} while you're
+Dialogue: 0,0:01:02.23,0:01:02.61,Cap,,0,0,0,,{\pos(540,1446)}So {\c&H0024B2FF}while{\c&H00EAF1F4} you're
+Dialogue: 0,0:01:02.61,0:01:02.81,Cap,,0,0,0,,{\pos(540,1446)}So while {\c&H0024B2FF}you're{\c&H00EAF1F4}
+Dialogue: 0,0:01:02.81,0:01:03.01,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}finding{\c&H00EAF1F4} your seat,
+Dialogue: 0,0:01:03.01,0:01:03.25,Cap,,0,0,0,,{\pos(540,1446)}finding {\c&H0024B2FF}your{\c&H00EAF1F4} seat,
+Dialogue: 0,0:01:03.25,0:01:03.76,Cap,,0,0,0,,{\pos(540,1446)}finding your {\c&H0024B2FF}seat,{\c&H00EAF1F4}
+Dialogue: 0,0:01:04.09,0:01:04.14,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}your{\c&H00EAF1F4} suitcase may
+Dialogue: 0,0:01:04.13,0:01:04.53,Cap,,0,0,0,,{\pos(540,1446)}your {\c&H0024B2FF}suitcase{\c&H00EAF1F4} may
+Dialogue: 0,0:01:04.53,0:01:04.83,Cap,,0,0,0,,{\pos(540,1446)}your suitcase {\c&H0024B2FF}may{\c&H00EAF1F4}
+Dialogue: 0,0:01:04.83,0:01:04.99,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}be{\c&H00EAF1F4} going in
+Dialogue: 0,0:01:04.99,0:01:05.19,Cap,,0,0,0,,{\pos(540,1446)}be {\c&H0024B2FF}going{\c&H00EAF1F4} in
+Dialogue: 0,0:01:05.19,0:01:05.39,Cap,,0,0,0,,{\pos(540,1446)}be going {\c&H0024B2FF}in{\c&H00EAF1F4}
+Dialogue: 0,0:01:05.39,0:01:05.67,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}right{\c&H00EAF1F4} beneath you.
+Dialogue: 0,0:01:05.67,0:01:06.01,Cap,,0,0,0,,{\pos(540,1446)}right {\c&H0024B2FF}beneath{\c&H00EAF1F4} you.
+Dialogue: 0,0:01:06.01,0:01:06.48,Cap,,0,0,0,,{\pos(540,1446)}right beneath {\c&H0024B2FF}you.{\c&H00EAF1F4}
+Dialogue: 0,0:01:06.73,0:01:06.83,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}And{\c&H00EAF1F4} when you
+Dialogue: 0,0:01:06.83,0:01:06.97,Cap,,0,0,0,,{\pos(540,1446)}And {\c&H0024B2FF}when{\c&H00EAF1F4} you
+Dialogue: 0,0:01:06.97,0:01:07.13,Cap,,0,0,0,,{\pos(540,1446)}And when {\c&H0024B2FF}you{\c&H00EAF1F4}
+Dialogue: 0,0:01:07.13,0:01:07.85,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}land,{\c&H00EAF1F4} the journey
+Dialogue: 0,0:01:07.85,0:01:08.01,Cap,,0,0,0,,{\pos(540,1446)}land, {\c&H0024B2FF}the{\c&H00EAF1F4} journey
+Dialogue: 0,0:01:08.01,0:01:08.29,Cap,,0,0,0,,{\pos(540,1446)}land, the {\c&H0024B2FF}journey{\c&H00EAF1F4}
+Dialogue: 0,0:01:08.29,0:01:08.65,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}isn't{\c&H00EAF1F4} over.
+Dialogue: 0,0:01:08.65,0:01:09.10,Cap,,0,0,0,,{\pos(540,1446)}isn't {\c&H0024B2FF}over.{\c&H00EAF1F4}
+Dialogue: 0,0:01:09.39,0:01:09.55,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}It's{\c&H00EAF1F4} unloaded,
+Dialogue: 0,0:01:09.55,0:01:10.12,Cap,,0,0,0,,{\pos(540,1446)}It's {\c&H0024B2FF}unloaded,{\c&H00EAF1F4}
+Dialogue: 0,0:01:10.33,0:01:10.75,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}scanned{\c&H00EAF1F4} once more,
+Dialogue: 0,0:01:10.75,0:01:10.99,Cap,,0,0,0,,{\pos(540,1446)}scanned {\c&H0024B2FF}once{\c&H00EAF1F4} more,
+Dialogue: 0,0:01:10.99,0:01:11.33,Cap,,0,0,0,,{\pos(540,1446)}scanned once {\c&H0024B2FF}more,{\c&H00EAF1F4}
+Dialogue: 0,0:01:11.33,0:01:11.77,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}and{\c&H00EAF1F4} sent to
+Dialogue: 0,0:01:11.77,0:01:12.03,Cap,,0,0,0,,{\pos(540,1446)}and {\c&H0024B2FF}sent{\c&H00EAF1F4} to
+Dialogue: 0,0:01:12.03,0:01:12.19,Cap,,0,0,0,,{\pos(540,1446)}and sent {\c&H0024B2FF}to{\c&H00EAF1F4}
+Dialogue: 0,0:01:12.19,0:01:12.31,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}the{\c&H00EAF1F4} belt for
+Dialogue: 0,0:01:12.31,0:01:12.49,Cap,,0,0,0,,{\pos(540,1446)}the {\c&H0024B2FF}belt{\c&H00EAF1F4} for
+Dialogue: 0,0:01:12.49,0:01:12.71,Cap,,0,0,0,,{\pos(540,1446)}the belt {\c&H0024B2FF}for{\c&H00EAF1F4}
+Dialogue: 0,0:01:12.71,0:01:12.85,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}your{\c&H00EAF1F4} flight.
+Dialogue: 0,0:01:12.85,0:01:13.26,Cap,,0,0,0,,{\pos(540,1446)}your {\c&H0024B2FF}flight.{\c&H00EAF1F4}
+Dialogue: 0,0:01:13.69,0:01:13.95,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}Here's{\c&H00EAF1F4} what surprised
+Dialogue: 0,0:01:13.95,0:01:14.07,Cap,,0,0,0,,{\pos(540,1446)}Here's {\c&H0024B2FF}what{\c&H00EAF1F4} surprised
+Dialogue: 0,0:01:14.07,0:01:14.47,Cap,,0,0,0,,{\pos(540,1446)}Here's what {\c&H0024B2FF}surprised{\c&H00EAF1F4}
+Dialogue: 0,0:01:14.47,0:01:15.06,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}me.{\c&H00EAF1F4}
+Dialogue: 0,0:01:15.23,0:01:15.35,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}In{\c&H00EAF1F4} 2025,
+Dialogue: 0,0:01:15.35,0:01:16.18,Cap,,0,0,0,,{\pos(540,1446)}In {\c&H0024B2FF}2025,{\c&H00EAF1F4}
+Dialogue: 0,0:01:16.45,0:01:16.85,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}around{\c&H00EAF1F4} the world,
+Dialogue: 0,0:01:16.85,0:01:17.03,Cap,,0,0,0,,{\pos(540,1446)}around {\c&H0024B2FF}the{\c&H00EAF1F4} world,
+Dialogue: 0,0:01:17.03,0:01:17.54,Cap,,0,0,0,,{\pos(540,1446)}around the {\c&H0024B2FF}world,{\c&H00EAF1F4}
+Dialogue: 0,0:01:17.67,0:01:17.73,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}on{\c&H00EAF1F4} average,
+Dialogue: 0,0:01:17.73,0:01:18.40,Cap,,0,0,0,,{\pos(540,1446)}on {\c&H0024B2FF}average,{\c&H00EAF1F4}
+Dialogue: 0,0:01:18.59,0:01:18.83,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}fewer{\c&H00EAF1F4} than 5
+Dialogue: 0,0:01:18.83,0:01:19.09,Cap,,0,0,0,,{\pos(540,1446)}fewer {\c&H0024B2FF}than{\c&H00EAF1F4} 5
+Dialogue: 0,0:01:19.09,0:01:19.45,Cap,,0,0,0,,{\pos(540,1446)}fewer than {\c&H0024B2FF}5{\c&H00EAF1F4}
+Dialogue: 0,0:01:19.45,0:01:19.83,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}bags{\c&H00EAF1F4} per 1,000
+Dialogue: 0,0:01:19.83,0:01:20.09,Cap,,0,0,0,,{\pos(540,1446)}bags {\c&H0024B2FF}per{\c&H00EAF1F4} 1,000
+Dialogue: 0,0:01:20.09,0:01:20.53,Cap,,0,0,0,,{\pos(540,1446)}bags per {\c&H0024B2FF}1,000{\c&H00EAF1F4}
+Dialogue: 0,0:01:20.53,0:01:20.83,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}passengers{\c&H00EAF1F4} were delayed,
+Dialogue: 0,0:01:20.83,0:01:21.13,Cap,,0,0,0,,{\pos(540,1446)}passengers {\c&H0024B2FF}were{\c&H00EAF1F4} delayed,
+Dialogue: 0,0:01:21.13,0:01:21.58,Cap,,0,0,0,,{\pos(540,1446)}passengers were {\c&H0024B2FF}delayed,{\c&H00EAF1F4}
+Dialogue: 0,0:01:21.77,0:01:22.41,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}damaged{\c&H00EAF1F4} or lost.
+Dialogue: 0,0:01:22.41,0:01:22.85,Cap,,0,0,0,,{\pos(540,1446)}damaged {\c&H0024B2FF}or{\c&H00EAF1F4} lost.
+Dialogue: 0,0:01:22.85,0:01:23.15,Cap,,0,0,0,,{\pos(540,1446)}damaged or {\c&H0024B2FF}lost.{\c&H00EAF1F4}
+Dialogue: 0,0:01:23.15,0:01:23.85,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}And{\c&H00EAF1F4} even when
+Dialogue: 0,0:01:23.85,0:01:24.13,Cap,,0,0,0,,{\pos(540,1446)}And {\c&H0024B2FF}even{\c&H00EAF1F4} when
+Dialogue: 0,0:01:24.13,0:01:24.35,Cap,,0,0,0,,{\pos(540,1446)}And even {\c&H0024B2FF}when{\c&H00EAF1F4}
+Dialogue: 0,0:01:24.35,0:01:24.55,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}one{\c&H00EAF1F4} goes missing,
+Dialogue: 0,0:01:24.55,0:01:24.79,Cap,,0,0,0,,{\pos(540,1446)}one {\c&H0024B2FF}goes{\c&H00EAF1F4} missing,
+Dialogue: 0,0:01:24.79,0:01:25.23,Cap,,0,0,0,,{\pos(540,1446)}one goes {\c&H0024B2FF}missing,{\c&H00EAF1F4}
+Dialogue: 0,0:01:25.23,0:01:25.81,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}that{\c&H00EAF1F4} same number
+Dialogue: 0,0:01:25.81,0:01:26.19,Cap,,0,0,0,,{\pos(540,1446)}that {\c&H0024B2FF}same{\c&H00EAF1F4} number
+Dialogue: 0,0:01:26.19,0:01:26.57,Cap,,0,0,0,,{\pos(540,1446)}that same {\c&H0024B2FF}number{\c&H00EAF1F4}
+Dialogue: 0,0:01:26.57,0:01:26.89,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}is{\c&H00EAF1F4} where the
+Dialogue: 0,0:01:26.89,0:01:27.07,Cap,,0,0,0,,{\pos(540,1446)}is {\c&H0024B2FF}where{\c&H00EAF1F4} the
+Dialogue: 0,0:01:27.07,0:01:27.23,Cap,,0,0,0,,{\pos(540,1446)}is where {\c&H0024B2FF}the{\c&H00EAF1F4}
+Dialogue: 0,0:01:27.23,0:01:27.47,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}search{\c&H00EAF1F4} begins.
+Dialogue: 0,0:01:27.47,0:01:27.85,Cap,,0,0,0,,{\pos(540,1446)}search {\c&H0024B2FF}begins.{\c&H00EAF1F4}
+Dialogue: 0,0:01:27.85,0:01:28.63,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}So{\c&H00EAF1F4} next time
+Dialogue: 0,0:01:28.63,0:01:28.85,Cap,,0,0,0,,{\pos(540,1446)}So {\c&H0024B2FF}next{\c&H00EAF1F4} time
+Dialogue: 0,0:01:28.85,0:01:29.05,Cap,,0,0,0,,{\pos(540,1446)}So next {\c&H0024B2FF}time{\c&H00EAF1F4}
+Dialogue: 0,0:01:29.05,0:01:29.21,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}you{\c&H00EAF1F4} pick up
+Dialogue: 0,0:01:29.21,0:01:29.35,Cap,,0,0,0,,{\pos(540,1446)}you {\c&H0024B2FF}pick{\c&H00EAF1F4} up
+Dialogue: 0,0:01:29.35,0:01:29.49,Cap,,0,0,0,,{\pos(540,1446)}you pick {\c&H0024B2FF}up{\c&H00EAF1F4}
+Dialogue: 0,0:01:29.49,0:01:29.65,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}your{\c&H00EAF1F4} suitcase,
+Dialogue: 0,0:01:29.65,0:01:30.09,Cap,,0,0,0,,{\pos(540,1446)}your {\c&H0024B2FF}suitcase,{\c&H00EAF1F4}
+Dialogue: 0,0:01:30.09,0:01:30.79,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}remember.{\c&H00EAF1F4}
+Dialogue: 0,0:01:30.79,0:01:31.47,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}You{\c&H00EAF1F4} flew with
+Dialogue: 0,0:01:31.47,0:01:31.79,Cap,,0,0,0,,{\pos(540,1446)}You {\c&H0024B2FF}flew{\c&H00EAF1F4} with
+Dialogue: 0,0:01:31.79,0:01:32.03,Cap,,0,0,0,,{\pos(540,1446)}You flew {\c&H0024B2FF}with{\c&H00EAF1F4}
+Dialogue: 0,0:01:32.03,0:01:32.15,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}a{\c&H00EAF1F4} boarding pass.
+Dialogue: 0,0:01:32.15,0:01:32.41,Cap,,0,0,0,,{\pos(540,1446)}a {\c&H0024B2FF}boarding{\c&H00EAF1F4} pass.
+Dialogue: 0,0:01:32.41,0:01:32.77,Cap,,0,0,0,,{\pos(540,1446)}a boarding {\c&H0024B2FF}pass.{\c&H00EAF1F4}
+Dialogue: 0,0:01:32.77,0:01:33.41,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}And{\c&H00EAF1F4} that little
+Dialogue: 0,0:01:33.41,0:01:33.55,Cap,,0,0,0,,{\pos(540,1446)}And {\c&H0024B2FF}that{\c&H00EAF1F4} little
+Dialogue: 0,0:01:33.55,0:01:33.79,Cap,,0,0,0,,{\pos(540,1446)}And that {\c&H0024B2FF}little{\c&H00EAF1F4}
+Dialogue: 0,0:01:33.79,0:01:34.15,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}sticker?{\c&H00EAF1F4} It was
+Dialogue: 0,0:01:34.15,0:01:34.69,Cap,,0,0,0,,{\pos(540,1446)}sticker? {\c&H0024B2FF}It{\c&H00EAF1F4} was
+Dialogue: 0,0:01:34.69,0:01:34.83,Cap,,0,0,0,,{\pos(540,1446)}sticker? It {\c&H0024B2FF}was{\c&H00EAF1F4}
+Dialogue: 0,0:01:34.83,0:01:34.99,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}your{\c&H00EAF1F4} suitcase's boarding
+Dialogue: 0,0:01:34.99,0:01:35.59,Cap,,0,0,0,,{\pos(540,1446)}your {\c&H0024B2FF}suitcase's{\c&H00EAF1F4} boarding
+Dialogue: 0,0:01:35.59,0:01:35.85,Cap,,0,0,0,,{\pos(540,1446)}your suitcase's {\c&H0024B2FF}boarding{\c&H00EAF1F4}
+Dialogue: 0,0:01:35.85,0:01:36.28,Cap,,0,0,0,,{\pos(540,1446)}{\c&H0024B2FF}pass.{\c&H00EAF1F4}
+Dialogue: 0,0:01:36.62,0:01:37.11,Cap,,0,0,0,,{\pos(540,1560)}{\c&H0024B2FF}Curious{\c&H00EAF1F4} how things
+Dialogue: 0,0:01:37.11,0:01:37.32,Cap,,0,0,0,,{\pos(540,1560)}Curious {\c&H0024B2FF}how{\c&H00EAF1F4} things
+Dialogue: 0,0:01:37.32,0:01:37.74,Cap,,0,0,0,,{\pos(540,1560)}Curious how {\c&H0024B2FF}things{\c&H00EAF1F4}
+Dialogue: 0,0:01:37.74,0:01:38.09,Cap,,0,0,0,,{\pos(540,1560)}{\c&H0024B2FF}work?{\c&H00EAF1F4} Subscribe to
+Dialogue: 0,0:01:38.09,0:01:38.72,Cap,,0,0,0,,{\pos(540,1560)}work? {\c&H0024B2FF}Subscribe{\c&H00EAF1F4} to
+Dialogue: 0,0:01:38.72,0:01:38.86,Cap,,0,0,0,,{\pos(540,1560)}work? Subscribe {\c&H0024B2FF}to{\c&H00EAF1F4}
+Dialogue: 0,0:01:38.86,0:01:39.29,Cap,,0,0,0,,{\pos(540,1560)}{\c&H0024B2FF}WHY?{\c&H00EAF1F4}

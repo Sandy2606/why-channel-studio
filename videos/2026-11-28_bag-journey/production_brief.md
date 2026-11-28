@@ -95,3 +95,13 @@ Lines 1–3, EN and TE, with sound, about 18–20 s: suitcase reference sheet + 
 - Time-mapping to the narration: EN speeds 0.92–1.16; TE needs 0.76–1.48 (the tag macro is slowed with motion interpolation because Telugu runs about 15% longer). Lesson for the full shoot: size footage to the Telugu timing.
 - Known limits: 768p source upscaled to 1080p; tag labels sit above the tag rather than on leader lines.
 - Credits: voice 1,049 (incl. the four closing lines) · reference sheet 185 · video 9,090 · music 1,350 → 11,674 used of the ~37,400 plan. Account: 53,459 of 609,673 used this cycle.
+
+## Full video v1 (Nov 28, 2026), delivered for review
+- Exports: WHY_BagJourney_EN_YT / EN_IG (100.2 s), TE_YT / TE_IG (118.5 s), 1080×1920, 30 fps. Edit script `edit/render_full.py`, timelines `edit/timeline_*.json`.
+- New footage (sized to the Telugu narration, DIR-13 v2): C CT scan + officer (13 s), D sorting highway (12 s), E reader + tray (8 s), F loading + cabin cutaway (10 s), G arrival + carousel (15 s), I reunion (15 s). No clip regenerated.
+- Corrections applied: locked tag number 0345812976 drawn by code and motion-tracked over every legible AI tag (A, B, G, I; `edit/tagfix.py`); I close-up cut at 9.2 s where tracking fails, replaced by the code boarding-pass/tag match panel; first 2 s start on the curtain dive (EN A 1.8 s, TE A 1.5 s); five code explanation panels (tag → passenger → flight, sorter junction, 2025 statistic with source chip, search, boarding-pass match); labels on solid cards with leader lines; captions 82 px EN / 88 px Telugu Black; arrows on the tray sort; closing line with CTA animation and WHY? logo over the walk-away, no static end screen.
+- Shot speeds: EN 0.92–1.03, TE 0.90–1.01 (TE first and last shots end with ≤0.4 s of hold).
+- QC-07: frames sampled across all shots; tag text consistent wherever legible (F 0–1.5 s tag top-view is not legible at phone size); suitcase shape and handle broadly consistent, minor rib and handle variation between clips remains. QC-06: no freezes, no black frames, frame 1 brightness 74, EN −13.8 LUFS / −2.3 dBTP, TE −13.9 LUFS / −1.8 dBTP, all under 3:00. Listening check: NOT PERFORMED by me (audio can't be auditioned here); levels measured only.
+- Disclosure (PUB-05): realistic generated footage → disclose as altered or synthetic content on upload.
+- Credits: 40,659 used (preview 11,674 + remaining voices 2,442 + new footage 26,543), under the 42,000 ceiling.
+- Not yet made: covers and post copy (next step after the user's review).
