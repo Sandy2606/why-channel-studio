@@ -1,0 +1,35 @@
+# Plan: WHY? creative relaunch, "Connected Curiosity" (approved by the user, Nov 27, 2026)
+
+A creative relaunch, not a rebrand. Identity: **One question. One journey. One satisfying answer.**
+
+## What stays (unchanged rules)
+- The WHY? identity on both channels (EN and TE, YouTube and Instagram): palette, fonts and look (→ BR-01, BR-02, BR-05), Telugu on-screen text (→ BR-06), covers (→ BR-08), the realistic CTA card (→ BR-09), layout (→ LAY-01 – LAY-05).
+- Research and fact checking (→ RS-01 – RS-08), bilingual narration in the user's clones (→ CR-03), previews before full spend (→ WF-02), QC (→ QC-01 – QC-06), honest review (→ WF-06), disclosure per upload (→ PUB-05).
+
+## What changes
+- Three standalone Shorts a week, each a different topic (→ FMT-02 v2). Long films paused (→ FMT-03 v2).
+- Story formula: Connected Curiosity (→ ST-12).
+- Every Short ends with a spoken follow hook line, the CTA card and the WHY? logo (→ FMT-04 v2, FMT-06 v3).
+- ElevenLabs is the production studio for voice, video, images and music (→ CR-02 v2, MU-01 v2); generated footage follows DIR-13.
+
+## Budget (proposed limits, not yet measured)
+| Item | Credits |
+|---|---|
+| Monthly plan | 600,000 |
+| Target per bilingual Short | ~35,000 |
+| Normal ceiling per Short | ~42,000 |
+| 12–13 Shorts a month at ~42,000 | ~504,000 – 546,000 |
+Visuals are generated once and shared by EN and TE. Update these numbers with measured costs after the first videos.
+
+## Proposed weekly rhythm (to confirm with the user)
+| Day | Category | Example |
+|---|---|---|
+| Monday | Hidden systems | What happens to your bag after check-in? |
+| Wednesday | Everyday science | What happens inside a microwave? |
+| Saturday | Hidden engineering | How does an elevator know where to stop? |
+
+## Four-week test (12 stories, 24 language versions)
+Compare against the previous Shorts (→ AN-01): viewed vs swiped away, 3-second retention, average percentage viewed and completion, shares, subscribers gained, production time and credits used. Don't judge the format on its first video.
+
+## Videos
+1. 2026-11-28_bag-journey: What happens to your bag after check-in? (pilot)

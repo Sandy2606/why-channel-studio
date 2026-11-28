@@ -4,6 +4,76 @@
 
 Entry statuses: **SUPERSEDED** (replaced by a newer approved rule), **DROP** (tried and failed; never repeat), **EVIDENCE** (scores, measurements, lessons), **TEST** (a lesson awaiting approval or a second confirmation), **EXCEPTION (closed)**, **PROPOSAL (not adopted)**.
 
+## Rule revisions (user, 2026-11-27): Connected Curiosity relaunch
+
+User's words (Nov 27): "keep the template we have created like the color palette or the tone we have fixed the text font and the CTA we have created like the following the subscribe those things at the end and at the end give a hook line for every video that says everybody to follow so these kind of things so that it gives an idea which channel they were watching ... and add these rules also to our GitHub repo". He shared and agreed with a ChatGPT review proposing three standalone Shorts a week, the Connected Curiosity formula, ElevenLabs for the whole production, a 35K/42K credit budget and a four-week test. Earlier the same evening (Nov 27) he approved the standalone format and ElevenLabs production for the bag-journey test Short.
+
+New rules: ST-12 (Connected Curiosity), DIR-13 (generated-footage continuity). Plan: plans/2026-12_connected_curiosity.md. Scope: channel-wide.
+
+### FMT-02 (earlier version) · SUPERSEDED by FMT-02 v2 (2026-11-27)
+- Reason: weekly seasons (Sunday film + six connected Shorts) replaced by three standalone Shorts a week.
+- Old text:
+
+```text
+- **[FMT-02]** (P, user Oct 29, Nov 6) The film posts on Sunday and Shorts Monday–Saturday; each video is made at least a day before it posts. Each week is a connected season: the Sunday film plus six connected Shorts.
+```
+
+### FMT-03 (earlier version) · SUPERSEDED by FMT-03 v2 (2026-11-27)
+- Reason: long films paused; only when the user approves one.
+- Old text:
+
+```text
+- **[FMT-03]** (C, user Oct 26) The film is a complete deep-dive, not a stitch of the Shorts; split it into parts if it is too big. Shorts carry the most interesting angles, add facts the film doesn't have, and drive viewers to it.
+```
+
+### FMT-04 (earlier version) · SUPERSEDED by FMT-04 v2 (2026-11-27)
+- Reason: every Short now ends with a spoken follow hook line plus CTA card and WHY? logo.
+- Old text:
+
+```text
+- **[FMT-04]** (P, user Nov 1) Shorts have no mid-video subscribe card and no spoken schedule or subscribe lines. The schedule appears only on the series slide.
+```
+
+### FMT-06 (earlier version) · SUPERSEDED by FMT-06 v3 (2026-11-27)
+- Reason: standalone ending replaces the series slide; series slide only in an approved season.
+- Old text:
+
+```text
+- **[FMT-06]** (P, v2 user Nov 1, Nov 8 and Nov 10) Shorts other than a season's last end with the phone-readable series slide: YOU'RE HERE n/6, NEXT n+1/6 with tomorrow's tease, and the full-film pointer (YT "FULL FILM · RELATED VIDEO", IG "FULL FILM ON YOUTUBE · LINK IN BIO"). It carries the platform-correct on-screen Subscribe/Follow button, and its text stays readable on a phone. Then a loop line runs into the opening, and the last frame equals the first.
+```
+
+### FMT-07 (earlier version) · SUPERSEDED by FMT-07 v2 (2026-11-27)
+- Reason: every Short answers its own question; season teaser only in an approved season.
+- Old text:
+
+```text
+- **[FMT-07]** (P, user Nov 10) The last Short of a season answers its own central question with a satisfying conclusion. It may then build anticipation for the next season with a question or teaser. A loop is optional.
+```
+
+### FMT-08 (earlier version) · SUPERSEDED by FMT-08 v2 (2026-11-27)
+- Reason: no fixed next-Short tease; optional when the next topic is planned.
+- Old text:
+
+```text
+- **[FMT-08]** (C, user Oct 29) Each Short's tease names the next Short, so the week's topics are planned up front. No likes targets (engagement bait).
+```
+
+### CR-02 (earlier version) · SUPERSEDED by CR-02 v2 (2026-11-27)
+- Reason: ElevenLabs becomes the production studio (voice, video, images, music); per-Short budget target 35K, ceiling 42K.
+- Old text:
+
+```text
+- **[CR-02]** (P, user Oct 27–28) ElevenLabs is for voice (anything else only under CR-01). Generate one take per line. Budget about 2,000–2,400 credits per Short for both languages. Report credits used and credits left after every video. Measured rates are kept in `roles/editor.md` (method).
+```
+
+### MU-01 (earlier version) · SUPERSEDED by MU-01 v2 (2026-11-27)
+- Reason: ElevenLabs Music allowed alongside the user's Gemini tracks.
+- Old text:
+
+```text
+- **[MU-01]** (P, user Nov 6) All music is the user's own Gemini generations, kept in `music/`. Ask him for more by mood and length.
+```
+
 ## Rule revision (user, 2026-11-14)
 
 User's words (Nov 14): "Curiosity, human connection, viewer understanding and retention are the creative priorities. The production techniques must remain flexible." "Don't limit creative writing to the movements the current host artwork supports." "Don't automatically rewrite a good line just because it's difficult to visualize. Find a meaningful visual treatment first, and revise the line when that genuinely improves the story." Scope: channel-wide.

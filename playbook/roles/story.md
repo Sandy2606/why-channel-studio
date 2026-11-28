@@ -34,6 +34,16 @@
 - **[ST-09]** (C, approved video Nov 8) Legal and technical scope: the narration stays short, and the exact scope (dates, exceptions) goes on screen.
 - **[ST-10]** (C, v2 user Nov 10) One idea per line. Re-engage the audience at natural story turns, not at fixed intervals.
 
+- **[ST-12]** (P, user Nov 27) **Connected Curiosity**, the default for every Short: one question, one journey, one satisfying answer.
+  - HOOK: something familiar the viewer has never understood.
+  - DISCOVERY: show what happens; answer the first question while naturally raising the next.
+  - CONNECTION: explain why it happens; every beat leads logically into the next, never a list of facts.
+  - REVELATION: something unexpected worth remembering and sharing.
+  - PAYOFF: answer the original question in a satisfying way, then the follow hook line (→ FMT-04).
+  - No compulsory host appearances, chapter cards or series introductions; everything serves the story.
+  - Telugu is written as natural spoken Telugu, not translated line by line; prefer simple Telugu over English loanwords where it sounds natural.
+  - Claims stay accurate in wording: no absolutes ("always", "no human") unless the source supports them.
+
 ## Checklist
 1. The central question is stated early, and the payoff answers it (→ ST-01).
 2. The beat map shows each beat asking or revealing something, with no orphan facts.

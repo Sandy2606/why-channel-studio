@@ -35,6 +35,8 @@
 - **[DIR-10]** (P, user Nov 4) Hold the camera steady during serious health information, and put a source chip on screen (e.g. US EPA · WHO).
 - **[DIR-11]** (C, v2 user Nov 10) **Long-film structure is series-specific.** Channel-wide, every film needs a coherent story, credible evidence, meaningful connections between chapters and a satisfying ending. The approved series or film plan sets the actual structure and visual treatments (for example progress bars, chapter cards, proof-card frequency, the end card). No single template is required.
 
+- **[DIR-13]** (P, user Nov 27) **Generated footage plays like one continuous film.** For AI video (ElevenLabs), lock a reference sheet for every recurring object or character and wire it into every clip; keep lighting, physics, scale and camera direction consistent from clip to clip so the camera feels like it physically travels with the subject. Randomly generated clips stitched together fail. Something meaningful happens on screen about every 2 s (a camera move, a mechanical action, a reveal or an overlay; not necessarily a new clip). Captions, numbers, diagrams and branding are drawn with the code tools (Remotion/Python), never left to the video model.
+
 ## Checklist
 1. Every line has a stated visual purpose and a named style (→ DIR-01).
 2. No unneeded slideshow beats; deliberate stills are marked HOLD (→ DIR-02).

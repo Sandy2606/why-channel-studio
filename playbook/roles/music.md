@@ -5,12 +5,12 @@
 **Outputs:** the music cue sheet (inside the scene sheet).
 
 ## Rules
-- **[MU-01]** (P, user Nov 6) All music is the user's own Gemini generations, kept in `music/`. Ask him for more by mood and length.
+- **[MU-01]** (P, v2 user Nov 27) Music comes from the user's own Gemini tracks in `music/` or is generated per video in ElevenLabs Music (instrumental), then saved to `music/` with its prompt. Ask the user for more Gemini tracks by mood and length when they fit better.
 - **[MU-02]** (P, v2 user Oct 24 and Nov 10) Music never competes with the voice; no busy beds.
 - **[MU-03]** (C, v2 Phase 2A approval and user Nov 10) Write a cue sheet per video: the mood per section, entries, changes and silences, matched to the story's shape. The mood and the number of changes are creative judgments for each video.
 
 ## Checklist
-1. The tracks come from `music/` (→ MU-01).
+1. The tracks come from `music/` or ElevenLabs Music (→ MU-01).
 2. The voice stays clearly on top (→ ED-03).
 3. Music changes at story beats rather than at random (→ MU-03).
 4. Silence before reveals is deliberate.
