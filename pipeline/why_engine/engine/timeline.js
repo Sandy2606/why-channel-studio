@@ -3,7 +3,7 @@
      { id, title, stage:'9x16'|'16x9', langs:['en','te'], window:{en:[t0,t1], te:[..]} (voice-timeline seconds),
        data: timing per language {lines:[{s,e,words:[[w,s,e]]}], ev:{name:t}},
        audio: {en:'file.mp3'}, captions: true,
-       scenes(lang, ctx) → [{name, start, end, build(ctx) → state, update(ctx, state, t, lt)}],
+       scenes(lang, ctx) → [{name, start, end, style:'A'|'B'|'C'|'D', clip?:{src, from}, build(ctx) → state, update(ctx, state, t, lt)}],
        cues(lang, ctx) → [{sfx, at, gain, dur, fadeIn, fadeOut, loop}] }      (times = voice-timeline seconds)
    The page shows: stage + controls + scene chips. ?render=1 hides the UI and exposes
    window.WHY_RENDER = {ready, duration, start, seek(t), cues()} for render/render.js. */
@@ -19,6 +19,17 @@
     const root = document.getElementById('root'), capEl = document.getElementById('cap');
     if (RENDER) document.body.classList.add('render');
     let scenes = [], cur = -1, state = null, ctx = null, T0 = 0, playing = false;
+    /* style D: clip scenes play an external MP4 (AI video or 3D render) under the SVG overlay */
+    const vid = document.createElement('video'); vid.muted = true; vid.playsInline = true; vid.preload = 'auto';
+    Object.assign(vid.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', objectFit: 'cover', display: 'none' });
+    stage.insertBefore(vid, svg);
+    function syncClip(sc, lt) {
+      if (!sc.clip) { vid.style.display = 'none'; if (!vid.paused) vid.pause(); return null; }
+      if (vid.getAttribute('src') !== sc.clip.src) vid.setAttribute('src', sc.clip.src);
+      vid.style.display = ''; const want = (sc.clip.from || 0) + lt;
+      if (RENDER || !playing) { if (Math.abs(vid.currentTime - want) > .001) { vid.currentTime = want; return new Promise(r => vid.addEventListener('seeked', r, { once: true })); } return null; }
+      if (Math.abs(vid.currentTime - want) > .25) vid.currentTime = want; if (vid.paused) vid.play().catch(() => {}); return null;
+    }
     const audio = new Audio(); audio.preload = 'auto';
     function makeCtx() {
       const d = P.data[LANG]; const words = []; d.lines.forEach((l, i) => l.words.forEach(w => words.push({ w: w[0], s: w[1], e: w[2], line: i })));
@@ -34,10 +45,12 @@
     function render() {
       const T = ctx.win[0] + T0, i = sceneAt(T);
       if (i !== cur) { cur = i; while (root.firstChild) root.removeChild(root.firstChild); const defs = E('defs', {}, root); const D = new WHY.Defs(defs); ctx.D = D; ctx.root = root; state = scenes[i].build(ctx, WHY.G(root)); markChip(i); }
+      const wait = syncClip(scenes[i], T - scenes[i].start);
       try { scenes[i].update(ctx, state, T, T - scenes[i].start); } catch (e) { console.error(e); }
       if (!RENDER) renderCaption(T);
       const bar = document.getElementById('seek'); if (bar) { bar.max = dur(); bar.value = T0; }
       const tm = document.getElementById('time'); if (tm) tm.textContent = T0.toFixed(1) + ' / ' + dur().toFixed(1) + ' s';
+      return wait;
     }
     /* preview captions only (the MP4 burns the production ASS captions) */
     function renderCaption(T) {
@@ -67,7 +80,7 @@
       const loop = now => { const dt = Math.min(.1, (now - prev) / 1000); prev = now; if (playing) { T0 = (!audio.paused && audio.readyState > 2) ? audio.currentTime : T0 + dt; if (T0 >= dur()) { T0 = dur(); pause(); } render(); } requestAnimationFrame(loop); };
       requestAnimationFrame(loop);
     }
-    W.WHY_RENDER = { ready: false, get duration() { return dur(); }, get start() { return ctx.win[0]; }, seek: t => { T0 = t; render(); }, setLang: l => { LANG = l; load(); }, cues: () => P.cues ? P.cues(LANG, ctx) : [] };
+    W.WHY_RENDER = { ready: false, get duration() { return dur(); }, get start() { return ctx.win[0]; }, seek: t => { T0 = t; return render() || true; }, setLang: l => { LANG = l; load(); }, cues: () => P.cues ? P.cues(LANG, ctx) : [] };
     const go = () => { load(); render(); W.WHY_RENDER.ready = true; };
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
   };

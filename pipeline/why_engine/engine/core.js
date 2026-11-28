@@ -83,6 +83,17 @@
     return d + 'Z';
   };
 
+  /* smooth curve through points (Catmull-Rom → cubic Bézier). closed: wrap around */
+  WHY.smooth = function (P, closed = true, k = .5) {
+    const n = P.length, f = v => v.toFixed(1), at = i => P[closed ? (i + n) % n : Math.max(0, Math.min(n - 1, i))];
+    let d = `M${f(P[0][0])},${f(P[0][1])}`;
+    for (let i = 0; i < (closed ? n : n - 1); i++) {
+      const p0 = at(i - 1), p1 = at(i), p2 = at(i + 1), p3 = at(i + 2);
+      const c1 = [p1[0] + (p2[0] - p0[0]) * k / 3, p1[1] + (p2[1] - p0[1]) * k / 3], c2 = [p2[0] - (p3[0] - p1[0]) * k / 3, p2[1] - (p3[1] - p1[1]) * k / 3];
+      d += `C${f(c1[0])},${f(c1[1])} ${f(c2[0])},${f(c2[1])} ${f(p2[0])},${f(p2[1])}`;
+    }
+    return d + (closed ? 'Z' : '');
+  };
   /* ---------- defs registry: gradients / filters made once per scene build ---------- */
   WHY.Defs = class {
     constructor(svgDefs) { this.d = svgDefs; this.n = 0; this.cache = {}; }

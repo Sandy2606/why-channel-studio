@@ -78,7 +78,7 @@
     const back = G(g), front = G(o.front || g);
     Mx.isoBox(back, iso, [x, y0 - 18, 0], [40, 36, z + H], 0, steel);
     Mx.isoBox(front, iso, [x, (y0 + y1) / 2, z + H - 10], [70, y1 - y0 + 72, 60], 0, '#5E6874');
-    Mx.isoBox(front, iso, [x, y1 + 18, 0], [40, 36, z + H], 0, steel);
+    if (!o.cantilever) Mx.isoBox(front, iso, [x, y1 + 18, 0], [40, 36, z + H], 0, steel); /* cantilever: reader hangs from the far post only, nothing in front of the action */
     const heads = [[x, y0 + 30, z + H - 10], [x, 0, z + H - 10], [x, y1 - 30, z + H - 10]];
     heads.forEach(hp => { const p = iso.P(...hp); E('circle', { cx: p[0], cy: p[1], r: 9, fill: '#ff4a3d', filter: D.glow(6, '#ff3b30', 1) }, front); });
     const lasers = G(o.front || g, { style: 'mix-blend-mode:screen' }); const beams = heads.map(() => E('polygon', { fill: '#ff3b30', opacity: 0 }, lasers));
@@ -93,10 +93,13 @@
      slides down the chute onto the collection belt. All positions are functions of time. */
   Mx.tiltSorter = function (par, D, iso, o) {
     const S = Object.assign({ x0: -900, x1: 2200, z: 210, trayW: 230, trayD: 250, pitch: 270, speed: 300, chuteLen: 520, chuteDrop: 210 }, o);
-    const g = G(par), layers = { floor: G(g), chuteBack: G(g), track: G(g), carriers: G(g), items: G(g), chuteFront: G(g), labels: G(g) };
+    const self0 = {}; const g = G(par), layers = { floor: G(g), chuteBack: G(g), track: G(g), carriers: G(g), items: G(g), chuteFront: G(g), labels: G(g) };
     /* floor shadow strip + track rails */
     iso.quad(layers.floor, [[S.x0, -S.trayD, 0], [S.x1, -S.trayD, 0], [S.x1, S.trayD, 0], [S.x0, S.trayD, 0]], { fill: '#000', opacity: .18, filter: D.blur(18) });
-    for (let x = S.x0; x < S.x1; x += 420) Mx.isoBox(layers.track, iso, [x, 0, 0], [36, 60, S.z - 60], 0, '#6C7580');
+    for (let x = S.x0; x < S.x1; x += 420) { Mx.isoBox(layers.track, iso, [x, -60, 0], [30, 30, S.z - 60], 0, '#6C7580'); Mx.isoBox(layers.track, iso, [x, 60, 0], [30, 30, S.z - 60], 0, '#6C7580'); const a = iso.P(x, -60, 20), b = iso.P(x, 60, S.z - 80), c2 = iso.P(x, 60, 20), d2 = iso.P(x, -60, S.z - 80); E('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: '#5A626C', 'stroke-width': 6 }, layers.track); E('line', { x1: c2[0], y1: c2[1], x2: d2[0], y2: d2[1], stroke: '#5A626C', 'stroke-width': 6 }, layers.track); }
+    { const a = iso.P(S.x0, 0, S.z - 74), b = iso.P(S.x1, 0, S.z - 74); self0.chain = E('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: '#1E2227', 'stroke-width': 9, 'stroke-dasharray': '14 6' }, layers.track); }
+    /* motor/drive box at the start of the line */
+    Mx.isoBox(layers.track, iso, [S.x0 + 160, -150, 0], [220, 120, 170], 0, '#3E6B8A'); Mx.isoBox(layers.track, iso, [S.x0 + 160, -150, 170], [120, 80, 40], 0, '#2E3338');
     Mx.isoBox(layers.track, iso, [(S.x0 + S.x1) / 2, -70, S.z - 70], [S.x1 - S.x0, 22, 26], 0, '#9AA3AD');
     Mx.isoBox(layers.track, iso, [(S.x0 + S.x1) / 2, 70, S.z - 70], [S.x1 - S.x0, 22, 26], 0, '#9AA3AD');
     /* chutes */
@@ -110,10 +113,11 @@
       /* collection belt at the bottom */
       Mx.isoBox(layers.chuteBack, iso, [ch.x + 300, y1 + 110, 0], [ch.w + 900, 230, zB - 6], 0, '#59626D'); for (let k = 0; k < 10; k++) { const a = iso.P(ch.x - 140 + k * 90, y1 - 4, zB - 6), b = iso.P(ch.x - 140 + k * 90, y1 + 224, zB - 6); E('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: '#3d444c', 'stroke-width': 5 }, layers.chuteBack); }
       ch._y0 = y0; ch._y1 = y1; ch._zT = zT; ch._zB = zB;
+      [ch.x - ch.w / 2 - 30, ch.x + ch.w / 2 + 30].forEach(px => { Mx.isoBox(layers.chuteBack, iso, [px, y0 + 20, zT], [16, 16, 120], 0, '#2E3338'); const p = iso.P(px, y0 + 12, zT + 104); E('circle', { cx: p[0], cy: p[1], r: 6, fill: '#ff4a3d' }, layers.chuteBack); });
     });
     const carriers = [];
     function carrierX(i, t) { const L = S.x1 - S.x0; return S.x0 + ((((i * S.pitch + t * S.speed + (S.phase || 0)) % L) + L) % L); }
-    const self0 = { carrierX };
+
     const self = { g, layers, S, carriers, carrierX };
     /* draw one frame: items = [{i: carrier index, kind, col, tiltAt:{t,chute}}] */
     self.update = function (t, items = []) {
@@ -125,9 +129,10 @@
       for (const c of list) {
         const it = items.find(q => q.i === c.i);
         let tilt = 0, slide = -1;
-        if (it && it.tilt) { const k = (t - it.tilt.t); tilt = k < 0 ? 0 : (k < .35 ? M.ease(k / .35) : (k < 1.3 ? 1 : 1 - M.ease((k - 1.3) / .4))) * 32; slide = it.tilt.slide ? it.tilt.slide(t) : -1; }
-        /* carriage */
+        if (it && it.tilt) { const k = (t - it.tilt.t); tilt = k < 0 ? 0 : (k < .4 ? M.ease(k / .4) : (k < 1.6 ? 1 : 1 - M.ease((k - 1.6) / .45))) * 32; slide = it.tilt.slide ? it.tilt.slide(t) : -1; }
+        /* carriage with wheels on the rails */
         Mx.isoBox(layers.carriers, iso, [c.x, 0, S.z - 70], [S.trayW - 40, 120, 40], 0, '#4B535C');
+        [[-1, -70], [1, -70], [-1, 70], [1, 70]].forEach(([sx, y]) => { const p = iso.P(c.x + sx * (S.trayW / 2 - 40), y, S.z - 60); E('ellipse', { cx: p[0], cy: p[1], rx: 13, ry: 9, fill: '#16191c', stroke: '#6d7680', 'stroke-width': 2 }, layers.carriers); });
         /* actuator: cylinder from carriage to tray underside on the +y side */
         const ext = tilt / 32; const a0 = iso.P(c.x, 40, S.z - 34), a1 = iso.P(c.x, 92, S.z - 6 + ext * 64);
         E('line', { x1: a0[0], y1: a0[1], x2: M.lerp(a0[0], a1[0], .55), y2: M.lerp(a0[1], a1[1], .55), stroke: '#2b2f35', 'stroke-width': 16, 'stroke-linecap': 'round' }, layers.carriers);
@@ -135,12 +140,13 @@
         /* pivot axle */
         const p0 = iso.P(c.x - S.trayW / 2 + 10, 0, S.z - 24), p1 = iso.P(c.x + S.trayW / 2 - 10, 0, S.z - 24);
         E('line', { x1: p0[0], y1: p0[1], x2: p1[0], y2: p1[1], stroke: '#1f2328', 'stroke-width': 10, 'stroke-linecap': 'round' }, layers.carriers);
+        Mx.isoBox(layers.carriers, iso, [c.x - S.trayW / 2 + 8, 0, S.z - 44], [22, 34, 30], 0, '#A87A2A'); Mx.isoBox(layers.carriers, iso, [c.x + S.trayW / 2 - 8, 0, S.z - 44], [22, 34, 30], 0, '#A87A2A');
         /* tray plate (tilts toward +y) */
         Mx.isoBox(layers.carriers, iso, [c.x, 0, S.z - 24], [S.trayW, S.trayD, 14], -tilt, '#C2C9D1', { pivot: [c.x, 0, S.z - 24], stroke: '#8d96a0', sw: 1.5 });
-        if (it && slide < 0) it.draw(layers.items, c.x, tilt, null);
-        else if (it && slide >= 0) it.draw(layers.items, c.x, tilt, slide);
+        if (it) it.draw(layers.items, c.x, tilt, it.tilt ? t - it.tilt.t : null);
         c.it = it;
       }
+      if (self0.chain) self0.chain.setAttribute('stroke-dashoffset', (-t * S.speed * .9).toFixed(1));
       return list;
     };
     return self;

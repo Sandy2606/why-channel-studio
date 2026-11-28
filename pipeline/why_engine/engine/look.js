@@ -18,6 +18,7 @@
   };
   /* finishing pass: grain + vignette + optional colour grade wash. Returns {update(t)} */
   L.finish = function (par, D, st, o = {}) {
+    if (typeof o === 'string') o = WHY.style(o);
     const g = G(par, { 'pointer-events': 'none' });
     const grade = o.grade ? E('rect', { x: 0, y: 0, width: st.W, height: st.H, fill: o.grade, opacity: o.gradeK || .08, style: 'mix-blend-mode:soft-light' }, g) : null;
     E('rect', { x: 0, y: 0, width: st.W, height: st.H, fill: D.rad([[0, '#000', 0], [.62, '#000', 0], [1, '#000', o.vignette === undefined ? .55 : o.vignette]], .5, .48, .78) }, g);

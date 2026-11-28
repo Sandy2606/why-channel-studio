@@ -27,7 +27,7 @@
 
   /* ---------------- 1 · hand-over at the counter ---------------- */
   const sHand = K => ({
-    name: '1 · Hand-over', start: 0, end: K.aEnd,
+    name: '1 · Hand-over', style: 'A', start: 0, end: K.aEnd,
     build(ctx, R) {
       const { D, st } = ctx, s = {}; const cam = s.cam = new WHY.Camera(R, st, D);
       const bg = cam.layer(2.4, { blur: true, k: 7, max: 9 }), back = cam.layer(1.3, { blur: true, k: 5, max: 5 }), mid = cam.layer(1), fg = cam.layer(.62, { blur: true, k: 9, max: 14 });
@@ -42,8 +42,9 @@
       /* hanging sign */
       const sg = G(bg); E('rect', { x: 380, y: 120, width: 420, height: 110, rx: 10, fill: '#1E4E5C' }, sg); T(sg, 590, 192, 'CHECK-IN', { 'font-family': BR.fonts.head, 'font-size': 54, fill: BR.cream });
       /* agent behind the desk (further back) */
-      E('rect', { x: 330, y: 1060, width: 800, height: 90, fill: '#D9DFE4' }, back); E('rect', { x: 330, y: 1040, width: 800, height: 24, fill: '#EEF2F5' }, back);
-      s.agent = WHY.rig.person(back, D, WHY.rig.CAST.agent, { x: 560, y: 1560, s: 1.02, dir: 1 });
+      E('rect', { x: 330, y: 1120, width: 800, height: 90, fill: '#D9DFE4' }, back); E('rect', { x: 330, y: 1100, width: 800, height: 24, fill: '#EEF2F5' }, back);
+      s.agent = WHY.rig.person(back, D, WHY.rig.CAST.agent, { x: 560, y: 1600, s: 1.02, dir: 1 });
+      E('ellipse', { cx: 700, cy: 860, rx: 160, ry: 200, fill: D.rad([[0, '#7FD3F0', .32], [1, '#7FD3F0', 0]]), style: 'mix-blend-mode:screen' }, back);
       const mon = G(back); E('rect', { x: 760, y: 860, width: 190, height: 130, rx: 8, fill: '#141A22' }, mon); E('rect', { x: 772, y: 872, width: 166, height: 106, rx: 4, fill: D.lin([[0, '#2F6A86'], [1, '#183a4c']]) }, mon); E('rect', { x: 840, y: 990, width: 30, height: 50, fill: '#2a2f36' }, mon);
       E('rect', { x: 330, y: 1150, width: 800, height: 60, fill: '#AEB7C0' }, back);
       /* MID: back wall with the bag opening on its side face (oblique) */
@@ -53,10 +54,20 @@
       WHY.poly(mid, [WP(0, BY), WP(190, BY), WP(190, BY - 330), WP(0, BY - 330)], { fill: '#0B0D10' });
       WHY.poly(mid, [WP(0, BY - 330), WP(190, BY - 330), WP(190, BY - 360), WP(0, BY - 360)], { fill: '#6E7882' });
       WHY.poly(mid, [WP(0, BY - 360), WP(190, BY - 360), WP(190, BY - 380), WP(0, BY - 380)], { fill: BR.amber });
-      /* wall front face */
-      E('rect', { x: -300, y: -200, width: WX + 300, height: 2400, fill: D.lin([[0, '#A9B2BB'], [1, '#C9D0D6']], 0, 0, 1, 0) }, mid);
-      E('rect', { x: -300, y: 1700, width: WX + 300, height: 40, fill: '#7D8790' }, mid);
-      E('rect', { x: WX - 6, y: -200, width: 6, height: 2400, fill: '#E9EDF0' }, mid);
+      /* portal frame round the opening (brushed steel) + hazard strip + backlit pictogram */
+      WHY.poly(mid, [WP(-6, BY + 6), WP(200, BY + 6), WP(200, BY - 400), WP(-6, BY - 400)], { fill: 'none', stroke: '#E4E9ED', 'stroke-width': 14 });
+      for (let k = 0; k < 6; k++) WHY.poly(mid, [WP(k * 34, BY + 26), WP(k * 34 + 17, BY + 26), WP(k * 34 + 34, BY + 52), WP(k * 34 + 17, BY + 52)], { fill: '#1d1d1d' });
+      WHY.poly(mid, [WP(0, BY + 26), WP(204, BY + 26), WP(204, BY + 52), WP(0, BY + 52)], { fill: BR.amber, opacity: .9 }); 
+      for (let k = 0; k < 6; k++) WHY.poly(mid, [WP(k * 34, BY + 26), WP(k * 34 + 14, BY + 26), WP(k * 34 + 28, BY + 52), WP(k * 34 + 14, BY + 52)], { fill: '#1d1d1d' });
+      const pic = G(mid); WHY.poly(pic, [WP(40, BY - 470), WP(160, BY - 470), WP(160, BY - 420), WP(40, BY - 420)], { fill: '#13202B' });
+      WHY.poly(pic, [WP(84, BY - 462), WP(112, BY - 462), WP(112, BY - 428), WP(84, BY - 428)], { fill: '#FFF4D6', filter: D.glow(4, '#FFF4D6', .8) });
+      /* wall front face: vertical cladding panels with joints */
+      E('rect', { x: -300, y: -200, width: WX + 300, height: 2400, fill: D.lin([[0, '#9DA7B1'], [.7, '#BCC4CB'], [1, '#CDD3D9']], 0, 0, 1, 0) }, mid);
+      for (let x = -280; x < WX; x += 92) { E('rect', { x, y: -200, width: 3, height: 2400, fill: '#000', opacity: .1 }, mid); E('rect', { x: x + 3, y: -200, width: 2, height: 2400, fill: '#fff', opacity: .16 }, mid); }
+      for (let y = 160; y < 1800; y += 420) E('rect', { x: -300, y, width: WX + 300, height: 3, fill: '#000', opacity: .08 }, mid);
+      E('rect', { x: -300, y: 1700, width: WX + 300, height: 100, fill: D.lin([[0, '#6F7983'], [1, '#59626B']]) }, mid);
+      E('rect', { x: WX - 8, y: -200, width: 8, height: 2400, fill: D.lin([[0, '#F4F6F8'], [1, '#B9C1C8']], 0, 0, 1, 0) }, mid);
+      WHY.look.pool(mid, D, WX - 120, 700, 260, 900, '#FFF1D8', .16);
       /* belt conveyor + counter body */
       s.belt = WHY.mech.beltOblique(mid, D, { x: WX, y: BY, len: 640, dep: 190, h: 70 });
       E('rect', { x: WX, y: BY + 70, width: 640, height: 410, fill: D.lin([[0, '#E3E7EA'], [.05, '#D2D8DD'], [1, '#B4BCC4']]) }, mid);
@@ -74,6 +85,8 @@
       /* floor plane + warm key light */
       E('rect', { x: -300, y: 1800, width: 1700, height: 400, fill: D.lin([[0, '#B9B1A2'], [1, '#8F887B']]) }, mid);
       E('rect', { x: WX, y: 1780, width: 640, height: 24, fill: '#6F7780' }, mid);
+      E('rect', { x: WX, y: 1804, width: 640, height: 160, fill: D.lin([[0, '#DCE1E6', .35], [1, '#DCE1E6', 0]]) }, mid);
+      [[1000, 120], [140, 90], [560, 60]].forEach(([x, w]) => E('rect', { x: x - w / 2, y: 1806, width: w, height: 120, fill: D.lin([[0, '#fff', .18], [1, '#fff', 0]]), filter: D.blur(6) }, mid));
       WHY.look.pool(mid, D, 620, 1300, 520, 120, '#FFF2D8', .35);
       s.travShadow = WHY.look.shadow(mid, D, 1000, 1804, 190, 26, .45);
       s.trav = WHY.rig.person(mid, D, WHY.rig.CAST.traveller, { x: 1000, y: 1800, s: 1.42, dir: -1 });
@@ -104,9 +117,9 @@
       const hold = s.trav.local(hx, hy), rel = M.p(lt, .32, 1.1, M.ease);
       const tgt = [M.lerp(hold[0], rest[0], rel), M.lerp(hold[1], rest[1], rel)];
       s.trav.place(1000 + M.p(lt, .5, 1.6) * 30, 1800, 1.42, -1);
-      s.trav.pose({ reachF: tgt, reachB: [tgt[0] - 40, tgt[1] + 60], handF: rel < .3 ? 'grip' : 'open', lean: M.lerp(12, 2, rel), headA: M.lerp(14, 6, rel) - M.p(lt, 1.0, 1.9) * 4, blink: WHY.rig.blink(lt, 5) });
+      s.trav.pose({ reachF: tgt, reachB: [tgt[0] - 40, tgt[1] + 60], handF: rel < .3 ? 'grip' : 'relaxed', lean: M.lerp(12, 3, rel), headA: M.lerp(14, 6, rel) - M.p(lt, .9, 1.9) * 6, look: M.p(lt, .8, 1.6), breathe: lt * 2.4, blink: WHY.rig.blink(lt, 5) });
       /* agent glances and taps */
-      s.agent.pose({ armF: [M.lerp(20, 62, M.win(lt, .3, .45, .7, .9)), M.lerp(20, 70, M.win(lt, .3, .45, .7, .9))], headA: 6 + Math.sin(lt) * 2, blink: WHY.rig.blink(lt, 9) });
+      s.agent.pose({ armF: [M.lerp(20, 62, M.win(lt, .3, .45, .7, .9)), M.lerp(20, 70, M.win(lt, .3, .45, .7, .9))], handF: 'point', headA: 6 + Math.sin(lt) * 2, breathe: lt * 2, smile: 1, blink: WHY.rig.blink(lt, 9) });
       s.scaleBar.setAttribute('width', (4 + 80 * M.win(lt, .26, .4, 1.4, 1.9)).toFixed(1));
       s.bgPeople.forEach(o => { o.p.place(o.x + o.d * lt * 40, 1180, .62, o.d); o.p.pose({ walk: lt * 5 + o.i, stride: .8 }); });
       /* camera: slow push, then whip up into the hall */
@@ -119,20 +132,22 @@
 
   /* ---------------- 2 · the hall ---------------- */
   const sHall = K => ({
-    name: '2 · The hall', start: K.aEnd, end: K.l2 - .15,
+    name: '2 · The hall', style: 'A', start: K.aEnd, end: K.l2 - .15,
     build(ctx, R) {
       const { D, st } = ctx, s = {}; const cam = s.cam = new WHY.Camera(R, st, D); const L = cam.layer(1);
       s.hall = WHY.env.terminalHall(L, D, st, { hero: { X: -560, Z: 1750 }, vx: 540, vy: 800, F: 950, camH: 560, seed: 21 });
       const pp = s.pp = s.hall.pp, X = s.hall.L.xray;
       /* x-ray floor: darken + reveal the conveyor network under the hall */
       s.xr = G(X); const fl = [pp.P(-2200, 0, 420), pp.P(2200, 0, 420), pp.P(2200, 0, 9800), pp.P(-2200, 0, 9800)];
-      WHY.poly(s.xr, fl, { fill: '#0A1420', opacity: .74 });
+      s.revealC = pp.P(-1000, 0, 2350); let mc; s.xr.setAttribute('mask', D.mask(m => { mc = E('circle', { cx: s.revealC[0], cy: s.revealC[1], r: 0, fill: '#fff', filter: D.blur(30) }, m); })); s.maskC = mc;
+      WHY.poly(s.xr, fl, { fill: '#04101B', opacity: .9 });
+      s.rim = E('circle', { cx: s.revealC[0], cy: s.revealC[1], r: 0, fill: 'none', stroke: '#7FD3F0', 'stroke-width': 6, opacity: 0, filter: D.glow(8, '#7FD3F0', 1) }, X);
       const net = s.net = [];
-      const line = (a, b) => { net.push({ a, b, len: Math.hypot(b[0] - a[0], b[1] - a[1]) }); const w = 20; const dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz), nx = -dz / l * w, nz = dx / l * w; pp.quad(s.xr, [[a[0] + nx, 0, a[1] + nz], [b[0] + nx, 0, b[1] + nz], [b[0] - nx, 0, b[1] - nz], [a[0] - nx, 0, a[1] - nz]], { fill: '#1C3448', stroke: '#5FA8D3', 'stroke-opacity': .35, 'stroke-width': 1.5 }); };
+      const line = (a, b) => { net.push({ a, b, len: Math.hypot(b[0] - a[0], b[1] - a[1]) }); const w = 30; const dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz), nx = -dz / l * w, nz = dx / l * w; pp.quad(s.xr, [[a[0] + nx, 0, a[1] + nz], [b[0] + nx, 0, b[1] + nz], [b[0] - nx, 0, b[1] - nz], [a[0] - nx, 0, a[1] - nz]], { fill: '#123049', stroke: '#6FD0FF', 'stroke-opacity': .85, 'stroke-width': 2.5, filter: D.glow(3, '#6FD0FF', .6) }); };
       [-700, -300, 100, 500, 900].forEach(x => line([x, 900], [x, 9600]));
       [2350, 3300, 4700, 6400, 8200].forEach(z => line([-1900, z], [1900, z]));
       s.bags = G(s.xr); s.bagEls = []; const r = WHY.rand(5);
-      net.forEach((ln, i) => { const n = Math.floor(ln.len / 260); for (let j = 0; j < n; j++) s.bagEls.push({ ln, u0: j / n + r() * .02, col: ['#5C7896', '#7B8794', '#8B6C5C', '#56707a'][Math.floor(r() * 4)], el: E('polygon', { fill: '#8FB3CF', opacity: .9 }, s.bags) }); });
+      net.forEach((ln, i) => { const n = Math.floor(ln.len / 260); for (let j = 0; j < n; j++) s.bagEls.push({ ln, u0: j / n + r() * .02, col: ['#5C7896', '#7B8794', '#8B6C5C', '#56707a'][Math.floor(r() * 4)], el: E('polygon', { fill: '#BFE6FF', opacity: .95 }, s.bags) }); });
       /* our bag path: counter → main line X=-300 → away */
       s.our = E('polygon', { fill: SUIT, filter: D.glow(6, BR.amber, .9) }, s.xr);
       s.ring = E('ellipse', { fill: 'none', stroke: BR.amber, 'stroke-width': 6 }, X); s.ring2 = E('ellipse', { fill: 'none', stroke: BR.amber, 'stroke-width': 3 }, X);
@@ -161,9 +176,10 @@
       WHY.tf(s.trolley, 760 - lt * 60, 2090, .9);
       /* x-ray reveal */
       const xk = M.p(T, K.thousands - .25, K.thousands + .6, M.smooth);
-      WHY.op(s.xr, xk);
+      WHY.op(s.xr, xk > 0 ? 1 : 0); const rr = 2600 * M.p(T, K.thousands - .3, K.thousands + 1.1, M.out); s.maskC.setAttribute('r', rr.toFixed(0)); WHY.attr(s.rim, { r: rr.toFixed(0) }); WHY.op(s.rim, M.win(T, K.thousands - .3, K.thousands - .1, K.thousands + .7, K.thousands + 1.1) * .8);
+      WHY.op(s.hall.L.crowd, 1 - .6 * xk); WHY.op(s.hall.L.counters, 1 - .35 * xk); WHY.op(s.near, 1 - .5 * xk);
       const tt = T * .055;
-      s.bagEls.forEach(b => { const u = (b.u0 + tt * 260 / b.ln.len) % 1; const x = M.lerp(b.ln.a[0], b.ln.b[0], u), z = M.lerp(b.ln.a[1], b.ln.b[1], u), w = 22; b.el.setAttribute('points', WHY.pts([pp.P(x - w, 2, z - w), pp.P(x + w, 2, z - w), pp.P(x + w, 2, z + w), pp.P(x - w, 2, z + w)])); });
+      s.bagEls.forEach(b => { const u = (b.u0 + tt * 260 / b.ln.len) % 1; const x = M.lerp(b.ln.a[0], b.ln.b[0], u), z = M.lerp(b.ln.a[1], b.ln.b[1], u), w = 26; b.el.setAttribute('points', WHY.pts([pp.P(x - w, 2, z - w), pp.P(x + w, 2, z - w), pp.P(x + w, 2, z + w), pp.P(x - w, 2, z + w)])); });
       /* our bag along its route */
       const ou = M.clamp((T - K.aEnd) / 7);
       let ox, oz; const d1 = 700, d2 = 3200, u = ou * (d1 + d2) * .55;
@@ -181,7 +197,7 @@
       const sp = s.cam.toScreen(op_[0], op_[1]);
       let cx = M.lerp(hx, 540, pull), cy = M.lerp(hy, 960, pull), z = M.lerp(2.6, 1.0, pull);
       cx = M.lerp(cx, op_[0], dive); cy = M.lerp(cy, op_[1], dive); z = M.lerp(z, 4.2, dive);
-      s.cam.set({ x: cx, y: cy + whipIn * 700, zoom: z }).handheld(T, .6);
+      s.cam.set({ x: cx, y: cy + whipIn * 700 + 150 * xk * (1 - dive), zoom: z * (1 + .08 * xk * (1 - dive)) }).handheld(T, .6);
       const bl = Math.max(whipIn * 36, dive * 18);
       if (bl > .5) s.cam.root.setAttribute('filter', whipIn > dive ? ctx.D.blurXY(0, Math.round(bl)) : ctx.D.blur(Math.round(bl))); else s.cam.root.removeAttribute('filter');
       /* threads (screen space) */
@@ -197,7 +213,7 @@
 
   /* ---------------- 3 · into the tunnel → the sticker ---------------- */
   const sTunnel = K => ({
-    name: '3 · Into the tunnel', start: K.l2 - .15, end: K.l3,
+    name: '3 · Into the tunnel', style: 'A', start: K.l2 - .15, end: K.l3,
     build(ctx, R) {
       const { D, st } = ctx, s = {}; const cam = s.cam = new WHY.Camera(R, st, D);
       const L = s.L = cam.layer(1, {}); const SL = cam.layer(1);
@@ -256,7 +272,7 @@
 
   /* ---------------- 4 · the tag ---------------- */
   const sTag = K => ({
-    name: '4 · The tag', start: K.l3, end: 99,
+    name: '4 · The tag', style: 'C', start: K.l3, end: 99,
     build(ctx, R) {
       const { D, st } = ctx, s = {};
       s.ink = WHY.info.inkPanel(R, D, st);

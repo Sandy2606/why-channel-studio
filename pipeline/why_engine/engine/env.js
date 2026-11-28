@@ -30,7 +30,7 @@
     /* ceiling: slatted with skylight strips */
     WHY.quadPP = (ps, a, par2) => pp.quad(par2, ps, a);
     pp.quad(L.walls, [[-Wd, Hc, 500], [Wd, Hc, 500], [Wd, Hc, Zf], [-Wd, Hc, Zf]], { fill: D.lin([[0, '#5B636D'], [1, '#C7CCD1']]) });
-    for (let z = 700; z < Zf; z += 520) { pp.quad(L.walls, [[-Wd, Hc, z], [Wd, Hc, z], [Wd, Hc, z + 90], [-Wd, Hc, z + 90]], { fill: '#E9EDF0', opacity: M.lerp(.9, .4, z / Zf) }); }
+    for (let z = 700; z < Zf; z += 900) { pp.quad(L.walls, [[-Wd, Hc, z], [Wd, Hc, z], [Wd, Hc, z + 60], [-Wd, Hc, z + 60]], { fill: '#E9EDF0', opacity: M.lerp(.7, .3, z / Zf) }); }
     [-700, 700].forEach(x => pp.quad(L.walls, [[x - 160, Hc - 2, 600], [x + 160, Hc - 2, 600], [x + 160, Hc - 2, Zf], [x - 160, Hc - 2, Zf]], { fill: '#FFF7E6', opacity: .85 }));
     /* side walls */
     pp.quad(L.walls, [[-Wd, Hc, 500], [-Wd, Hc, Zf], [-Wd, 0, Zf], [-Wd, 0, 500]], { fill: D.lin([[0, '#6F7781'], [1, '#B9BEC3']], 0, 0, 1, 0) });
@@ -50,7 +50,7 @@
       for (let r = 0; r < rows; r++) { const yy = a[1] + rh * (1.4 + r); [[.04, .18], [.25, .5], [.58, .72], [.8, .95]].forEach(([u0, u1], j) => E('rect', { x: M.lerp(a[0], b[0], u0), y: yy, width: (b[0] - a[0]) * (u1 - u0), height: rh * .5, rx: 2, fill: j === 3 && r % 3 === 0 ? '#ffd27a' : '#cfd8e3', opacity: .75 }, bg)); }
     });
     /* check-in counter islands along the left (modules every 900 cm of depth) */
-    const counters = [];
+    const counters = [], staff = [];
     for (let z = Zf - 900; z >= 900; z -= 760) counters.push(z);
     counters.forEach(z => {
       const cg = G(L.counters), X = -1050, d0 = z, d1 = z + 560;
@@ -67,7 +67,14 @@
       pp.quad(cg, [[X - 80, 46, d0 + 310], [X + 120, 46, d0 + 310], [X + 120, 46, d1], [X - 80, 46, d1]], { fill: '#2A2E33' });
       /* monitor */
       pp.quad(cg, [[X + 40, 190, d0 + 60], [X + 40, 190, d0 + 210], [X + 40, 120, d0 + 210], [X + 40, 120, d0 + 60]], { fill: '#141A22' });
+      staff.push({ X: X - 10, Z: d0 + 150 });
     });
+    /* staff behind every other desk */
+    staff.forEach((s, i) => { if (i % 2) return; const pa = EN.personAt(pp, s.X, s.Z, 166); const p = WHY.rig.person(L.counters, D, WHY.rig.CAST.agent, { x: pa.x, y: pa.y, s: pa.s, dir: 1, lod: 'lite' }); p.pose({ armF: [30, 50] }); });
+    /* structural roof beams (fewer, heavier elements instead of many slats) */
+    for (let z = 1400; z < Zf; z += 1800) { pp.quad(L.walls, [[-Wd, Hc - 10, z], [Wd, Hc - 10, z], [Wd, Hc - 130, z], [-Wd, Hc - 130, z]], { fill: '#8E979F', opacity: .9 }); }
+    /* floor reflections of the glass wall and boards */
+    pp.quad(L.floor, [[-Wd, 0, Zf - 2600], [Wd, 0, Zf - 2600], [Wd, 0, Zf], [-Wd, 0, Zf]], { fill: '#F3E3C4', opacity: .22, filter: D.blur(8) });
     /* queue stanchions with belt tape */
     for (let z = 1600; z < 8000; z += 520) { const a = pp.P(-700, 0, z), b = pp.P(-700, 95, z), s = pp.k(z); E('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: '#9AA2AA', 'stroke-width': Math.max(1.5, 5 * s) }, L.counters); const n = pp.P(-700, 90, z + 520); E('line', { x1: b[0], y1: b[1], x2: n[0], y2: n[1], stroke: '#2B4C9A', 'stroke-width': Math.max(1, 4 * s) }, L.counters); }
     /* pillars on the right */
@@ -86,7 +93,7 @@
     spots.sort((a, b) => b.Z - a.Z);
     spots.forEach(sp => {
       const pg = G(L.crowd); const shadow = E('ellipse', { fill: '#000', opacity: .18 }, pg);
-      const p = WHY.rig.person(pg, D, sp.hero ? WHY.rig.CAST.traveller : WHY.rig.CAST[sp.cast], {});
+      const p = WHY.rig.person(pg, D, sp.hero ? WHY.rig.CAST.traveller : WHY.rig.CAST[sp.cast], { lod: sp.Z > 2600 ? 'lite' : 'full' });
       let b = null; if (sp.bag) { b = G(pg); WHY.props.bag(b, D, { col: sp.col, w: 150, h: 220, kind: ['hard', 'soft', 'hard'][Math.floor(sp.X) & 1 ? 1 : 0] }); }
       people.push({ sp, p, b, shadow });
     });

@@ -1029,5 +1029,11 @@ Channel: "Why?" (YouTube @WhyEveryQuestionHasaStory, Instagram @whyeveryquestion
 - [BAG-DOC · TEST] A label must never sit on the object it names; pin it above the object with a leader line (the ANOTHER FLIGHT chip covered its bag).
 - [BAG-DOC · TEST] A match cut from a camera push-in to a clean info-size object (small tag → big tag) reads as premium when the world behind blurs heavily and the small copy is hidden at the cut.
 - [BAG-DOC · TEST] Generated one-shot sounds have their main hit anywhere in the file; measure hit_at, store it in sfx/catalog.json and align cues by hit (align: 'hit').
+- [BAG-DOC v2 · TEST] Characters stop looking like puppets when every part is a curved shape with a cel shadow and rim light (clip the part to itself, shift a lighter and a base copy), and the head is a real profile (brow, nose, lips, chin, ear, almond eye with iris and lid). Achieved in code with no paid generation.
+- [BAG-DOC v2 · TEST] A see-through floor reads clearly when it sweeps out radially from the story's object (blurred mask circle + glowing rim), the network glows, and people and counters fade to ghosts while it is on.
+- [BAG-DOC v2 · TEST] "The bag right behind it" must be the very next tray: set the line speed so the next tray reaches the chute on the word "behind" (speed = pitch ÷ (behind − tilt)), instead of skipping empty trays.
+- [BAG-DOC v2 · TEST] A scanner arch with a front post blocks the action once the line slows; use a cantilevered reader so nothing stands between the camera and the hinge/chute.
+- [BAG-DOC v2 · TEST] Show a hinge with three things at once: visible bearing blocks, a glowing ring on the pivot and a curved rotation arrow while the tray tips; then slide the object along the tilted tray before the chute so the motion is continuous.
+- [BAG-DOC v2 · TEST] Engine styles A (story), B (technical), C (evidence), D (cinematic clip) share the WHY? identity; a clip scene plays an MP4 under the SVG, seeked frame-exactly in render, so AI/3D shots get the same chips, grain and captions.
 - New lessons from each delivery are added here (→ WF-05, AN-02).
 

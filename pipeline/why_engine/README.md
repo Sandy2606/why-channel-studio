@@ -8,9 +8,10 @@ Status: **trial** (Nov 28, 2026). It does not replace the existing methods until
 | Path | What |
 |---|---|
 | `engine/core.js` | Brand constants, stage presets (9:16, 16:9, safe areas), maths/easing, seeded random, SVG helpers, `Defs` (gradients, blur, motion blur, glow, clip) |
+| `engine/styles.js` | The four styles (A story, B technical, C evidence, D cinematic clip) and their finish settings |
 | `engine/look.js` | The finish: face shading, contact shadows, light pools, light shafts, haze, grain + vignette pass, `WHY.Iso` isometric projection |
 | `engine/camera.js` | `WHY.Camera`: depth layers with parallax, zoom/pan/rotate, handheld drift, depth-of-field blur, `toScreen()` for pinned labels |
-| `engine/rig.js` | `WHY.rig.person`: adult character rig (7.5 heads, two-bone IK arms, walk cycle, blink, talk), costume presets in `CAST` |
+| `engine/rig.js` | `WHY.rig.person` v2: adult rig (7.5 heads), curved anatomy, cel-shaded clothing with folds, profile faces (eye, iris, lids, lips, ear, hair), fingered hands (relaxed/open/grip/point), breathing, sway, head lag, two-bone IK, walk; `lod:'lite'` for small crowd figures; costumes in `CAST` |
 | `engine/props.js` | Hero suitcase (3/4, side, back views), bag tag (small + info size), generic luggage, boarding pass, barcode |
 | `engine/mech.js` | Oblique belt conveyor, rubber strip curtain, iso box with face culling, scan arch with lasers, tilt-tray sorter (carriers, tilting trays, actuators, chutes, collection belt) |
 | `engine/env.js` | `WHY.Persp` one-point perspective; `terminalHall` (glass wall, counters, boards, crowd, light shafts); `bagTunnel` (belt, ribs, lamps, cable trays, lamp light on objects) |
@@ -22,6 +23,18 @@ Status: **trial** (Nov 28, 2026). It does not replace the existing methods until
 | `render/mix.py` | Voice + music bed + SFX cues (hit alignment, ducking under narration) → −14 LUFS |
 | `render/sample.sh` | One command: picture → mix → burn the production ASS captions → finished MP4 + preview MP3 |
 | `productions/<video>/` | One folder per video: `index.html`, `data.js` (voice timeline), one `.js` per sequence |
+
+## The four styles (choose per scene)
+All four share the WHY? identity: palette (amber = the thing we follow), fonts, chips with leader lines, burnt-in captions, warm upper-left key light, grain + vignette, motivated camera moves.
+
+| Style | Technique | Use for | Engine parts |
+|---|---|---|---|
+| **A · Story** | Illustrated people in lit 2.5D / perspective sets, depth layers, DOF, handheld drift | people, places, emotion, scale | `rig`, `env`, `props`, `Camera` |
+| **B · Technical** | Isometric engineering animation, cutaways, hinge/rotation callouts, steady camera | how a machine or system works | `WHY.Iso`, `mech` |
+| **C · Evidence** | WHY? information graphics on the ink panel | numbers, sources, comparisons | `info`, `props.bagTag` etc. |
+| **D · Cinematic** | An AI video or 3D render placed as a clip scene, graded and overlaid like the rest | only where code can't reach the realism needed (budget rules apply) | scene `clip:{src, from}` |
+
+A scene declares `style:'A'…'D'`; `WHY.look.finish(root, D, st, 'B')` applies that style's finish. A clip scene (`clip:{src:'shot.mp4', from:1.2}`) plays the MP4 under the SVG, synced in the preview and seeked frame-exactly in the render, so chips, labels, grain and captions sit on top.
 
 ## Make a sequence
 ```js
@@ -56,6 +69,6 @@ Cast so far: traveller, agent, officer, handler, crowdA–D. Add people to `CAST
 ## Library added by each production
 | Video | Added |
 |---|---|
-| Bag journey (Nov 2026) | engine core; rig + 8 costumes; suitcase, bag tag, luggage, boarding pass; belt, strip curtain, scan arch, tilt-tray sorter; terminal hall, baggage tunnel; ink info panel; 13 airport/machine sounds in `sfx/` |
+| Bag journey (Nov 2026) | rig v2 (faces, shaded clothing, hands); styles A–D + clip scenes; sorter detail (hinge bearings, actuator, wheels, drive chain, braced legs, photo-eyes, collection belt, cantilever scanner); engine core; rig + 8 costumes; suitcase, bag tag, luggage, boarding pass; belt, strip curtain, scan arch, tilt-tray sorter; terminal hall, baggage tunnel; ink info panel; 13 airport/machine sounds in `sfx/` |
 
 Rule of thumb for each new video: build what the story needs as a **reusable component with options**, add it here, and keep topic-specific choices (colours, numbers, text) in the production file.
