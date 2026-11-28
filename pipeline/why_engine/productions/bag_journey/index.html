@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WHY? Documentary style previews</title>
+<link rel="stylesheet" href="engine/page.css">
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <nav class="tabs" aria-label="Preview">
+      <a href="#opening" id="tab-opening">Opening · 0–20 s</a>
+      <a href="#sorting" id="tab-sorting">Sorting machine · 9 s</a>
+    </nav>
+    <div class="stage" id="stage">
+      <svg id="svg" viewBox="0 0 1080 1920" aria-label="Animated preview"><g id="root"></g></svg>
+      <div class="cap" id="cap"></div>
+      <button class="big" id="big" aria-label="Play preview"><span class="c">▶</span><span>Play with sound</span></button>
+    </div>
+    <div class="controls">
+      <button id="play">▶ Play</button>
+      <button id="restart" aria-label="Restart">⟲</button>
+      <input class="seek" id="seek" type="range" min="0" max="20" step="0.02" value="0" aria-label="Seek">
+      <span class="time" id="time">0.0 s</span>
+    </div>
+    <div class="controls">
+      <button id="lang-en" aria-pressed="true">English</button>
+      <button id="lang-te" aria-pressed="false">తెలుగు</button>
+      <button id="cc" aria-pressed="true">Captions</button>
+    </div>
+  </div>
+  <div class="side">
+    <h1>WHY? Documentary style — first previews</h1>
+    <p class="lede">Drawn entirely in code with the new WHY? engine: lit 2.5D sets, adult characters, working machinery, camera moves with depth. Real narration, music and airport sound. Captions here are a preview; the MP4s burn in the real caption style.</p>
+    <div class="scenes" id="scenes"></div>
+    <p class="note">The tag number and every label are drawn by code, so they never change between shots. "DEL → DXB" and "R. VARMA" are illustrative examples.</p>
+  </div>
+</div>
+<script src="engine/core.js"></script>
+<script src="engine/look.js"></script>
+<script src="engine/camera.js"></script>
+<script src="engine/rig.js"></script>
+<script src="engine/props.js"></script>
+<script src="engine/mech.js"></script>
+<script src="engine/env.js"></script>
+<script src="engine/info.js"></script>
+<script src="engine/timeline.js"></script>
+<script src="data.js"></script>
+<script>
+{
+  const q = new URLSearchParams(location.search);
+  const id = q.get('p') || (location.hash || '#opening').slice(1);
+  const pick = id === 'sorting' ? 'sorting' : 'opening';
+  document.querySelectorAll('.tabs a').forEach(a => { if (a.id === 'tab-' + pick) a.setAttribute('aria-current', 'page'); });
+  window.addEventListener('hashchange', () => location.reload());
+  Promise.all(["40px 'Archivo Black'", "700 40px 'Space Mono'", "900 40px 'WHY Telugu'"].map(f => document.fonts.load(f, 'అ A0'))).catch(() => {}).then(() => {
+    const s = document.createElement('script'); s.src = pick + '.js'; document.body.appendChild(s);
+  });
+}
+</script>
+</body>
+</html>

@@ -44,3 +44,21 @@ Real recordings only. Peak-normalized to -3 dBFS, 48 kHz stereo. `hit_at` in cat
 | metal_transform | mechanical clunk (balance scale) |
 | phone_typing | typing on a phone |
 | waterfall | stream ambience (gold panning) |
+
+## Added Nov 28, 2026 (Airport / baggage / machines — ElevenLabs Sound Effects v3)
+Generated for the bag-journey WHY? Documentary trial (flow xlI2f3ZUhDK3VsgBZuUr), peak-normalized to −3 dBFS, 48 kHz. Each has a default and an `_alt` take. Loops are marked; one-shots carry `hit_at`.
+| name | use |
+|---|---|
+| amb_airport_terminal | check-in hall bed (loop) |
+| amb_sorting_hall | baggage hall / factory bed (loop) |
+| amb_apron_jet | apron: distant jet idle, vehicles, wind (loop) |
+| conveyor_belt_loop | conveyor running close (loop) |
+| carousel_loop | baggage carousel / slatted conveyor (loop) |
+| airport_pa_chime | announcement chime (low, under terminal scenes) |
+| bag_onto_belt | suitcase set down (thud at hit_at) |
+| bag_through_flaps | object through rubber strip curtain |
+| bag_slide_chute | slide down a metal chute, landing at hit_at |
+| tray_tilt | pneumatic actuator + tray tipping |
+| tag_scan_beep | barcode scanner beep |
+| tag_print | label printer feed + tear |
+| ct_scanner_spin | machine spin-up whir (CT, turbines) |

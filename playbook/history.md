@@ -1021,5 +1021,13 @@ Channel: "Why?" (YouTube @WhyEveryQuestionHasaStory, Instagram @whyeveryquestion
 - [DR6 · TEST] Two cost figures with different scopes (an actual trial vs a hypothetical programme) read correctly as two separate cards with their own labels, never one scale.
 - [DR6 · TEST] Dark vector evidence boards still read as frozen to QC; a slow push-in (≤ 1.06) on vector-only scenes and a slow pan across a wider source (native pixels, no scaling) fixed most freezes without decorative motion.
 - [DR6 · TEST] In cairo, c.paint() leaves the current path in place: start every scene's drawing with c.new_path() after painting a background, or the next fill also fills the full frame.
+- [BAG-DOC · TEST] WHY? engine trial (Nov 28, 2026): an opening (EN 18.6 s / TE 20.5 s) and a sorting-machine sequence (≈8.7 s) were drawn entirely in code (pipeline/why_engine/) with the existing voices, music and captions. Picture cost 0 credits; 13 airport sounds cost 590 credits (estimate said 2,153). Awaiting the user's quality verdict before the engine becomes a preferred method.
+- [BAG-DOC · TEST] Scale people to the set before anything else: a 1.75 m adult beside a waist-high counter, suitcase ≈ 0.4 × their height. The first counter frame had the traveller standing "in a pit" with the bag above his head.
+- [BAG-DOC · TEST] Wide perspective shots leave the floor empty; fill the lower third with soft-focus foreground people or props crossing close to camera (DOF layer) instead of pulling the camera higher.
+- [BAG-DOC · TEST] Keep one time base per component: the sorter mixed local and global seconds, so the tray never tilted. Pass scene-local time into components and convert cue times once.
+- [BAG-DOC · TEST] Key the "bag right behind it" to the word, not to the next tray: place it the right number of pitches upstream so it reaches the chute on "behind".
+- [BAG-DOC · TEST] A label must never sit on the object it names; pin it above the object with a leader line (the ANOTHER FLIGHT chip covered its bag).
+- [BAG-DOC · TEST] A match cut from a camera push-in to a clean info-size object (small tag → big tag) reads as premium when the world behind blurs heavily and the small copy is hidden at the cut.
+- [BAG-DOC · TEST] Generated one-shot sounds have their main hit anywhere in the file; measure hit_at, store it in sfx/catalog.json and align cues by hit (align: 'hit').
 - New lessons from each delivery are added here (→ WF-05, AN-02).
 
