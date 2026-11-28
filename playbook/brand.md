@@ -20,11 +20,12 @@ Channel-wide look. Role guides link here and never restate these values. Rule fo
   - Let animation move through the frame: maps, connecting lines, ships, arrows, formations and flows may extend into the lower screen and behind the platform overlays when they are not essential text.
   - Full-screen pictures, maps and graphics fill the frame to every edge: no dark band, bottom fade, masked area or heavy dim, and no visuals shrunk into bands or boxes.
   - Intentional negative space is allowed when it serves the story; unused space must be a directorial choice, not a layout limitation. The goal is not to make objects bigger or fill every pixel. No decorative clutter or unnecessary effects (→ BR-05).
-- **[LAY-02]** (P, v3 user Nov 11; earlier Nov 10) **Captions are always readable and never hide essential information.**
+- **[LAY-02]** (P, v4 user Nov 28; v3 Nov 11) **Captions are always readable and never hide essential information.**
   - 9:16: captions sit at y≈1446 by default, above the YouTube/Instagram overlay.
   - Captions may sit over maps, diagrams, moving graphics and full-frame pictures, with an outline, a shadow or a subtle local gradient behind the words (never a full-width band or box). They must never become unreadable.
   - Captions never cover essential information: an inset picture or document panel, a card, a label, a count or a credit. Moving elements (coins, formations, map lines, figures) are softened or routed around the caption line so they don't compete with it.
   - Captions are word by word, synced, with the active word in amber, spelled exactly as the script.
+  - Mobile readability (Nov 28): 9:16 captions at least 80 px Archivo Black (EN) and 84 px Telugu Black (TE), with a strong outline; information labels at least 52 px, on solid cards, connected to the object they describe by a leader line or arrow, never small chips floating away from it.
 - **[LAY-03]** (P, playbook) **Safe zones.**
   - 9:16: key text between y = 250 and 1550; nothing important in the bottom ~370 px or the right ~140 px.
   - 16:9: captions at about y = 950; nothing important in the bottom-right corner (player controls and end-screen elements).

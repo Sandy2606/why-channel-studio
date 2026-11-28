@@ -4,6 +4,32 @@
 
 Entry statuses: **SUPERSEDED** (replaced by a newer approved rule), **DROP** (tried and failed; never repeat), **EVIDENCE** (scores, measurements, lessons), **TEST** (a lesson awaiting approval or a second confirmation), **EXCEPTION (closed)**, **PROPOSAL (not adopted)**.
 
+## Rule revisions (user, 2026-11-28): lessons from the bag-journey preview
+
+User's words (Nov 28): "understand that this is for the whole video not just this one ... what mistakes you are making in the GitHub Repo you keep it clear this shouldn't be made next time for every video". Corrections approved: earlier first-two-second action with clear direction; a tag-number continuity error missed in QC (0122456789 vs 0123456789) to be fixed with code tools and motion tracking, never AI text; closer object consistency; the tag sequence too long without information progression; larger captions and labels connected to the object; footage sized to Telugu, no noticeable slowdowns; reuse and composite before regenerating; production under 42K credits.
+
+- [BAG preview · EVIDENCE] Preview v1 scored by the user's ChatGPT review EN 7.8, TE 7.5. Defects: ordinary first 2.5 s; ambiguous travel direction at the curtain; ~10 s on the same tag (longer in TE, slowed to 0.68×); tag number changed between shots; suitcase handle and ribs drift between clips; labels small and detached. My own review missed the tag-number change: I checked frames but did not read the digits.
+
+New rule: QC-07 (generated-footage review).
+
+### DIR-13 (earlier version) · SUPERSEDED by DIR-13 new version (2026-11-28)
+- Old text:
+
+```text
+- **[DIR-13]** (P, user Nov 27) **Generated footage plays like one continuous film.** For AI video (ElevenLabs), lock a reference sheet for every recurring object or character and wire it into every clip; keep lighting, physics, scale and camera direction consistent from clip to clip so the camera feels like it physically travels with the subject. Randomly generated clips stitched together fail. Something meaningful happens on screen about every 2 s (a camera move, a mechanical action, a reveal or an overlay; not necessarily a new clip). Captions, numbers, diagrams and branding are drawn with the code tools (Remotion/Python), never left to the video model.
+```
+
+### LAY-02 (earlier version) · SUPERSEDED by LAY-02 new version (2026-11-28)
+- Old text:
+
+```text
+- **[LAY-02]** (P, v3 user Nov 11; earlier Nov 10) **Captions are always readable and never hide essential information.**
+  - 9:16: captions sit at y≈1446 by default, above the YouTube/Instagram overlay.
+  - Captions may sit over maps, diagrams, moving graphics and full-frame pictures, with an outline, a shadow or a subtle local gradient behind the words (never a full-width band or box). They must never become unreadable.
+  - Captions never cover essential information: an inset picture or document panel, a card, a label, a count or a credit. Moving elements (coins, formations, map lines, figures) are softened or routed around the caption line so they don't compete with it.
+  - Captions are word by word, synced, with the active word in amber, spelled exactly as the script.
+```
+
 ## Rule revision (user, 2026-11-27, third round)
 
 User's words (Nov 27): "Connected Curiosity does not mean avoiding questions. Use questions wherever they naturally create curiosity and make the viewer want to discover the answer. Do not impose a fixed number of questions across videos."

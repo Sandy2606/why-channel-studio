@@ -50,6 +50,7 @@
   - caption coverage;
   - safe zones (→ LAY-03).
   - Make a stills sheet and fix overlaps before the full render.
+- **[QC-07]** (P, user Nov 28) **Generated-footage review, before showing anything to the user.** Sample frames every 0.5 s across every shot and check: (1) every visible text, number and label reads exactly the locked value in every shot (a changing tag number is a factual defect); (2) recurring objects keep the same shape, handle, texture and colour; (3) machinery, physics and camera direction are realistic; (4) something meaningful changes about every 2 s (→ DIR-13); (5) captions and labels are readable at phone size (→ LAY-02). Report each item as performed, with method; never call a preview clean without this pass.
 
 ## Scorecard (weights)
 | Area | Weight | 8+/10 means |

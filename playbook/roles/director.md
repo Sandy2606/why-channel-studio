@@ -35,7 +35,14 @@
 - **[DIR-10]** (P, user Nov 4) Hold the camera steady during serious health information, and put a source chip on screen (e.g. US EPA · WHO).
 - **[DIR-11]** (C, v2 user Nov 10) **Long-film structure is series-specific.** Channel-wide, every film needs a coherent story, credible evidence, meaningful connections between chapters and a satisfying ending. The approved series or film plan sets the actual structure and visual treatments (for example progress bars, chapter cards, proof-card frequency, the end card). No single template is required.
 
-- **[DIR-13]** (P, user Nov 27) **Generated footage plays like one continuous film.** For AI video (ElevenLabs), lock a reference sheet for every recurring object or character and wire it into every clip; keep lighting, physics, scale and camera direction consistent from clip to clip so the camera feels like it physically travels with the subject. Randomly generated clips stitched together fail. Something meaningful happens on screen about every 2 s (a camera move, a mechanical action, a reveal or an overlay; not necessarily a new clip). Captions, numbers, diagrams and branding are drawn with the code tools (Remotion/Python), never left to the video model.
+- **[DIR-13]** (P, v2 user Nov 28; v1 Nov 27) **Generated footage plays like one continuous film, and it must teach.** Applies to every video, not one preview.
+  - **Continuity:** lock a reference sheet for every recurring object or character and wire it into every clip. Keep shape, handles, texture, colour, lighting, physics, scale and camera direction consistent from clip to clip; state the fixed details (e.g. "single black telescopic handle, two bars") in every prompt.
+  - **No AI text for facts:** never rely on generated text, numbers, labels or signage. Any fact visible on screen (a tag number, a flight, a figure) is drawn by the code tools; where the footage shows it, cover it with a code-rendered version, motion-tracked to the object, and use the same locked value everywhere.
+  - **First two seconds:** the key action happens inside the first two seconds, with a clear direction of travel; no ordinary set-up first.
+  - **Information progression:** about every 2 s something new is learned or happens: a reveal, a mechanical action, an animated explanation. Camera movement alone doesn't count. No single object held for long stretches; when a line explains something, animate the information itself (numbers, connections, destinations) on top of the footage.
+  - **Timing:** size footage to the longer Telugu narration and cut it down naturally for English. Speed changes stay within about 0.9–1.1×; never visible slow motion to fill time.
+  - **Repair before regenerating:** fix usable footage by editing or compositing; regenerate only when it can't be repaired.
+  - Captions, numbers, diagrams and branding are drawn with the code tools (Remotion/Python), never left to the video model.
 
 ## Checklist
 1. Every line has a stated visual purpose and a named style (→ DIR-01).
