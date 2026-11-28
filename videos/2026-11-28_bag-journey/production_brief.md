@@ -87,3 +87,11 @@ Lines 1–3, EN and TE, with sound, about 18–20 s: suitcase reference sheet + 
 | Music (about 85 s) and extra SFX | ~1,500 |
 | Total | ~37,400 |
 | Ceiling | 42,000 (one clip redo fits under it) |
+
+## Preview v1 (Nov 28, 2026), awaiting user review (WF-02 v2)
+- Content: lines 1–3, EN 25.3 s, TE 29.0 s, 1080×1920, −14 LUFS. Edit scripts and caption files in `preview/`.
+- Footage: Clip A (15 s: counter → hall → tunnel → tag push) and Clip B (10 s: tag macro → CT scanner), MiniMax H3 768p with the locked reference sheet (ElevenLabs flow OKUgse21Yo5TBAKAAiQ8). Both clips are reusable in the final video.
+- Sound: native clip audio (SD-01 v2), ElevenLabs Music score (90 s, MU-01 v2) ducked under the voice.
+- Time-mapping to the narration: EN speeds 0.92–1.16; TE needs 0.76–1.48 (the tag macro is slowed with motion interpolation because Telugu runs about 15% longer). Lesson for the full shoot: size footage to the Telugu timing.
+- Known limits: 768p source upscaled to 1080p; tag labels sit above the tag rather than on leader lines.
+- Credits: voice 1,049 (incl. the four closing lines) · reference sheet 185 · video 9,090 · music 1,350 → 11,674 used of the ~37,400 plan. Account: 53,459 of 609,673 used this cycle.
