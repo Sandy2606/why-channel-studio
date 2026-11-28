@@ -100,10 +100,11 @@
       s.arch.update(T, tagScreen, M.win(T, K.reads - .2, K.reads, K.tag + .35, K.tag + .6));
       const ox = s.sorter.carrierX(OUR, tl), follow = iso.P(T < K.tilt ? ox : CH, 0, S.z);
       const chuteC = iso.P(CH, 230, 140);
-      const a = M.p(T, K.tray - .3, K.tilt + .2, M.ease), b = M.p(T, K.behind - .6, K.another + .2, M.ease);
+      const a = M.p(T, K.tray - .3, K.tilt + .2, M.ease), b = M.p(T, K.tilt + .7, K.behind + .1, M.ease);
       let cx = M.lerp(follow[0], chuteC[0], a), cy = M.lerp(follow[1] + 100, chuteC[1], a);
       if (ourW && nextW) { const p1 = iso.P(...ourW), p2 = iso.P(...nextW); cx = M.lerp(cx, (p1[0] + p2[0]) / 2 + 30, b); cy = M.lerp(cy, (p1[1] + p2[1]) / 2 + 20, b); }
       const z = M.lerp(M.lerp(1.7, 1.3, a), .86, b);
+      if (ourW) { const op2 = iso.P(...ourW); const sx = 540 + (op2[0] - cx) * z, sy = 960 + (op2[1] - (cy - 40)) * z; if (sx < 170) cx = op2[0] - (170 - 540) / z; if (sx > 910) cx = op2[0] - (910 - 540) / z; if (sy > 1330) cy = op2[1] + 40 - (1330 - 960) / z; }
       s.cam.set({ x: cx, y: cy - 40, zoom: z }).handheld(T, .4);
       const hp = s.cam.toScreen(...iso.P(CH + S.trayW / 2 - 8, 0, S.z - 30)), hk = M.win(T, K.tilt - .15, K.tilt + .05, K.tilt + 1.3, K.tilt + 1.6);
       WHY.attr(s.hRing, { cx: hp[0], cy: hp[1], r: 30 + 6 * Math.sin(T * 8) }); WHY.op(s.hinge, hk);
@@ -126,7 +127,12 @@
     }
   });
 
-  WHY.production({
+  window.BAGSC = Object.assign(window.BAGSC || {}, { sortingKeys: keys, sSort });
+  window.BAGSC.sortingCues = ctx => { const K = keys(ctx), w0 = K.l7 - .3, w1 = ctx.line(7).words[0][1]; return [
+    { sfx: 'amb_sorting_hall', at: w0, dur: w1 - w0, gain: .2, fadeIn: .3, fadeOut: .4 }, { sfx: 'conveyor_belt_loop', at: w0, dur: w1 - w0, gain: .2, fadeIn: .3, fadeOut: .4 },
+    { sfx: 'tag_scan_beep', at: K.tag + .05, gain: .55 }, { sfx: 'tray_tilt', at: K.tilt + .35, gain: .8, align: 'hit' }, { sfx: 'bag_slide_chute', at: K.tilt + 1.23, gain: .7, align: 'hit' },
+    { sfx: 'ui_pop', at: K.tilt + 1.25, gain: .2 }, { sfx: 'woosh_air', at: K.another - .75, gain: .22 }, { sfx: 'ui_pop', at: K.another, gain: .2 }]; };
+  if (!window.BAG_FULL) WHY.production({
     id: 'bag_journey_sorting', title: 'Sorting', stage: '9x16', langs: ['en', 'te'],
     data: window.BAG_DATA, audio: { en: 'audio/sorting_en.mp3', te: 'audio/sorting_te.mp3' },
     window: { en: [50.05, 58.6], te: [57.97, 66.7] },

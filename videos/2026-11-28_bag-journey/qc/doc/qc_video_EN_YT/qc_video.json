@@ -1,0 +1,81 @@
+{
+ "tool": "qc_video",
+ "target": "/home/claude/final/WHY_BagJourney_Doc_EN_YT.mp4",
+ "overall": "INCOMPLETE",
+ "generated": "2026-11-28T12:10:06",
+ "coverage": {
+  "format": "short",
+  "duration_s": 100.19,
+  "fps": 30.0,
+  "scenes_sampled": 21,
+  "sheets": "contact_sheet, first_3s, corners_captions, phone_size"
+ },
+ "checks": [
+  {
+   "check": "dimensions",
+   "status": "PASS",
+   "detail": "1080x1920 (short)",
+   "rule": "QC-06"
+  },
+  {
+   "check": "duration under 3:00",
+   "status": "PASS",
+   "detail": "100.19 s",
+   "rule": "FMT-01"
+  },
+  {
+   "check": "black frames",
+   "status": "PASS",
+   "detail": "none",
+   "rule": "QC-06"
+  },
+  {
+   "check": "freezes (holds over 1.5 s)",
+   "status": "PASS",
+   "detail": "none",
+   "rule": "QC-06"
+  },
+  {
+   "check": "integrated loudness",
+   "status": "PASS",
+   "detail": "-13.8 LUFS (target -14.0 ± 1.0)",
+   "rule": "ED-03"
+  },
+  {
+   "check": "true peak",
+   "status": "PASS",
+   "detail": "-2.4 dBTP (max -1.0)",
+   "rule": "ED-03"
+  },
+  {
+   "check": "audio dropouts (silence over 2 s below -50 dB)",
+   "status": "PASS",
+   "detail": "none",
+   "rule": "ED-03"
+  },
+  {
+   "check": "decode errors",
+   "status": "PASS",
+   "detail": "0",
+   "rule": "QC-06"
+  },
+  {
+   "check": "frame 1 brightness",
+   "status": "PASS",
+   "detail": "mean 164.1/255 (min 60)",
+   "rule": "DIR-08"
+  },
+  {
+   "check": "sharpness per scene",
+   "status": "PASS",
+   "detail": "21 scenes, median 229, none low",
+   "rule": "QC-06"
+  },
+  {
+   "check": "professional visual QC (12-item checklist, frame-level inspection)",
+   "status": "NOT PERFORMED",
+   "detail": "human review required; use the sheets in the output folder",
+   "rule": "QC-01"
+  }
+ ]
+}

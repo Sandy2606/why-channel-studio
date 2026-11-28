@@ -21,6 +21,20 @@
   I.setLeader = (l, x1, y1, x2, y2, k) => { k = M.out(k); WHY.attr(l, { x1, y1, x2: M.lerp(x1, x2, k), y2: M.lerp(y1, y2, k) }); WHY.op(l, k > 0 ? 1 : 0); };
   I.dot = (par, col = BR.amber) => E('circle', { r: 10, fill: col, opacity: 0 }, par);
   I.pop = (g, x, y, t, t0, s = 1) => { const k = M.clamp((t - t0) / .4); WHY.tf(g, x, y, s * (k <= 0 ? .001 : M.back(k))); WHY.op(g, k > 0 ? 1 : 0); };
+  /* evidence card: label (small, mono) + value (big) + optional icon; w px wide, 190 tall, origin top-left */
+  I.card = function (par, label, value, o = {}) {
+    const g = G(par), w = o.w || 520, h = 190, lang = o.lang;
+    E('rect', { x: 6, y: 10, width: w, height: h, rx: 28, fill: '#000', opacity: .35 }, g);
+    E('rect', { x: 0, y: 0, width: w, height: h, rx: 28, fill: '#171717', stroke: '#3a3a3a', 'stroke-width': 2 }, g);
+    E('rect', { x: 0, y: 26, width: 10, height: h - 52, rx: 3, fill: o.accent || BR.amber }, g);
+    T(g, 40, 62, label, { 'text-anchor': 'start', 'font-family': lang === 'te' ? BR.fonts.te : BR.fonts.mono, 'font-weight': 700, 'font-size': lang === 'te' ? 36 : 32, fill: '#BDB8AD' });
+    const v = T(g, 40, 136, value, { 'text-anchor': 'start', 'font-family': BR.fonts.head, 'font-size': 60, fill: BR.cream });
+    if (o.note) T(g, 40, 174, o.note, { 'text-anchor': 'start', 'font-family': lang === 'te' ? BR.fonts.te : BR.fonts.mono, 'font-weight': 700, 'font-size': 24, fill: BR.amber });
+    const ic = G(g); WHY.tf(ic, w - 80, 96);
+    if (o.icon === 'person') { E('circle', { cx: 0, cy: -22, r: 22, fill: BR.amber }, ic); WHY.path(ic, 'M-40,40 C-40,6 -20,-2 0,-2 C20,-2 40,6 40,40Z', { fill: BR.amber }); }
+    if (o.icon === 'plane') WHY.path(ic, 'M-56,4 L52,-4 L62,0 L52,6 Z M-6,0 L18,-46 L30,-46 L16,0Z M-6,2 L18,46 L30,46 L16,2Z M-50,0 L-42,-20 L-34,-20 L-38,0Z', { fill: BR.amber });
+    g._w = w; g._h = h; return g;
+  };
   I.inkPanel = function (par, D, st) {
     const g = G(par); E('rect', { x: 0, y: 0, width: st.W, height: st.H, fill: BR.ink }, g);
     const grid = G(g, { opacity: .55 }); for (let x = -90; x <= st.W + 90; x += 90) E('line', { x1: x, y1: -90, x2: x, y2: st.H + 90, stroke: '#1E1E1E', 'stroke-width': 2 }, grid); for (let y = -90; y <= st.H + 90; y += 90) E('line', { x1: -90, y1: y, x2: st.W + 90, y2: y, stroke: '#1E1E1E', 'stroke-width': 2 }, grid);

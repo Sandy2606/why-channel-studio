@@ -15,12 +15,17 @@ Status: **trial** (Nov 28, 2026). It does not replace the existing methods until
 | `engine/props.js` | Hero suitcase (3/4, side, back views), bag tag (small + info size), generic luggage, boarding pass, barcode |
 | `engine/mech.js` | Oblique belt conveyor, rubber strip curtain, iso box with face culling, scan arch with lasers, tilt-tray sorter (carriers, tilting trays, actuators, chutes, collection belt) |
 | `engine/env.js` | `WHY.Persp` one-point perspective; `terminalHall` (glass wall, counters, boards, crowd, light shafts); `bagTunnel` (belt, ribs, lamps, cable trays, lamp light on objects) |
-| `engine/info.js` | Brand chips (measured to fit text), leader lines, pop-in, ink info panel |
+| `engine/props2.js` | `props.aircraft` (night/day, gear, opening hold door, livery), `props.tug`, `props.cart({bags})`, `props.beltLoader({len, ang})` (`surf(k)` gives a point on the belt), `props.scanGun` (handheld scanner with beam) |
+| `engine/env2.js` | `env.apron` (dusk/night ramp, horizon, lights), `props.seat`, `env.cabinCutaway` (cabin over hold, layers back/hold/cabin/people/front for the floor-through reveal), `env.carousel` (oval belt, flaps, `bagAt(u)`, crowd layers), `env.screening` (bench and monitor), `props.xrayContents` (X-ray colours: organic orange, mixed green, metal blue) |
+| `engine/mech2.js` | `props.isoSuitcase`, `mech.isoConveyor(pts)` (`at(u)`, `len`; a network of routes), `mech.ctScanner` (gantry ring, source, detector arc, fan beam; `update(t, cut, spin)` for the cutaway) |
+| `engine/info.js` | Brand chips (measured to fit text), leader lines, pop-in, ink info panel, `I.card` (passenger/flight data card with icon and note) |
 | `engine/timeline.js` | `WHY.production({...})`: scenes keyed to voice words, preview player UI, `?render=1` hooks, SFX cue export |
 | `engine/page.css`, `engine/fonts/` | Preview page style; bundled Archivo Black, Space Mono, WHY Telugu so previews and renders match |
 | `render/stills.js` | Frame check: screenshots at chosen times |
 | `render/render.js` | Silent MP4 at 30 fps, frame by frame; writes `.part.mp4` then renames |
 | `render/mix.py` | Voice + music bed + SFX cues (hit alignment, ducking under narration) → −14 LUFS |
+| `render/finalize.py` | Platform version from a silent render: SFX cues + CTA card cues → mix, ASS captions, CTA card, comment line and logo burnt in (`--plat yt|ig`, `--lang en|te`) |
+| `render/splice.py` | Replace a section of a finished silent render with a `RANGE=a:b` re-render, frame-exact (no full re-render for a local fix) |
 | `render/sample.sh` | One command: picture → mix → burn the production ASS captions → finished MP4 + preview MP3 |
 | `productions/<video>/` | One folder per video: `index.html`, `data.js` (voice timeline), one `.js` per sequence |
 
@@ -69,6 +74,7 @@ Cast so far: traveller, agent, officer, handler, crowdA–D. Add people to `CAST
 ## Library added by each production
 | Video | Added |
 |---|---|
-| Bag journey (Nov 2026) | rig v2 (faces, shaded clothing, hands); styles A–D + clip scenes; sorter detail (hinge bearings, actuator, wheels, drive chain, braced legs, photo-eyes, collection belt, cantilever scanner); engine core; rig + 8 costumes; suitcase, bag tag, luggage, boarding pass; belt, strip curtain, scan arch, tilt-tray sorter; terminal hall, baggage tunnel; ink info panel; 13 airport/machine sounds in `sfx/` |
+| Bag journey full video (Nov 28, 2026) | aircraft, tug, cart, belt loader, scan gun; apron, cabin-over-hold cutaway, aircraft seat, carousel, screening bench, X-ray contents; iso conveyor network, CT scanner cutaway, iso suitcase; data cards; seated and lifting poses; `finalize.py`; full 20-scene production in `productions/bag_journey/full_*.js` |
+| Bag journey previews (Nov 2026) | rig v2 (faces, shaded clothing, hands); styles A–D + clip scenes; sorter detail (hinge bearings, actuator, wheels, drive chain, braced legs, photo-eyes, collection belt, cantilever scanner); engine core; rig + 8 costumes; suitcase, bag tag, luggage, boarding pass; belt, strip curtain, scan arch, tilt-tray sorter; terminal hall, baggage tunnel; ink info panel; 13 airport/machine sounds in `sfx/` |
 
 Rule of thumb for each new video: build what the story needs as a **reusable component with options**, add it here, and keep topic-specific choices (colours, numbers, text) in the production file.

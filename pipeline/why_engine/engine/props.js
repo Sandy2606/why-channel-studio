@@ -64,15 +64,17 @@
     wheel(-w / 2 + 34, -6); wheel(w / 2 - 34, -6);
     /* telescoping handle (retracted: two stubs + grip) */
     const tele = G(g); const tx = dx * .5, ty = dy * .5;
-    E('rect', { x: -64 + tx, y: -h - 22 + ty, width: 12, height: 26, fill: '#262626' }, tele); E('rect', { x: 52 + tx, y: -h - 22 + ty, width: 12, height: 26, fill: '#262626' }, tele);
-    E('rect', { x: -76 + tx, y: -h - 38 + ty, width: 152, height: 22, rx: 11, fill: '#1a1a1a' }, tele);
+    const ext = o.handle || 0; /* telescoping handle extension (units) */
+    E('rect', { x: -64 + tx, y: -h - 22 - ext + ty, width: 12, height: 26 + ext, fill: '#262626' }, tele); E('rect', { x: 52 + tx, y: -h - 22 - ext + ty, width: 12, height: 26 + ext, fill: '#262626' }, tele);
+    if (ext) { E('rect', { x: -61 + tx, y: -h - 22 - ext + ty, width: 4, height: 26 + ext, fill: '#555' }, tele); E('rect', { x: 55 + tx, y: -h - 22 - ext + ty, width: 4, height: 26 + ext, fill: '#555' }, tele); }
+    E('rect', { x: -76 + tx, y: -h - 38 - ext + ty, width: 152, height: 22, rx: 11, fill: '#1a1a1a' }, tele);
     /* top carry handle */
     const hx = -10 + dx * .5, hy = -h + dy * .5;
     WHY.path(g, `M${hx - 52},${hy}Q${hx - 50},${hy - 34} ${hx},${hy - 34}Q${hx + 50},${hy - 34} ${hx + 52},${hy}`, { fill: 'none', stroke: '#1d1d1d', 'stroke-width': 16, 'stroke-linecap': 'round' });
     /* tag hangs from the handle; swing via tagPivot rotation */
     const tagPivot = G(g); WHY.tf(tagPivot, hx + 26, hy - 30);
     const tag = P.bagTag(tagPivot, D, Object.assign({ size: 'small', text: false }, o.tag || {})); WHY.tf(tag.g, 0, 26, 1.2);
-    return { g, front, tagPivot, tag, w, h, dx, dy, tagAnchor: [hx + 26, hy - 30] };
+    return { g, front, tagPivot, tag, w, h, dx, dy, tagAnchor: [hx + 26, hy - 30], handleTop: [tx, -h - 28 - (o.handle || 0) + ty], carry: [hx, hy - 34] };
   };
 
   /* generic luggage for crowds and belts */

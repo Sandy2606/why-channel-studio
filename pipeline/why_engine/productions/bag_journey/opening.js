@@ -3,7 +3,7 @@
    → dive →  3 Into the tunnel (tracking shot, push-in to the tag)  →  4 The tag (info panel). */
 (function () {
   const { E, G, M, C, T } = WHY, BR = WHY.BRAND;
-  const TXT = { digits: { en: '10-DIGIT NUMBER', te: '10 అంకెల నంబర్' } };
+  const TXT = { digits: { en: '10-DIGIT NUMBER', te: '10 అంకెల నంబర్' }, pass: { en: 'PASSENGER', te: 'ప్రయాణికుడు' }, flight: { en: 'FLIGHT', te: 'ఫ్లైట్' }, example: { en: 'EXAMPLE', te: 'ఉదాహరణ' } };
   const NUM = '0345812976', ROUTE = 'DEL → DXB', SUIT = '#E39A2D';
 
   function keys(ctx) {
@@ -18,7 +18,7 @@
       never: en ? f(w => w === 'never') : f(w => w.startsWith('పట్టించుకోని')),
       sticker: en ? f(w => w.startsWith('sticker')) : f(w => w.startsWith('స్టిక్కర్')),
       l3: ctx.line(2).words[0][1], barcode: en ? f(w => w === 'barcode') : f(w => w.startsWith('బార్')),
-      num: ctx.ev.num
+      num: ctx.ev.num, name: ctx.ev.name, flightW: ctx.ev.flight, but: ctx.ev.but
     };
     K.thisw = K.sticker - (en ? .44 : .3);
     K.aEnd = en ? 2.3 : 2.55;
@@ -149,6 +149,7 @@
       s.bags = G(s.xr); s.bagEls = []; const r = WHY.rand(5);
       net.forEach((ln, i) => { const n = Math.floor(ln.len / 260); for (let j = 0; j < n; j++) s.bagEls.push({ ln, u0: j / n + r() * .02, col: ['#5C7896', '#7B8794', '#8B6C5C', '#56707a'][Math.floor(r() * 4)], el: E('polygon', { fill: '#BFE6FF', opacity: .95 }, s.bags) }); });
       /* our bag path: counter → main line X=-300 → away */
+      { const pts = []; for (let u = 0; u <= 1.0001; u += .02) { const d = u * 3900; const X = d < 700 ? -1000 + d : -300, Z = d < 700 ? 2350 : 2350 + d - 700; pts.push(pp.P(X, 1, Z)); } s.route = WHY.path(s.xr, 'M' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L'), { fill: 'none', stroke: BR.amber, 'stroke-width': 12, 'stroke-linecap': 'round', filter: D.glow(8, BR.amber, 1) }); s.routeL = s.route.getTotalLength(); s.route.setAttribute('stroke-dasharray', s.routeL); s.route.setAttribute('stroke-dashoffset', s.routeL); }
       s.our = E('polygon', { fill: SUIT, filter: D.glow(6, BR.amber, .9) }, s.xr);
       s.ring = E('ellipse', { fill: 'none', stroke: BR.amber, 'stroke-width': 6 }, X); s.ring2 = E('ellipse', { fill: 'none', stroke: BR.amber, 'stroke-width': 3 }, X);
       /* threads: traveller ↔ bag ↔ plane */
@@ -187,6 +188,7 @@
       const w = 30;
       s.our.setAttribute('points', WHY.pts([pp.P(ox - w, 3, oz - w), pp.P(ox + w, 3, oz - w), pp.P(ox + w, 3, oz + w), pp.P(ox - w, 3, oz + w)]));
       const op_ = pp.P(ox, 0, oz), k = pp.k(oz);
+      s.route.setAttribute('stroke-dashoffset', (s.routeL * (1 - M.p(T, K.yours - .3, K.l2 - .9, M.smooth))).toFixed(1));
       const rk = M.p(T, K.yours - .15, K.yours + .35, M.out);
       WHY.attr(s.ring, { cx: op_[0], cy: op_[1], rx: (110 + 20 * Math.sin(T * 6)) * k * rk + .01, ry: (110 + 20 * Math.sin(T * 6)) * k * rk * .35 + .01 }); WHY.op(s.ring, rk * xk);
       const ph = (T * 1.2) % 1; WHY.attr(s.ring2, { cx: op_[0], cy: op_[1], rx: (110 + 260 * ph) * k + .01, ry: (110 + 260 * ph) * k * .35 + .01 }); WHY.op(s.ring2, rk * xk * (1 - ph));
@@ -280,24 +282,37 @@
       s.scan = E('rect', { x: -170, y: 0, width: 340, height: 10, rx: 5, fill: BR.amber, filter: D.glow(10, BR.amber, 1), opacity: 0 }, s.tag.body); s.scan.setAttribute('x', 20);
       s.lead = WHY.info.leader(R); s.dot = WHY.info.dot(R);
       s.chip = WHY.info.chip(R, TXT.digits[ctx.lang], { lang: ctx.lang });
+      s.l2 = WHY.info.leader(R); s.l3 = WHY.info.leader(R);
+      s.pc = WHY.info.card(R, TXT.pass[ctx.lang], 'R. VARMA', { lang: ctx.lang, icon: 'person', w: 560, note: TXT.example[ctx.lang] });
+      s.fc = WHY.info.card(R, TXT.flight[ctx.lang], ROUTE, { lang: ctx.lang, icon: 'plane', w: 560 });
+      WHY.op(s.pc, 0); WHY.op(s.fc, 0);
       s.fin = WHY.look.finish(R, D, st, { vignette: .55, grain: .06 });
       return s;
     },
     update(ctx, s, T, lt) {
       s.ink.update(T);
-      const sc = 1.05 + M.p(T, K.l3, K.l3 + 3, M.smooth) * .04, top = 300 - M.p(T, K.l3, K.l3 + 3) * 10;
-      s.tg.setAttribute('transform', `translate(540,${top}) scale(${sc.toFixed(4)})`);
+      const mv = K.name ? M.p(T, K.name - .75, K.name - .15, M.ease) : 0;
+      const sc = M.lerp(1.05 + M.p(T, K.l3, K.l3 + 3, M.smooth) * .04, .74, mv), top = M.lerp(300 - M.p(T, K.l3, K.l3 + 3) * 10, 330, mv), tx_ = M.lerp(540, 250, mv);
+      s.tg.setAttribute('transform', `translate(${tx_},${top}) scale(${sc.toFixed(4)})`);
       const sk = M.p(T, K.barcode, K.barcode + .9, M.ease); s.scan.setAttribute('y', (92 + 250 * sk).toFixed(1)); WHY.op(s.scan, M.win(T, K.barcode - .05, K.barcode + .05, K.barcode + .8, K.barcode + .95));
       const g = M.p(T, K.num - .12, K.num + .25); WHY.op(s.tag.glow, g * (.88 + .1 * Math.sin(T * 8)));
       const ny = top + 436 * sc;
-      WHY.info.setLeader(s.lead, 540, ny, 540, 1060, M.p(T, K.num, K.num + .35));
-      WHY.attr(s.dot, { cx: 540, cy: ny }); WHY.op(s.dot, M.p(T, K.num, K.num + .1));
-      WHY.info.pop(s.chip, 540, 1130, T, K.num + .28);
+      const nx = tx_ + 150 * sc * (mv > 0 ? 1 : 0);
+      const chx = M.lerp(540, 760, mv), chy = M.lerp(1130, 300, mv);
+      WHY.info.setLeader(s.lead, M.lerp(540, nx, mv), ny, M.lerp(540, chx - s.chip._w / 2, mv), M.lerp(1060, chy, mv), M.p(T, K.num, K.num + .35));
+      WHY.attr(s.dot, { cx: M.lerp(540, nx, mv), cy: ny }); WHY.op(s.dot, M.p(T, K.num, K.num + .1));
+      WHY.info.pop(s.chip, chx, chy, T, K.num + .28);
+      if (K.name) {
+        const cx0 = 500; WHY.info.setLeader(s.l2, nx, ny, cx0, 640, M.p(T, K.name - .05, K.name + .3)); WHY.info.setLeader(s.l3, nx, ny, cx0, 980, M.p(T, K.flightW - .05, K.flightW + .3));
+        const pk = M.clamp((T - K.name - .15) / .4), fk = M.clamp((T - K.flightW - .15) / .4);
+        WHY.tf(s.pc, cx0 + (1 - M.out(pk)) * 60, 540, 1); WHY.op(s.pc, pk); WHY.tf(s.fc, cx0 + (1 - M.out(fk)) * 60, 880, 1); WHY.op(s.fc, fk);
+      }
       s.fin.update(T);
     }
   });
 
-  WHY.production({
+  window.BAGSC = Object.assign(window.BAGSC || {}, { openingKeys: keys, sHand, sHall, sTunnel, sTag });
+  const PROD = ({
     id: 'bag_journey_opening', title: 'Opening', stage: '9x16', langs: ['en', 'te'],
     data: window.BAG_DATA, audio: { en: 'audio/opening_en.mp3', te: 'audio/opening_te.mp3' },
     window: { en: [0, 18.6], te: [0, 20.5] },
@@ -326,4 +341,6 @@
       ];
     }
   });
+  window.BAGSC.openingCues = ctx => PROD.cues(ctx.lang, ctx);
+  if (!window.BAG_FULL) WHY.production(PROD);
 })();

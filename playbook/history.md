@@ -1035,5 +1035,9 @@ Channel: "Why?" (YouTube @WhyEveryQuestionHasaStory, Instagram @whyeveryquestion
 - [BAG-DOC v2 · TEST] A scanner arch with a front post blocks the action once the line slows; use a cantilevered reader so nothing stands between the camera and the hinge/chute.
 - [BAG-DOC v2 · TEST] Show a hinge with three things at once: visible bearing blocks, a glowing ring on the pivot and a curved rotation arrow while the tray tips; then slide the object along the tilted tray before the chute so the motion is continuous.
 - [BAG-DOC v2 · TEST] Engine styles A (story), B (technical), C (evidence), D (cinematic clip) share the WHY? identity; a clip scene plays an MP4 under the SVG, seeked frame-exactly in render, so AI/3D shots get the same chips, grain and captions.
+- [BAG-DOC full · TEST] Full code-animated video (20 scenes, EN 100 s / TE 118 s) rendered with 0 paid credits; production about 64 min including two full renders (about 10 + 12 min on 2 CPUs) and finalising. QC: exports, loudness and sync PASS; 3 defects found on 0.5 s sheets and fixed.
+- [BAG-DOC full · TEST] Fix a finished engine render by re-rendering only the affected seconds (`RANGE=a:b node render/render.js …`) and splicing them in frame-exact (`render/splice.py`); far cheaper than a full re-render.
+- [BAG-DOC full · TEST] A sourced stat must hold long enough for its source line: show the source from the first number word, not after the last word, and end the scene after the final label has been readable for at least 0.5 s.
+- [BAG-DOC full · TEST] Labels in lower-middle frame (y > 1350) collide with captions; pin story labels beside their object, not below it.
 - New lessons from each delivery are added here (→ WF-05, AN-02).
 
