@@ -27,7 +27,7 @@ Channel: "Why?" and "Why? Telugu" (handles → BR-07). Faceless explainers and s
 | Full frame, captions, safe zones, captions as main text, image scale | LAY-01 – LAY-05 | `brand.md` |
 | Fact checking, sources, numbers, estimates, licences | RS-01 – RS-08 | `roles/research.md` |
 | Screenwriting standard, hooks, voice, examples, characters, formats, voice direction, Connected Curiosity, topic selection | ST-01 – ST-13 | `roles/story.md` |
-| Styles in the scene sheet, failing scenes, process shown, rhythm, film-not-slides, toolkit, long-film structure, generated-footage continuity | DIR-01 – DIR-13 | `roles/director.md` |
+| Styles in the scene sheet, failing scenes, process shown, rhythm, film-not-slides, toolkit, long-film structure, generated-footage continuity, technique per scene and the Reveal Lens | DIR-01 – DIR-14 | `roles/director.md` |
 | Right place, labels, real imagery, image sourcing, maps, image size, real captures, owned assets first, clip sources | ART-01 – ART-09 | `roles/art.md` |
 | Moves within native resolution, animate information, historical look, libraries | MO-01 – MO-04 | `roles/motion.md` |
 | Music source (Gemini or ElevenLabs), calm under voice, cue sheet | MU-01 – MU-03 | `roles/music.md` |

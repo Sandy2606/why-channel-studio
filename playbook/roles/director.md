@@ -16,7 +16,7 @@
 - **[DIR-03]** (P, user Nov 10) When the narration names the steps that change an object, show each change happening on the object itself, at the word, as precisely as in the film. Chips listed over a still are not enough.
 - **[DIR-04]** (C, user Nov 10) Every visual change should reveal information or advance the story. Avoid static illustrations, but don't force cuts every two seconds. A visual reset every 8–12 s is a guideline (user Nov 1).
 - **[DIR-05]** (P, v2 user Nov 4 and Nov 10) Where a character appears to speak on screen, its mouth moves naturally with its own lines (never drum-like flapping) and it blinks. No stick figures. Body explanations go inside the body, follow the substance step by step, and start from human scale.
-- **[DIR-12]** (C, user Nov 4) **A film, not slides.** Use one continuous drawn world with a camera where the story allows. Reusing the Anna and Chelli rigs, recast per story, is an option. Characters are mandatory only where the series or project plan approves them (→ ST-06).
+- **[DIR-12]** (C, v2 user Nov 28; v1 Nov 4) **A film, not slides.** Keep one continuous world and camera where the story allows. That world may mix real or generated footage with drawn reveals, joined by the WHY? Reveal Lens (→ DIR-14). Reusing the Anna and Chelli rigs, recast per story, is an option. Characters are mandatory only where the series or project plan approves them (→ ST-06).
 - **[DIR-06]** (C, approved video Nov 10) Use a match cut plus one recurring object where the story has a real contrast or journey; it is not a stock effect.
 - **[DIR-07]** (C, v2 user Oct 2026 and Nov 10) Shorts get explainer graphics for their ideas too. How many, and which kind, is a directing choice.
 - **[DIR-08]** (P, v2 user Nov 10) Frame 1 is bright, full-screen and readable, with no fade-in and no black first frame (measured in QC-06). How the opening promise is presented is a story choice (→ ST-02).
@@ -44,11 +44,25 @@
   - **Repair before regenerating:** fix usable footage by editing or compositing; regenerate only when it can't be repaired.
   - Captions, numbers, diagrams and branding are drawn with the code tools (Remotion/Python), never left to the video model.
 
+- **[DIR-14]** (P, user Nov 28) **The story chooses the technique, scene by scene.** This is the default production philosophy for every video. For each scene, the director picks the technique that explains that moment best and names it in the scene sheet (→ DIR-01). There is no fixed share of footage versus animation and no mandatory style for a whole video. Guide (not a quota):
+  | Story requirement | Preferred technique |
+  |---|---|
+  | Human connection and emotion | Cinematic footage or premium illustration |
+  | Hidden mechanical processes | Code animation (WHY? engine) or 3D |
+  | Scientific explanations | Technical cutaways |
+  | Historical storytelling | Illustrated environments or recreations |
+  | Statistics and evidence | WHY? information graphics |
+  | Moving between reality and a mechanism | WHY? Reveal Lens (`pipeline/why_engine/engine/lens.js`) |
+  - **Footage establishes, the animation reveals.** Never show the same action twice, once filmed and once animated: the footage sets up the situation and the animation shows what the footage can't.
+  - **Reveal Lens transitions** are short (about 0.3–0.6 s) and play over moving footage, never a noticeable freeze. They open from, and close onto, the story's object. The object keeps the same colour, size, orientation, movement, lighting and tag in both techniques, and sound and music continue unbroken across the change.
+  - Mixing techniques never adds runtime: the transitions sit inside the existing narration timeline.
+
 ## Checklist
 1. Every line has a stated visual purpose and a named style (→ DIR-01).
 2. No unneeded slideshow beats; deliberate stills are marked HOLD (→ DIR-02).
 3. Processes are shown on the object (→ DIR-03).
 4. The rhythm follows the information (→ DIR-04).
+4a. Each scene uses the technique that explains it best; filmed and animated shots never repeat the same action; lens transitions stay short and continuous (→ DIR-14).
 5. Images stay within native resolution (→ LAY-05, MO-01).
 6. The whole frame is used deliberately, and captions stay readable without covering essential information (→ LAY-01, LAY-02).
 7. Subscribe reminders follow FMT-04 and FMT-05.

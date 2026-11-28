@@ -18,6 +18,7 @@ Status: **trial** (Nov 28, 2026). It does not replace the existing methods until
 | `engine/props2.js` | `props.aircraft` (night/day, gear, opening hold door, livery), `props.tug`, `props.cart({bags})`, `props.beltLoader({len, ang})` (`surf(k)` gives a point on the belt), `props.scanGun` (handheld scanner with beam) |
 | `engine/env2.js` | `env.apron` (dusk/night ramp, horizon, lights), `props.seat`, `env.cabinCutaway` (cabin over hold, layers back/hold/cabin/people/front for the floor-through reveal), `env.carousel` (oval belt, flaps, `bagAt(u)`, crowd layers), `env.screening` (bench and monitor), `props.xrayContents` (X-ray colours: organic orange, mixed green, metal blue) |
 | `engine/mech2.js` | `props.isoSuitcase`, `mech.isoConveyor(pts)` (`at(u)`, `len`; a network of routes), `mech.ctScanner` (gantry ring, source, detector arc, fan beam; `update(t, cut, spin)` for the cutaway) |
+| `engine/lens.js` | **WHY? Reveal Lens** (see below): the signature transition between footage and the engine |
 | `engine/info.js` | Brand chips (measured to fit text), leader lines, pop-in, ink info panel, `I.card` (passenger/flight data card with icon and note) |
 | `engine/timeline.js` | `WHY.production({...})`: scenes keyed to voice words, preview player UI, `?render=1` hooks, SFX cue export |
 | `engine/page.css`, `engine/fonts/` | Preview page style; bundled Archivo Black, Space Mono, WHY Telugu so previews and renders match |
@@ -74,7 +75,34 @@ Cast so far: traveller, agent, officer, handler, crowdA–D. Add people to `CAST
 ## Library added by each production
 | Video | Added |
 |---|---|
+| Bag journey V3 hybrid (Nov 28, 2026) | WHY? Reveal Lens (`engine/lens.js`), film track + lens support in `timeline.js`, `productions/bag_journey/hybrid.js` (V1 footage + four V2 engine reveals), `window.BAG_SUIT` colour override, `render_full.py ovbody` stage |
 | Bag journey full video (Nov 28, 2026) | aircraft, tug, cart, belt loader, scan gun; apron, cabin-over-hold cutaway, aircraft seat, carousel, screening bench, X-ray contents; iso conveyor network, CT scanner cutaway, iso suitcase; data cards; seated and lifting poses; `finalize.py`; full 20-scene production in `productions/bag_journey/full_*.js` |
 | Bag journey previews (Nov 2026) | rig v2 (faces, shaded clothing, hands); styles A–D + clip scenes; sorter detail (hinge bearings, actuator, wheels, drive chain, braced legs, photo-eyes, collection belt, cantilever scanner); engine core; rig + 8 costumes; suitcase, bag tag, luggage, boarding pass; belt, strip curtain, scan arch, tilt-tray sorter; terminal hall, baggage tunnel; ink info panel; 13 airport/machine sounds in `sfx/` |
 
 Rule of thumb for each new video: build what the story needs as a **reusable component with options**, add it here, and keep topic-specific choices (colours, numbers, text) in the production file.
+
+## WHY? Reveal Lens (hybrid footage + engine)
+
+The house transition for moving from the real world into a hidden mechanism and back (→ DIR-14).
+An amber ring opens from the story's object. Just ahead of the ring, the footage's own edges light up in amber. Behind it, the drawn mechanism is first traced as amber line art and then filled in. Leaving the mechanism plays the same lens closing back onto the object. The footage keeps moving the whole time, so nothing freezes.
+
+```js
+WHY.production({
+  film: { src: { en: 'media/film_hi_en.mp4' }, lo: { en: 'media/film_en.mp4' } },  // footage on the narration timeline
+  scenes: (lang, ctx) => [
+    { name: 'Film · hall', film: true, start: 0, end: 4, build: () => ({}), update() {} },
+    { name: 'Reveal · under the floor', start: 4, end: 8.5, build, update },          // any engine scene
+    { name: 'Film · tunnel', film: true, start: 8.5, end: 25, build: () => ({}), update() {} } ],
+  lens: lang => [ { at: 4, dir: 'in', x: 540, y: 1150, d: .5 },      // opens at the engine scene's start
+                  { at: 8.5, dir: 'out', x: 540, y: 960, d: .5 } ],  // closes at its end, over the next shot
+  ...
+});
+```
+
+Rules of use:
+- **d** is 0.3–0.6 s. Put **x, y** on the object; match its colour, size, orientation and lighting in both worlds (`window.BAG_SUIT` was sampled from the footage).
+- **Under an `out` lens the film is already the next shot**, so end the engine scene `d` seconds after that shot starts.
+- **Footage establishes, the engine reveals.** Start an engine scene at the moment the footage can't show more. Use a time warp (see `hybrid.js`) so a reused engine scene opens already revealed, rather than repeating an action the footage has just shown.
+- **Rendering:** render only the engine windows with `RANGE=a:b node render/render.js …` and splice them into the film with `render/splice.py`. Film-only frames are never re-rendered. Use window bounds on whole frames.
+- **Sound runs continuously:** the film's ambience dips under a reveal (never cuts), the engine cues play inside it, and a soft woosh marks each lens (`/home/claude/v3/make_v3_audio.py`, kept in `videos/2026-11-28_bag-journey/edit/`).
+- **Preview vs render:** the web preview uses the low-resolution `lo` film. Renders use `src`, a high-quality file with short keyframe spacing (`-g 10`) so frame-exact seeks are fast enough.

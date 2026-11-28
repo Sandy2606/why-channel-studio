@@ -1,7 +1,7 @@
 /* Bag journey — full video, part B (style A): handler scan, apron + belt loader, cabin-to-hold reveal, landing, unload, carousel. */
 (function () {
   const { E, G, M, C, T } = WHY, BR = WHY.BRAND, SC = window.BAGSC;
-  const SUIT = '#E39A2D', NUM = '0345812976', ROUTE = 'DEL → DXB';
+  const SUIT = window.BAG_SUIT || '#E39A2D', NUM = '0345812976', ROUTE = 'DEL → DXB';
   const hero = (par, D, o = {}) => WHY.props.suitcase(par, D, Object.assign({ col: SUIT, w: 300, h: 440, dep: 120, tag: { number: NUM, route: ROUTE } }, o));
   const beam = (par) => E('polygon', { fill: '#FF3B30', opacity: 0, style: 'mix-blend-mode:screen' }, par);
   const setBeam = (b, p, q, k) => { WHY.attr(b, { points: WHY.pts([p, [q[0] - 30, q[1] - 18], [q[0] + 30, q[1] + 18]]) }); WHY.op(b, k * .5); };

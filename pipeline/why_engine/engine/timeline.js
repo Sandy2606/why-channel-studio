@@ -23,10 +23,14 @@
     const vid = document.createElement('video'); vid.muted = true; vid.playsInline = true; vid.preload = 'auto';
     Object.assign(vid.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', objectFit: 'cover', display: 'none' });
     stage.insertBefore(vid, svg);
-    function syncClip(sc, lt) {
-      if (!sc.clip) { vid.style.display = 'none'; if (!vid.paused) vid.pause(); return null; }
-      if (vid.getAttribute('src') !== sc.clip.src) vid.setAttribute('src', sc.clip.src);
-      vid.style.display = ''; const want = (sc.clip.from || 0) + lt;
+    /* film + Reveal Lens (engine/lens.js): a continuous footage track on the narration timeline */
+    const lens = (P.lens && WHY.RevealLens) ? WHY.RevealLens({ stage, svg, root, vid, st }) : null;
+    function syncClip(sc, lt, T) {
+      let clip = sc.clip;
+      if (!clip && P.film && (sc.film || (lens && lens.active(T)))) clip = { src: (RENDER ? P.film.src : (P.film.lo || P.film.src))[LANG], from: T - lt + (RENDER ? .004 : 0) };
+      if (!clip) { vid.style.display = 'none'; if (!vid.paused) vid.pause(); return null; }
+      if (vid.getAttribute('src') !== clip.src) vid.setAttribute('src', clip.src);
+      vid.style.display = ''; const want = (clip.from || 0) + lt;
       if (RENDER || !playing) { if (Math.abs(vid.currentTime - want) > .001) { vid.currentTime = want; return new Promise(r => vid.addEventListener('seeked', r, { once: true })); } return null; }
       if (Math.abs(vid.currentTime - want) > .25) vid.currentTime = want; if (vid.paused) vid.play().catch(() => {}); return null;
     }
@@ -37,7 +41,7 @@
       return { st, lang: LANG, data: d, ev: d.ev, words, find, line: i => d.lines[i], tx: P.text ? (k => (P.text[k] || {})[LANG] || k) : (k => k), win: P.window[LANG] };
     }
     function load() {
-      ctx = makeCtx(); scenes = P.scenes(LANG, ctx); cur = -1;
+      ctx = makeCtx(); scenes = P.scenes(LANG, ctx); cur = -1; if (lens) lens.set(P.lens(LANG, ctx));
       audio.src = P.audio[LANG]; buildChips();
     }
     const dur = () => ctx.win[1] - ctx.win[0];
@@ -45,8 +49,9 @@
     function render() {
       const T = ctx.win[0] + T0, i = sceneAt(T);
       if (i !== cur) { cur = i; while (root.firstChild) root.removeChild(root.firstChild); const defs = E('defs', {}, root); const D = new WHY.Defs(defs); ctx.D = D; ctx.root = root; state = scenes[i].build(ctx, WHY.G(root)); markChip(i); }
-      const wait = syncClip(scenes[i], T - scenes[i].start);
+      let wait = syncClip(scenes[i], T - scenes[i].start, T);
       try { scenes[i].update(ctx, state, T, T - scenes[i].start); } catch (e) { console.error(e); }
+      if (lens) { lens.frame(T); if (wait && wait.then) wait = wait.then(() => lens.draw()); else lens.draw(); }
       if (!RENDER) renderCaption(T);
       const bar = document.getElementById('seek'); if (bar) { bar.max = dur(); bar.value = T0; }
       const tm = document.getElementById('time'); if (tm) tm.textContent = T0.toFixed(1) + ' / ' + dur().toFixed(1) + ' s';

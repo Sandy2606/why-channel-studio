@@ -17,6 +17,8 @@ const { chromium } = require('playwright'); const path = require('path'); const 
   const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(fps), tmp], { stdio: ['pipe', 'inherit', 'inherit'] });
   const n = Math.round(info.dur * fps); const t0 = Date.now();
   const rg = (process.env.RANGE || '').split(':').map(Number); const i0 = process.env.RANGE ? Math.round(rg[0] * fps) : 0, i1 = process.env.RANGE ? Math.min(n, Math.round(rg[1] * fps)) : n;
+  /* warm-up: the first seek also loads any film/clip video, so seek twice before capturing frame i0 */
+  for (let k = 0; k < 2; k++) { await p.evaluate(t => window.WHY_RENDER.seek(t), i0 / fps); await p.waitForTimeout(300); }
   for (let i = i0; i < i1; i++) {
     await p.evaluate(t => window.WHY_RENDER.seek(t), i / fps);
     const buf = await p.screenshot({ type: 'jpeg', quality: 92 });

@@ -4,7 +4,7 @@
 (function () {
   const { E, G, M, C, T } = WHY, BR = WHY.BRAND;
   const TXT = { digits: { en: '10-DIGIT NUMBER', te: '10 అంకెల నంబర్' }, pass: { en: 'PASSENGER', te: 'ప్రయాణికుడు' }, flight: { en: 'FLIGHT', te: 'ఫ్లైట్' }, example: { en: 'EXAMPLE', te: 'ఉదాహరణ' } };
-  const NUM = '0345812976', ROUTE = 'DEL → DXB', SUIT = '#E39A2D';
+  const NUM = '0345812976', ROUTE = 'DEL → DXB', SUIT = window.BAG_SUIT || '#E39A2D';
 
   function keys(ctx) {
     const en = ctx.lang === 'en', f = (p, a) => ctx.find(p, a);

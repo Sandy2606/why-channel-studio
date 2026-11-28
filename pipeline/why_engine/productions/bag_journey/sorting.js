@@ -4,7 +4,7 @@
 (function () {
   const { E, G, M, C } = WHY, BR = WHY.BRAND;
   const TXT = { read: { en: 'TAG READ', te: 'ట్యాగ్ రీడ్' }, yours: { en: 'YOUR FLIGHT', te: 'మీ ఫ్లైట్' }, other: { en: 'ANOTHER FLIGHT', te: 'వేరే ఫ్లైట్' } };
-  const SUIT = '#E39A2D', NEXT = '#2E3440';
+  const SUIT = window.BAG_SUIT || '#E39A2D', NEXT = '#2E3440';
   function keys(ctx) {
     const en = ctx.lang === 'en', f = p => ctx.find(p, 45);
     return {

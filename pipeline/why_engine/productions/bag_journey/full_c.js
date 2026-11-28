@@ -1,7 +1,7 @@
 /* Bag journey — full video, part C: statistic (C), search (C), reunion (A), two boarding passes (C), closing walk-away (A); assembly + cues. */
 (function () {
   const { E, G, M, C, T } = WHY, BR = WHY.BRAND, SC = window.BAGSC;
-  const SUIT = '#E39A2D', NUM = '0345812976', ROUTE = 'DEL → DXB';
+  const SUIT = window.BAG_SUIT || '#E39A2D', NUM = '0345812976', ROUTE = 'DEL → DXB';
   const hero = (par, D, o = {}) => WHY.props.suitcase(par, D, Object.assign({ col: SUIT, w: 300, h: 440, dep: 120, tag: { number: NUM, route: ROUTE } }, o));
   const txt = (par, x, y, s, lang, size, fill, mono) => T(par, x, y, s, { 'font-family': mono ? (lang === 'te' ? BR.fonts.te : BR.fonts.mono) : WHY.info.font(lang), 'font-weight': lang === 'te' ? 900 : (mono ? 700 : 400), 'font-size': size, fill });
 

@@ -12,7 +12,8 @@
     <nav class="tabs" aria-label="Preview">
       <a href="#opening" id="tab-opening">Opening · 0–20 s</a>
       <a href="#sorting" id="tab-sorting">Sorting machine · 9 s</a>
-      <a href="#full" id="tab-full">Full video</a>
+      <a href="#full" id="tab-full">Full video (V2)</a>
+      <a href="#hybrid" id="tab-hybrid">V3 · Hybrid</a>
     </nav>
     <div class="stage" id="stage">
       <svg id="svg" viewBox="0 0 1080 1920" aria-label="Animated preview"><g id="root"></g></svg>
@@ -50,18 +51,20 @@
 <script src="engine/env2.js"></script>
 <script src="engine/mech2.js"></script>
 <script src="engine/info.js"></script>
+<script src="engine/lens.js"></script>
 <script src="engine/timeline.js"></script>
 <script src="data.js"></script>
 <script>
 {
   const q = new URLSearchParams(location.search);
-  const id = q.get('p') || (location.hash || '#opening').slice(1);
-  const pick = id === 'sorting' ? 'sorting' : (id === 'full' ? 'full' : 'opening');
+  const id = q.get('p') || (location.hash || '#hybrid').slice(1);
+  const pick = ['sorting', 'full', 'hybrid'].includes(id) ? id : 'opening';
   document.querySelectorAll('.tabs a').forEach(a => { if (a.id === 'tab-' + pick) a.setAttribute('aria-current', 'page'); });
   window.addEventListener('hashchange', () => location.reload());
   Promise.all(["40px 'Archivo Black'", "700 40px 'Space Mono'", "900 40px 'WHY Telugu'"].map(f => document.fonts.load(f, 'అ A0'))).catch(() => {}).then(() => {
     const load = (srcs, done) => { if (!srcs.length) return done && done(); const s = document.createElement('script'); s.src = srcs[0]; s.onload = () => load(srcs.slice(1), done); document.body.appendChild(s); };
     if (pick === 'full') { window.BAG_FULL = true; load(['opening.js', 'sorting.js', 'full_a.js', 'full_b.js', 'full_c.js'], () => WHY.production(window.BAG_FULL_PRODUCTION)); }
+    else if (pick === 'hybrid') { window.BAG_FULL = true; window.BAG_SUIT = '#D9872F'; load(['opening.js', 'sorting.js', 'full_a.js', 'full_b.js', 'full_c.js', 'hybrid.js'], () => WHY.production(window.BAG_HYBRID_PRODUCTION)); }
     else load([pick + '.js']);
   });
 }

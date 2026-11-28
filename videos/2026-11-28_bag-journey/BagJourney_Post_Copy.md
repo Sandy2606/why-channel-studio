@@ -1,14 +1,14 @@
-# BAG JOURNEY · "What happens to your bag after check-in?" · post copy (standalone Short, WHY? Documentary code-animated version)
+# BAG JOURNEY · "What happens to your bag after check-in?" · post copy (standalone Short, **V3 hybrid**: cinematic footage + WHY? engine reveals; final version)
 
 Rules: main `f04af79` (Mode A, Nov 28, 2026). Sources checked Nov 27–28, 2026.
 
 ## Before publishing
-1. **Files:** `WHY_BagJourney_Doc_EN_YT.mp4` / `_TE_YT.mp4` go to YouTube; `WHY_BagJourney_Doc_EN_IG.mp4` / `_TE_IG.mp4` go to Instagram. Covers: `cover_BagJourney_{EN,TE}.jpg` (YouTube Shorts cover frame and Instagram cover).
+1. **Files:** `WHY_BagJourney_V3_EN_YT.mp4` / `_TE_YT.mp4` go to YouTube; `WHY_BagJourney_V3_EN_IG.mp4` / `_TE_IG.mp4` go to Instagram. Covers: `cover_BagJourney_V3_{EN,TE}.jpg` (YouTube Shorts cover frame and Instagram cover).
 2. **Related video (PUB-04):** none. This is a standalone Short and long films are paused (FMT-03 v2), so leave Related video empty and skip "link in bio".
-3. **Altered or synthetic content: No** (PUB-05, PLT-09).
-   - Every picture is clearly stylised, code-drawn animation: the passenger, the airport, the machines and the aircraft are illustrations. No realistic generated footage is used.
-   - The narration is your own voice clone. YouTube lists that case as not needing disclosure.
-   - The music is a background bed, not the focus of the video.
+3. **Altered or synthetic content: Yes** (PUB-05, PLT-09).
+   - V3 uses photoreal AI-generated footage (MiniMax H3, via ElevenLabs) of an airport, a passenger, an officer and handlers. That is "a realistic scene that didn't actually occur", which YouTube asks creators to disclose.
+   - The drawn reveals (code animation), your own voice clone and the background music need no disclosure on their own.
+   - **Instagram:** turn on the "AI info" label for the same reason.
    - ⚠ **Not re-checked today:** the official YouTube page (support.google.com/youtube/answer/14328491) needs a web-access approval this session. It was last checked on 2026-11-10. Re-check it before you upload.
 4. **Example data on screen:** the passenger card (R. VARMA) and the flight card (DEL → DXB) are labelled EXAMPLE.
 
@@ -41,7 +41,7 @@ SOURCES (checked Nov 27–28, 2026)
 - Smiths Detection, CT explosive detection for hold baggage at Airports Authority of India airports (BCAS mandate): https://www.smithsdetection.com/press-releases/smiths-detection-delivers-industrys-highest-hold-baggage-screening-standards-to-airports-authority-of-india/
 
 CREDITS
-- Animation: drawn in code for WHY? (WHY? Documentary engine). The passenger, airport, machines and aircraft are illustrations; the passenger name and flight shown are examples.
+- Footage: AI-generated for WHY? (MiniMax H3 via ElevenLabs); not real events or real people. Reveals of the hidden machinery: drawn in code for WHY? (WHY? engine). The passenger name and flight shown are examples.
 - Narration: the creator's own voice. Music and sound effects: generated for WHY? with ElevenLabs.
 
 #baggage #airport #howitworks #shorts #whyeveryquestionhasastory
@@ -82,7 +82,7 @@ SOURCES (నవంబర్ 27–28, 2026న చెక్ చేశాం)
 - Smiths Detection (AAI విమానాశ్రయాల్లో CT స్కానింగ్, BCAS ఆదేశం): https://www.smithsdetection.com/press-releases/smiths-detection-delivers-industrys-highest-hold-baggage-screening-standards-to-airports-authority-of-india/
 
 CREDITS
-- Animation: WHY? కోసం code తో గీసినది (WHY? Documentary engine). ప్రయాణికుడు, విమానాశ్రయం, మెషీన్లు, విమానం అన్నీ చిత్రాలు; పేరు, ఫ్లైట్ ఉదాహరణ మాత్రమే.
+- Footage: WHY? కోసం AI తో రూపొందించినది (MiniMax H3, ElevenLabs ద్వారా); నిజమైన సంఘటనలు, వ్యక్తులు కాదు. లోపలి యంత్రాల animation: WHY? కోసం code తో గీసినది (WHY? engine). పేరు, ఫ్లైట్ ఉదాహరణ మాత్రమే.
 - Narration: creator సొంత గొంతు. Music, sound effects: ElevenLabs తో WHY? కోసం రూపొందించినవి.
 
 #airport #బ్యాగేజ్ #విమానాశ్రయం #shorts #WhyTelugu
@@ -112,7 +112,7 @@ Ever had a bag go missing? 👇
 
 Whenever you get a question that starts with why, just comment it below. We'll do the research and get you the answer.
 
-Sources: SITA Baggage IT Insights 2026; International Airport Review (Jan 11, 2022); IATA. Full links on YouTube. Animation drawn in code for WHY?; the passenger and flight are examples.
+Sources: SITA Baggage IT Insights 2026; International Airport Review (Jan 11, 2022); IATA. Full links on YouTube. AI-generated footage + code animation made for WHY?; the passenger and flight are examples.
 
 #baggage #airport #howitworks #travel #whyeveryquestionhasastory
 
@@ -134,7 +134,7 @@ Sources: SITA Baggage IT Insights 2026; International Airport Review (Jan 11, 20
 
 "ఎందుకు" అని మొదలయ్యే ఏ ప్రశ్న వచ్చినా comment చేయండి. మేము research చేసి సమాధానం చెప్తాం.
 
-Sources: SITA Baggage IT Insights 2026; International Airport Review (Jan 11, 2022); IATA. పూర్తి links YouTube లో. Animation: WHY? కోసం code తో గీసినది; ప్రయాణికుడు, ఫ్లైట్ ఉదాహరణ మాత్రమే.
+Sources: SITA Baggage IT Insights 2026; International Airport Review (Jan 11, 2022); IATA. పూర్తి links YouTube లో. AI footage, code animation WHY? కోసం రూపొందించినవి; ప్రయాణికుడు, ఫ్లైట్ ఉదాహరణ మాత్రమే.
 
 #airport #బ్యాగేజ్ #విమానాశ్రయం #travel #WhyTelugu
 
@@ -144,6 +144,6 @@ Sources: SITA Baggage IT Insights 2026; International Airport Review (Jan 11, 20
 Counted by `pipeline/qc/check_copy.py` on Nov 28, 2026:
 - EN YT: title 50 characters (limit 100); tags 229 (limit 500).
 - TE YT: title 55 characters; tags 171.
-- EN IG: caption 858 characters (limit 2,200); 5 hashtags (limit 5).
-- TE IG: caption 835 characters; 5 hashtags.
+- EN IG: caption 877 characters (limit 2,200); 5 hashtags (limit 5).
+- TE IG: caption 849 characters; 5 hashtags.
 - Limits come from `platform_rules.md` (checked 2026-11-10). **Platform limits NOT re-checked for this upload:** the official pages need a web-access approval that went unanswered this session, so check_copy reports PUB-02 as FAIL until they are re-checked.

@@ -546,6 +546,37 @@ def render_final():
     enc.stdin.close(); enc.wait(); dec.wait()
     os.replace(out + '.tmp.mp4', out); print('final', out)
 
+def render_ovbody():
+    """V3 hybrid: the cinematic body with the approved overlays (no captions, no CTA) plus an event list
+    (graphic starts, overlay starts, tag ticks) so the hybrid mix can keep the V1 sound design."""
+    out = f'{WK}/bodyOV_{LANG}.mp4'; fsz = W * H * 3; f = 0
+    dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', f'{WK}/bodyF_{LANG}.mp4', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', f'{WK}/bodyF_{LANG}.mp4',
+                            '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', '-g', '10', '-pix_fmt', 'yuv420p', '-c:a', 'copy', out + '.tmp.mp4'], stdin=subprocess.PIPE)
+    while True:
+        buf = dec.stdout.read(fsz)
+        if len(buf) < fsz: break
+        t = f / FPS; f += 1
+        act = [o for o in OV if o[0] <= t <= o[1]]
+        if act:
+            im = Image.frombytes('RGB', (W, H), buf).convert('RGBA'); lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+            for (t0, t1, fn) in act: fn(d, t, t0, t1)
+            buf = Image.alpha_composite(im, lay).convert('RGB').tobytes()
+        enc.stdin.write(buf)
+    enc.stdin.close(); enc.wait(); dec.wait(); os.replace(out + '.tmp.mp4', out)
+    ev = []
+    for k, it in enumerate(items):
+        if it[0] == 'G':
+            t0 = it[4]; ev.append(['paper_slide', round(t0, 3), 0.25])
+            if it[1] == 'stat': ev.append(['sub_knock', round(t0 + 2.0, 3), 0.6])
+            if it[1] == 'tag':
+                for p in (lambda x: x.startswith('number') or x == '10', lambda x: x.startswith('name') or x.startswith('పేరు'), lambda x: x.startswith('flight') or x.startswith('ఫ్లైట్')):
+                    w = wt(p, t0 - L - 0.5)
+                    if w is not None: ev.append(['tick', round(w, 3), 0.5])
+    for (t0, t1, fn) in OV: ev.append(['paper_slide', round(t0, 3), 0.12])
+    json.dump(ev, open(f'{WK}/ov_events_{LANG}.json', 'w')); print('ovbody', out, len(ev), 'events')
+
+if STAGE == 'ovbody': render_ovbody()
 if STAGE in ('body', 'all'): render_body()
 if STAGE in ('final', 'all'): render_final()
 

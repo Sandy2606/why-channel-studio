@@ -1,7 +1,7 @@
 /* Bag journey — full video, part A: keys, CT scanner (B), officer (A), owner inspection (A), highway + 6,000/hour (B + C). */
 (function () {
   const { E, G, M, C, T } = WHY, BR = WHY.BRAND, SC = window.BAGSC = window.BAGSC || {};
-  const SUIT = '#E39A2D';
+  const SUIT = window.BAG_SUIT || '#E39A2D';
   SC.TX = {
     xray: { en: '3D X-RAY CHECK', te: '3D ఎక్స్‌రే చెక్' }, officer: { en: 'OFFICER TAKES A LOOK', te: 'ఆఫీసర్ పరిశీలన' },
     which: { en: 'WHICH WAY?', te: 'ఏ దారి?' }, bph: { en: 'BAGS / HOUR', te: 'బ్యాగులు / గంట' }, delhi: { en: 'DELHI · TERMINAL 1', te: 'ఢిల్లీ · టెర్మినల్ 1' },
