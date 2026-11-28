@@ -19,9 +19,11 @@ A creative relaunch, not a rebrand. Identity: **One question. One journey. One s
 | Target per bilingual Short | ~35,000 |
 | Normal ceiling per Short | ~42,000 |
 | 12–13 Shorts a month at ~42,000 | ~504,000 – 546,000 |
+
+Budgets include previews (→ CR-02 v3).
 Visuals are generated once and shared by EN and TE. Update these numbers with measured costs after the first videos.
 
-## Proposed weekly rhythm (to confirm with the user)
+## Weekly rhythm (posting days approved Nov 27; categories are a starting idea)
 | Day | Category | Example |
 |---|---|---|
 | Monday | Hidden systems | What happens to your bag after check-in? |

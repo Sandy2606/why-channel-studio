@@ -34,15 +34,16 @@
 - **[ST-09]** (C, approved video Nov 8) Legal and technical scope: the narration stays short, and the exact scope (dates, exceptions) goes on screen.
 - **[ST-10]** (C, v2 user Nov 10) One idea per line. Re-engage the audience at natural story turns, not at fixed intervals.
 
-- **[ST-12]** (P, user Nov 27) **Connected Curiosity**, the default for every Short: one question, one journey, one satisfying answer.
-  - HOOK: something familiar the viewer has never understood.
-  - DISCOVERY: show what happens; answer the first question while naturally raising the next.
-  - CONNECTION: explain why it happens; every beat leads logically into the next, never a list of facts.
-  - REVELATION: something unexpected worth remembering and sharing.
-  - PAYOFF: answer the original question in a satisfying way, then the follow hook line (→ FMT-04).
+- **[ST-12]** (P, v2 user Nov 27) **Connected Curiosity**, the default for every Short: one question, one journey, one satisfying answer. It means logically connected storytelling, not a chain of spoken questions and answers.
+  - Open with one main question in the first seconds, with a visually strong first two seconds (→ DIR-08).
+  - Each explanation leads naturally into the next, so the viewer's next question forms in their own mind; use natural spoken transitions, like a friend taking the viewer on a journey.
+  - Explicit questions are a tool, not a format: use them only where they regain attention. The story decides how many.
+  - Build to a revelation worth remembering and sharing, then a payoff that answers the opening question and completes the journey (end to end, no missing stage); then the closing line (→ FMT-04).
   - No compulsory host appearances, chapter cards or series introductions; everything serves the story.
-  - Telugu is written as natural spoken Telugu, not translated line by line; prefer simple Telugu over English loanwords where it sounds natural.
-  - Claims stay accurate in wording: no absolutes ("always", "no human") unless the source supports them.
+  - Telugu is written as natural spoken Telugu, never translated sentence by sentence.
+  - Wording stays accurate: no absolutes unless the source supports them; dates stated explicitly ("in 2025", not "last year").
+
+- **[ST-13]** (C, user Nov 27) **Topic selection** prioritises relatability, curiosity, visual potential and a satisfying revelation. vidIQ and search trends are supporting research, never mandatory gates.
 
 ## Checklist
 1. The central question is stated early, and the payoff answers it (→ ST-01).

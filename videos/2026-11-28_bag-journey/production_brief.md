@@ -3,59 +3,73 @@
 - Rules revision: why-channel-studio main @ 610616ad472fb576d75b3ab666d4b70a25432765
 - Format: standalone Short, about 70 s EN / 80 s TE, 9:16, EN + TE, YT + IG exports (FMT-09)
 - Goal: test a GT Explains-style single camera journey (one point of view, connected beats, clear conclusion) for views
-- Status: SCRIPT v2, awaiting user approval (WF-01 step 4)
+- Status: SCRIPT v3, awaiting user approval (WF-01 step 4)
 
 ## Rules
 First video under the Nov 27 relaunch rules (FMT-02 v2, FMT-04 v2, FMT-06 v3, CR-02 v2, MU-01 v2, ST-12, DIR-13; plan: plans/2026-12_connected_curiosity.md). No exceptions.
 
 ## Central question and payoff
-- Question: at a big airport thousands of bags vanish behind the counters every hour; how does yours end up on the right plane?
-- Question chain (ST-12): which bag is yours? (tag) → is it safe? (screening) → which plane? (sorting) → did it get on board? (scans at load and arrival) → what if it's lost? (same number traces it).
-- Revelation: fewer than 5 bags per 1,000 passengers ran into a problem in 2025.
-- Payoff: the passenger lifts the same amber suitcase off the arrival belt; the little sticker connected the whole journey.
-- Recurring object (DIR-06, DIR-13): one amber hard-shell suitcase with a white bag tag, locked in a reference sheet and wired into every clip.
+- One main question (ST-12 v2): out of thousands of bags, how does yours end up on the same plane as you?
+- Journey, end to end: tag → CT screening → sorting highway → loading beneath the passenger → unloading and arrival scan → carousel.
+- Revelation: in 2025, fewer than 5 bags per 1,000 passengers were delayed, damaged or lost.
+- Payoff: you flew with a boarding pass; that little sticker was your suitcase's boarding pass.
+- Recurring object (DIR-06, DIR-13): one amber hard-shell suitcase with a white bag tag, locked in a reference sheet and wired into every clip; one passenger (Indian man, late 20s, navy jacket) for the counter, cabin and carousel.
 
-## Script v2: English (v1 retired after the user's and ChatGPT's review, Nov 27)
-1. [curious] At a big airport, thousands of bags disappear behind the counters every hour. ⏸ So how does **yours** end up on the right plane? ⏸ Let's follow it.
-2. Out of thousands, how does the airport know which bag is **yours**? ⏸ This sticker. Its barcode is a **10-digit number**, linked to your **name** and your **flight**.
-3. But knowing where it's going isn't enough. ⏸ Is it **safe** to fly? A CT scanner turns your bag into a 3D image and checks it for explosives, in **seconds**.
-4. If the machine isn't sure, an officer studies the image. Still not sure? The bag is pulled aside, and sometimes the owner is **called** to open it.
-5. Once it's cleared, how does it find the right **plane**? ⏸ At big airports, mostly machines do it. Delhi Terminal 1's system can sort **6,000 bags an hour**.
-6. A reader scans your tag… ⏸ the tray **tilts**… and your bag slides into the chute for **your flight**.
-7. But how does the airline know it actually made it **on board**? ⏸ It's scanned again as it's loaded, and again when it arrives.
-8. [slightly serious] And here's the surprising part. Last year, for every **1,000** passengers, fewer than **5** bags were delayed, damaged or lost.
-9. And when one does go missing? ⏸ That same 10-digit number is what they use to **trace** it.
-10. [warm] So while you're following your boarding pass, your suitcase is following a journey of its own. ⏸ And that little sticker connects the **entire** journey.
-11. Follow hook line (FMT-04, reusable for every video): YT "Subscribe to WHY?, and let's follow the next question together." · IG "Follow WHY?, and let's follow the next question together."
+## Script v3: English (built from the user's v3, Nov 27; v1 and v2 retired)
+1. [curious] You hand over your suitcase… ⏸ and in seconds, it's **gone**. ⏸ Out of thousands of bags here, how does yours end up on the **same plane** as you?
+2. Come, let's follow it. ⏸ Everything depends on something you've probably never looked at twice. ⏸ This little **sticker**.
+3. Its barcode carries a **10-digit number** that ties this suitcase to your **name** and your **flight**. ⏸ But before it goes anywhere near a plane, it has to get past this machine.
+4. A CT scanner builds a **3D image** of everything inside and checks it for explosives. ⏸ If anything looks odd, an officer takes a closer look. Sometimes, they even call the owner to open it.
+5. Once it's cleared, your suitcase joins what looks like a giant **highway**. ⏸ Except nobody's driving.
+6. At Delhi's Terminal 1, this system can move **6,000 bags an hour**.
+7. A scanner reads your tag… ⏸ a tray **tilts**… and your suitcase turns one way, while the bag right behind it goes another.
+8. At the end of its route, handlers scan it **again** and drive it out to your plane. ⏸ So while you're finding your seat, your suitcase may be going in right **beneath** you.
+9. And when you land, the journey isn't over. ⏸ It's unloaded, scanned once more, and sent to the belt for **your flight**.
+10. [slightly serious] Here's what surprised me. In **2025**, around the world, fewer than **5** bags per **1,000** passengers were delayed, damaged or lost.
+11. And even when one goes missing, that same number is where the search begins.
+12. [warm] So next time you pick up your suitcase, remember. ⏸ You flew with a boarding pass. ⏸ And that little sticker? It was your suitcase's **boarding pass**.
 
-## Script v2: Telugu (natural spoken Telugu, ST-12)
-1. [curious] పెద్ద ఎయిర్‌పోర్ట్‌లో ప్రతి గంటకి వేల బ్యాగులు కౌంటర్ వెనక మాయమవుతాయి. ⏸ మరి **మీ** బ్యాగ్ సరైన విమానంలోకి ఎలా చేరుతుంది? ⏸ దాని వెనకే వెళ్దాం పదండి.
-2. ఇన్ని వేల బ్యాగుల్లో **మీది** ఏదో ఎయిర్‌పోర్ట్‌కి ఎలా తెలుస్తుంది? ⏸ ఈ స్టిక్కర్ వల్ల. దీని మీద ఉండే బార్‌కోడ్ ఒక **10 అంకెల నంబర్**. అది మీ **పేరుతో**, మీ **ఫ్లైట్‌తో** ముడిపడి ఉంటుంది.
-3. కానీ ఎక్కడికి వెళ్లాలో తెలిస్తే సరిపోదు. ⏸ అది విమానంలో వెళ్లడం **సేఫేనా**? ఒక CT స్కానర్ మీ బ్యాగ్‌ని 3D బొమ్మలా చూసి, పేలుడు పదార్థాలు ఉన్నాయేమో **సెకన్లలో** చెక్ చేస్తుంది.
-4. మెషీన్‌కి అనుమానం వస్తే, ఒక ఆఫీసర్ ఆ బొమ్మని దగ్గరగా చూస్తారు. అప్పటికీ తేలకపోతే, బ్యాగ్‌ని పక్కకి తీస్తారు. కొన్నిసార్లు ఓనర్‌ని **పిలిచి** మరీ తెరిపిస్తారు.
-5. క్లియర్ అయ్యాక, సరైన **విమానాన్ని** అది ఎలా వెతుక్కుంటుంది? ⏸ పెద్ద ఎయిర్‌పోర్ట్‌లలో ఈ పని ఎక్కువగా మెషీన్లే చేస్తాయి. ఢిల్లీ టెర్మినల్ 1లో గంటకి **6,000 బ్యాగులు** వేరు చేయగలరు.
-6. ఒక రీడర్ మీ ట్యాగ్‌ని చదువుతుంది… ⏸ ట్రే **పక్కకి వంగుతుంది**… మీ బ్యాగ్ **మీ ఫ్లైట్** దారిలోకి జారిపోతుంది.
-7. కానీ బ్యాగ్ నిజంగా **విమానం ఎక్కిందని** ఎయిర్‌లైన్‌కి ఎలా తెలుస్తుంది? ⏸ లోడ్ చేసేటప్పుడు మళ్ళీ స్కాన్ చేస్తారు, దిగాక ఇంకోసారి.
-8. [slightly serious] ఇక్కడే అసలు ఆశ్చర్యం. గత సంవత్సరం, ప్రతి **1,000** మంది ప్రయాణికులకి, ఆలస్యమైనవి, పాడైనవి, పోయినవి అన్నీ కలిపినా **5** బ్యాగులు కూడా లేవు.
-9. మరి ఎప్పుడైనా బ్యాగ్ కనిపించకపోతే? ⏸ అదే 10 అంకెల నంబర్‌తోనే దాన్ని **వెతకడం** మొదలుపెడతారు.
-10. [warm] మీరు బోర్డింగ్ పాస్ పట్టుకుని నడుస్తుంటే, మీ సూట్‌కేస్ తన సొంత జర్నీ చేస్తుంటుంది. ⏸ ఆ జర్నీ మొత్తాన్నీ కలిపేది ఆ చిన్న **స్టిక్కర్**.
-11. Follow hook line: YT "WHY?ని సబ్‌స్క్రైబ్ చేయండి, తర్వాతి ప్రశ్న వెనక కూడా మనం కలిసి వెళ్దాం." · IG "WHY?ని ఫాలో అవ్వండి, తర్వాతి ప్రశ్న వెనక కూడా మనం కలిసి వెళ్దాం."
+## Script v3: Telugu (natural spoken Telugu)
+1. [curious] కౌంటర్‌లో మీ సూట్‌కేస్ ఇచ్చేస్తారు… ⏸ సెకన్లలో అది **కనిపించకుండా** పోతుంది. ⏸ ఇక్కడున్న వేల బ్యాగుల్లో, మీ బ్యాగ్ మాత్రం సరిగ్గా **మీ విమానంలోకే** ఎలా వెళ్తుంది?
+2. రండి, దాని వెనకే వెళ్దాం. ⏸ ఇదంతా మనం ఎప్పుడూ పెద్దగా పట్టించుకోని ఒక చిన్న దాని మీదే ఆధారపడి ఉంటుంది. ⏸ ఈ **స్టిక్కర్**.
+3. దీని బార్‌కోడ్‌లో ఒక **10 అంకెల నంబర్** ఉంటుంది. అదే ఈ సూట్‌కేస్‌ని మీ **పేరుకి**, మీ **ఫ్లైట్‌కి** కలుపుతుంది. ⏸ కానీ విమానం దగ్గరికి వెళ్లేముందు, ఈ మెషీన్ దాటాలి.
+4. ఈ CT స్కానర్ బ్యాగ్ లోపల ఉన్నవన్నీ **3D**లో చూపిస్తుంది, పేలుడు పదార్థాలు ఉన్నాయేమో చెక్ చేస్తుంది. ⏸ ఏదైనా తేడాగా కనిపిస్తే, ఒక ఆఫీసర్ దగ్గరగా చూస్తారు. అవసరమైతే ఓనర్‌ని పిలిపించి మరీ తెరిపిస్తారు.
+5. క్లియర్ అయిపోయాక, మీ సూట్‌కేస్ ఒక పెద్ద **హైవే** లాంటి దాంట్లోకి ఎక్కుతుంది. ⏸ కాకపోతే ఇక్కడ ఎవరూ డ్రైవ్ చేయరు.
+6. ఢిల్లీ టెర్మినల్ 1లో ఈ సిస్టమ్ గంటకి **6,000 బ్యాగుల్ని** పంపించగలదు.
+7. ఒక స్కానర్ మీ ట్యాగ్ చదువుతుంది… ⏸ ట్రే పక్కకి **వంగుతుంది**… మీ సూట్‌కేస్ ఒక వైపు వెళ్తే, దాని వెనకే ఉన్న బ్యాగ్ ఇంకో వైపు వెళ్తుంది.
+8. దారి చివర్లో సిబ్బంది దాన్ని **మళ్ళీ** స్కాన్ చేసి, విమానం దగ్గరికి తీసుకెళ్తారు. ⏸ మీరు లోపల సీటు వెతుక్కుంటుంటే, మీ సూట్‌కేస్ సరిగ్గా మీ **కిందే** లోపలికి ఎక్కుతూ ఉండొచ్చు.
+9. దిగాక కూడా ఈ ప్రయాణం అయిపోదు. ⏸ విమానంలోంచి దించి, ఇంకోసారి స్కాన్ చేసి, **మీ ఫ్లైట్** బెల్ట్ దగ్గరికి పంపిస్తారు.
+10. [slightly serious] నాకు ఆశ్చర్యం కలిగించింది ఇదే. **2025**లో ప్రపంచవ్యాప్తంగా, ప్రతి **వెయ్యి** మంది ప్రయాణికులకి, ఆలస్యమైనవి, పాడైనవి, పోయినవి అన్నీ కలిపినా **ఐదు** బ్యాగులు కూడా లేవు.
+11. ఒకవేళ బ్యాగ్ కనిపించకపోయినా, వెతకడం మొదలయ్యేది అదే నంబర్‌తో.
+12. [warm] సో, ఈసారి బెల్ట్ మీద నుంచి మీ సూట్‌కేస్ తీసుకునేటప్పుడు ఒక్కటి గుర్తుపెట్టుకోండి. ⏸ మీరు బోర్డింగ్ పాస్‌తో ప్రయాణించారు. ⏸ ఆ చిన్న స్టిక్కర్? అదే మీ సూట్‌కేస్ **బోర్డింగ్ పాస్**.
 
-Ending: CTA card (BR-09) and WHY? logo under line 11; "GOT A WHY? COMMENT IT" as text (FMT-10); optional loop into line 1.
+## Reusable closing lines (FMT-04 v3; generated once, saved to voice_lib)
+- EN-YT: "Want to see how more things really work? Subscribe to WHY?."
+- EN-IG: "Want to see how more things really work? Follow WHY?."
+- TE-YT: "ఇలా ఇంకా ఎన్నో విషయాలు అసలు ఎలా పనిచేస్తాయో చూడాలంటే, WHY?ని సబ్‌స్క్రైబ్ చేయండి."
+- TE-IG: "ఇలా ఇంకా ఎన్నో విషయాలు అసలు ఎలా పనిచేస్తాయో చూడాలంటే, WHY?ని ఫాలో అవ్వండి."
+The closing line plays over the carousel scene with the CTA animation and WHY? logo; no separate static end screen.
 
-## Audiovisual plan (narrator only)
+## Audiovisual plan
 | # | On screen | Treatment | Why |
 |---|---|---|---|
-| 1 | Busy Indian check-in hall, bags vanishing through rubber curtains; camera finds the amber suitcase and follows it through the curtain | AI cinematic (MiniMax H3) | Hook: familiar, never understood |
-| 2 | Macro on the tag; labels snap on: 10 DIGITS · NAME · FLIGHT | AI macro + code labels | Answers "which is yours", sets the payoff |
-| 3–4 | Suitcase enters the CT tunnel; its contents rotate in a 3D X-ray view; officer studies the image; bag diverted to a side belt | AI cinematic | Safety question shown, with tension |
-| 5 | Camera rises to reveal the huge sorting hall; label "6,000 BAGS / HOUR · DELHI T1" | AI cinematic + code label | Scale |
-| 6 | Reader arch scans the tag; slow-motion tray tilt; bag slides into a flight chute | AI cinematic | Core mechanism shown on the object (DIR-03) |
-| 7 | Handheld scan (beep) as it's loaded into the plane's hold; later the arrival scan | AI cinematic | "On board?" answered |
-| 8 | Phone-readable card: big "FEWER THAN 5 IN 1,000", source chip SITA 2026 | Code graphic | Revelation, readable on a phone |
-| 9 | Back to the tag macro, the number highlighted | AI shot reused + code highlight | Ties the trace back to the tag |
-| 10 | The passenger lifts the same amber suitcase off the arrival belt; close on the sticker | AI cinematic | Human payoff |
-| 11 | CTA card and WHY? logo | Code (BR-09) | Channel identity |
+| 1 | Frame 1, bright and moving: a hand slaps the white tag onto the amber suitcase, the belt jolts, the suitcase dives through the rubber curtain and the camera dives with it, all inside 2 s. Then the busy check-in hall, hundreds of bags | AI cinematic (MiniMax H3) | Visually strong first 2 s; one main question |
+| 2 | Inside: dark conveyor tunnel, the suitcase riding toward camera; slow push into the tag | AI cinematic | "Let's follow it" |
+| 3 | Tag macro; code labels snap on: 10 DIGITS · NAME · FLIGHT; the CT machine looms ahead | AI macro + code labels | Key to the payoff; transition to security |
+| 4 | Suitcase enters the CT tunnel; its contents fade into a rotating 3D X-ray view; officer studies the screen; a bag is diverted | AI cinematic | Show the inspection |
+| 5–6 | Camera rises out of the tunnel to reveal a vast sorting hall, trays streaming like traffic; label "6,000 BAGS / HOUR · DELHI T1" | AI cinematic + code label | The "highway" reveal; scale |
+| 7 | Reader arch scans the tag; slow-motion tilt; our suitcase drops left as the bag behind goes right | AI cinematic | Core mechanism on the object (DIR-03) |
+| 8 | Handheld scan with a beep, cart crosses the tarmac at dusk; cutaway from the passenger finding his seat, down through the floor to the suitcase being loaded below | AI cinematic | Human connection |
+| 9 | Landing; the hold opens, bags unloaded, arrival scan, the suitcase rides up onto the carousel | AI cinematic | Completes the journey |
+| 10 | Phone-readable card: "FEWER THAN 5 IN 1,000 · 2025", source chip SITA 2026 | Code graphic over moving carousel footage | Revelation |
+| 11 | Tag macro again, the number glowing amber | AI shot reused + code highlight | Where the search begins |
+| 12 | The passenger lifts the suitcase off the carousel; match cut from his boarding pass to the bag tag | AI cinematic, match cut (DIR-06) | Payoff |
+| End | Closing line; CTA animation and WHY? logo over him walking away with the suitcase | Code (BR-09) over footage | Identity, no static end screen |
+
+Sound (SD-01 v2): clip audio and ElevenLabs SFX (curtain flap, belt rumble, scanner hum, tray clack, scan beep, engines, carousel) under the narration; one ElevenLabs music track (MU-01 v2).
+
+## Preview (WF-02 v2), after script approval
+Lines 1–3, EN and TE, with sound, about 18–20 s: suitcase reference sheet + one 15 s opening clip + voice for lines 1–3 + the four closing lines. The preview footage is reused in the final video.
 
 ## Sources (checked Nov 27, 2026)
 - Mishandled rate (delayed, damaged, lost) 4.9 per 1,000 passengers in 2025: SITA Baggage IT Insights 2026, via CAPA and Travel Daily News (centreforaviation.com; traveldailynews.com)
@@ -64,12 +78,12 @@ Ending: CTA card (BR-09) and WHY? logo under line 11; "GOT A WHY? COMMENT IT" as
 - Delhi T1 integrated cart system, 6,000 bags/hour, RFID-enabled sorting: International Airport Review, Jan 11, 2022
 - Multi-level in-line hold baggage screening mandated by BCAS; CT explosive detection (CTX 9800, up to 1,800 bags/hour) at AAI airports; uncleared bags sent to manual inspection: mediaindia.eu; Smiths Detection press release; ixigo (Chennai ILBS)
 
-## Credit estimate (ElevenLabs)
+## Credit estimate (ElevenLabs, includes the preview; CR-02 v3)
 | Item | Credits |
 |---|---|
-| Suitcase reference sheet (2 images) | ~370 |
-| Video: 7 × 15 s MiniMax H3 clips, 768p (about 105 s of footage) | ~38,200 |
-| Voice EN + TE, one take each | ~2,400 |
-| Music, about 80 s | ~1,200 |
-| Total | ~42,200 |
-| Worst case (2 clips redone) | ~53,000 |
+| Suitcase + passenger reference sheet | ~370 |
+| Video: 6 × 15 s MiniMax H3 clips, 768p (about 90 s of footage; the preview clip is one of them) | ~32,700 |
+| Voice: EN + TE script, plus the four reusable closing lines | ~2,800 |
+| Music (about 85 s) and extra SFX | ~1,500 |
+| Total | ~37,400 |
+| Ceiling | 42,000 (one clip redo fits under it) |

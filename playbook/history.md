@@ -4,6 +4,76 @@
 
 Entry statuses: **SUPERSEDED** (replaced by a newer approved rule), **DROP** (tried and failed; never repeat), **EVIDENCE** (scores, measurements, lessons), **TEST** (a lesson awaiting approval or a second confirmation), **EXCEPTION (closed)**, **PROPOSAL (not adopted)**.
 
+## Rule revisions (user, 2026-11-27, second round)
+
+User's words (Nov 27): "I approve the new WHY? production direction and Monday, Wednesday and Saturday as our initial publishing schedule." "Connected Curiosity means logically connected storytelling, not a continuous series of spoken questions and answers." "Generate and save four reusable closing lines for English and Telugu, YouTube and Instagram. Keep the CTA animation and WHY? logo over the final moving scene. Avoid a separate static ending where possible." "ElevenLabs-generated sound effects, native clip audio and existing recorded sounds are permitted, provided they are realistic, appropriate to the scene and do not interfere with narration." "Use vidIQ and search trends as supporting research, not mandatory selection gates." "Target 35K credits, with a normal ceiling of 42K per bilingual story, including previews." "Create a 15–20-second preview of the actual opening sequence in both languages after script approval."
+
+New rule: ST-13 (topic selection). Also reworded: SD-05 "Real recorded ambience" → "Realistic ambience (→ SD-01)"; sound checklist item 1.
+
+### FMT-02 (earlier version) · SUPERSEDED by FMT-02 v3 (2026-11-27)
+- Reason: Monday, Wednesday and Saturday confirmed as the posting days.
+- Old text:
+
+```text
+- **[FMT-02]** (P, v2 user Nov 27) **Three standalone Shorts a week**, each a different topic and a complete story on its own (one question, one journey, one satisfying answer; → ST-12). No weekly seasons, no connected episodes and no Sunday film by default. Posting days are set by the user (proposed: Monday, Wednesday, Saturday); each video is ready at least a day before it posts. A season or a long film happens only when the user approves one for a topic.
+```
+
+### FMT-04 (earlier version) · SUPERSEDED by FMT-04 v3 (2026-11-27)
+- Reason: four reusable closing lines; CTA animation and logo over the final moving scene, no separate static ending.
+- Old text:
+
+```text
+- **[FMT-04]** (P, v2 user Nov 27) Shorts have no mid-video subscribe card. Every Short ends with one short spoken **follow hook line** after the payoff, inviting viewers to follow for the next question (YouTube version says subscribe, Instagram says follow; separate takes, voice library first, → CR-03), together with the realistic CTA card (→ BR-09) and the WHY? logo, so viewers always know which channel they watched.
+```
+
+### FMT-06 (earlier version) · SUPERSEDED by FMT-06 v4 (2026-11-27)
+- Reason: ending plays over the final moving scene.
+- Old text:
+
+```text
+- **[FMT-06]** (P, v3 user Nov 27) **Standalone ending:** payoff → follow hook line with the CTA card and WHY? logo (→ FMT-04) → optional loop line into the opening (if used, the last frame equals the first). The text stays readable on a phone. The series slide (YOU'RE HERE n/6, NEXT, full-film pointer) is used only in an approved season.
+```
+
+### WF-02 (earlier version) · SUPERSEDED by WF-02 v2 (2026-11-27)
+- Reason: the preview is the actual opening sequence in both languages, to test engagement and storytelling.
+- Old text:
+
+```text
+- **[WF-02]** (P, user Nov 10) For an upgraded edit or a new or risky sequence, render 10–20 s previews of the key sequences in both languages with sound. Approval of the previews covers the full render.
+```
+
+### CR-02 (earlier version) · SUPERSEDED by CR-02 v3 (2026-11-27)
+- Reason: budget includes previews; ElevenLabs also for sound effects.
+- Old text:
+
+```text
+- **[CR-02]** (P, v2 user Nov 27) **ElevenLabs is the production studio:** voice (one take per line), video, images and music; sound follows SD-01. Expensive visuals are generated once and shared by EN and TE. Budget per bilingual Short: target about 35,000 credits, normal ceiling about 42,000; anything above is approved individually (→ CR-01). Before the full spend, generate a 15–20 s preview of the key sequence (→ WF-02). Captions, numbers, diagrams and branding stay in the code tools (→ DIR-13). Report credits used and credits left after every video. Measured rates are kept in `roles/editor.md` (method).
+```
+
+### ST-12 (earlier version) · SUPERSEDED by ST-12 v2 (2026-11-27)
+- Reason: Connected Curiosity means logically connected storytelling, not a chain of spoken questions and answers.
+- Old text:
+
+```text
+- **[ST-12]** (P, user Nov 27) **Connected Curiosity**, the default for every Short: one question, one journey, one satisfying answer.
+  - HOOK: something familiar the viewer has never understood.
+  - DISCOVERY: show what happens; answer the first question while naturally raising the next.
+  - CONNECTION: explain why it happens; every beat leads logically into the next, never a list of facts.
+  - REVELATION: something unexpected worth remembering and sharing.
+  - PAYOFF: answer the original question in a satisfying way, then the follow hook line (→ FMT-04).
+  - No compulsory host appearances, chapter cards or series introductions; everything serves the story.
+  - Telugu is written as natural spoken Telugu, not translated line by line; prefer simple Telugu over English loanwords where it sounds natural.
+  - Claims stay accurate in wording: no absolutes ("always", "no human") unless the source supports them.
+```
+
+### SD-01 (earlier version) · SUPERSEDED by SD-01 v2 (2026-11-27)
+- Reason: ElevenLabs SFX and native clip audio allowed alongside recorded sounds.
+- Old text:
+
+```text
+- **[SD-01]** (P, user Oct 2026) Use real recorded sounds only. No generated or AI SFX, no hissy whooshes or risers, and no "kids' video" pings, bells, sparkles or pops.
+```
+
 ## Rule revisions (user, 2026-11-27): Connected Curiosity relaunch
 
 User's words (Nov 27): "keep the template we have created like the color palette or the tone we have fixed the text font and the CTA we have created like the following the subscribe those things at the end and at the end give a hook line for every video that says everybody to follow so these kind of things so that it gives an idea which channel they were watching ... and add these rules also to our GitHub repo". He shared and agreed with a ChatGPT review proposing three standalone Shorts a week, the Connected Curiosity formula, ElevenLabs for the whole production, a 35K/42K credit budget and a four-week test. Earlier the same evening (Nov 27) he approved the standalone format and ElevenLabs production for the bag-journey test Short.
