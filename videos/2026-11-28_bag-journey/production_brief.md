@@ -3,7 +3,7 @@
 - Rules revision: why-channel-studio main @ 610616ad472fb576d75b3ab666d4b70a25432765
 - Format: standalone Short, about 70 s EN / 80 s TE, 9:16, EN + TE, YT + IG exports (FMT-09)
 - Goal: test a GT Explains-style single camera journey (one point of view, connected beats, clear conclusion) for views
-- Status: SCRIPT v3, awaiting user approval (WF-01 step 4)
+- Status: SCRIPT v3.1 LOCKED (user approval Nov 27, with six minor changes); next: opening preview (WF-02 v2)
 
 ## Rules
 First video under the Nov 27 relaunch rules (FMT-02 v2, FMT-04 v2, FMT-06 v3, CR-02 v2, MU-01 v2, ST-12, DIR-13; plan: plans/2026-12_connected_curiosity.md). No exceptions.
@@ -15,39 +15,39 @@ First video under the Nov 27 relaunch rules (FMT-02 v2, FMT-04 v2, FMT-06 v3, CR
 - Payoff: you flew with a boarding pass; that little sticker was your suitcase's boarding pass.
 - Recurring object (DIR-06, DIR-13): one amber hard-shell suitcase with a white bag tag, locked in a reference sheet and wired into every clip; one passenger (Indian man, late 20s, navy jacket) for the counter, cabin and carousel.
 
-## Script v3: English (built from the user's v3, Nov 27; v1 and v2 retired)
+## Script v3.1 (LOCKED): English (built from the user's v3, Nov 27; v1 and v2 retired)
 1. [curious] You hand over your suitcase… ⏸ and in seconds, it's **gone**. ⏸ Out of thousands of bags here, how does yours end up on the **same plane** as you?
-2. Come, let's follow it. ⏸ Everything depends on something you've probably never looked at twice. ⏸ This little **sticker**.
+2. Come, let's follow it. ⏸ The journey starts with something you've probably never looked at twice. ⏸ This little **sticker**.
 3. Its barcode carries a **10-digit number** that ties this suitcase to your **name** and your **flight**. ⏸ But before it goes anywhere near a plane, it has to get past this machine.
 4. A CT scanner builds a **3D image** of everything inside and checks it for explosives. ⏸ If anything looks odd, an officer takes a closer look. Sometimes, they even call the owner to open it.
-5. Once it's cleared, your suitcase joins what looks like a giant **highway**. ⏸ Except nobody's driving.
+5. Once it's cleared, your suitcase joins what looks like a giant **highway**. ⏸ Except nobody's driving. ⏸ So how does it know where to **turn**?
 6. At Delhi's Terminal 1, this system can move **6,000 bags an hour**.
 7. A scanner reads your tag… ⏸ a tray **tilts**… and your suitcase turns one way, while the bag right behind it goes another.
 8. At the end of its route, handlers scan it **again** and drive it out to your plane. ⏸ So while you're finding your seat, your suitcase may be going in right **beneath** you.
 9. And when you land, the journey isn't over. ⏸ It's unloaded, scanned once more, and sent to the belt for **your flight**.
-10. [slightly serious] Here's what surprised me. In **2025**, around the world, fewer than **5** bags per **1,000** passengers were delayed, damaged or lost.
+10. [slightly serious] Here's what surprised me. In **2025**, around the world, on average, fewer than **5** bags per **1,000** passengers were delayed, damaged or lost.
 11. And even when one goes missing, that same number is where the search begins.
 12. [warm] So next time you pick up your suitcase, remember. ⏸ You flew with a boarding pass. ⏸ And that little sticker? It was your suitcase's **boarding pass**.
 
-## Script v3: Telugu (natural spoken Telugu)
+## Script v3.1 (LOCKED): Telugu (natural spoken Telugu)
 1. [curious] కౌంటర్‌లో మీ సూట్‌కేస్ ఇచ్చేస్తారు… ⏸ సెకన్లలో అది **కనిపించకుండా** పోతుంది. ⏸ ఇక్కడున్న వేల బ్యాగుల్లో, మీ బ్యాగ్ మాత్రం సరిగ్గా **మీ విమానంలోకే** ఎలా వెళ్తుంది?
-2. రండి, దాని వెనకే వెళ్దాం. ⏸ ఇదంతా మనం ఎప్పుడూ పెద్దగా పట్టించుకోని ఒక చిన్న దాని మీదే ఆధారపడి ఉంటుంది. ⏸ ఈ **స్టిక్కర్**.
+2. రండి, దాని వెనకే వెళ్దాం. ⏸ ఈ ప్రయాణం మొదలయ్యేది మనం ఎప్పుడూ పెద్దగా పట్టించుకోని ఒక చిన్న దాంతోనే. ⏸ ఈ **స్టిక్కర్**.
 3. దీని బార్‌కోడ్‌లో ఒక **10 అంకెల నంబర్** ఉంటుంది. అదే ఈ సూట్‌కేస్‌ని మీ **పేరుకి**, మీ **ఫ్లైట్‌కి** కలుపుతుంది. ⏸ కానీ విమానం దగ్గరికి వెళ్లేముందు, ఈ మెషీన్ దాటాలి.
 4. ఈ CT స్కానర్ బ్యాగ్ లోపల ఉన్నవన్నీ **3D**లో చూపిస్తుంది, పేలుడు పదార్థాలు ఉన్నాయేమో చెక్ చేస్తుంది. ⏸ ఏదైనా తేడాగా కనిపిస్తే, ఒక ఆఫీసర్ దగ్గరగా చూస్తారు. అవసరమైతే ఓనర్‌ని పిలిపించి మరీ తెరిపిస్తారు.
-5. క్లియర్ అయిపోయాక, మీ సూట్‌కేస్ ఒక పెద్ద **హైవే** లాంటి దాంట్లోకి ఎక్కుతుంది. ⏸ కాకపోతే ఇక్కడ ఎవరూ డ్రైవ్ చేయరు.
+5. క్లియర్ అయిపోయాక, మీ సూట్‌కేస్ ఒక పెద్ద **హైవే** లాంటి దాంట్లోకి ఎక్కుతుంది. ⏸ కాకపోతే ఇక్కడ ఎవరూ డ్రైవ్ చేయరు. ⏸ మరి ఎటు **తిరగాలో** దానికి ఎలా తెలుస్తుంది?
 6. ఢిల్లీ టెర్మినల్ 1లో ఈ సిస్టమ్ గంటకి **6,000 బ్యాగుల్ని** పంపించగలదు.
 7. ఒక స్కానర్ మీ ట్యాగ్ చదువుతుంది… ⏸ ట్రే పక్కకి **వంగుతుంది**… మీ సూట్‌కేస్ ఒక వైపు వెళ్తే, దాని వెనకే ఉన్న బ్యాగ్ ఇంకో వైపు వెళ్తుంది.
 8. దారి చివర్లో సిబ్బంది దాన్ని **మళ్ళీ** స్కాన్ చేసి, విమానం దగ్గరికి తీసుకెళ్తారు. ⏸ మీరు లోపల సీటు వెతుక్కుంటుంటే, మీ సూట్‌కేస్ సరిగ్గా మీ **కిందే** లోపలికి ఎక్కుతూ ఉండొచ్చు.
 9. దిగాక కూడా ఈ ప్రయాణం అయిపోదు. ⏸ విమానంలోంచి దించి, ఇంకోసారి స్కాన్ చేసి, **మీ ఫ్లైట్** బెల్ట్ దగ్గరికి పంపిస్తారు.
-10. [slightly serious] నాకు ఆశ్చర్యం కలిగించింది ఇదే. **2025**లో ప్రపంచవ్యాప్తంగా, ప్రతి **వెయ్యి** మంది ప్రయాణికులకి, ఆలస్యమైనవి, పాడైనవి, పోయినవి అన్నీ కలిపినా **ఐదు** బ్యాగులు కూడా లేవు.
+10. [slightly serious] నాకు ఆశ్చర్యం కలిగించింది ఇదే. **2025**లో ప్రపంచవ్యాప్తంగా, ప్రతి **వెయ్యి** మంది ప్రయాణికులకి, సగటున, ఆలస్యమైనవి, పాడైనవి, పోయినవి అన్నీ కలిపినా **ఐదు** బ్యాగులు కూడా లేవు.
 11. ఒకవేళ బ్యాగ్ కనిపించకపోయినా, వెతకడం మొదలయ్యేది అదే నంబర్‌తో.
 12. [warm] సో, ఈసారి బెల్ట్ మీద నుంచి మీ సూట్‌కేస్ తీసుకునేటప్పుడు ఒక్కటి గుర్తుపెట్టుకోండి. ⏸ మీరు బోర్డింగ్ పాస్‌తో ప్రయాణించారు. ⏸ ఆ చిన్న స్టిక్కర్? అదే మీ సూట్‌కేస్ **బోర్డింగ్ పాస్**.
 
 ## Reusable closing lines (FMT-04 v3; generated once, saved to voice_lib)
-- EN-YT: "Want to see how more things really work? Subscribe to WHY?."
-- EN-IG: "Want to see how more things really work? Follow WHY?."
-- TE-YT: "ఇలా ఇంకా ఎన్నో విషయాలు అసలు ఎలా పనిచేస్తాయో చూడాలంటే, WHY?ని సబ్‌స్క్రైబ్ చేయండి."
-- TE-IG: "ఇలా ఇంకా ఎన్నో విషయాలు అసలు ఎలా పనిచేస్తాయో చూడాలంటే, WHY?ని ఫాలో అవ్వండి."
+- EN-YT: "Curious how things work? Subscribe to WHY?"
+- EN-IG: "Curious how things work? Follow WHY?"
+- TE-YT: "ఇలాంటివి ఇంకా తెలుసుకోవాలంటే, WHY?ని సబ్‌స్క్రైబ్ చేయండి."
+- TE-IG: "ఇలాంటివి ఇంకా తెలుసుకోవాలంటే, WHY?ని ఫాలో అవ్వండి."
 The closing line plays over the carousel scene with the CTA animation and WHY? logo; no separate static end screen.
 
 ## Audiovisual plan

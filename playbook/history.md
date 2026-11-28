@@ -4,6 +4,17 @@
 
 Entry statuses: **SUPERSEDED** (replaced by a newer approved rule), **DROP** (tried and failed; never repeat), **EVIDENCE** (scores, measurements, lessons), **TEST** (a lesson awaiting approval or a second confirmation), **EXCEPTION (closed)**, **PROPOSAL (not adopted)**.
 
+## Rule revision (user, 2026-11-27, third round)
+
+User's words (Nov 27): "Connected Curiosity does not mean avoiding questions. Use questions wherever they naturally create curiosity and make the viewer want to discover the answer. Do not impose a fixed number of questions across videos."
+
+### ST-12 v2 sub-point · SUPERSEDED by ST-12 v3 (2026-11-27)
+- Old text:
+
+```text
+  - Explicit questions are a tool, not a format: use them only where they regain attention. The story decides how many.
+```
+
 ## Rule revisions (user, 2026-11-27, second round)
 
 User's words (Nov 27): "I approve the new WHY? production direction and Monday, Wednesday and Saturday as our initial publishing schedule." "Connected Curiosity means logically connected storytelling, not a continuous series of spoken questions and answers." "Generate and save four reusable closing lines for English and Telugu, YouTube and Instagram. Keep the CTA animation and WHY? logo over the final moving scene. Avoid a separate static ending where possible." "ElevenLabs-generated sound effects, native clip audio and existing recorded sounds are permitted, provided they are realistic, appropriate to the scene and do not interfere with narration." "Use vidIQ and search trends as supporting research, not mandatory selection gates." "Target 35K credits, with a normal ceiling of 42K per bilingual story, including previews." "Create a 15–20-second preview of the actual opening sequence in both languages after script approval."

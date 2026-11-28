@@ -34,10 +34,10 @@
 - **[ST-09]** (C, approved video Nov 8) Legal and technical scope: the narration stays short, and the exact scope (dates, exceptions) goes on screen.
 - **[ST-10]** (C, v2 user Nov 10) One idea per line. Re-engage the audience at natural story turns, not at fixed intervals.
 
-- **[ST-12]** (P, v2 user Nov 27) **Connected Curiosity**, the default for every Short: one question, one journey, one satisfying answer. It means logically connected storytelling, not a chain of spoken questions and answers.
+- **[ST-12]** (P, v3 user Nov 27) **Connected Curiosity**, the default for every Short: one question, one journey, one satisfying answer. It means logically connected storytelling, not a chain of spoken questions and answers.
   - Open with one main question in the first seconds, with a visually strong first two seconds (→ DIR-08).
   - Each explanation leads naturally into the next, so the viewer's next question forms in their own mind; use natural spoken transitions, like a friend taking the viewer on a journey.
-  - Explicit questions are a tool, not a format: use them only where they regain attention. The story decides how many.
+  - Connected Curiosity does not mean avoiding questions: use a question wherever it naturally creates curiosity and makes the viewer want the answer. No fixed number of questions across videos; the story decides.
   - Build to a revelation worth remembering and sharing, then a payoff that answers the opening question and completes the journey (end to end, no missing stage); then the closing line (→ FMT-04).
   - No compulsory host appearances, chapter cards or series introductions; everything serves the story.
   - Telugu is written as natural spoken Telugu, never translated sentence by sentence.
