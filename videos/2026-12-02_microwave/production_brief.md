@@ -117,3 +117,33 @@ Engine scenes (lines 2–9) cost 0 credits.
 - Story: one journey, electricity → magnetron → microwaves → molecules → heat; Percy Spencer removed (saved as a candidate standalone Short in plans/2026-12_connected_curiosity.md).
 - Production: 2 AI clips sharing one reference image, instead of 3; library music; native clip audio first. Estimate ~13,600 credits.
 (Script v2 text and the audiovisual plan: see the chat of Nov 30; they are copied here when locked.)
+
+## Preview review and full production (Nov 30, afternoon)
+**User review of the previews:** opening 7.5/10, molecular 8.5/10. Approved clip B and a 15,000-credit ceiling. No further preview cycle. The requested fixes and where they went:
+- **Cutaway quality** → `engine3d/microwave.js` v2: the oven matches the footage (black satin body, glossy door, a see-through perforated mesh window, touch panel). Real component geometry: magnetron with flange, ring magnets, fins and filter box; aluminium waveguide into a mica port; fan, laminated transformer, capacitor, diode and wiring harness. `engine3d/studio.js` places it on the same speckled counter, in front of the footage's kitchen (blurred), under warm light. The white ceramic biryani bowl (`engine3d/food.js`) sits on the turntable throughout. Both lens points are matched to the footage: the 3D starts and ends on the bowl seen through the door mesh.
+- **Molecules** → `engine3d/molecules.js` v2:
+  - oxygen stays red and hydrogen white; heat is shown by amber halos behind the atoms, rising sparks and a qualitative thermometer;
+  - big flipping E arrows on solid cards, plus field lines whose chevrons swing with the field;
+  - δ labels are 84 px on backed discs;
+  - a denser liquid (instanced, about 300 molecules);
+  - information steps in about every 2 s: one molecule, δ+, δ−, the field, 2.45 billion, the crowd out of step, energy to neighbours, random motion up, temperature up, waves → heat.
+- **TE MICROWAVES label** → every label is now keyed to word timings (`media/beats.js`): faster-whisper word stamps for EN, and pause-anchored timing for TE (the label lands at 15.70 s, when the word is spoken).
+- **Uneven heating / turntable / mesh** → the heat map on the cut bowl (outer layers first, slow thick centre, patchy; one hot bite, one cold bite; no temperatures). The standing-wave pattern is fixed to the cavity, with the turntable carrying the bowl through it. The door screen shows the 12 cm wave and the ≈ 1 mm holes at the same scale, the wave reflected back with no leakage drawn, and the light (≈ 0.0005 mm) passing through, labelled not to scale.
+
+**Clip B** (MiniMax H3, 15 s, 768p, 5,454 credits). The start frame is clip A at 7.0 s (the closed door, lamp on), committed as `refs/clipB_start.png`, so there was no new reference image. Usable windows: 0–2.5 s door closed and glowing, 2.5–4.5 s the door opens, 6–9 s the hand reaches in, 9–11 s the bowl comes out, 12–15 s close-up. Continuity note: the bowl in clip B is white ceramic but has a fluted outside, while the clip A bowl is smooth. The kitchen, counter, microwave and light match.
+
+**Edit:**
+- film (clip A) 0 → L2;
+- 3D window 1, L2 → turntable + 1.1 s (oven → grain → molecules → heat map → wave pattern);
+- clip A door mesh for "And the door?";
+- 3D window 2, the door screen;
+- clip B from L10 (EN at 0.974×, TE at 0.82×), closing line and CTA.
+
+Lens: in at L2, out after the turntable, in at "These waves", out at L10.
+
+**Sound:**
+- library only: start beep, oven hum, soft clicks and pops on key labels, sub-knocks on 2.45 billion and 12 cm, and a soft sparkle on the lens-ins (no air whooshes);
+- clip B's own room and door sound under the ending;
+- the closing line from the voice library.
+
+**Credits used:** 14,269 = image 190 + ceramic redo 433 + voice 2,738 + clip A 5,454 + clip B 5,454. No SFX or music generated. The 15,000 ceiling is respected (731 unspent).

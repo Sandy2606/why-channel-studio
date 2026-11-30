@@ -1,0 +1,72 @@
+{
+ "tool": "check_exports",
+ "target": "/home/claude/mw/final/WHY_Microwave",
+ "overall": "PASS",
+ "generated": "2026-11-30T14:34:20",
+ "coverage": {
+  "expected": 4,
+  "found": 4
+ },
+ "checks": [
+  {
+   "check": "WHY_Microwave_EN_YT.mp4",
+   "status": "PASS",
+   "detail": "1080x1920, h264/aac, 87.13 s, 30 fps",
+   "rule": "FMT-09"
+  },
+  {
+   "check": "WHY_Microwave_EN_IG.mp4",
+   "status": "PASS",
+   "detail": "1080x1920, h264/aac, 87.13 s, 30 fps",
+   "rule": "FMT-09"
+  },
+  {
+   "check": "WHY_Microwave_TE_YT.mp4",
+   "status": "PASS",
+   "detail": "1080x1920, h264/aac, 104.37 s, 30 fps",
+   "rule": "FMT-09"
+  },
+  {
+   "check": "WHY_Microwave_TE_IG.mp4",
+   "status": "PASS",
+   "detail": "1080x1920, h264/aac, 104.37 s, 30 fps",
+   "rule": "FMT-09"
+  },
+  {
+   "check": "EN: video body identical at 8 points (ending excluded)",
+   "status": "PASS",
+   "detail": "max difference 0.00 (limit 2.0); points [4.8, 14.5, 24.1, 33.7, 43.4, 53.0, 62.7, 72.3]",
+   "rule": "FMT-09"
+  },
+  {
+   "check": "EN: audio in sync across platforms (3 windows, ending excluded)",
+   "status": "PASS",
+   "detail": "13s lag +0 ms r=1.00; 36s lag +0 ms r=1.00; 59s lag +0 ms r=1.00 (limits: |lag| <= 40 ms, r >= 0.9)",
+   "rule": "FMT-09"
+  },
+  {
+   "check": "EN: platform endings",
+   "status": "PASS",
+   "detail": "durations [87.13, 87.13] s; the last 10.0 s may differ by design (FMT-06)",
+   "rule": "FMT-06"
+  },
+  {
+   "check": "TE: video body identical at 8 points (ending excluded)",
+   "status": "PASS",
+   "detail": "max difference 0.38 (limit 2.0); points [5.9, 17.7, 29.5, 41.3, 53.1, 64.9, 76.7, 88.5]",
+   "rule": "FMT-09"
+  },
+  {
+   "check": "TE: audio in sync across platforms (3 windows, ending excluded)",
+   "status": "PASS",
+   "detail": "16s lag +0 ms r=1.00; 45s lag +0 ms r=1.00; 73s lag +0 ms r=1.00 (limits: |lag| <= 40 ms, r >= 0.9)",
+   "rule": "FMT-09"
+  },
+  {
+   "check": "TE: platform endings",
+   "status": "PASS",
+   "detail": "durations [104.37, 104.37] s; the last 10.0 s may differ by design (FMT-06)",
+   "rule": "FMT-06"
+  }
+ ]
+}

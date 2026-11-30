@@ -36,7 +36,7 @@ canvas{position:absolute;inset:0;width:1080px;height:1920px}
 <div id="bar"><button id="play">Play</button><select id="lang"><option value="en">EN</option><option value="te">TE</option></select><span id="time"></span></div>
 <script type="module">
 import * as THREE from '../../engine3d/vendor/three.module.min.js';
-import { waterField, fieldArrows } from '../../engine3d/molecules.js';
+import { waterField } from '../../engine3d/molecules.js';
 const Q = new URLSearchParams(location.search), RENDER = Q.get('render') === '1'; let LANG = Q.get('lang') || 'en';
 if (RENDER) document.body.classList.add('render');
 const TX = { en: { sim: 'SIMPLIFIED MODEL · <b>SLOWED DOWN</b>', field: 'FIELD: <b>2.45 BILLION</b> CYCLES / SECOND', heat: 'RANDOM MOTION <b>↑</b> · TEMPERATURE <b>↑</b>', t: 'TEMP' },
