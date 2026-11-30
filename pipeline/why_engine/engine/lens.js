@@ -18,7 +18,7 @@
   const WHY = W.WHY, { E, M } = WHY, NS = 'http://www.w3.org/2000/svg';
   const AMBER = '#FFB224';
   WHY.RevealLens = function (o) {
-    const { stage, svg, root, vid, st } = o; const SW = st.W, SH = st.H;
+    const { stage, svg, root, vid, vid2, st } = o; const SW = st.W, SH = st.H;
     /* persistent defs and the wrapper that carries the reveal mask */
     const defs = E('defs', {}, svg); svg.insertBefore(defs, svg.firstChild);
     const wrap = document.createElementNS(NS, 'g'); wrap.id = 'lensWrap'; root.parentNode.insertBefore(wrap, root); wrap.appendChild(root);
@@ -51,6 +51,8 @@
     const cv = document.createElement('canvas'); cv.width = 540; cv.height = Math.round(540 * SH / SW);
     Object.assign(cv.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', display: 'none', filter: 'url(#whyLensEdgeHTML)', pointerEvents: 'none' });
     stage.insertBefore(cv, svg); const c2 = cv.getContext('2d');
+    /* line art of a clip scene (vid2), traced in the band behind the ring like the drawn engine scenes */
+    const cvB = cv.cloneNode(); Object.assign(cvB.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', display: 'none', filter: 'url(#whyLensEdgeHTML)', pointerEvents: 'none' }); stage.insertBefore(cvB, svg); const c3 = cvB.getContext('2d');
     let list = [], cur = null;
     const state = (T) => {
       for (const L of list) {
@@ -62,7 +64,7 @@
     };
     const R = (L) => Math.hypot(Math.max(L.x, SW - L.x), Math.max(L.y, SH - L.y)) + 120;
     function off() {
-      wrap.removeAttribute('mask'); fx.style.display = 'none'; cv.style.display = 'none'; cur = null;
+      wrap.removeAttribute('mask'); fx.style.display = 'none'; cv.style.display = 'none'; cvB.style.display = 'none'; if (vid2) { vid2.style.webkitMaskImage = vid2.style.maskImage = ''; } cur = null;
     }
     off();
     return {
@@ -86,9 +88,15 @@
         const k = stage.getBoundingClientRect().width / SW;
         const g = `radial-gradient(circle at ${px} ${py}, transparent ${(a * k).toFixed(1)}px, #000 ${(b * k).toFixed(1)}px, transparent ${(c * k).toFixed(1)}px)`;
         cv.style.webkitMaskImage = g; cv.style.maskImage = g; cv.style.opacity = (.95 * pk).toFixed(3); cv.style.display = '';
+        if (vid2 && vid2.style.display !== 'none') {
+          const fm = `radial-gradient(circle at ${px} ${py}, #000 ${(Math.max(0, rf - 30) * k).toFixed(1)}px, transparent ${((rf + 30) * k).toFixed(1)}px)`;
+          vid2.style.webkitMaskImage = fm; vid2.style.maskImage = fm;
+          const bm = `radial-gradient(circle at ${px} ${py}, transparent ${(Math.max(0, rf - 10, rl - 320) * k).toFixed(1)}px, #000 ${(Math.max(0, rl - 120) * k).toFixed(1)}px, #000 ${(rl * k).toFixed(1)}px, transparent ${((rl + 40) * k).toFixed(1)}px)`;
+          cvB.style.webkitMaskImage = bm; cvB.style.maskImage = bm; cvB.style.opacity = (.85 * pk).toFixed(3); cvB.style.display = '';
+        } else cvB.style.display = 'none';
         cur = s;
       },
-      draw() { if (!cur || vid.readyState < 2) return; try { c2.drawImage(vid, 0, 0, cv.width, cv.height); } catch (e) { } }
+      draw() { if (!cur) return; try { if (vid.readyState >= 2) c2.drawImage(vid, 0, 0, cv.width, cv.height); if (vid2 && vid2.readyState >= 2 && cvB.style.display !== 'none') c3.drawImage(vid2, 0, 0, cvB.width, cvB.height); } catch (e) { } }
     };
   };
 })(window);

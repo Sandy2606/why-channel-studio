@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WHY? · What happens inside a microwave? · previews</title>
+<link rel="stylesheet" href="engine/page.css">
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <nav class="tabs" aria-label="Preview">
+      <a href="#opening" id="tab-opening" aria-current="page">Opening · lines 1–2</a>
+      <a href="molecule_sample.html">Molecular heating sample</a>
+    </nav>
+    <div class="stage" id="stage">
+      <svg id="svg" viewBox="0 0 1080 1920" aria-label="Animated preview"><g id="root"></g></svg>
+      <div class="cap" id="cap"></div>
+      <button class="big" id="big" aria-label="Play preview"><span class="c">▶</span><span>Play with sound</span></button>
+    </div>
+    <div class="controls">
+      <button id="play">▶ Play</button>
+      <button id="restart" aria-label="Restart">⟲</button>
+      <input class="seek" id="seek" type="range" min="0" max="20" step="0.02" value="0" aria-label="Seek">
+      <span class="time" id="time">0.0 s</span>
+    </div>
+    <div class="controls">
+      <button id="lang-en" aria-pressed="true">English</button>
+      <button id="lang-te" aria-pressed="false">తెలుగు</button>
+      <button id="cc" aria-pressed="true">Captions</button>
+    </div>
+  </div>
+  <div class="side">
+    <h1>What happens inside a microwave? · opening preview</h1>
+    <p class="lede">Real kitchen footage (ElevenLabs, one 15 s clip) opens into a 3D cutaway built in code: the WHY? Reveal Lens follows the energy from the plug into the transformer and magnetron, then out as microwaves.</p>
+    <p class="note">The cutaway is a simplified layout of a typical countertop oven, not one specific model. Narration: EN and TE voice clones. Music: WHY? library.</p>
+  </div>
+</div>
+<script src="engine/core.js"></script>
+<script src="engine/look.js"></script>
+<script src="engine/styles.js"></script>
+<script src="engine/camera.js"></script>
+<script src="engine/rig.js"></script>
+<script src="engine/props.js"></script>
+<script src="engine/mech.js"></script>
+<script src="engine/env.js"></script>
+<script src="engine/props2.js"></script>
+<script src="engine/env2.js"></script>
+<script src="engine/mech2.js"></script>
+<script src="engine/info.js"></script>
+<script src="engine/lens.js"></script>
+<script src="engine/timeline.js"></script>
+<script src="data.js"></script>
+<script src="media/proj.js"></script>
+<script>
+Promise.all(["40px 'Archivo Black'", "700 40px 'Space Mono'", "900 40px 'WHY Telugu'"].map(f => document.fonts.load(f, 'అ A0'))).catch(() => {}).then(() => {
+  const s = document.createElement('script'); s.src = 'opening.js'; s.onload = () => WHY.production(window.MW_OPENING); document.body.appendChild(s);
+});
+</script>
+</body>
+</html>

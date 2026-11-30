@@ -4,3 +4,6 @@ chk*/
 prev/
 __pycache__/
 pipeline/why_engine/productions/bag_journey/media/
+pipeline/why_engine/productions/microwave/media/*.mp4
+!pipeline/why_engine/productions/microwave/media/film_en.mp4
+!pipeline/why_engine/productions/microwave/media/film_te.mp4

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>WHY? · Microwave · 3D cutaway (follow the energy)</title>
+<style>html,body{margin:0;background:#0A0A0A;overflow:hidden}canvas{display:block;width:1080px;height:1920px}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="importmap">{"imports":{"three":"../../engine3d/vendor/three.module.min.js"}}</script>
+<script type="module">
+/* Language-free 3D clip, 15 s: front view → right side turns to glass → current into the transformer and magnetron →
+   microwaves up the waveguide → through the port → bouncing in the chamber. Labels are added by the hybrid page per language. */
+import * as THREE from 'three';
+import { RoomEnvironment } from '../../engine3d/vendor/addons/RoomEnvironment.js';
+import { microwaveRig } from '../../engine3d/microwave.js';
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(1080, 1920, false); renderer.setPixelRatio(1); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .55; scene.background = new THREE.Color(0x0B0C0E); scene.fog = new THREE.Fog(0x0B0C0E, 120, 260);
+scene.add(new THREE.HemisphereLight(0xFFE7C8, 0x101214, .7));
+const key = new THREE.DirectionalLight(0xFFE2C0, 2.4); key.position.set(40, 60, 70); scene.add(key);
+const rim = new THREE.DirectionalLight(0x6FA8FF, 1.2); rim.position.set(-60, 20, -50); scene.add(rim);
+const counter = new THREE.Mesh(new THREE.BoxGeometry(220, 4, 120), new THREE.MeshStandardMaterial({ color: 0x55585C, roughness: .85 })); counter.position.y = -17; scene.add(counter);
+const R = microwaveRig(THREE, scene);
+const cam = new THREE.PerspectiveCamera(34, 1080 / 1920, .5, 600);
+const D = 15, sm = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x), win = (t, a, b) => sm((t - a) / (b - a));
+const V = (x, y, z) => new THREE.Vector3(x, y, z), lerpV = (a, b, k) => a.clone().lerp(b, k);
+/* camera keys: [time, position, target] */
+const K = [[0, V(-6, 0.5, 46), V(-6, 0, 0)], [1.6, V(-30, 34, 150), V(0, 0, 0)], [3.2, V(110, 62, 105), V(6, -2, 0)], [6.0, V(78, 34, 62), V(24, -4, 4)],
+           [8.5, V(80, 48, 62), V(18, 4, 4)], [11, V(44, 120, 62), V(-6, -4, 0)], [15, V(34, 128, 54), V(-8, -5, 0)]];
+function camAt(t) { let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++; const [t0, p0, a0] = K[i], [t1, p1, a1] = K[i + 1]; const k = sm((t - t0) / (t1 - t0)); return [lerpV(p0, p1, k), lerpV(a0, a1, k)]; }
+function frame(t) {
+  R.update(t, { side: win(t, 1.9, 3.3), top: win(t, 8.6, 10.2), current: win(t, 3.2, 3.9) * (1 - .4 * win(t, 9, 11)), glow: win(t, 4.8, 6.0), waves: win(t, 5.8, 6.6), bounce: win(t, 8.8, 9.8), spin: t * .55, lamp: 1 });
+  const [p, a] = camAt(t); cam.position.copy(p); cam.lookAt(a); renderer.render(scene, cam);
+}
+frame(0);
+window.WHY_RENDER = { ready: true, duration: D, start: 0, cues: () => [], seek: t => { frame(t); return true; }, project: (name, t) => { frame(t); const pt = R.points[name]; const v = (pt.isVector3 ? pt.clone() : pt.getWorldPosition(new THREE.Vector3())).project(cam); return [(v.x + 1) / 2 * 1080, (1 - v.y) / 2 * 1920]; } };
+</script></body></html>

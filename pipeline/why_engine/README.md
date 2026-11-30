@@ -106,3 +106,14 @@ Rules of use:
 - **Rendering:** render only the engine windows with `RANGE=a:b node render/render.js …` and splice them into the film with `render/splice.py`. Film-only frames are never re-rendered. Use window bounds on whole frames.
 - **Sound runs continuously:** the film's ambience dips under a reveal (never cuts), the engine cues play inside it, and a soft woosh marks each lens (`/home/claude/v3/make_v3_audio.py`, kept in `videos/2026-11-28_bag-journey/edit/`).
 - **Preview vs render:** the web preview uses the low-resolution `lo` film. Renders use `src`, a high-quality file with short keyframe spacing (`-g 10`) so frame-exact seeks are fast enough.
+
+## 3D (Three.js) layer, `engine3d/` (Nov 30, 2026)
+Three.js r170 is vendored in `engine3d/vendor/` (MIT, see THREE_LICENSE.txt; RoomEnvironment in `vendor/addons/`). 3D sequences are separate pages that expose the same `window.WHY_RENDER` interface, so `render/render.js` renders them frame-exact.
+| Module | What it gives |
+|---|---|
+| `engine3d/molecules.js` | `waterField` (water molecules with correct geometry: O–H 0.96 Å, 104.5°; δ−/δ+ sides; lagged, partial, irregular response to an oscillating field + thermal motion; warming colour) and `fieldArrows`. Science rules in the header comment: never synchronised spinning, always a "simplified · slowed down" label |
+| `engine3d/microwave.js` | `microwaveRig`: countertop oven cutaway (chamber, turntable, ceramic bowl, door with dotted mesh, waveguide with mica port, magnetron with cooling fins / ring magnets / antenna dome, transformer, capacitor, wiring) with states for see-through casing, current pulses, magnetron glow, waves in the waveguide and waves bouncing in the chamber |
+| `render/project3d_track.js` | Exports per-frame screen positions of named 3D parts, so SVG labels can follow them in the hybrid page |
+Pages: `productions/microwave/cutaway.html` (15 s, language-free), `productions/microwave/molecule_sample.html` (12 s, EN/TE labels).
+
+**Reveal Lens into a clip (Nov 30):** with a `film` track, a scene's own `clip` (e.g. a rendered 3D sequence) now plays on a second video layer above the footage. The lens opens from the footage into it (CSS mask, plus amber line art of the clip) exactly as it does into drawn scenes. `clip.rate` slows or speeds the clip per language (e.g. TE 0.86 to fit longer narration).

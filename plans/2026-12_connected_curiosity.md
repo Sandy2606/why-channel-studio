@@ -35,3 +35,6 @@ Compare against the previous Shorts (→ AN-01): viewed vs swiped away, 3-second
 
 ## Videos
 1. 2026-11-28_bag-journey: What happens to your bag after check-in? (pilot)
+
+## Candidate topics (not scheduled)
+- How a melted candy bar led to the microwave oven (Percy Spencer, 1945): split out of the microwave Short at the user's request, Nov 30, 2026.

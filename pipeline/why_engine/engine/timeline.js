@@ -23,11 +23,27 @@
     const vid = document.createElement('video'); vid.muted = true; vid.playsInline = true; vid.preload = 'auto';
     Object.assign(vid.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', objectFit: 'cover', display: 'none' });
     stage.insertBefore(vid, svg);
-    /* film + Reveal Lens (engine/lens.js): a continuous footage track on the narration timeline */
-    const lens = (P.lens && WHY.RevealLens) ? WHY.RevealLens({ stage, svg, root, vid, st }) : null;
+    /* film + Reveal Lens (engine/lens.js): a continuous footage track on the narration timeline.
+       With a film track, a scene's own clip (e.g. a rendered 3D sequence) plays on a second video layer (vid2) above it,
+       so the lens can open from the footage into the clip and back. */
+    let vid2 = null;
+    if (P.film) { vid2 = vid.cloneNode(); Object.assign(vid2.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', objectFit: 'cover', display: 'none' }); stage.insertBefore(vid2, svg); }
+    const lens = (P.lens && WHY.RevealLens) ? WHY.RevealLens({ stage, svg, root, vid, vid2, st }) : null;
+    function seekV(v, src, want) {
+      if (v.getAttribute('src') !== src) v.setAttribute('src', src);
+      v.style.display = '';
+      if (RENDER || !playing) { if (Math.abs(v.currentTime - want) > .001) { v.currentTime = want; return new Promise(r => v.addEventListener('seeked', r, { once: true })); } return null; }
+      if (Math.abs(v.currentTime - want) > .25) v.currentTime = want; if (v.paused) v.play().catch(() => {}); return null;
+    }
+    const hideV = v => { if (!v) return; v.style.display = 'none'; if (!v.paused) v.pause(); };
     function syncClip(sc, lt, T) {
+      if (P.film) {
+        const waits = [];
+        if (sc.film || (lens && lens.active(T))) waits.push(seekV(vid, (RENDER ? P.film.src : (P.film.lo || P.film.src))[LANG], T + (RENDER ? .004 : 0))); else hideV(vid);
+        if (sc.clip) waits.push(seekV(vid2, typeof sc.clip.src === 'object' ? sc.clip.src[LANG] : sc.clip.src, (sc.clip.from || 0) + lt * (sc.clip.rate || 1) + (RENDER ? .004 : 0))); else hideV(vid2);
+        const ps = waits.filter(Boolean); return ps.length ? Promise.all(ps) : null;
+      }
       let clip = sc.clip;
-      if (!clip && P.film && (sc.film || (lens && lens.active(T)))) clip = { src: (RENDER ? P.film.src : (P.film.lo || P.film.src))[LANG], from: T - lt + (RENDER ? .004 : 0) };
       if (!clip) { vid.style.display = 'none'; if (!vid.paused) vid.pause(); return null; }
       if (vid.getAttribute('src') !== clip.src) vid.setAttribute('src', clip.src);
       vid.style.display = ''; const want = (clip.from || 0) + lt;
