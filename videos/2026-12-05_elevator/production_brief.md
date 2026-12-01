@@ -1,69 +1,79 @@
 # Production brief: How does an elevator know where to stop? (standalone Short, Sat Dec 5, 2026)
-- Rules revision: why-channel-studio main @ 63adf5e
-- Plan: plans/2026-12_connected_curiosity.md (Saturday · Hidden engineering; the plan's example topic)
-- Format: standalone Short, EN + TE, YT + IG (FMT-09); technique chosen scene by scene (DIR-14): AI footage for the cabin and human moments, the WHY? 3D engine for the shaft, joined by the Reveal Lens
-- Status: SCRIPT v1, for approval (WF-01 step 4). Nothing generated.
-## Central question and payoff
-- Question: nobody drives it, so how does it know where to stop?
-- Journey: button = a call in a list → motor encoder counts → floor magnets correct the count → it brakes from the distance left → stops within about a centimetre → re-levels as people load → which calls it stops for
-- Payoff: it never sees the floors; it counts, checks and plans every stop.
-- Recurring object: one elevator, the 7 button, the same cabin and lobby in all footage.
-## Script v1: English + on screen
-1. You press 7. The doors close, the elevator rushes up… and stops exactly level with your floor. Nobody's driving it. So how does it know where to stop?
-   - Screen (Footage A): A hand presses 7 inside a modern steel cabin; doors close; floor display counts up. Why: the everyday moment and the question.
-2. Your button doesn't move anything. It just adds 7 to a list in the elevator's brain: the controller.
-   - Screen (Footage A → Reveal Lens): Lens opens on the floor display into the 3D shaft: a call list appears on the controller with 7 in it. Why: the button only registers a request.
-3. Up top, a motor pulls the car with steel ropes. On that motor, a sensor counts every tiny bit of turning, so the controller always knows how far the car has moved.
-   - Screen (WHY? 3D): Shaft cutaway: machine on top (motor, traction sheave, brake, encoder disc), ropes, car, counterweight on rails. The encoder ticks while a distance counter climbs. Why: the elevator knows where it is by counting.
-4. But ropes stretch, and a count can drift. So in many shafts, a tape with a magnet at every floor runs from top to bottom. Each time the car passes one, the controller corrects its count.
-   - Screen (WHY? 3D): The steel tape with a magnet at each floor; the car's sensor head passes one, and the count snaps to the true value (a small drift corrected). Why: counting plus checking.
-5. Now the clever part. It doesn't wait to see your floor. It knows exactly how far is left, so it starts slowing early: fast… slower… then creeping the last few centimetres.
-   - Screen (WHY? 3D + speed graph): The car runs at full speed, then a speed-vs-distance curve slows long before floor 7; the last centimetres creep. Why: stopping is planned from the distance left.
-6. The brake clamps, and the floor lines up. Modern elevators are built to stop within about a centimetre.
-   - Screen (Footage B (or 3D close-up)): The brake clamps; a close-up of the cabin sill lining up with the floor sill; a ±1 cm gauge (SIMPLIFIED). Why: the payoff of precision.
-7. And when people step in and the ropes stretch, it quietly lifts itself back to level.
-   - Screen (Footage B): People step in; a tiny dip and a lift back to level (3D gauge inset). Why: a surprise most people never notice.
-8. What if someone on 4 presses the button while you're going up? If they're going up too, and 4 is still ahead, the controller adds that stop. If not, they wait until the car turns around.
-   - Screen (WHY? 3D): A hall call at 4 ↑ joins the list ahead of the car → stop added; a 4 ↓ call stays greyed until the car turns. Why: how it decides which floors to stop at.
-9. So the elevator never sees the floors. It counts, it checks, and it plans every stop before you even feel it slow down.
-   - Screen (Footage B → CTA): Doors open flush at 7, a step out; closing line + CTA over the final shot. Why: the answer, back in the real world.
-Closing: reused from voice_lib (EN-YT / EN-IG), 0 credits.
 
-## Script v1: Telugu
-1. 7 నొక్కుతాం. డోర్లు మూసుకుంటాయి, లిఫ్ట్ పైకి దూసుకెళ్తుంది… సరిగ్గా మన ఫ్లోర్ దగ్గర, నేలకి సమానంగా ఆగుతుంది. దాన్ని ఎవరూ నడపడం లేదు. మరి ఎక్కడ ఆగాలో దానికి ఎలా తెలుసు?
-2. మనం బటన్ నొక్కితే ఏదీ కదలదు. లిఫ్ట్ మెదడు అయిన కంట్రోలర్‌లోని లిస్ట్‌లో 7 అని చేరుతుంది, అంతే.
-3. పైన ఒక మోటార్ స్టీల్ తాళ్లతో లిఫ్ట్‌ని లాగుతుంది. ఆ మోటార్ మీద ఉండే ఒక సెన్సార్, అది ఎంత తిరిగిందో చిన్న చిన్న లెక్కల్లో లెక్కపెడుతుంది. అందుకే లిఫ్ట్ ఎంత దూరం కదిలిందో కంట్రోలర్‌కి ఎప్పుడూ తెలుస్తుంది.
-4. కానీ తాళ్లు సాగుతాయి, లెక్క కొంచెం తప్పొచ్చు. అందుకే చాలా లిఫ్ట్‌లలో పై నుంచి కింద దాకా ఒక టేప్ ఉంటుంది, ప్రతి ఫ్లోర్ దగ్గర ఒక మ్యాగ్నెట్‌తో. లిఫ్ట్ ఒక్కో మ్యాగ్నెట్ దాటినప్పుడల్లా, కంట్రోలర్ తన లెక్కని సరిచేసుకుంటుంది.
-5. ఇప్పుడు అసలు తెలివి ఇక్కడే ఉంది. మన ఫ్లోర్ వచ్చే దాకా అది ఎదురుచూడదు. ఇంకా ఎంత దూరం ఉందో దానికి సరిగ్గా తెలుసు. అందుకే ముందుగానే నెమ్మదిస్తుంది: వేగంగా… నెమ్మదిగా… చివరి కొన్ని సెంటీమీటర్లు మెల్లగా పాకుతుంది.
-6. బ్రేక్ పడుతుంది, ఫ్లోర్ సరిగ్గా లైన్ అవుతుంది. ఇప్పటి లిఫ్ట్‌లు దాదాపు ఒక సెంటీమీటర్ తేడాలోపే ఆగేలా తయారవుతాయి.
-7. జనం లోపలికి ఎక్కినప్పుడు తాళ్లు సాగితే, అది సైలెంట్‌గా మళ్ళీ కొంచెం పైకి లేచి సమానంగా అవుతుంది.
-8. మనం పైకి వెళ్తున్నప్పుడు 4వ ఫ్లోర్‌లో ఎవరైనా బటన్ నొక్కితే? వాళ్ళు కూడా పైకే వెళ్లాలి, 4 ఇంకా ముందే ఉంది అంటే, కంట్రోలర్ అక్కడ కూడా ఆగుతుంది. లేకపోతే, లిఫ్ట్ వెనక్కి తిరిగే దాకా వాళ్ళు ఆగాల్సిందే.
-9. సో, లిఫ్ట్‌కి ఫ్లోర్లు కనిపించవు. అది లెక్కపెడుతుంది, సరిచూసుకుంటుంది, మనకి నెమ్మదించినట్టు తెలిసేలోపే ప్రతి స్టాప్‌ని ప్లాన్ చేసేస్తుంది.
-Closing: reused from voice_lib (TE-YT / TE-IG), 0 credits.
+- Rules revision: why-channel-studio main @ 87138b1
+- Plan: plans/2026-12_connected_curiosity.md (Saturday · Hidden engineering)
+- Format: standalone Short, EN + TE, YT + IG (FMT-09). Technique per scene (DIR-14): AI footage follows Ravi; the WHY? 3D engine shows the shaft; the Reveal Lens joins them.
+- Status: SCRIPT v2 for approval (user notes Nov 30: humanise with Ravi, speed hook, floor-4 passenger, detailed cutaway with Ravi inside, speed + distance visual). Nothing generated.
 
-## Duration (measured rates: EN 2.93 words/s, TE 12.3 chars/s, 0.3 s gaps, closing included)
-EN about 87 s, TE about 108 s (under 3:00; FMT-01). Lines 3–5 are the longest; trims are possible after review.
+## Story
+- Question: nobody drives it, so how does an elevator know where to stop?
+- Journey (chronological, one ride): Ravi presses 7 → the request → motor, ropes, counterweight → the encoder counts → floor markers correct the count → floor 4 waits (direction) → it slows from the distance left → brake holds, within about a cm → re-levels as people step in → Ravi walks away
+- Payoff: "To Ravi, it's just a button. To the elevator, it's a continuous calculation."
+- Recurring subject: Ravi (young Indian office employee, light-blue shirt, navy backpack); one building, one lift.
 
-## Facts and sources (RS-01)
+## Script v2: English + audiovisual plan
+1. This is Ravi, heading to floor 7. In China, one skyscraper elevator climbs at more than 75 kilometres an hour. Yet even that one stops exactly level with a floor. Ravi's lift is far slower. But how does any elevator know where to stop?
+   - Clip A (AI): Ravi (face, clothes and backpack established) walks across an office lobby, steps in and presses 7; the doors close. Over it, an engine card: a speedometer to 75.6 km/h with GUANGZHOU CTF FINANCE CENTRE · 440 M IN ≈ 42 S, then RAVI'S LIFT: FAR SLOWER. Why: the person, the hook (speed vs precision), the question.
+2. Let's follow him. When Ravi presses 7, nothing moves yet. The button just sends a request to the elevator's computer.
+   - Clip A, inside: his finger on 7 → the Reveal Lens through the cabin wall → 3D: a signal runs up to the controller and 7 joins its list. Why: the button is only a request.
+3. Above him, a motor turns a wheel that pulls the steel ropes, and a heavy counterweight balances the cabin.
+   - 3D shaft cutaway: Ravi visible through the glass cabin; above him the motor, wheel and steel ropes; the counterweight moving opposite. Why: what actually lifts him.
+4. On the motor, a small sensor called an encoder counts every turn, so the computer knows how far Ravi has travelled. But ropes stretch, and a small error could leave him above or below the floor.
+   - 3D close-up: the encoder disc on the motor ticks; a distance counter climbs with Ravi. Then a ghost cabin drifts a few cm away from the counted position (rope stretch). Why: counting, and why counting alone isn't enough.
+5. So many shafts have a marker at every floor, like magnets on a steel tape. As the cabin passes one, the computer corrects its count.
+   - 3D: a steel tape with a magnet at each floor; the sensor on the cabin passes one and the count snaps back to true. Labelled ONE COMMON SYSTEM. Why: checking.
+6. Meanwhile, on floor 4, a woman presses down. Ravi is going up, so the elevator passes her, and picks her up on the way back down.
+   - 3D (or clip C): a woman at floor 4 presses ↓; the controller's list shows 4↓ waiting for the trip down; the cabin passes floor 4 with her in view. Why: how it picks its stops, told through people.
+7. Near floor 7, the computer knows exactly how far is left, so it starts slowing early: fast… slower… then a crawl for the last few centimetres.
+   - 3D + panel: speedometer, metres left counting down, and a speed-vs-distance curve with a moving dot (3 m per floor, SIMPLIFIED); the cabin slows early and crawls in. Why: stopping is planned from the distance left.
+8. The brake holds the cabin still. Many elevators are designed to stop within about a centimetre of the floor.
+   - 3D close-up: the brake pads grip; the cabin sill lines up with the floor sill on a ±1 cm gauge (SIMPLIFIED) → Reveal Lens out. Why: the precision payoff.
+9. And as new people step in, the ropes stretch a little, and the cabin quietly lifts itself back to level.
+   - Clip B (AI): the doors open level at 7, Ravi steps out and two people step in; a small 3D inset shows a tiny dip and the lift back to level. Why: the surprise he never notices.
+10. Ravi just stood there. But the elevator was counting, checking and correcting the whole way. To Ravi, it's just a button. To the elevator, it's a continuous calculation.
+   - Clip B: Ravi walks off down the corridor, unaware; closing line + CTA over the moving shot. Why: back to the human, payoff line.
+Closing: voice library (EN-YT / EN-IG), 0 credits.
+
+## Script v2: Telugu
+1. ఇతను రవి, ఏడో ఫ్లోర్‌కి వెళ్తున్నాడు. చైనాలో ఒక పెద్ద బిల్డింగ్‌లోని లిఫ్ట్, గంటకి 75 కిలోమీటర్లకి పైగా వేగంతో పైకి వెళ్తుంది. అయినా అది కూడా ఫ్లోర్‌కి సరిగ్గా సమానంగా ఆగుతుంది. రవి లిఫ్ట్ దానికంటే చాలా నెమ్మది. కానీ అసలు ఏ లిఫ్ట్‌కైనా ఎక్కడ ఆగాలో ఎలా తెలుస్తుంది?
+2. రవితో పాటు వెళ్దాం. 7 నొక్కగానే ఏదీ కదలదు. ఆ బటన్ లిఫ్ట్ కంప్యూటర్‌కి ఒక రిక్వెస్ట్ పంపిస్తుంది, అంతే.
+3. రవి పైన ఒక మోటార్ చక్రాన్ని తిప్పుతుంది, అది స్టీల్ తాళ్లని లాగుతుంది. అవతలి వైపు బరువైన కౌంటర్‌వెయిట్ లిఫ్ట్‌ని బ్యాలెన్స్ చేస్తుంది.
+4. మోటార్ మీద ఎన్‌కోడర్ అనే చిన్న సెన్సార్ ప్రతి రౌండ్‌నీ లెక్కపెడుతుంది. అలా రవి ఎంత దూరం వెళ్లాడో కంప్యూటర్‌కి తెలుస్తుంది. కానీ తాళ్లు సాగుతాయి. చిన్న తేడా వచ్చినా, రవి ఫ్లోర్‌కి కొంచెం పైనో కిందో ఆగిపోవచ్చు.
+5. అందుకే చాలా లిఫ్ట్‌లలో ప్రతి ఫ్లోర్ దగ్గర ఒక గుర్తు ఉంటుంది, స్టీల్ టేప్ మీద మ్యాగ్నెట్ల లాగా. ఒక్కోదాన్ని దాటగానే కంప్యూటర్ తన లెక్కని సరిచేసుకుంటుంది.
+6. ఈలోపు నాలుగో ఫ్లోర్‌లో ఒకావిడ కిందకి వెళ్లే బటన్ నొక్కింది. రవి పైకి వెళ్తున్నాడు కదా, అందుకే లిఫ్ట్ ఆమెని దాటి వెళ్తుంది. కిందకి వచ్చేటప్పుడు ఆమెని ఎక్కించుకుంటుంది.
+7. ఏడో ఫ్లోర్ దగ్గర పడుతుండగా, ఇంకా ఎంత దూరం ఉందో కంప్యూటర్‌కి సరిగ్గా తెలుసు. అందుకే ముందే వేగం తగ్గిస్తుంది: వేగంగా… నెమ్మదిగా… చివరి కొన్ని సెంటీమీటర్లు మెల్లగా.
+8. బ్రేక్ లిఫ్ట్‌ని కదలకుండా పట్టుకుంటుంది. చాలా లిఫ్ట్‌లు ఫ్లోర్‌కి దాదాపు ఒక సెంటీమీటర్ తేడాలోపే ఆగేలా తయారవుతాయి.
+9. కొత్తవాళ్లు లోపలికి ఎక్కగానే తాళ్లు కొంచెం సాగుతాయి, అప్పుడు లిఫ్ట్ సైలెంట్‌గా కొంచెం పైకి లేచి మళ్ళీ సమానంగా అవుతుంది.
+10. రవి ఊరికే నిలబడ్డాడు. కానీ ఆ దారంతా లిఫ్ట్ లెక్కపెడుతూ, సరిచూసుకుంటూ, సరిచేసుకుంటూనే ఉంది. రవికి అది ఒక్క బటన్. లిఫ్ట్‌కి మాత్రం అదొక ఆగని లెక్క.
+Closing: voice library (TE-YT / TE-IG), 0 credits.
+
+## Duration (measured rates: EN 2.93 words/s, TE 12.3 chars/s; 0.3 s gaps; closing included)
+EN about 96 s, TE about 118 s. v2 is longer than v1 (87 / 108 s) because of the hook and the floor-4 beat. Both are under 3:00 and nothing is rushed.
+
+## Facts and sources (RS-01) — additions to v1
 | Claim | Source |
 |---|---|
-| A rotary encoder on the motor measures shaft revolutions for the controller | EP0792833 (Otis), "Elevator leveling adjustment": https://data.epo.org/publication-server/rest/v1.2/patents/EP0792833NWA2/document.pdf |
-| Floor magnets on a hoistway tape, read by a sensor head on the car, control floor approach and levelling | Nidec / MCE SET-9000 landing system: https://acim.nidec.com/elevators/Motion-Control-Engineering/Forms-and-Parts/Recommended-Spare-Parts/Landing-Systems/SET-9000 |
-| The controller resynchronises the encoder position to learned floor magnets | MCE iControl manual, levelling parameters: https://www.manualslib.com/manual/1268931/Mci-Icontrol.html?page=582 |
-| It decelerates before the floor, then levels in slowly (e.g. levelling sensors 6 in / 152 mm before the floor, door zone at 3 in) | MCE iControl manual, one-floor run: https://www.manualslib.com/manual/1268931/Mci-Icontrol.html?page=153 |
-| Stopping accuracy ±10 mm, levelling accuracy ±20 mm (European lift standards) | Lika Electronic, citing EN 81-70: https://issuu.com/lika_electronic/docs/perfect_precision_of_levelling_at_l (EN 81-20 has been superseded by EN ISO 8100-1:2026, so the script says "built to stop within about a centimetre", no standard named) |
-| Re-levelling corrects the stopping position during loading and unloading, with doors open, at limited speed | KONE patent US10676316: https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10676316 |
-| Collective control answers calls by car position and travel direction; a call in the opposite direction waits for a direction change | US3225869A: https://patents.google.com/patent/US3225869A/en |
-Wording notes: "in many shafts" (magnet tapes are one common system; others use vanes or absolute coded tapes); "about a centimetre" (not a guarantee for every lift); no brand named.
+| Guangzhou CTF Finance Centre (Hitachi): rated 1,260 m/min = 75.6 km/h; ground floor to the 95th-floor hotel lobby, 440 m, in about 42 s; Guinness World Records title in 2019 | Hitachi press release, Sep 27, 2019: https://www.hitachi.com/New/cnews/month/2019/09/190927.html |
+| Actual travel speed may vary with use (so the script says "climbs at more than 75 km/h" for one skyscraper elevator, and does not claim the current world record) | Hitachi press article: https://www.hitachi.com/en/press/articles/2019/09/0927/ |
+| Over 440 m, cable elongation becomes significant and stop positions can easily drift (supports "ropes stretch") | Hitachi developer interview, drive performance: https://www.hitachi.com/businesses/elevator/rd/interview1/index.html |
+| The 36 km/h descending figure from the review is not used (not needed; not independently checked). |  |
+v1 sources (encoder, magnet tape, resync, deceleration, ±10 mm, re-levelling, collective control) still apply. Wording follows the user's corrections: the encoder helps estimate position (not the only system); magnets are one common landing system (on screen: ONE COMMON SYSTEM); the motor slows the cabin and the brake holds it at rest; "many elevators are designed to stop within about a centimetre"; floor 4 is "passes her" for a typical directional control.
 
-## Production plan and credits (estimate)
-| Item | Who makes it | Credits |
+## Credits (estimate)
+| Item | Made by | Credits |
 |---|---|---|
-| EN + TE voices, 9 lines each, 1 take | ElevenLabs (your clones) | ≈ 2,900 |
-| Reference still for the cabin (9:16) | ElevenLabs image | ≈ 200 |
-| Footage A: hand presses 7, doors close, display counts (15 s) | ElevenLabs MiniMax H3 | ≈ 5,450 |
-| Footage B: doors open flush at 7, sill close-up, people step out/in (15 s) | ElevenLabs MiniMax H3 (start frame from A) | ≈ 5,450 |
-| Shaft cutaway, encoder, magnet tape, speed curve, brake, re-levelling, call list | WHY? 3D engine (Three.js), reusing studio/overlay/compositor from the microwave | 0 |
+| EN + TE voices, 10 lines each, 1 take | ElevenLabs (your clones) | ≈ 3,200 |
+| Ravi reference still (lobby, 9:16) + one consistent edit (inside the cabin) | ElevenLabs image | ≈ 650 |
+| Clip A: Ravi crosses the lobby, steps in, presses 7, doors close (15 s) | MiniMax H3 | ≈ 5,450 |
+| Clip B: doors open at 7, Ravi steps out, others step in, he walks off (15 s) | MiniMax H3 | ≈ 5,450 |
+| Clip C (optional): the woman at floor 4 presses ↓, the lift passes (15 s) | MiniMax H3 | ≈ 5,450 |
+| Shaft cutaway with Ravi inside, encoder, magnet tape, controller list, speed + distance panel, brake, re-levelling inset | WHY? 3D engine, reusing studio, overlay, compositor and lens from the microwave | 0 |
 | Music, SFX, closing lines | library | 0 |
-| **Total** | | **≈ 14,000** (vs ~35,000 target) |
-Previews (WF-02): the opening (lines 1–2 with the lens into the shaft) in EN and TE, before the full render.
+| **Total** | | **≈ 14,750 without clip C, ≈ 20,200 with it** (target ~35,000) |
+Ravi's reference stills stay inside the ElevenLabs flow (used directly as start frames), not in the public repo.
+Previews (WF-02): the opening (lines 1–2, the lens into the shaft) in EN and TE.
+
+## New engine components to save
+- `engine3d/elevator.js`: shaft, cabin with a see-through wall, machine (motor, wheel, brake), ropes, counterweight, rails, magnet tape and sensor head, landings and doors.
+- `engine3d/people.js`: a stylised passenger figure that matches the footage's clothes. Ravi in the 3D is stylised rather than photoreal; his clothes and backpack match the footage.
+- `engine3d/motionProfile.js` (with an overlay panel): a speed vs remaining-distance curve, a speedometer and a distance counter. It can be reused for trains, braking and robotics.
