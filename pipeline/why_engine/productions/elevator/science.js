@@ -18,7 +18,7 @@ const ui = document.getElementById('ui');
 const O = overlay(ui, { lang: LANG });
 const acts = { tower: buildTower(THREE, renderer, B, O, LANG, ui), shaft: buildShaft(THREE, renderer, B, O, LANG, ui) };
 const r30 = x => Math.round(x * 30) / 30;
-export const WINDOWS = { tower: [r30(B.china - .15), r30(B.yet)], shaft: [r30(B.L2), r30(B.L9)] };
+export const WINDOWS = { tower: [r30(B.china - .15), r30(B.yet)], shaft: [r30(B.L2), r30(B.L8e)], relevel: [r30(B.L9 - .2), r30(B.L9e + .3)], montage: [r30(B.counting - .1), r30(B.button - .1)], recap: [r30(B.calc - .1), r30(B.L10e + 6)] };
 function frame(t) {
   O.hideAll();
   const a = t < (B.yet + B.L2) / 2 ? acts.tower : acts.shaft;
@@ -26,7 +26,7 @@ function frame(t) {
   const cam = a.frame(t); renderer.setRenderTarget(null); renderer.render(a.scene, cam); a.labels(t);
   const el = document.getElementById('time'); if (el) el.textContent = t.toFixed(2) + ' s';
 }
-const D = B.L9 + .5;
+const D = B.L10e + 6;
 await document.fonts.load("52px 'Archivo Black'"); await document.fonts.load("700 40px 'Space Mono'"); await document.fonts.load("900 56px 'WhyTelugu'").catch(() => {});
 await new Promise(r => setTimeout(r, 400));
 frame(B.L2);

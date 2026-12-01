@@ -18,3 +18,6 @@ Reuse in the six Delhi Rain Shorts: filter by `tag == "delhirain_film"` and `lin
 
 ## Microwave Short (Dec 2 2026), tag `microwave_short`
 20 clips (10 EN + 10 TE), narrator only, one take per line, eleven_v4. `line` = script v2.1 line in `videos/2026-12-02_microwave/production_brief.md`; `tts_prompt` has numbers spelled out.
+
+## Elevator Short (Dec 5 2026), tag `elevator_short`
+20 clips (10 EN + 10 TE), narrator only, one take per line, eleven_v4. `line` = script v2.1 line in `videos/2026-12-05_elevator/production_brief.md`.

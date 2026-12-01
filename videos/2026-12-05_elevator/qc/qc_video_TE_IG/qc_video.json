@@ -1,0 +1,81 @@
+{
+ "tool": "qc_video",
+ "target": "/home/claude/el/final/WHY_Elevator_TE_IG.mp4",
+ "overall": "INCOMPLETE",
+ "generated": "2026-12-01T12:49:04",
+ "coverage": {
+  "format": "short",
+  "duration_s": 93.7,
+  "fps": 30.0,
+  "scenes_sampled": 19,
+  "sheets": "contact_sheet, first_3s, corners_captions, phone_size"
+ },
+ "checks": [
+  {
+   "check": "dimensions",
+   "status": "PASS",
+   "detail": "1080x1920 (short)",
+   "rule": "QC-06"
+  },
+  {
+   "check": "duration under 3:00",
+   "status": "PASS",
+   "detail": "93.70 s",
+   "rule": "FMT-01"
+  },
+  {
+   "check": "black frames",
+   "status": "PASS",
+   "detail": "none",
+   "rule": "QC-06"
+  },
+  {
+   "check": "freezes (holds over 1.5 s)",
+   "status": "PASS",
+   "detail": "none",
+   "rule": "QC-06"
+  },
+  {
+   "check": "integrated loudness",
+   "status": "PASS",
+   "detail": "-14.2 LUFS (target -14.0 ± 1.0)",
+   "rule": "ED-03"
+  },
+  {
+   "check": "true peak",
+   "status": "PASS",
+   "detail": "-4.0 dBTP (max -1.0)",
+   "rule": "ED-03"
+  },
+  {
+   "check": "audio dropouts (silence over 2 s below -50 dB)",
+   "status": "PASS",
+   "detail": "none",
+   "rule": "ED-03"
+  },
+  {
+   "check": "decode errors",
+   "status": "PASS",
+   "detail": "0",
+   "rule": "QC-06"
+  },
+  {
+   "check": "frame 1 brightness",
+   "status": "PASS",
+   "detail": "mean 82.9/255 (min 60)",
+   "rule": "DIR-08"
+  },
+  {
+   "check": "sharpness per scene",
+   "status": "REVIEW",
+   "detail": "low scores {'20s': 35.2} (median 181). Flat vector maps and diagrams score low by nature (known false positive); image scale is verified by check_assets",
+   "rule": "QC-06"
+  },
+  {
+   "check": "professional visual QC (12-item checklist, frame-level inspection)",
+   "status": "NOT PERFORMED",
+   "detail": "human review required; use the sheets in the output folder",
+   "rule": "QC-01"
+  }
+ ]
+}

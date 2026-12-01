@@ -40,14 +40,14 @@ export function elevatorRig(THREE, scene, o = {}) {
   /* floor numbers stencilled on the back wall */
   for (let n = 1; n <= NF; n++) { const t = tex(128, 128, (x, w, h) => { x.clearRect(0, 0, w, h); x.fillStyle = 'rgba(255,190,60,.92)'; x.font = '900 96px Archivo Black, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(n), w / 2, h / 2 + 4); }); const m = new THREE.Mesh(new THREE.PlaneGeometry(.55, .55), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false })); m.position.set(-.75, floorY(n) + 1.6, SZ0 + .01); g.add(m); }
   /* landings: corridor slab section, door frame, landing doors, hall-call panel, warm corridor light */
-  const slabM = std(0x6f6c67, { roughness: .9, metalness: 0 }), finishM = std(0xd8d2c8, { roughness: .35, metalness: .05 }), frameM = phys(0xc9ccd0, { map: brushed, roughness: .28, metalness: .9 });
+  const slabM = std(0x6f6c67, { roughness: .9, metalness: 0 }), finishM = std(0xa8a39a, { roughness: .4, metalness: .05 }), frameM = phys(0xc9ccd0, { map: brushed, roughness: .28, metalness: .9 });
   const landings = {};
   for (let n = 1; n <= NF; n++) {
     const y = floorY(n), L = new THREE.Group(); g.add(L);
     box(4.2, .28, 2.2, slabM, -0.3, y - .14, SZ1 + 1.1, L); box(4.2, .02, 2.2, finishM, -0.3, y + .01, SZ1 + 1.1, L);
     box(.12, 2.25, .14, frameM, -.62, y + 1.125, SZ1 + .07, L); box(.12, 2.25, .14, frameM, .62, y + 1.125, SZ1 + .07, L); box(1.36, .14, .14, frameM, 0, y + 2.25, SZ1 + .07, L);
     const dl = box(.56, 2.1, .04, frameM, -.28, y + 1.05, SZ1 + .02, L), dr = box(.56, 2.1, .04, frameM, .28, y + 1.05, SZ1 + .02, L);
-    box(1.4, .02, .18, frameM, 0, y + .01, SZ1 + .02, L);                               /* sill */
+    box(1.4, .012, .18, std(0xe6e9ee, { roughness: .25, metalness: .8, emissive: 0x2a2d33 }), 0, y + .006, SZ1 + .09, L); box(1.4, .28, .01, std(0x3a3c40, { roughness: .6 }), 0, y - .14, SZ1 + .005, L);                               /* sill */
     const panel = box(.09, .22, .02, phys(0x222428, { roughness: .2 }), .86, y + 1.1, SZ1 + .16, L);
     const up = new THREE.Mesh(new THREE.CircleGeometry(.022, 16), new THREE.MeshBasicMaterial({ color: 0x3a3a3a })); up.position.set(.86, y + 1.15, SZ1 + .171); L.add(up);
     const dn = new THREE.Mesh(new THREE.CircleGeometry(.022, 16), new THREE.MeshBasicMaterial({ color: 0x3a3a3a })); dn.position.set(.86, y + 1.05, SZ1 + .171); L.add(dn);
@@ -56,11 +56,17 @@ export function elevatorRig(THREE, scene, o = {}) {
   }
   /* ---------- rails ---------- */
   const railM = std(0x5d6268, { roughness: .35, metalness: .85 });
-  const rail = (x, z, dir) => { const r = new THREE.Group(); r.position.set(x, PIT + SH / 2, z); g.add(r); box(.016, SH, .09, railM, 0, 0, 0, r); box(.1, SH, .012, railM, 0, 0, dir * -.045, r); for (let y = PIT + 1; y < TOP; y += 2.4) box(.12, .08, .2, std(0x4b4f55), 0, y - (PIT + SH / 2), dir * -.11, r); return r; };
+  /* T-section guide rail: flange against the wall brackets, blade pointing at the guide shoes (local +z) */
+  const tShape = new THREE.Shape([[-.062, 0], [.062, 0], [.062, .014], [.008, .014], [.008, .092], [-.008, .092], [-.008, .014], [-.062, .014]].map(([a, b]) => new THREE.Vector2(a, b)));
+  const bracketM = std(0x3f444b, { roughness: .6, metalness: .6 });
+  const rail = (x, z) => { const r = new THREE.Group(); r.position.set(x, PIT + SH / 2, z); g.add(r);
+    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(tShape, { depth: SH, bevelEnabled: false }), railM); m.rotation.x = Math.PI / 2; m.position.y = SH / 2; /* shape XY → X,Z after rotation */ r.add(m);
+    for (let y = PIT + 1; y < TOP; y += 2.4) { box(.16, .1, .012, bracketM, 0, y - (PIT + SH / 2), -.006, r); box(.16, .1, .012, bracketM, 0, y - (PIT + SH / 2), -.1, r); box(.012, .1, .1, bracketM, -.074, y - (PIT + SH / 2), -.05, r); box(.012, .1, .1, bracketM, .074, y - (PIT + SH / 2), -.05, r); }
+    return r; };
   /* car rails at the car's sides, counterweight rails behind */
   const CX0 = -.8, CX1 = .8, CZ0 = -.55, CZ1 = .75, CH = 2.35, CZC = (CZ0 + CZ1) / 2;
-  rail(CX0 - .1, CZC, 0).rotation.y = Math.PI / 2; rail(CX1 + .1, CZC, 0).rotation.y = -Math.PI / 2;
-  const CWZ = -.95, CWX0 = -.62, CWX1 = .42; rail(CWX0 - .08, CWZ, 0).rotation.y = Math.PI / 2; rail(CWX1 + .08, CWZ, 0).rotation.y = -Math.PI / 2;
+  rail(CX0 - .19, CZC).rotation.y = Math.PI / 2; rail(CX1 + .19, CZC).rotation.y = -Math.PI / 2;
+  const CWZ = -.95, CWX0 = -.62, CWX1 = .42; rail(CWX0 - .13, CWZ).rotation.y = Math.PI / 2; rail(CWX1 + .13, CWZ).rotation.y = -Math.PI / 2;
   /* ---------- car ---------- */
   const car = new THREE.Group(); g.add(car);
   const slingM = std(0x2f3a4a, { roughness: .45, metalness: .6 });
@@ -81,9 +87,18 @@ export function elevatorRig(THREE, scene, o = {}) {
   const carDoorL = box(.42, 2.1, .03, wallSteel, -.21, 1.05, CZ1, car), carDoorR = box(.42, 2.1, .03, wallSteel, .21, 1.05, CZ1, car);
   box(.38, CH, .03, wallSteel, -.61, CH / 2, CZ1, car); const retR = box(.36, CH, .03, wallSteel, .62, CH / 2, CZ1, car);
   box(CX1 - CX0, CH - 2.1, .03, wallSteel, 0, 2.1 + (CH - 2.1) / 2, CZ1, car);
+  const sillCar = box(1.0, .012, .2, std(0xFFB224, { roughness: .35, metalness: .6, emissive: 0x6a3d00 }), 0, .006, CZ1 + .11, car);   /* car sill (amber edge in macro shots) */
   const ceil = box(CX1 - CX0, .06, CZ1 - CZ0, std(0xf2f0ea, { roughness: .6 }), 0, CH, CZC, car);
-  const led = box(CX1 - CX0 - .3, .01, CZ1 - CZ0 - .3, new THREE.MeshBasicMaterial({ color: 0xfff1d8 }), 0, CH - .035, CZC, car);
+  const led = box(CX1 - CX0 - .3, .006, CZ1 - CZ0 - .3, std(0xe9e6df, { roughness: .6 }), 0, CH - .033, CZC, car);
   const carLight = new THREE.PointLight(0xffe2b8, 6, 4, 1.6); carLight.position.set(0, CH - .3, CZC); car.add(carLight);
+  /* cabin interior: stone floor, kick plates, handrail, mirror panel, LED ceiling strips */
+  const floorT = tex(256, 256, (x, w, h) => { x.fillStyle = '#3a3836'; x.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { const v = 40 + rnd() * 50 | 0; x.fillStyle = `rgba(${v},${v - 2},${v - 4},.6)`; x.fillRect(rnd() * w, rnd() * h, 2, 2); } x.strokeStyle = 'rgba(15,15,15,.8)'; x.lineWidth = 3; x.strokeRect(0, 0, w, h); }, [2, 2]);
+  box(CX1 - CX0 - .06, .004, CZ1 - CZ0 - .06, std(0x9a958f, { map: floorT, roughness: .25, metalness: .1 }), 0, .002, CZC, car);
+  const kickM = phys(0x8d9197, { roughness: .4, metalness: .9 }); box(CX1 - CX0, .12, .006, kickM, 0, .06, CZ0 + .02, car); box(.006, .12, CZ1 - CZ0, kickM, CX0 + .02, .06, CZC, car);
+  const railC = phys(0xd5d8dc, { roughness: .15, metalness: 1 }); cyl(.018, .018, CX1 - CX0 - .3, railC, 0, .92, CZ0 + .07, [0, 0, Math.PI / 2], car, 14);
+  [-.5, .5].forEach(x => box(.02, .02, .06, railC, x, .92, CZ0 + .04, car));
+  box(CX1 - CX0 - .3, .8, .004, new THREE.MeshPhysicalMaterial({ color: 0xdfe6ee, roughness: .02, metalness: 1 }), 0, 1.55, CZ0 + .017, car);
+  [-.22, .22].forEach(x => box(.14, .008, CZ1 - CZ0 - .3, new THREE.MeshBasicMaterial({ color: 0xfff4e0 }), x, CH - .034, CZC, car));
   const btnPanel = box(.16, .5, .015, phys(0x1a1b1d, { roughness: .15 }), .6, 1.15, CZ1 - .03, car);
   const btn7 = new THREE.Mesh(new THREE.CircleGeometry(.018, 16), new THREE.MeshBasicMaterial({ color: 0x444444 })); btn7.position.set(.63, 1.3, CZ1 - .04); btn7.rotation.y = Math.PI; car.add(btn7);
   /* car top: door operator, balustrade, rope hitch, sensor head */
@@ -158,6 +173,8 @@ export function elevatorRig(THREE, scene, o = {}) {
   const magnets = {}; for (let n = 1; n <= NF; n++) { const mm = std(0xcc2a22, { roughness: .4, emissive: 0x000000 }); magnets[n] = box(.02, .14, .045, mm, TX - .012, floorY(n) + CH + .25, TZ); }
   /* landing passengers */
   Object.entries(o.landing || {}).forEach(([n, arr]) => arr.forEach((p, i) => { p.obj.group.position.set(p.at[0], floorY(+n), p.at[1]); p.obj.group.rotation.y = p.rot ?? Math.PI; g.add(p.obj.group); }));
+  g.traverse(m => { if (!m.isMesh) return; const mt = m.material; const opaque = !mt.transparent && !mt.isMeshBasicMaterial; m.castShadow = opaque; m.receiveShadow = opaque; });
+  [backW, leftW].forEach(w => { w.castShadow = false; });
   /* highlights */
   const focusMats = { motor: [motorM], sheave: [sheaveM], encoder: [encDisc.material, encHeadM], brake: [brakeM], cw: [cwPlate, cwFrame], ropes: [ropeM], tape: [tapeM], sensor: [sensorM] };
   let lastCarY = null;

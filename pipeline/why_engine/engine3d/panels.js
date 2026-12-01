@@ -52,20 +52,20 @@ export function motionPanel(root, o = {}) {
    mm: car sill height relative to the floor (positive = car too high). Exaggerated geometry, true numbers. */
 export function levelGauge(root, o = {}) {
   const lang = o.lang || 'en', W = o.w || 960, Hh = o.h || 330, F = lang === 'te' ? "'WhyTelugu'" : "'Archivo Black'", mono = "'Space Mono',monospace";
-  const L = Object.assign({ title: 'LEVELLING', car: 'CAR FLOOR', floor: 'FLOOR', ok: 'LEVEL', band: '± 1 CM' }, o.labels || {});
+  const L = Object.assign({ title: 'LEVELLING', car: 'CAR FLOOR', floor: 'FLOOR', ok: 'LEVEL', band: '± 1 CM', oor: 'OUT OF RANGE' }, o.labels || {}), R = o.range || 30;
   const el = document.createElement('div');
   el.style.cssText = `position:absolute;left:${o.x ?? 60}px;top:${o.y ?? 150}px;width:${W}px;height:${Hh}px;opacity:0;border-radius:36px;background:rgba(10,11,13,.9);box-shadow:0 0 0 3px rgba(255,178,36,.35) inset;overflow:hidden`;
-  const cy = 175, px = 5;                      /* px per mm */
+  const cy = 175, px = 140 / (o.range || 30);  /* px per mm: the full range fits the card */
   el.innerHTML = `<svg width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}">
     <text x="40" y="58" font-family="${F}" font-size="${lang === 'te' ? 32 : 28}" fill="#FFB224">${L.title}</text>
     <rect x="40" y="${cy - 10 * px}" width="${W - 300}" height="${20 * px}" fill="rgba(255,178,36,.12)"/>
-    <text x="${W - 310}" y="${cy - 10 * px + 26}" font-family="${mono}" font-weight="700" font-size="22" fill="#FFB224" text-anchor="end">${L.band}</text>
+    <text x="${40 + (W - 300) / 2 + 12}" y="${cy - 10 * px - 8}" font-family="${mono}, ${F}" font-weight="700" font-size="22" fill="#FFB224">${L.band}</text>
     <rect x="40" y="${cy}" width="${(W - 300) / 2}" height="70" fill="#6f6c67"/><rect x="40" y="${cy - 6}" width="${(W - 300) / 2}" height="6" fill="#c9ccd0"/>
     <text x="56" y="${cy + 46}" font-family="${F}" font-size="${lang === 'te' ? 26 : 22}" fill="#F4F1EA">${L.floor}</text>
     <g id="lgCar"><rect x="${40 + (W - 300) / 2}" y="${cy}" width="${(W - 300) / 2}" height="70" fill="#2b2a2c"/><rect x="${40 + (W - 300) / 2}" y="${cy - 6}" width="${(W - 300) / 2}" height="6" fill="#FFB224"/>
       <text x="${40 + (W - 300) / 2 + 16}" y="${cy + 46}" font-family="${F}" font-size="${lang === 'te' ? 26 : 22}" fill="#F4F1EA">${L.car}</text></g>
     <line x1="40" y1="${cy - 3}" x2="${W - 260}" y2="${cy - 3}" stroke="rgba(244,241,234,.5)" stroke-width="2" stroke-dasharray="8 6"/>
-    <text id="lgMm" x="${W - 40}" y="${cy + 12}" text-anchor="end" font-family="${mono}" font-weight="700" font-size="64" fill="#F4F1EA">0 mm</text>
+    <text id="lgMm" x="${W - 40}" y="${cy + 12}" text-anchor="end" font-family="${mono}, ${F}" font-weight="700" font-size="64" fill="#F4F1EA">0 mm</text>
     <text id="lgOk" x="${W - 40}" y="${cy + 70}" text-anchor="end" font-family="${F}" font-size="${lang === 'te' ? 34 : 30}" fill="#7CE38B" opacity="0">✓ ${L.ok}</text>
     <text x="${W - 30}" y="${Hh - 16}" text-anchor="end" font-family="${F}" font-size="${lang === 'te' ? 22 : 18}" fill="#8b8b8b">${o.note || 'SIMPLIFIED · SCALE EXAGGERATED'}</text>
   </svg>`;
@@ -73,9 +73,11 @@ export function levelGauge(root, o = {}) {
   const q = id => el.querySelector('#' + id);
   function set(s) {
     el.style.opacity = s.show ?? 1; el.style.visibility = (s.show ?? 1) > 0 ? 'visible' : 'hidden'; if (!(s.show > 0)) return;
-    const mm = Math.max(-30, Math.min(30, s.mm || 0));
+    const raw = s.mm || 0, out = Math.abs(raw) > R, mm = Math.max(-R, Math.min(R, raw));
     const dy = -mm * px; q('lgCar').querySelectorAll('rect,text').forEach(e => { if (e.dataset.y0 === undefined) e.dataset.y0 = e.getAttribute('y'); e.setAttribute('y', (+e.dataset.y0 + dy).toFixed(1)); });
-    q('lgMm').textContent = (mm > 0 ? '+' : mm < 0 ? '−' : '') + Math.abs(mm).toFixed(Math.abs(mm) < 10 ? 1 : 0) + ' mm';
+    const mmT = q('lgMm'); mmT.setAttribute('font-size', out ? (lang === 'te' ? 40 : 36) : 64); mmT.setAttribute('fill', out ? '#9a9a9a' : '#F4F1EA');
+    mmT.textContent = out ? (raw < 0 ? '▼ ' : '▲ ') + L.oor : (Math.abs(mm) < .05 ? '' : mm > 0 ? '+' : '−') + Math.abs(mm).toFixed(1) + ' mm';
+    q('lgCar').setAttribute('opacity', out ? .35 : 1);
     q('lgOk').setAttribute('opacity', s.ok ?? 0);
   }
   return { el, set };
