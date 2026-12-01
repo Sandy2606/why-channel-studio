@@ -36,7 +36,9 @@ Compare against the previous Shorts (→ AN-01): viewed vs swiped away, 3-second
 ## Videos
 1. 2026-11-28_bag-journey: What happens to your bag after check-in? (pilot)
 2. 2026-12-02_microwave: What happens inside a microwave? (delivered Nov 30)
-3. 2026-12-05_elevator: How does an elevator know where to stop? (script v1)
+3. 2026-12-05_elevator: How does an elevator know where to stop? (delivered Dec 1)
+4. 2026-12-07_upi: What happens in the 2 seconds after you scan a UPI QR? (script v1)
 
 ## Candidate topics (not scheduled)
+- Next in the user's order (Dec 1, "one by one"): How does Google Maps know there's a traffic jam?; Where does the water go after you flush?
 - How a melted candy bar led to the microwave oven (Percy Spencer, 1945): split out of the microwave Short at the user's request, Nov 30, 2026.
