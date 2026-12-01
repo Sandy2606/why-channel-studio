@@ -35,9 +35,11 @@ export function overlay(root, o = {}) {
   function show(id, x, y, t, t0, t1 = 1e9, op = {}) {
     const el = items[id]; if (!el) return; const kin = cl((t - t0) / .4), kout = cl((t1 - t) / .3); const k = Math.min(kin, kout);
     if (k <= 0) { el.style.opacity = 0; if (leaders[id]) { leaders[id].setAttribute('opacity', 0); leaders[id + ':dot'].setAttribute('opacity', 0); } return; }
-    const s = t < t0 + .4 ? Math.max(.001, back(kin)) : 1; const w = el.offsetWidth, h = el.offsetHeight;
-    const nx = Math.max(w / 2 + 24, Math.min(W - w / 2 - 24, x)); y = Math.max(h / 2 + 100, Math.min(o.yMax || 1268, y));   /* keep clear of the caption band */
-    el.style.transform = `translate(${(nx - w / 2).toFixed(1)}px,${(y - h / 2).toFixed(1)}px) scale(${s.toFixed(3)})`; el.style.opacity = (op.fade ?? 1) * Math.min(1, kout * 1.2) * (kin > 0 ? 1 : 0);
+    /* mobile safe area (lesson Dec 1): a chip never exceeds the frame minus 48 px a side; wider chips are scaled to fit */
+    const fit = Math.min(1, (W - 96) / Math.max(1, el.offsetWidth)); el.style.transformOrigin = '50% 50%';
+    const s = (t < t0 + .4 ? Math.max(.001, back(kin)) : 1) * fit; const w = el.offsetWidth * fit, h = el.offsetHeight * fit;
+    const nx = Math.max(w / 2 + 48, Math.min(W - w / 2 - 48, x)); y = Math.max(h / 2 + 100, Math.min(o.yMax || 1268, y));   /* keep clear of the caption band */
+    el.style.transform = `translate(${(nx - el.offsetWidth / 2).toFixed(1)}px,${(y - el.offsetHeight / 2).toFixed(1)}px) scale(${s.toFixed(3)})`; el.style.opacity = (op.fade ?? 1) * Math.min(1, kout * 1.2) * (kin > 0 ? 1 : 0);
     if (op.anchor && leaders[id]) {
       const [ax, ay] = op.anchor, kl = cl((t - t0 - .25) / .35) * kout, sy = ay < y ? y - h / 2 : y + h / 2;
       const ex = nx + (ax - nx) * kl, ey = sy + (ay - sy) * kl; const ln = leaders[id];
