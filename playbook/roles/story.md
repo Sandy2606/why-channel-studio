@@ -45,6 +45,8 @@
 
 - **[ST-13]** (C, user Nov 27) **Topic selection** prioritises relatability, curiosity, visual potential and a satisfying revelation. vidIQ and search trends are supporting research, never mandatory gates.
 
+- **[ST-14]** (P, user Nov 30) **Follow a person when it fits.** Whenever a person can naturally experience the subject, consider following that person throughout the explanation (for example, Ravi riding an elevator). Their actions, discoveries and experiences connect the technical information. Don't force a character into a topic where an object, process or event is the better storytelling subject (the suitcase in the bag journey, the energy in the microwave).
+
 ## Checklist
 1. The central question is stated early, and the payoff answers it (→ ST-01).
 2. The beat map shows each beat asking or revealing something, with no orphan facts.

@@ -3,7 +3,7 @@
 - Rules revision: why-channel-studio main @ 87138b1
 - Plan: plans/2026-12_connected_curiosity.md (Saturday · Hidden engineering)
 - Format: standalone Short, EN + TE, YT + IG (FMT-09). Technique per scene (DIR-14): AI footage follows Ravi; the WHY? 3D engine shows the shaft; the Reveal Lens joins them.
-- Status: SCRIPT v2 for approval (user notes Nov 30: humanise with Ravi, speed hook, floor-4 passenger, detailed cutaway with Ravi inside, speed + distance visual). Nothing generated.
+- Status: SCRIPT v2.1 LOCKED (user approval Nov 30 with refinements; budget 14,750, max 16,000; no clip C). Previously: v2 for approval (user notes Nov 30: humanise with Ravi, speed hook, floor-4 passenger, detailed cutaway with Ravi inside, speed + distance visual). Nothing generated.
 
 ## Story
 - Question: nobody drives it, so how does an elevator know where to stop?
@@ -77,3 +77,31 @@ Previews (WF-02): the opening (lines 1–2, the lens into the shaft) in EN and T
 - `engine3d/elevator.js`: shaft, cabin with a see-through wall, machine (motor, wheel, brake), ropes, counterweight, rails, magnet tape and sensor head, landings and doors.
 - `engine3d/people.js`: a stylised passenger figure that matches the footage's clothes. Ravi in the 3D is stylised rather than photoreal; his clothes and backpack match the footage.
 - `engine3d/motionProfile.js` (with an overlay panel): a speed vs remaining-distance curve, a speedometer and a distance counter. It can be reused for trains, braking and robotics.
+
+## Script v2.1 (LOCKED, Nov 30): English
+1. Ravi presses 7. Somewhere in China, one elevator shoots upwards at 75 kilometres an hour, almost as fast as a car on a highway. Yet elevators can stop within about a centimetre of the floor. How do they do that?
+2. Let's ride with Ravi. His button press is just a request to the elevator's computer.
+3. Up top, a motor turns a wheel that pulls the ropes, while a counterweight helps balance the cabin.
+4. A sensor on the motor, called an encoder, measures how much it turns, helping the computer estimate how far Ravi has gone.
+5. But ropes stretch, so the count can drift. Some elevators use magnets along the shaft as checkpoints, to correct it.
+6. Meanwhile, on floor 4, a woman presses down. Ravi is going up, so she'll usually wait until the elevator comes back.
+7. Near floor 7, the computer knows exactly how far is left, so it slows smoothly as it approaches.
+8. Then the brake holds the cabin still, right at floor level.
+9. And if new passengers stretch the ropes, it automatically lifts itself back to level.
+10. Ravi just stood there. But the elevator was counting, checking and correcting the whole way. To Ravi, it's just a button. To the elevator, it's a continuous calculation.
+
+## Script v2.1 (LOCKED, Nov 30): Telugu
+1. రవి 7 నొక్కాడు. చైనాలో ఒక లిఫ్ట్ గంటకి 75 కిలోమీటర్ల వేగంతో పైకి దూసుకెళ్తుంది, దాదాపు హైవే మీద కారు వెళ్లేంత వేగం! అయినా లిఫ్ట్‌లు దాదాపు ఒక్క సెంటీమీటర్ తేడాలోపే ఆగగలవు. అసలు అది ఎలా సాధ్యం?
+2. రవితో పాటు వెళ్దాం. తను బటన్ నొక్కడం అంటే, లిఫ్ట్ కంప్యూటర్‌కి ఒక రిక్వెస్ట్ పంపడం, అంతే.
+3. పైన ఒక మోటార్ చక్రాన్ని తిప్పి తాళ్లని లాగుతుంది. అవతలి వైపు ఉన్న బరువు, లిఫ్ట్‌ని బ్యాలెన్స్ చేయడానికి సాయం చేస్తుంది.
+4. మోటార్ మీద ఉండే ఎన్‌కోడర్ అనే సెన్సార్, అది ఎంత తిరిగిందో కొలుస్తుంది. దాంతో రవి ఎంత దూరం వెళ్లాడో కంప్యూటర్ అంచనా వేస్తుంది.
+5. కానీ తాళ్లు సాగుతాయి, లెక్క తప్పొచ్చు. అందుకే కొన్ని లిఫ్ట్‌లలో దారిలో మ్యాగ్నెట్లు చెక్‌పాయింట్లలా ఉంటాయి, లెక్కని సరిచేయడానికి.
+6. ఈలోపు నాలుగో ఫ్లోర్‌లో ఒకావిడ కిందకి వెళ్లే బటన్ నొక్కింది. రవి పైకి వెళ్తున్నాడు కాబట్టి, సాధారణంగా లిఫ్ట్ తిరిగి వచ్చే దాకా ఆమె ఆగాలి.
+7. ఏడో ఫ్లోర్ దగ్గర పడుతుంటే, ఇంకా ఎంత దూరం ఉందో కంప్యూటర్‌కి సరిగ్గా తెలుసు. అందుకే స్మూత్‌గా వేగం తగ్గిస్తుంది.
+8. తర్వాత బ్రేక్, లిఫ్ట్‌ని ఫ్లోర్‌కి సమానంగా, కదలకుండా పట్టుకుంటుంది.
+9. కొత్తవాళ్ల బరువుకి తాళ్లు సాగితే, లిఫ్ట్ తనంతట తానే కొంచెం పైకి లేచి మళ్ళీ సమానంగా అవుతుంది.
+10. రవి ఊరికే నిలబడ్డాడు. కానీ ఆ దారంతా లిఫ్ట్ లెక్కపెడుతూ, సరిచూసుకుంటూ, సరిచేసుకుంటూనే ఉంది. రవికి అది ఒక్క బటన్. లిఫ్ట్‌కి మాత్రం అదొక ఆగని లెక్క.
+
+Estimated: EN 77 s, TE 92 s with closing (targets 75–90 / 90–105).
+Refinements applied: the hook comes first (Ravi presses 7 within 2 s; 75 km/h ≈ a car on a highway); on screen: 75.6 km/h up, 36 km/h down, 440 m, about 42 s, "a different elevator: Guangzhou CTF Finance Centre", then "Ravi's lift: an ordinary office lift". The counterweight "helps balance"; the encoder "helps estimate"; "some elevators use magnets"; the woman "will usually wait"; the cabin "slows smoothly" (no crawl claim); re-levelling "automatically, when needed". The woman on floor 4 is in the 3D engine (no clip C).
+Down speed 36 km/h: Hitachi lists it alongside the rated up speed (to be cited on screen; checked against Hitachi's specifications before render).

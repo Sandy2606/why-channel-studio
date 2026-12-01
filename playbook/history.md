@@ -1051,5 +1051,6 @@ Channel: "Why?" (YouTube @WhyEveryQuestionHasaStory, Instagram @whyeveryquestion
 - [MW · TEST] Frame-capturing a WebGL page in software runs at about 0.7–1.3 s per frame for a detailed oven scene and about 0.3 s for instanced molecules. Two renders in parallel on 2 CPUs nearly double the throughput. Re-encode 3D clips with a short GOP (-g 10) before a page seeks them per frame, or the hybrid render crawls (1.4 fps).
 - [MW · TEST] A hybrid render is faster as ffmpeg cuts (footage + 3D windows) plus engine renders only for the lens transitions and overlay sections, spliced frame-exact: about 300 engine frames instead of 2,600.
 - [MW · TEST] Use an unused part of an existing clip for a new beat (clip A's door swinging shut for "And the door?") instead of repeating a shot the viewer has already seen.
+- [EL · TEST] Elevator script: v1 (87/108 s) → v2 with a person + hook (96/118 s) → v2.1 tightened to 77/92 s by letting visuals carry the mechanism (lines 3–5) and dropping repeated qualifiers. Every new beat must pay for itself in seconds.
 - New lessons from each delivery are added here (→ WF-05, AN-02).
 
