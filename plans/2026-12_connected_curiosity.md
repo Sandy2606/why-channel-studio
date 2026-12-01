@@ -35,6 +35,8 @@ Compare against the previous Shorts (→ AN-01): viewed vs swiped away, 3-second
 
 ## Videos
 1. 2026-11-28_bag-journey: What happens to your bag after check-in? (pilot)
+2. 2026-12-02_microwave: What happens inside a microwave? (delivered Nov 30)
+3. 2026-12-05_elevator: How does an elevator know where to stop? (script v1)
 
 ## Candidate topics (not scheduled)
 - How a melted candy bar led to the microwave oven (Percy Spencer, 1945): split out of the microwave Short at the user's request, Nov 30, 2026.
