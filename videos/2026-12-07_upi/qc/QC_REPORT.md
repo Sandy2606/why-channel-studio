@@ -6,7 +6,7 @@ Exports: `WHY_UPI_EN_YT/IG.mp4` 122.93 s, `WHY_UPI_TE_YT/IG.mp4` 135.43 s (1080�
 | Check | Result |
 |---|---|
 | qc_video EN YT | PASS: dimensions, duration < 3:00, no black frames, no freezes, −13.7 LUFS, −2.5 dBTP, no dropouts, no decode errors. REVIEW sharpness on soft-focus footage frames (known false positive) |
-| qc_video TE YT | First pass: 3 s camera hold at the twist (77.3–80.3 s) flagged → fixed (the camera keeps moving until "haven't paid") and re-exported; re-run below |
+| qc_video TE YT | First pass flagged a 3 s camera hold at the twist (77.3–80.3 s) → fixed (camera keeps moving until "haven't paid"), re-exported. Re-run: PASS, no freezes, −13.9 LUFS, −3.8 dBTP (EN re-run also PASS) |
 | check_exports | PASS: 4 files, bodies identical across platforms, audio in sync, endings differ by design |
 | check_copy | PASS (REVIEW: provisional IG caption / YT title / tag limits; PUB-07 human review NOT PERFORMED) |
 | Soundbox moment | Narration-free window measured: box ≈ −16 dB RMS vs narration −13.4; the gap before it is street ambience only (≈ −35 dB). Same take plays both times (SD-06) |
