@@ -77,7 +77,8 @@ Wording guards: "two seconds" is the story moment in the footage, not a claimed 
 ## After approval (WF-01)
 Voices → scene sheet with styles → previews (opening in EN and TE, plus the settlement twist) → full render, QC, covers, post copy.
 
-## Script v3 (proposed Dec 1, awaiting approval): connected script and sound plan (→ ST-15, SD-06)
+## Script v3.1 (APPROVED Dec 1, user): connected script and sound plan (→ ST-15, SD-06)
+Approved with one change: line 1b shortened to "Just two seconds. Simple, right? But what's happening behind that payment isn't so simple. Come, let's follow Ravi's ₹15. Let's start the timer." / TE "అంతే! రెండు సెకన్లు. చాలా సింపుల్ కదా? కానీ దీని వెనకాల జరిగేది అంత సింపుల్ కాదు. రండి, ఆ పదిహేను రూపాయలతో పాటు మనమూ వెళ్దాం. టైమర్ స్టార్ట్ చేద్దాం." The table below shows v3 as proposed; the edit uses v3.1.
 User review Dec 1: keep Ravi and all footage; rebuild the connection, soundbox moment and callback, settlement example. NEW = new voice take; REUSE = existing take (or its tail, cut at a measured pause).
 
 | # | EN | TE | Picture | Sound |
@@ -97,3 +98,9 @@ User review Dec 1: keep Ravi and all footage; rebuild the connection, soundbox m
 | 10 REUSE | (approved ending) | (approved ending) | stats card (NPCI Nov 2026, on screen only) over clip B 5–15 s; green tick; closing line | music resolves; standard closing |
 
 Credits: new voice ≈1,800 (EN 894 + TE 900 characters at ≈1.01/char, incl. the soundbox) → total ≈15,750 of 16,000. No retakes possible inside the ceiling; no new footage.
+
+### Production record (v3.1, Dec 1)
+- Voice: 16 new takes (1,740 credits) + TE soundbox retake with a Telugu female voice for natural pronunciation (23). Soundbox voices: EN Bella, TE Chaitra G; small-speaker EQ in the edit; the same take plays twice.
+- Credits: 13,938 + 1,763 = **15,701 of 16,000**.
+- Measured length (estimate was wrong: 90/97 s): EN 122.9 s, TE 135.4 s including the closing line, under the 3:00 limit (FMT-01).
+- Edit: `edit/compose3.py`, `edit/final3.sh`; engine page `productions/upi/acts/journey.js` (v3 timeline); voice assembly `edit/voice3.py`, word timings `edit/words3.py`, beats `edit/beats3.py`.

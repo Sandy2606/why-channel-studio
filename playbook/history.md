@@ -978,6 +978,8 @@ Channel: "Why?" (YouTube @WhyEveryQuestionHasaStory, Instagram @whyeveryquestion
 
 - [UPI · EVIDENCE · Dec 1] User review of the UPI previews: the footage was good, but the video explained the process instead of letting the viewer experience it (no recognizable soundbox moment, a sudden jump into the network, long static settlement shots, IOU slips without meaning, a dark RBI building). Approved as permanent rules ST-15 Experiential Storytelling and SD-06.
 
+- [UPI · EVIDENCE · Dec 1] Delivered v3.1 (script approved Dec 1): EN 122.9 s, TE 135.4 s, 4 exports, covers, post copy, QC. Credits 15,701 / 16,000. Score: awaiting the user's review.
+
 ## TEST (lessons awaiting approval)
 - [BAG v1 · TEST] Generated footage: decide the shot list from the Telugu voice durations before generating; it let every shot play at 0.90–1.03× with no visible slow motion.
 - [BAG v1 · TEST] When an AI clip shows a fact (tag number), fix it with a code overlay tracked on the white region (contour fill, not pixel count, because the barcode breaks the blob); where two white objects touch (tag + boarding pass), cut to a code panel instead.
@@ -1069,4 +1071,9 @@ Channel: "Why?" (YouTube @WhyEveryQuestionHasaStory, Instagram @whyeveryquestion
   - TE captions and labels are pause-anchored; do a word-level TE sync check before delivery, not after.
 - [EL final · TEST] Open item (user, Dec 1): the next major improvement is asset quality inside the engine, not new effects. Before buying anything, research and document commercially licensed reusable 3D human models (rigged, natural motion), mechanical component assets, realistic PBR materials and lighting: licence terms, Three.js/glTF compatibility and rendering cost in our software renderer.
 - New lessons from each delivery are added here (→ WF-05, AN-02).
-
+- [UPI · TEST] Estimate a revised script's length from measured speech (seconds per character of the same voice) plus the planned pauses and story sounds; the v3 estimate (+8 s) was really +37 s.
+- [UPI · TEST] Lens transitions in a concat edit: make the film piece that feeds a Reveal Lens 0.5 s longer than its slot, so the 3D window that follows starts on its own first frame (a 0.5 s drift was caught by the duration check).
+- [UPI · TEST] Portrait framing: two subjects about 28 units apart need the camera about 80 units away at fov 40 (or move the subjects closer); closer shots cut one of them off.
+- [UPI · TEST] Telugu pause-anchored word timing: choose the pauses that keep the speaking rate most even across sentences, not simply the longest pauses.
+- [UPI · TEST] A generated "device" voice (soundbox) for Telugu should be a native Telugu voice; the English library voice mispronounced it.
+- [UPI · TEST] Keep explanatory cards (ledgers, statistics) above the caption band (y < 1400) and away from the 3D tokens they describe.
