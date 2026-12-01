@@ -47,6 +47,12 @@
 
 - **[ST-14]** (P, user Nov 30) **Follow a person when it fits.** Whenever a person can naturally experience the subject, consider following that person throughout the explanation (for example, Ravi riding an elevator). Their actions, discoveries and experiences connect the technical information. Don't force a character into a topic where an object, process or event is the better storytelling subject (the suitcase in the bag journey, the energy in the microwave).
 
+- **[ST-15]** (P, user Dec 1) **Experiential Storytelling**, throughout every video, not only the hook. Our videos don't merely explain a process; they make the audience experience it.
+  - Use recognizable real-world sounds (→ SD-06), natural invitations, connected discoveries, meaningful transitions and satisfying callbacks wherever they fit.
+  - Plan narration, visuals, sound effects and transitions together at the script stage: the script delivery includes the beat-by-beat sound and transition plan. Every beat naturally leads to the next.
+  - Connect each explanation to the event before it, and follow one subject continuously (the payment request, the suitcase) instead of separate diagrams.
+  - Never a template: invitations ("Come, let's follow…") and callbacks vary with the story and are never forced into every video.
+
 ## Checklist
 1. The central question is stated early, and the payoff answers it (→ ST-01).
 2. The beat map shows each beat asking or revealing something, with no orphan facts.
@@ -56,6 +62,7 @@
 6. The duration estimate comes from measured speech, with margin; nothing is padded (→ FMT-01).
 7. The format and characters fit the series plan (→ ST-05, ST-06).
 8. Voice tags are light (→ ST-08).
+9. The script carries its sound and transition plan; each beat leads to the next, with a real-world sound or callback where one fits (→ ST-15, SD-06).
 
 **Failure conditions:** the payoff doesn't answer the question; beats don't connect; EN and TE differ in substance without a reason; the hook overpromises.
 **Handoff:** the approved script goes to voice generation (→ CR-02); the beat map goes to the director.

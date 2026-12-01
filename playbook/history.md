@@ -976,6 +976,8 @@ Channel: "Why?" (YouTube @WhyEveryQuestionHasaStory, Instagram @whyeveryquestion
 
 - [DR1 v3 · EVIDENCE] **Delhi Rain 1/6 v3 (Nov 14), round 2 after the user's review of v2:** rewind from TODAY 2026 to 1957 replaces the zoom out of the board; the painting develops and opens with soft edges; subtitles move per chunk to free space; spacing fixed; India → Delhi-region map with Survey of India boundaries (DataMeet), an India inset and an India Gate landmark; small subscribe/follow reminders about every 30 s at the user's request (conflicts with FMT-04; rule change pending approval). Delivered for final review, not published.
 
+- [UPI · EVIDENCE · Dec 1] User review of the UPI previews: the footage was good, but the video explained the process instead of letting the viewer experience it (no recognizable soundbox moment, a sudden jump into the network, long static settlement shots, IOU slips without meaning, a dark RBI building). Approved as permanent rules ST-15 Experiential Storytelling and SD-06.
+
 ## TEST (lessons awaiting approval)
 - [BAG v1 · TEST] Generated footage: decide the shot list from the Telugu voice durations before generating; it let every shot play at 0.90–1.03× with no visible slow motion.
 - [BAG v1 · TEST] When an AI clip shows a fact (tag number), fix it with a code overlay tracked on the white region (contour fill, not pixel count, because the barcode breaks the blob); where two white objects touch (tag + boarding pass), cut to a code panel instead.

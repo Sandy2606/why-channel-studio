@@ -26,12 +26,12 @@ Channel: "Why?" and "Why? Telugu" (handles → BR-07). Faceless explainers and s
 | Palette, fonts, series tag, components, look, Telugu text, handles, covers, CTA card | BR-01 – BR-09 | `brand.md` |
 | Full frame, captions, safe zones, captions as main text, image scale | LAY-01 – LAY-05 | `brand.md` |
 | Fact checking, sources, numbers, estimates, licences | RS-01 – RS-08 | `roles/research.md` |
-| Screenwriting standard, hooks, voice, examples, characters, formats, voice direction, Connected Curiosity, topic selection, following a person | ST-01 – ST-14 | `roles/story.md` |
+| Screenwriting standard, hooks, voice, examples, characters, formats, voice direction, Connected Curiosity, topic selection, following a person, Experiential Storytelling | ST-01 – ST-15 | `roles/story.md` |
 | Styles in the scene sheet, failing scenes, process shown, rhythm, film-not-slides, toolkit, long-film structure, generated-footage continuity, technique per scene and the Reveal Lens | DIR-01 – DIR-14 | `roles/director.md` |
 | Right place, labels, real imagery, image sourcing, maps, image size, real captures, owned assets first, clip sources | ART-01 – ART-09 | `roles/art.md` |
 | Moves within native resolution, animate information, historical look, libraries | MO-01 – MO-04 | `roles/motion.md` |
 | Music source (Gemini or ElevenLabs), calm under voice, cue sheet | MU-01 – MU-03 | `roles/music.md` |
-| Realistic SFX (recorded, ElevenLabs or clip audio), on-screen events, variety, inventory, ambience | SD-01 – SD-05 | `roles/sound.md` |
+| Realistic SFX (recorded, ElevenLabs or clip audio), on-screen events, variety, inventory, ambience, story sounds and callbacks | SD-01 – SD-06 | `roles/sound.md` |
 | Audio edit, pacing, loudness, Telugu and caption checks, phrase timing | ED-01 – ED-05 | `roles/editor.md` |
 | Delivery gate, severity, score, reporting, layout checks, technical checks, generated-footage review | QC-01 – QC-07 | `roles/qc.md` |
 | Post copy, counts, hashtags, after upload, disclosure, CTA text, claims | PUB-01 – PUB-07 | `roles/publishing.md` |

@@ -12,6 +12,7 @@
 - **[SD-05]** (C, v2 user Nov 10; v1 playbook) Realistic ambience (→ SD-01) may sit under footage, animated explanations and historical reconstructions wherever it supports the visual scene and the story (for example the approved Golden Sparrow village, workshop, harbour, court and battle worlds). Keep it restrained, and keep the narration clearly on top (→ ED-03).
   - Avoid ambience that is excessive, misleading, repetitive or historically inappropriate. Reject recordings with modern gunfire, intelligible modern speech or engine hum.
   - Sound still follows the scene, not the spoken words (→ SD-02).
+- **[SD-06]** (P, user Dec 1) **Sound that establishes reality and carries information** (→ ST-15). Where the story has a recognizable real-world sound (a merchant soundbox announcing a payment, an airport chime), use it as a story beat: give it its own moment with no narration over it, and bring it back as a callback when the story returns to that moment. Sounds are planned with the script, not added after the edit. Avoid brand jingles and names.
 
 ## Checklist
 1. Every sound is realistic and fits the scene: from the catalog, a user upload, ElevenLabs or the clip's own audio (→ SD-01, SD-04).
@@ -21,6 +22,7 @@
 5. A listening check was made (→ QC-04).
 6. Each sound file is aligned on its catalog hit point.
 7. Ambience fits the place and period and stays under the narration (→ SD-05).
+8. Story sounds have their own moment and any callback matches the original (→ SD-06).
 
 **Wanted (still missing from `sfx/`):** the exact highlighter sound (Pixabay 385295) and a real sub drop.
 
