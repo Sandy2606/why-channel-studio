@@ -1060,5 +1060,11 @@ Channel: "Why?" (YouTube @WhyEveryQuestionHasaStory, Instagram @whyeveryquestion
 - [EL · TEST] When a later shot (re-levelling) belongs to the footage, time the graphic to the footage (the colleague stepping in), not to the narration word, and put it as an inset over the film.
 - [EL · TEST] A camera key placed at the same time as a lens cut can leak into the lens frames: check lens frames at 0.15 s steps before finalising (the lens-out first showed the next shot's macro view).
 - [EL · TEST] Covers and QC frames that show a recurring AI character stay outside the public repository (the character's likeness rule); commit only the reports.
+- [EL final · EVIDENCE] User review of the finals (Dec 1): overall 8.3/10 (hook 8.5, human connection 8.5, footage 8.5, 3D quality 7, explanation 8.5, graphics 8.5, progression 8, payoff 8, efficiency 9.5). Approved for Dec 5; the user posts the delivered version unchanged. Defects noted, left in this video by the user's choice, to avoid next time:
+  - Re-levelling inset started dipping before the passengers were inside and faded out as they entered. Next time: start the dip only once the weight is on board (read the footage frame by frame for the moment both feet are in), hold the dip, then lift to level, and keep the gauge on screen until after LEVEL ✓.
+  - COUNTERWEIGHT · HELPS BALANCE ran past the right edge (EN ≈ 24–25 s). Next time: check every chip's width against the mobile safe area in both languages before rendering (a long label gets a shorter text or the small size), not only TE.
+  - The button-press callback (≈ 71–73 s) reused clip A without a REPLAY tag, so Ravi seemed to be back on floor 1. Next time: keep a REPLAY / FLASHBACK indicator on any reused earlier shot.
+  - TE captions and labels are pause-anchored; do a word-level TE sync check before delivery, not after.
+- [EL final · TEST] Open item (user, Dec 1): the next major improvement is asset quality inside the engine, not new effects. Before buying anything, research and document commercially licensed reusable 3D human models (rigged, natural motion), mechanical component assets, realistic PBR materials and lighting: licence terms, Three.js/glTF compatibility and rendering cost in our software renderer.
 - New lessons from each delivery are added here (→ WF-05, AN-02).
 
