@@ -1,4 +1,4 @@
-# UPI · "What happens in the 2 seconds after you pay by UPI?" · post copy (standalone Short, hybrid: AI footage of Ravi + WHY? 3D engine; release Mon Dec 7, 2026)
+# UPI · "What happens in the 2 seconds after you pay by UPI?" · post copy (standalone Short, hybrid: AI footage of Ravi + WHY? 2D motion graphics; release Mon Dec 7, 2026)
 
 Rules: main `8825c74` (Mode A, Dec 1, 2026). Sources checked Dec 1, 2026.
 
@@ -7,10 +7,10 @@ Rules: main `8825c74` (Mode A, Dec 1, 2026). Sources checked Dec 1, 2026.
 2. **Related video (PUB-04):** none. This is a standalone Short and long films are paused (FMT-03 v2), so leave Related video empty and skip "link in bio".
 3. **Altered or synthetic content: Yes** (PUB-05, PLT-09). The official page (support.google.com/youtube/answer/14328491) was re-checked on Dec 1, 2026.
    - Ravi and the chai stall are photoreal AI footage (MiniMax H3, via ElevenLabs). Ravi is not a real person. That is "a realistic scene that didn't occur", which YouTube asks creators to disclose.
-   - The soundbox announcement is a generated voice (no brand). The 3D network is clearly animated and labelled SIMPLIFIED · NOT REAL NETWORK. Neither needs disclosure on its own.
+   - The soundbox announcement is a generated voice (no brand). The payment-network graphics are clearly animated and labelled SIMPLIFIED · NOT THE REAL NETWORK LAYOUT; the bank and lookup screens are labelled ILLUSTRATIVE SCREEN. Neither needs disclosure on its own.
    - **Instagram:** turn on the "AI info" label for the same reason.
-4. **Check the NPCI statistics page in a browser before publishing** (npci.org.in → UPI → Product statistics): the November 2026 figures on screen are 24.715 billion transactions, about 824 million a day and about 9,535 a second (user-verified Dec 1, 2026; the page blocks automated reading).
-5. **Labels on screen:** the 2-second timer is labelled ILLUSTRATIVE · SLOWED DOWN (it is Ravi's illustrative payment, not a guaranteed time); the network is labelled SIMPLIFIED · NOT REAL NETWORK; the ₹15 / ₹10 → ₹5 netting is labelled SIMPLIFIED EXAMPLE · HYPOTHETICAL AMOUNTS; the UPI ID chaistall@yourbank is invented.
+4. **NPCI November 2026 statistics: verified Dec 1, 2026.** NPCI's December 1 release, as reported by Business Today, Zee Business and others, gives 24.72 billion transactions (₹31.13 lakh crore) and about 824 million a day; on screen: 24.715 billion (2,471.5 కోట్లు), about 824 million a day, about 9,535 a second (24.715 bn ÷ 30 days ÷ 86,400 s). NPCI's own statistics page still blocks automated reading; a 30-second browser check of npci.org.in → UPI → Product statistics is recommended.
+5. **Labels on screen:** the 2-second timer is labelled ILLUSTRATIVE · SLOWED DOWN (it is Ravi's illustrative payment, not a guaranteed time); the network is labelled SIMPLIFIED · NOT THE REAL NETWORK LAYOUT; account and lookup close-ups are labelled ILLUSTRATIVE SCREEN; in the many-banks view the pair is pinned as OUR ₹5 EXAMPLE and every other bank shows its own hypothetical amount; the ₹15 / ₹10 → ₹5 netting is labelled SIMPLIFIED EXAMPLE · HYPOTHETICAL AMOUNTS; the UPI ID chaistall@yourbank is invented.
 
 ---
 
@@ -46,7 +46,7 @@ SOURCES (checked Dec 1, 2026)
 - NPCI circular OC 65 (settlement cycles during the day): https://www.npci.org.in/PDF/npci/upi/circular/2019/UPI%20OC%2065.pdf
 
 CREDITS
-- Footage: AI-generated for WHY? (MiniMax H3 via ElevenLabs); Ravi is a fictional character, not a real event. The 3D payment network, banks, NPCI switch and RBI building: built in code for WHY? (WHY? engine, Three.js). They are simplified models, not the real network.
+- Footage: AI-generated for WHY? (MiniMax H3 via ElevenLabs); Ravi is a fictional character, not a real event. Payment-journey and settlement animations: 2D motion graphics built in code for WHY? (simplified illustrations, not the real network or real bank screens).
 - Narration: the creator's own voice. Soundbox voice: generated (ElevenLabs). Music: WHY? library track. Sound effects: WHY? sound library.
 
 #UPI #fintech #howitworks #shorts #whyeveryquestionhasastory
@@ -92,7 +92,7 @@ SOURCES (డిసెంబర్ 1, 2026న చెక్ చేశాం)
 - NPCI circular OC 65 (రోజులో సెటిల్‌మెంట్ సైకిల్స్): https://www.npci.org.in/PDF/npci/upi/circular/2019/UPI%20OC%2065.pdf
 
 CREDITS
-- Footage: WHY? కోసం AI తో రూపొందించినది (MiniMax H3, ElevenLabs ద్వారా); రవి ఒక కల్పిత పాత్ర, నిజమైన సంఘటన కాదు. 3D పేమెంట్ నెట్‌వర్క్, బ్యాంకులు, NPCI స్విచ్, RBI భవనం: WHY? కోసం code తో చేసినవి (WHY? engine, Three.js), సరళమైన మోడల్స్, నిజమైన నెట్‌వర్క్ కాదు.
+- Footage: WHY? కోసం AI తో రూపొందించినది (MiniMax H3, ElevenLabs ద్వారా); రవి ఒక కల్పిత పాత్ర, నిజమైన సంఘటన కాదు. పేమెంట్ ప్రయాణం, సెటిల్‌మెంట్ యానిమేషన్లు: WHY? కోసం code తో చేసిన 2D మోషన్ గ్రాఫిక్స్ (సరళమైన ఉదాహరణలు, నిజమైన నెట్‌వర్క్ లేదా బ్యాంక్ స్క్రీన్లు కాదు).
 - Narration: creator సొంత గొంతు. Soundbox గొంతు: generated (ElevenLabs). Music: WHY? library track. Sound effects: WHY? sound library.
 
 #UPI #ఫిన్‌టెక్ #howitworks #shorts #WhyTelugu
@@ -122,7 +122,7 @@ What tap or scan should we follow next? 👇
 
 Whenever you get a question that starts with why, just comment it below. We'll do the research and get you the answer.
 
-Sources: NPCI product statistics and UPI settlement process; PCI SSC; NPCI circulars OC 32, OC 65. Full links on YouTube. AI-generated footage (Ravi is fictional) + 3D code animation made for WHY? (simplified, not the real network).
+Sources: NPCI product statistics and UPI settlement process; PCI SSC; NPCI circulars OC 32, OC 65. Full links on YouTube. AI-generated footage (Ravi is fictional) + 2D motion graphics made for WHY? (simplified, not the real network).
 
 #UPI #fintech #howitworks #india #whyeveryquestionhasastory
 
@@ -144,7 +144,7 @@ Sources: NPCI product statistics and UPI settlement process; PCI SSC; NPCI circu
 
 "ఎందుకు" అని మొదలయ్యే ఏ ప్రశ్న వచ్చినా comment చేయండి. మేము research చేసి సమాధానం చెప్తాం.
 
-Sources: NPCI product statistics, UPI settlement process; PCI SSC; NPCI circulars OC 32, OC 65. పూర్తి links YouTube లో. AI footage (రవి కల్పిత పాత్ర), 3D code animation WHY? కోసం రూపొందించినవి (సరళమైనవి, నిజమైన నెట్‌వర్క్ కాదు).
+Sources: NPCI product statistics, UPI settlement process; PCI SSC; NPCI circulars OC 32, OC 65. పూర్తి links YouTube లో. AI footage (రవి కల్పిత పాత్ర), 2D మోషన్ గ్రాఫిక్స్ WHY? కోసం రూపొందించినవి (సరళమైనవి, నిజమైన నెట్‌వర్క్ కాదు).
 
 #UPI #ఫిన్‌టెక్ #howitworks #telugu #WhyTelugu
 

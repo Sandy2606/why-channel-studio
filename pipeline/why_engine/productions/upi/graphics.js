@@ -14,21 +14,21 @@ const win = (t, a, b) => sm((t - a) / (b - a)), lin = (t, a, b) => cl((t - a) / 
 const bump = (t, a, b, f = .3) => win(t, a - f, a) * (1 - win(t, b, b + f));
 const lerp = (a, b, k) => a + (b - a) * k;
 const X = TE ? {
-  simp: 'సరళంగా చూపిస్తున్నాం · నిజమైన నెట్‌వర్క్ లేఅవుట్ కాదు', lab: 'ఉదాహరణ · నెమ్మదిగా', phone: 'రవి ఫోన్', enter: 'UPI PIN ఎంటర్ చేయండి', paid: '₹15 పే అయింది',
+  simp: 'సరళంగా చూపిస్తున్నాం · నిజమైన నెట్‌వర్క్ లేఅవుట్ కాదు', lookT: 'UPI ID వెతుకుతోంది', illus: 'ఉదాహరణ స్క్రీన్ · సరళంగా', raviA: 'రవి అకౌంట్ · ఉదాహరణ స్క్రీన్', sellA: 'చాయ్ స్టాల్ అకౌంట్ · ఉదాహరణ స్క్రీన్', req: 'వచ్చిన రిక్వెస్ట్', pinchk: 'PIN చెక్', balchk: 'బ్యాలెన్స్ చెక్', enough: '₹15 కి సరిపడా ఉంది ✓', debit: 'డెబిట్', credit: 'క్రెడిట్', fromR: 'రవి నుంచి · UPI', toS: 'చాయ్ స్టాల్‌కి · UPI', notify: 'స్టాల్ స్పీకర్‌కి చెప్పు 🔊', search: 'వెతకండి', result: 'ఫలితం', ours: 'మన ₹5 ఉదాహరణ', lab: 'ఉదాహరణ · నెమ్మదిగా', phone: 'రవి ఫోన్', enter: 'UPI PIN ఎంటర్ చేయండి', paid: '₹15 పే అయింది',
   msgH: 'UPI పేమెంట్ రిక్వెస్ట్', to: 'ఎవరికి', pin: 'PIN · ఎన్‌క్రిప్ట్ అయింది', deb: '₹15 డెబిట్ ✓',
   app: 'యాప్ బ్యాంక్', appS: 'పేమెంట్ యాప్ భాగస్వామి బ్యాంక్', npci: 'NPCI · UPI స్విచ్', npciS: 'నేషనల్ పేమెంట్స్ కార్పొరేషన్ ఆఫ్ ఇండియా', npciS2: 'ప్రతి UPI పేమెంట్‌నీ దారి చూపిస్తుంది',
   ravi: 'రవి బ్యాంక్', sell: 'చాయ్‌వాలా బ్యాంక్', found: 'దొరికింది ✓', pinok: 'PIN సరైనదే ✓', bal: 'బ్యాలెన్స్ ఉంది ✓', racc: 'రవి అకౌంట్', sacc: 'చాయ్‌వాలా అకౌంట్', spk: 'స్టాల్ స్పీకర్‌కి 🔊',
   later: 'తర్వాత · బ్యాంక్ నుంచి బ్యాంక్ సెటిల్‌మెంట్', cust: 'కస్టమర్ పేమెంట్', custW: 'రవి → చాయ్‌వాలా', done: 'అయిపోయింది ✓ · సెకన్లలో', between: 'బ్యాంకుల మధ్య', betweenW: 'రవి బ్యాంక్ → చాయ్‌వాలా బ్యాంక్', notyet: 'ఇంకా కట్టలేదు ⏳',
-  owes: 'బాకీ ₹15', ex: 'సరళమైన ఉదాహరణ · ఊహాజనిత మొత్తాలు', both: 'విడివిడిగా పంపరు', hundreds: 'వందల బ్యాంకులు', netting: 'NPCI అన్నీ కలిపి లెక్కేస్తుంది', net1: 'ఒక్కో బ్యాంక్‌కి ఒకే నెట్ మొత్తం',
+  owes: 'బాకీ ₹15', ex: 'సరళమైన ఉదాహరణ · ఊహాజనిత మొత్తాలు', both: 'విడివిడిగా పంపరు', hundreds: 'వందల బ్యాంకులు', netting: 'NPCI అన్నీ కలిపి లెక్కేస్తుంది', net1: 'ప్రతి బ్యాంక్‌కి దాని సొంత నెట్ మొత్తం',
   rbi: 'రిజర్వ్ బ్యాంక్ ఆఫ్ ఇండియా', acct: 'సెటిల్‌మెంట్ అకౌంట్లు · సరళంగా', others: '+ ప్రతి బ్యాంక్ నెట్ మొత్తం',
   st0: 'UPI · నవంబర్ 2026 · NPCI', st1: '2,471.5 కోట్ల పేమెంట్లు', st2: 'రోజుకి దాదాపు 82.4 కోట్లు', st3: 'సెకనుకు దాదాపు 9,535'
 } : {
-  simp: 'SIMPLIFIED · NOT THE REAL NETWORK LAYOUT', lab: 'ILLUSTRATIVE · SLOWED DOWN', phone: "RAVI'S PHONE", enter: 'ENTER UPI PIN', paid: '₹15 PAID',
+  simp: 'SIMPLIFIED · NOT THE REAL NETWORK LAYOUT', lookT: 'UPI ID LOOKUP', illus: 'ILLUSTRATIVE SCREEN · SIMPLIFIED', raviA: "RAVI'S ACCOUNT · ILLUSTRATIVE SCREEN", sellA: 'CHAI STALL ACCOUNT · ILLUSTRATIVE SCREEN', req: 'INCOMING REQUEST', pinchk: 'PIN CHECK', balchk: 'BALANCE CHECK', enough: 'ENOUGH FOR ₹15 ✓', debit: 'DEBIT', credit: 'CREDIT', fromR: 'FROM RAVI · UPI', toS: 'TO CHAI STALL · UPI', notify: 'NOTIFY THE STALL SPEAKER 🔊', search: 'SEARCH', result: 'RESULT', ours: 'OUR ₹5 EXAMPLE', lab: 'ILLUSTRATIVE · SLOWED DOWN', phone: "RAVI'S PHONE", enter: 'ENTER UPI PIN', paid: '₹15 PAID',
   msgH: 'UPI PAYMENT REQUEST', to: 'TO', pin: 'PIN · ENCRYPTED', deb: '₹15 DEBITED ✓',
   app: "APP'S BANK", appS: "THE PAYMENT APP'S PARTNER BANK", npci: 'NPCI · UPI SWITCH', npciS: 'NATIONAL PAYMENTS CORPORATION OF INDIA', npciS2: 'ROUTES EVERY UPI PAYMENT',
   ravi: "RAVI'S BANK", sell: "SELLER'S BANK", found: 'FOUND ✓', pinok: 'PIN CORRECT ✓', bal: 'BALANCE OK ✓', racc: "RAVI'S ACCOUNT", sacc: "SELLER'S ACCOUNT", spk: 'TO THE STALL SPEAKER 🔊',
   later: 'LATER · BANK-TO-BANK SETTLEMENT', cust: 'CUSTOMER PAYMENT', custW: 'RAVI → SELLER', done: 'DONE ✓ · IN SECONDS', between: 'BETWEEN THE BANKS', betweenW: "RAVI'S BANK → SELLER'S BANK", notyet: 'NOT PAID YET ⏳',
-  owes: 'OWES ₹15', ex: 'SIMPLIFIED EXAMPLE · HYPOTHETICAL AMOUNTS', both: 'NOT SENT SEPARATELY', hundreds: 'HUNDREDS OF BANKS', netting: 'NPCI ADDS IT ALL UP', net1: 'ONE NET AMOUNT PER BANK',
+  owes: 'OWES ₹15', ex: 'SIMPLIFIED EXAMPLE · HYPOTHETICAL AMOUNTS', both: 'NOT SENT SEPARATELY', hundreds: 'HUNDREDS OF BANKS', netting: 'NPCI ADDS IT ALL UP', net1: 'EVERY BANK GETS ITS OWN NET AMOUNT',
   rbi: 'RESERVE BANK OF INDIA', acct: 'SETTLEMENT ACCOUNTS · SIMPLIFIED', others: "+ EVERY OTHER BANK'S NET AMOUNT",
   st0: 'UPI · NOVEMBER 2026 · NPCI', st1: '24.715 BILLION PAYMENTS', st2: 'ABOUT 824 MILLION A DAY', st3: 'ABOUT 9,535 EVERY SECOND'
 };
@@ -53,14 +53,22 @@ bg.innerHTML = `<div id="bgA" style="position:absolute;inset:0;background:radial
 <div style="position:absolute;inset:0;opacity:.35;background-image:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.6px);background-size:36px 36px"></div>`;
 const bgB = document.getElementById('bgB');
 /* ---------- arrows (SVG) ---------- */
-svg.innerHTML = `<defs>${['amber', 'blue', 'green', 'grey', 'red'].map(k => `<marker id="h_${k}" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${C[k]}"/></marker>`).join('')}</defs>`;
 const NS = 'http://www.w3.org/2000/svg';
-function arrow(d, col, w = 7, dash = '') { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', C[col]); p.setAttribute('stroke-width', w); p.setAttribute('stroke-linecap', 'round');
-  p.setAttribute('marker-end', `url(#h_${col})`); svg.appendChild(p); const L = p.getTotalLength(); p.dataset.L = L; p.dataset.dash = dash; return p; }
-function draw(p, k, op = 1) { const L = +p.dataset.L; if (p.dataset.dash) { p.style.strokeDasharray = p.dataset.dash; p.style.strokeDashoffset = 0; p.style.clipPath = ''; p.style.opacity = (op * (k > .02 ? 1 : 0)).toFixed(3); p.setAttribute('marker-end', k > .95 ? p.getAttribute('marker-end') : p.getAttribute('marker-end')); return; }
-  p.style.strokeDasharray = `${L} ${L}`; p.style.strokeDashoffset = (L * (1 - k)).toFixed(1); p.style.opacity = (k > .01 ? op : 0).toFixed(3); }
+const gJ = document.createElementNS(NS, 'g'), gS = document.createElementNS(NS, 'g'); svg.appendChild(gJ); svg.appendChild(gS); let GRP = gJ;
+function arrow(d, col, w = 7, dash = '') {
+  const g = document.createElementNS(NS, 'g'), p = document.createElementNS(NS, 'path'), h = document.createElementNS(NS, 'path');
+  p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', C[col]); p.setAttribute('stroke-width', w); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round');
+  const a = w * 2.6 + 6; h.setAttribute('d', `M${a} 0 L${-a * .55} ${a * .62} L${-a * .25} 0 L${-a * .55} ${-a * .62} Z`); h.setAttribute('fill', C[col]); h.setAttribute('stroke', C[col]); h.setAttribute('stroke-width', 2); h.setAttribute('stroke-linejoin', 'round');
+  g.appendChild(p); g.appendChild(h); GRP.appendChild(g); p.dataset.L = p.getTotalLength(); p.dataset.dash = dash; p.head = h; p.grp = g; return p; }
+function draw(p, k, op = 1) {
+  const L = +p.dataset.L; k = cl(k); const vis = k > .015 && op > .005; p.grp.style.display = vis ? '' : 'none'; if (!vis) return;
+  if (p.dataset.dash) { p.style.strokeDasharray = p.dataset.dash; p.style.strokeDashoffset = (-(performance.now ? 0 : 0)).toString(); }
+  else { p.style.strokeDasharray = `${L} ${L + 10}`; p.style.strokeDashoffset = (L * (1 - k)).toFixed(2); }
+  const at = Math.max(.5, L * (p.dataset.dash ? 1 : k)), q = p.getPointAtLength(at), q0 = p.getPointAtLength(Math.max(0, at - 6));
+  const ang = Math.atan2(q.y - q0.y, q.x - q0.x) * 180 / Math.PI; p.head.setAttribute('transform', `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
+  p.grp.style.opacity = op.toFixed(3); }
 /* ---------- the journey: layout ---------- */
-const N = { phone: [230, 430], app: [800, 430], npci: [540, 760], ravi: [262, 1200], sell: [818, 1200] };
+const N = { phone: [230, 462], app: [800, 462], npci: [540, 760], ravi: [262, 1200], sell: [818, 1200] };
 const card = (w, h, html) => mk('n', html, `width:${w}px;height:${h}px;padding:18px`);
 const title = (txt, sz = 38, col = C.cream) => `<div class="t" style="font-size:${fz(sz)}px;color:${col};white-space:nowrap">${txt}</div>`;
 const sub = (txt, sz = 21) => `<div class="t" style="font-size:${fz(sz)}px;color:${C.grey};margin-top:8px;white-space:nowrap">${txt}</div>`;
@@ -84,10 +92,22 @@ msg.innerHTML = `<div class="t" id="mh" style="font-size:${fz(20)}px;color:${C.a
 <div class="t" id="mpin" style="font-size:${fz(18)}px;color:${C.blue};text-align:left;white-space:nowrap;margin-top:3px">${X.pin}</div>`;
 const mh = msg.querySelector('#mh'), mto = msg.querySelector('#mto'), mpin = msg.querySelector('#mpin');
 /* arrows of the journey */
-const A1 = arrow('M350 430 L590 430', 'amber'), A2 = arrow('M800 540 C800 600 760 620 720 648', 'amber'), A3 = arrow('M390 870 C320 930 280 990 270 1046', 'amber');
+const A1 = arrow('M350 462 L590 462', 'amber'), A2 = arrow('M800 572 C800 615 765 630 725 650', 'amber'), A3 = arrow('M390 870 C320 930 280 990 270 1046', 'amber');
 const A4 = arrow('M340 1046 C360 990 420 930 460 875', 'amber'), A5 = arrow('M640 870 C730 930 800 990 810 1046', 'amber'), LK = arrow('M700 870 C790 920 840 990 850 1046', 'blue', 5, '4 14');
-const G = [arrow('M770 1046 C750 990 690 930 655 875', 'green', 6), arrow('M300 1046 C320 990 380 930 425 875', 'green', 6), arrow('M740 650 C780 620 820 590 820 545', 'green', 6), arrow('M590 465 L355 465', 'green', 6)];
+const G = [arrow('M770 1046 C750 990 690 930 655 875', 'green', 6), arrow('M300 1046 C320 990 380 930 425 875', 'green', 6), arrow('M745 652 C785 630 822 610 822 577', 'green', 6), arrow('M590 497 L355 497', 'green', 6)];
 const tickDot = [0, 1, 2, 3].map(() => mk('n', '✓', `width:54px;height:54px;border-radius:50%;background:${C.green};color:#0b0d10;font:900 32px 'Archivo Black';border:none;padding:0`));
+GRP = gS;
+const wJ = document.createElement('div'); wJ.style.cssText = 'position:absolute;inset:0;transform-origin:0 0'; ui.prepend(wJ);
+[phone, appC, npciC, raviC, sellC, msg, ...tickDot].forEach(e => wJ.appendChild(e));
+/* close-ups: account interfaces the camera zooms through into */
+const scr = (w, h, html, edge) => mk('n', html, `width:${w}px;height:${h}px;padding:34px 40px;justify-content:flex-start;align-items:stretch;border-radius:36px;background:#12161c;border:3px solid ${edge};box-shadow:0 30px 90px rgba(0,0,0,.6)`);
+const hdr = (icon, t1, t2, col) => `<div style="display:flex;align-items:center;gap:22px">${icon}<div style="text-align:left"><div class="t" style="font-size:${fz(40)}px;color:${col};white-space:nowrap">${t1}</div><div class="t" style="font-size:${fz(19)}px;color:${C.grey};margin-top:6px;white-space:nowrap">${t2}</div></div></div><div style="height:2px;background:rgba(255,255,255,.1);margin:26px 0 18px"></div>`;
+const cuN = scr(920, 660, hdr(ICON.sw(C.blue), X.lookT, X.illus, C.blue) + '<div id="cuN"></div>', 'rgba(143,195,255,.6)');
+const cuR = scr(940, 760, hdr(ICON.bank(C.amber), X.ravi, X.raviA, C.amber) + '<div id="cuR"></div>', 'rgba(255,178,36,.6)');
+const cuS = scr(940, 560, hdr(ICON.bank(C.green), X.sell, X.sellA, C.green) + '<div id="cuS"></div>', 'rgba(124,227,139,.6)');
+const cuNb = cuN.querySelector('#cuN'), cuRb = cuR.querySelector('#cuR'), cuSb = cuS.querySelector('#cuS');
+const line = (l, r, col = C.cream, sz = 36) => `<div style="display:flex;justify-content:space-between;align-items:center;margin:24px 0;gap:20px"><span class="t" style="font-size:${fz(sz)}px;color:${col};white-space:nowrap;text-align:left;line-height:1.15">${l}</span>${r}</div>`;
+const pill = (txt, col) => `<span class="t" style="font-size:${fz(32)}px;color:#0b0d10;background:${col};padding:10px 22px;border-radius:14px;white-space:nowrap">${txt}</span>`;
 /* shared chrome */
 const tag = mk('n', `<span class="t" style="font-size:${fz(19)}px;color:#cfcfcf;white-space:nowrap">${X.simp}</span>`, `padding:10px 18px;border-radius:14px;background:rgba(10,11,13,.85);border:2px solid rgba(255,255,255,.12)`);
 const timer = mk('n', '', `padding:14px 26px;border-radius:26px;background:rgba(10,11,13,.92);border:3px solid rgba(255,178,36,.35)`);
@@ -113,6 +133,7 @@ const pairs = []; for (let i = 0; i < 26; i++) { const a = (i * 5) % RING, b = (
 const pairP = pairs.map(([a, b]) => { const A = ring[a], Bq = ring[b]; return arrow(`M${A.x} ${A.y} Q540 860 ${Bq.x} ${Bq.y}`, 'grey', 3); });
 const spokeP = ring.map(r => arrow(`M${r.x} ${r.y} L${lerp(r.x, 540, .62)} ${lerp(r.y, 860, .62)}`, 'blue', 4));
 const hub = card(300, 170, ICON.sw(C.blue) + title('NPCI', 40, C.blue));
+const ours = mk('n', `<span class="t" style="font-size:${fz(22)}px;color:${C.amber};white-space:nowrap">${X.ours} ↓</span>`, 'padding:8px 16px;border-radius:12px;background:rgba(255,178,36,.12);border:2px dashed rgba(255,178,36,.6)');
 const hundT = mk('n', `<span class="t" style="font-size:${fz(30)}px;color:${C.cream};white-space:nowrap"></span>`, 'background:none;border:none;padding:0');
 /* RBI */
 const rbiC = card(700, 220, `<svg width="120" height="92" viewBox="0 0 120 92"><path d="M60 6 L112 30 H8 Z" fill="none" stroke="${C.cream}" stroke-width="6" stroke-linejoin="round"/><path d="M22 38v34M42 38v34M60 38v34M78 38v34M98 38v34" stroke="${C.cream}" stroke-width="8" stroke-linecap="round"/><path d="M8 82h104" stroke="${C.cream}" stroke-width="8" stroke-linecap="round"/></svg>` + title(X.rbi, 38));
@@ -120,15 +141,18 @@ const ledger = card(860, 330, '');
 /* scale */
 const statC = card(900, 330, `<div class="t" style="font-size:${fz(22)}px;color:${C.grey}">${X.st0}</div><div class="t" style="font-size:${fz(54)}px;margin-top:12px;white-space:nowrap">${X.st1}</div><div class="t" style="font-size:${fz(34)}px;color:${C.amber};margin-top:12px;white-space:nowrap">${X.st2}</div><div class="t" id="st3" style="font-size:${fz(34)}px;color:${C.amber};margin-top:6px;white-space:nowrap">${X.st3}</div>`);
 const st3 = statC.querySelector('#st3');
+const wS = document.createElement('div'); wS.style.cssText = 'position:absolute;inset:0;transform-origin:0 0'; ui.insertBefore(wS, ui.children[1] || null);
 const flow = []; for (let i = 0; i < 48; i++) flow.push({ el: mk('n', '', `width:30px;height:20px;border-radius:6px;padding:0;background:${[C.amber, C.green, C.blue][i % 3]};border:none`), r: i % RING, ph: (i * .618) % 1, sp: .5 + (i % 5) * .12, out: i % 2 });
 [pan1, pan2, bkR, bkS, appC, npciC, raviC, sellC, statC, ledger, rbiC].forEach(e => e.querySelectorAll('.t').forEach(t => fit(t, e.offsetWidth - 40)));
+[head, pan1, pan2, bkR, bkS, exTag, l15, l10, owe, xA, xB, bothT, eq, big5, ...ring.map(r => r.el), hub, ours, hundT, rbiC, ledger, statC, ...flow.map(f => f.el)].forEach(e => wS.appendChild(e));
 /* ---------- timings ---------- */
 const END = B.box2 - .35;   // journey lens-out
+const ROUT = Math.max(B.L6 - .15, B.takes + 1.2);   // leave Ravi's bank only after the debit has been seen
 const tv = t => 2 * lin(t, B.L2, B.box2);
-const DK = { phone: [230, 760], app: [800, 615], npci: [540, 978], ravi: [250, 965], sell: [830, 965] };
+const DK = { phone: [230, 790], app: [800, 630], npci: [540, 978], ravi: [250, 965], sell: [830, 965] };
 const KEY = [[B.L2, 'phone', 0], [B.request - .1, 'phone', 1], [B.appbank, 'phone', 1], [B.appbank + .9, 'app', 1], [B.npci - .1, 'app', 1], [B.npci + .8, 'npci', 1],
   [B.where, 'npci', 1], [B.where + .4, 'npci', 1.15], [B.sellerbank + .2, 'npci', 1.15], [B.sellerbank + .9, 'npci', 1], [B.asks, 'npci', 1], [B.asks + .9, 'ravi', 1],
-  [B.L6 - .1, 'ravi', 1], [B.L6 + .7, 'npci', .9], [B.adds - .5, 'sell', 1], [B.report, 'sell', 1], [B.report + .4, 'sell', 0]];
+  [ROUT, 'ravi', 1], [ROUT + .7, 'npci', .9], [B.adds - .5, 'sell', 1], [B.report, 'sell', 1], [B.report + .4, 'sell', 0]];
 function msgAt(t) {
   let i = 0; while (i < KEY.length - 1 && t > KEY[i + 1][0]) i++;
   const a = KEY[i], b = KEY[Math.min(i + 1, KEY.length - 1)], k = b[0] > a[0] ? sm((t - a[0]) / (b[0] - a[0])) : 0;
@@ -146,13 +170,46 @@ const rvRows = raviC.querySelector('#rv_rows'), slRows = sellC.querySelector('#s
 const glow = col => `0 0 0 3px ${col}, 0 0 50px ${col}55`;
 /* ---------- frame ---------- */
 function frame(t) {
+  /* journey camera: zoom-through into account interfaces (close-ups), then back out */
+  const CU = [['npci', N.npci, B.where + .15, B.where + .75, B.sellerbank + .35, B.sellerbank + .95, cuN],
+              ['ravi', N.ravi, Math.min(B.asks + .75, B.pinok - .75), Math.min(B.asks + 1.3, B.pinok - .2), ROUT - .6, ROUT, cuR],
+              ['sell', N.sell, B.adds - .85, B.adds - .3, B.report - .65, B.report - .1, cuS],
+              ['phone', [N.phone[0], N.phone[1] + 20], B.done - .55, B.done, END + 1.0, END + 1.3, null]];
+  let zk = 0, tgt = N.npci, panel = null, pk_ = 0;
+  CU.forEach(([n, p, a, b, c, d, pnl]) => { const k = win(t, a, b) * (1 - win(t, c, d)); if (k > zk) { zk = k; tgt = p; panel = pnl; } if (pnl) { const kk = sm((k - .55) / .45); place(pnl, 540, 860, lerp(.9, 1, kk) * (1 + .035 * lin(t, b, c)), kk); } });
+  const drift = 1 + .045 * sm(lin(t, B.report - .1, B.done - .55)) * (1 - win(t, B.done - .55, B.done));   // slow push while the confirmations race back
+  const isPhone = tgt === CU[3][1], Z = lerp(drift, isPhone ? 2.1 + .3 * lin(t, B.done, END + .5) : 2.8, zk), cx0 = 540, cy0 = isPhone ? 900 : 860;
+  const ox = zk > 0 ? lerp(tgt[0], cx0, zk) - tgt[0] * Z : N.phone[0] * (1 - Z), oy = zk > 0 ? lerp(tgt[1], cy0, zk) - tgt[1] * Z : (N.phone[1] + 20) * (1 - Z);
+  const Wb = 1 + .03 * Math.sin(.6 * t), Wc = `translate(540px,800px) scale(${Wb.toFixed(4)}) translate(-540px,-800px) `, Wcs = `translate(540 800) scale(${Wb.toFixed(4)}) translate(-540 -800) `;   // slow breathing push: never a dead hold
+  const M = `translate(${ox.toFixed(2)}px,${oy.toFixed(2)}px) scale(${Z.toFixed(4)})`; wJ.style.transform = Wc + M; gJ.setAttribute('transform', Wcs + `translate(${ox.toFixed(2)} ${oy.toFixed(2)}) scale(${Z.toFixed(4)})`);
+  wS.style.transform = Wc; gS.setAttribute('transform', Wcs);
+  const wop = isPhone ? 1 : 1 - win(zk, .3, .7); wJ.style.opacity = wop; gJ.style.opacity = wop;
+  /* close-up contents */
+  if (t > B.where && t < B.sellerbank + 1) {
+    const typed = 'chaistall@yourbank'.slice(0, Math.round(18 * lin(t, B.qr - .1, B.upiid + .4)));
+    setRows(cuNb, line(X.to, `<span class="m" style="font-size:44px;color:${C.cream}">₹15</span>`) +
+      `<div style="margin:18px 0 8px;font-size:${fz(22)}px;color:${C.grey}" class="t">${X.search}</div><div class="m" style="font-size:40px;color:${typed ? C.amber : C.grey};background:#0b0d10;border:2px solid rgba(255,178,36,.5);border-radius:18px;padding:18px 22px;text-align:left;min-height:52px">${typed || '?'}${t < B.upiid + .4 && Math.floor(t * 3) % 2 ? '|' : ''}</div>` +
+      (t > B.sellerbank - .2 ? `<div style="margin:30px 0 8px;font-size:${fz(22)}px;color:${C.grey}" class="t">${X.result}</div>` + line(`${ICON.bank(C.green).replace('width="70" height="62"', 'width="46" height="40"')} &nbsp;${X.sell}`, pill(X.found, C.green), C.cream, 36) : ''));
+  }
+  if (t > B.asks && t < ROUT) {
+    const ph = t > B.pinok - .05; const glyph = i => '✱#@%&$*'.charAt((Math.floor(t * 14) + i * 3) % 7);
+    setRows(cuRb, line(X.req, `<span class="m" style="font-size:30px;color:${C.amber}">₹15 → chaistall@yourbank</span>`, C.grey, 28) +
+      line(X.pinchk, `<span style="display:flex;gap:12px">${[0, 1, 2, 3].map(i => `<span class="m" style="width:76px;height:86px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:46px;background:${ph ? 'rgba(124,227,139,.18)' : '#0b0d10'};border:2px solid ${ph ? C.green : 'rgba(143,195,255,.5)'};color:${ph ? C.green : C.blue}">${ph ? '✓' : glyph(i)}</span>`).join('')}</span>`) +
+      (t > B.money - .3 ? line(X.balchk, t > B.money + .2 ? pill(X.enough, C.green) : `<span style="width:300px;height:34px;border-radius:17px;background:#0b0d10;overflow:hidden;border:2px solid rgba(255,255,255,.15)"><span style="display:block;height:100%;width:${(100 * lin(t, B.money - .3, B.money + .2)).toFixed(0)}%;background:${C.green}"></span></span>`) : '') +
+      (t > B.takes - .05 ? `<div style="height:2px;background:rgba(255,255,255,.1);margin:20px 0"></div>` + line(`${X.debit}<br><span style="font-size:.7em;color:${C.grey}">${X.toS}</span>`, `<span class="m" style="font-size:${(86 + 16 * bump(t, B.takes, B.takes + .5, .15)).toFixed(0)}px;color:${C.red}">−₹15.00</span>`, C.cream, 26) : ''));
+  }
+  if (t > B.adds - 1 && t < B.report) {
+    setRows(cuSb, line(X.req, `<span class="m" style="font-size:32px;color:${C.amber}">₹15 · ${X.deb}</span>`, C.grey, 28) +
+      (t > B.adds - .05 ? line(`${X.credit}<br><span style="font-size:.7em;color:${C.grey}">${X.fromR}</span>`, `<span class="m" style="font-size:${(86 + 16 * bump(t, B.adds, B.adds + .5, .15)).toFixed(0)}px;color:${C.green}">+₹15.00</span>`, C.cream, 26) : '') +
+      (t > B.adds + 1 ? line(X.notify, '', C.green, 28) : ''));
+  }
   const J = t < END + 1.2, Sx = t > B.wait - .5;
   /* backgrounds */
   bgB.style.opacity = win(t, B.wait, B.wait + .6) * (1 - win(t, B.L10 + .2, B.L10 + .8));
   /* ---- journey ---- */
   const on = (a, f = .35) => win(t, a - f, a + .15);
   const jv = J ? 1 : 0;
-  const focus = t < B.appbank ? 'phone' : t < B.npci - .1 ? 'app' : t < B.asks ? 'npci' : t < B.L6 ? 'ravi' : t < B.report ? 'sell' : t < B.done - .2 ? 'npci' : 'phone';
+  const focus = t < B.appbank ? 'phone' : t < B.npci - .1 ? 'app' : t < B.asks ? 'npci' : t < ROUT ? 'ravi' : t < B.report ? 'sell' : t < B.done - .2 ? 'npci' : 'phone';
   const dimOf = k => (focus === k ? 1 : .42);
   /* phone: lands from the lens */
   const pk = win(t, B.L2 + .1, B.L2 + 1.3); phoneScreen(t);
@@ -165,10 +222,12 @@ function frame(t) {
   setRows(rvRows, (t > B.pinok ? row(X.pinok, C.green) : '') + (t > B.money ? row(X.bal, C.green) : '') + (t > B.takes ? row(`<span>${X.racc}</span><span class="m" style="font-size:34px;color:${C.red}">−₹15</span>`, C.cream, 1) : ''));
   setRows(slRows, (t > B.sellerbank && t < B.adds ? row(X.found, C.blue) : '') + (t > B.adds ? row(`<span>${X.sacc}</span><span class="m" style="font-size:34px;color:${C.green}">+₹15</span>`, C.cream, 1) : '') + (t > B.done ? row(X.spk, C.green) : ''));
   draw(A1, jv * win(t, B.appbank - .1, B.appbank + .6), .9); draw(A2, jv * win(t, B.npci - .1, B.npci + .6), .9); draw(LK, jv * win(t, B.sellerbank - .2, B.sellerbank + .4), (1 - win(t, B.asks, B.asks + .4)) * .9);
-  draw(A3, jv * win(t, B.asks, B.asks + .6), .9); draw(A4, jv * win(t, B.L6 - .1, B.L6 + .4), .9); draw(A5, jv * win(t, B.L6 + .4, B.L6 + .9), .9);
+  draw(A3, jv * win(t, B.asks, B.asks + .6), .9); draw(A4, jv * win(t, ROUT - .05, ROUT + .4), .9); draw(A5, jv * win(t, ROUT + .4, ROUT + .9), .9);
   [[0, B.report, B.report + .5], [1, B.report + .1, B.report + .6], [2, B.report + .6, B.report + 1.1], [3, B.report + 1.1, B.done - .1]].forEach(([i, a, z]) => {
     draw(G[i], jv * win(t, a, z), 1);
     const P = G[i], k = lin(t, a, z), pt = P.getPointAtLength(+P.dataset.L * sm(k)); place(tickDot[i], pt.x, pt.y, 1, jv * (k > 0 && k < 1 ? 1 : 0)); });
+  if (isPhone && zk > 0) [appC, npciC, raviC, sellC, ...tickDot].forEach(e => e.style.opacity = (+e.style.opacity * (1 - zk)).toFixed(3));
+  if (isPhone) gJ.style.opacity = (1 - zk).toFixed(3);
   /* the hero message */
   const [mx, my, ms] = msgAt(t); const mOp = jv * win(t, B.request - .3, B.request + .1) * (1 - win(t, B.report + .1, B.report + .5));
   mto.innerHTML = t < B.qr - .1 ? `${X.to}: ?` : `${ICON.qr(C.amber).replace('width="34" height="34"', 'width="16" height="16"')} ${X.to}: chaistall@yourbank`;
@@ -179,13 +238,13 @@ function frame(t) {
   /* chrome */
   tag.style.display = 'flex'; place(tag, 60 + tag.offsetWidth / 2, 128, 1, (J ? win(t, B.L2, B.L2 + .4) : 0) + (t > B.L10 + .3 ? win(t, B.L10 + .3, B.L10 + .7) : 0));
   if (t >= B.L2 && t < END + .8) { timer.innerHTML = `<div class="m" style="font-size:56px;color:${C.cream};line-height:1.1">⏱ ${tv(t).toFixed(2)} s</div><div class="t" style="font-size:${fz(18)}px;color:${C.blue};margin-top:4px;white-space:nowrap">${X.lab}</div>`;
-    place(timer, 1080 - 60 - timer.offsetWidth / 2, 236, 1, 1); } else place(timer, 0, 0, 1, 0);
+    place(timer, 1080 - 60 - timer.offsetWidth / 2, 269, 1, 1); } else place(timer, 0, 0, 1, 0);
   /* ---- settlement ---- */
   const sv = Sx && t < B.L10 + .6 ? 1 : 0;
   place(head, 540, 270, 1, sv * win(t, B.wait + .1, B.wait + .5) * (1 - win(t, B.rbi - 1.4, B.rbi - 1.0)));
   const p1 = win(t, B.L8, B.L8 + .4) * (1 - win(t, B.owes - .5, B.owes - .2)), p2 = win(t, B.different - .2, B.different + .2) * (1 - win(t, B.owes - .5, B.owes - .2));
-  place(pan1, 540, 640, 1, sv * p1 * (t > B.notyet - .1 ? .45 : 1), t < B.notyet - .1 ? glow(C.green) : 'none');
-  place(pan2, 540, 960, lerp(.94, 1, p2), sv * p2, t > B.notyet - .1 ? glow(C.amber) : 'none');
+  place(pan1, 540, 640, 1 + .04 * lin(t, B.L8, B.owes), sv * p1 * (t > B.notyet - .1 ? .45 : 1), t < B.notyet - .1 ? glow(C.green) : 'none');
+  place(pan2, 540, 960, lerp(.94, 1, p2) * (1 + .03 * lin(t, B.different, B.owes)), sv * p2, t > B.notyet - .1 ? glow(C.amber) : 'none');
   const bk = win(t, B.owes - .4, B.owes) * (1 - win(t, B.hundreds - .3, B.hundreds + .3));
   const zo = win(t, B.hundreds - .3, B.hundreds + .5);   // zoom out into the ring
   place(bkR, lerp(185, ring[0].x, zo), lerp(732, ring[0].y, zo), lerp(1, .5, zo), sv * Math.max(bk, 0) * (t > B.n5 + .2 ? .8 : 1));
@@ -202,17 +261,17 @@ function frame(t) {
   if (eq.dataset.h !== eqs) { eq.innerHTML = eqs; eq.dataset.h = eqs; }
   place(eq, 540, 1110, 1, sv * win(t, B.ndiff - .1, B.ndiff + .2) * (t > B.n5 - .05 ? 0 : 1));
   place(big5, 540, 1100, lerp(.6, 1, win(t, B.n5 - .05, B.n5 + .35)) * (1 + .04 * Math.sin((t - B.n5) * 3)), sv * win(t, B.n5 - .05, B.n5 + .2) * (1 - zo));
-  place(exTag, 540, 380, 1, sv * win(t, B.L9 - .1, B.L9 + .3) * (1 - win(t, B.hundreds - .3, B.hundreds)));
+  place(exTag, 540, 380, 1, sv * win(t, B.L9 - .1, B.L9 + .3) * (1 - win(t, B.rbi - 1.4, B.rbi - 1.0))); place(ours, (ring[0].x + ring[1].x) / 2 + 40, ring[1].y - 120, 1, sv * win(t, B.hundreds + .3, B.hundreds + .7) * (1 - win(t, B.rbi - 1.4, B.rbi - 1.0)));
   /* hundreds of banks → NPCI nets → one amount each */
   const R0 = B.rbi - 1.0; const rv = sv * zo * (1 - win(t, R0 - .4, R0));
   ring.forEach((r, i) => { const nv = r.el.querySelector('.netv'); const show = t > B.total + i * .04;
     nv.textContent = show ? NETV[i] : ''; nv.style.color = NETV[i][0] === '+' ? C.green : C.red;
     place(r.el, r.x, r.y, (i < 2 ? 1 : .9) * lerp(.6, 1, win(t, B.hundreds + i * .03, B.hundreds + .4 + i * .03)), (i < 2 ? rv : rv * win(t, B.hundreds + i * .03, B.hundreds + .4 + i * .03)) * (i < 2 && t > B.total ? 1 : t > B.total ? .75 : 1), i < 2 && t > B.total ? glow(i ? C.green : C.red) : 'none'); });
   pairP.forEach((p, i) => { const a = B.hundreds + .2 + i * .05; draw(p, rv > 0 ? win(t, a, a + .4) : 0, .55 * (1 - win(t, B.addup - .1, B.addup + .4))); });
-  spokeP.forEach((p, i) => draw(p, rv > 0 ? win(t, B.addup + i * .03, B.addup + .4 + i * .03) : 0, .9 * (1 - win(t, B.total + .4, B.total + .9))));
-  place(hub, 540, 860, lerp(.85, 1, win(t, B.several - .1, B.several + .3)), rv * win(t, B.several - .1, B.several + .3), t > B.addup ? glow(C.blue) : 'none');
+  spokeP.forEach((p, i) => { const k = rv > 0 ? win(t, B.addup + i * .03, B.addup + .4 + i * .03) : 0; draw(p, k, .9 * (1 - win(t, B.total + .4, B.total + .9))); if (k >= 1) { p.style.strokeDasharray = '18 12'; p.style.strokeDashoffset = (-(t - B.addup) * 70).toFixed(1); } });
+  place(hub, 540, 860, lerp(.85, 1, win(t, B.several - .1, B.several + .3)) * (1 + .05 * Math.sin((t - B.several) * 3.2) * win(t, B.addup, B.addup + .3)), rv * win(t, B.several - .1, B.several + .3), t > B.addup ? glow(C.blue) : 'none');
   const hText = t < B.several ? X.hundreds : t < B.total ? X.netting : X.net1; const hs = hundT.querySelector('span'); if (hs.textContent !== hText) hs.textContent = hText;
-  place(hundT, 540, 380, 1, rv);
+  place(hundT, 540, 455, 1, rv);
   /* RBI: the settlement accounts are the focus */
   const rb = sv * win(t, R0 - .2, R0 + .3) * (1 - win(t, B.L10 + .1, B.L10 + .5));
   place(rbiC, 540, 460, lerp(.92, 1, rb), rb);

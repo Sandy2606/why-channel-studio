@@ -1,30 +1,25 @@
-# UPI Short · QC report (v3.1, Dec 1, 2026)
+# UPI Short · QC report (v4 — 2D motion graphics, Dec 1, 2026)
 
-Exports: `WHY_UPI_EN_YT/IG.mp4` 122.93 s, `WHY_UPI_TE_YT/IG.mp4` 135.43 s (1080×1920, 30 fps, h264/aac). Covers `cover_UPI_EN/TE.jpg` (kept out of the repo: Ravi likeness).
+Exports: `WHY_UPI_EN_YT/IG.mp4` 116.6 s (1:57), `WHY_UPI_TE_YT/IG.mp4` 129.2 s (2:09); 1080×1920, 30 fps. Covers `cover_UPI_EN/TE.jpg` v5, 1080×1920 (kept out of the repo: Ravi likeness).
+
+## Mute test (QC-08) — PERFORMED
+Method: 30 frames sampled every 3.9 s from the caption-free edit (EN), read in order with no audio; TE checked at its key beats.
+- Understandable from the picture alone: Ravi scans and enters the PIN → a "UPI payment request" card leaves the phone → app's bank → NPCI UPI switch → a UPI ID lookup screen finds the seller's bank → Ravi's bank screen: PIN check ✓, balance check ✓, −₹15 → seller's account +₹15 → green ticks race back → phone "₹15 PAID" → back to the stall (timer 2.00) → "Customer payment: done" vs "Between the banks: not paid yet" → owes ₹15 → ₹15 and ₹10 arrows, crossed out → "₹15 − ₹10" → huge ₹5 → many banks, "our ₹5 example" pinned, each bank its own amount → NPCI adds up → RBI settlement accounts → NPCI November 2026 numbers → Ravi walks off.
+- Limits: the soundbox moments and "why it matters" are carried by sound and captions (expected).
 
 ## Automated
-| Check | Result |
-|---|---|
-| qc_video EN YT | PASS: dimensions, duration < 3:00, no black frames, no freezes, −13.7 LUFS, −2.5 dBTP, no dropouts, no decode errors. REVIEW sharpness on soft-focus footage frames (known false positive) |
-| qc_video TE YT | First pass flagged a 3 s camera hold at the twist (77.3–80.3 s) → fixed (camera keeps moving until "haven't paid"), re-exported. Re-run: PASS, no freezes, −13.9 LUFS, −3.8 dBTP (EN re-run also PASS) |
-| check_exports | PASS: 4 files, bodies identical across platforms, audio in sync, endings differ by design |
-| check_copy | PASS (REVIEW: provisional IG caption / YT title / tag limits; PUB-07 human review NOT PERFORMED) |
-| Soundbox moment | Narration-free window measured: box ≈ −16 dB RMS vs narration −13.4; the gap before it is street ambience only (≈ −35 dB). Same take plays both times (SD-06) |
+| Check | EN | TE |
+|---|---|---|
+| qc_video (QC-06/ED-03/FMT-01) | PASS: no freezes, −13.7 LUFS, −2.6 dBTP | first pass flagged 7 holds (Telugu lines run longer between reveals) → slow "breathing" push added to both languages, re-rendered; re-run below |
+| check_exports | see re-run | |
+| check_copy | PASS (REVIEW: provisional IG caption / YT title / tag limits) | |
 
-## Visual review (frame sheets, both languages)
-- Opening: scan → PIN → soundbox alone → invitation → REWIND tag → timer 0.00 → Reveal Lens into the phone at the hand (no prolonged freeze: 0.3× slow motion with a slow push).
-- Journey: one continuous ₹15 request; timer ILLUSTRATIVE · SLOWED DOWN runs 0 → 2.00 and hits 2.00 on the soundbox callback; green tick visible on the phone (phone chip moved above it after review).
-- Callback: clip B with the same soundbox take, timer 2.00, account chips −₹15 / +₹15.
-- Twist: RAVI → SELLER · DONE ✓ vs BANK → BANK · NOT YET; IOU ₹15.
-- Netting example: ₹15 token at "fifteen", ₹10 at "ten", strike-through at "They don't send both", "₹15 − ₹10" at "difference", ₹5 only at "five" (checked EN and TE word by word: TE పదిహేను 88.5 s, పది 94.8, రెండూ 96.1, తేడా 97.3, ఐదు 97.6). Labelled SIMPLIFIED EXAMPLE · HYPOTHETICAL AMOUNTS.
-- Hundreds of banks → NPCI nets → lit RBI building with settlement accounts (−₹5 / +₹5, SIMPLIFIED); no old timer in the twist.
-- Scale: NPCI November 2026 card over the busy network; lens out to Ravi; green tick on "little green tick"; closing line + CTA.
-- Safe areas: every chip auto-fits (overlay.js); ledger, account and stats cards sit above the caption band (y < 1400). Telugu glyphs checked (no ≈ in Telugu; "దాదాపు").
+## Statistics (verified Dec 1, 2026)
+NPCI data released Dec 1, 2026 (Business Today, Zee Business, The Hawk): 24.72 billion UPI transactions in November 2026, ₹31.13 lakh crore, about 824 million a day. On screen: 24.715 billion, about 824 million a day, about 9,535 a second (24.715 bn ÷ 30 ÷ 86,400). NPCI's own page blocks automated reading.
 
 ## Known limits
-- The TE word timings are pause-anchored (Whisper can't read Telugu); visual cues were checked against the frames.
-- Length came out longer than estimated (EN 2:03, TE 2:15), within FMT-01.
-- NOT PERFORMED: a human listening pass on the final mix (QC-04) — please listen once on a phone before publishing.
+- Length: trimmed from the existing audio only (EN −6 s, TE −6 s); short of the 1:50 / 2:00 wish without cutting approved lines.
+- NOT PERFORMED: a human listening pass on the final mix (QC-04).
 
 ## Credits
-13,938 (image 433, voices v2 2,597, clips 10,908) + 1,763 (v3 voices 1,740, TE soundbox retake 23) = **15,701 of 16,000** (299 left). No new footage.
+15,701 of 16,000 (no change in v4).

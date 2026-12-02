@@ -7,7 +7,7 @@ N['te']['1b'] = "అంతే! రెండు సెకన్లు. చాల�
 def text(L, nm):
     if nm in ('box1', 'box2'): return N[L]['box']
     if nm == '8t':
-        t = V2[L][7]; k = t.index('Ravi' if L == 'en' else 'రవిదీ'); return t[k:]
+        t = V2[L][7]; k = t.index('Ravi' if L == 'en' else 'రవిదీ'); z = t.rindex("Ravi's bank now" if L == 'en' else 'రవి బ్యాంక్'); return t[k:z].strip()
     if nm == '9o': return V2[L][8]
     if nm in ('3', '4', '5', '6', '10'): return V2[L][int(nm) - 1]
     return N[L][nm]

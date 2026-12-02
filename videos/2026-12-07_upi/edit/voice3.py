@@ -10,23 +10,25 @@ src = open('/home/claude/upi/voice.py').read(); exec('def tighten' + src.split('
 L = sys.argv[1]
 old = load(f'/home/claude/upi/work/voice_{L}.wav'); OM = {m[0]: m for m in json.load(open(f'/home/claude/upi/work/marks_{L}.json'))}
 W = json.load(open('/home/claude/upi/work/words.json'))[L]
-def oldseg(n, t0=None):
-    _, s, e = OM[f'{L}{n}']; s = t0 if t0 is not None else s; return old[int(s * SR):int(e * SR)]
+def oldseg(n, t0=None, t1=None):
+    _, s, e = OM[f'{L}{n}']; s = t0 if t0 is not None else s; e = t1 if t1 is not None else e; return tighten(old[int(s * SR):int(e * SR)].copy(), cap=.3)
 def cutpoint(t):
     """quietest 10 ms within 0.35 s before a word start"""
     a, z = int((t - .35) * SR), int((t + .03) * SR); hop = int(.01 * SR)
     e = [np.sqrt(np.mean(old[i:i + hop] ** 2)) for i in range(a, z - hop, hop)]; return (a + int(np.argmin(e)) * hop) / SR
 ws8 = W[7]['words']; tail_word = 'Ravi' if L == 'en' else 'రవిదీ'
 t8 = cutpoint([w for w in ws8 if w[0].startswith(tail_word)][0][1])
+# v4 trim: drop the repeated last sentence of line 8 ("Ravi's bank now owes the seller's bank fifteen rupees.") — line 9 says it again
+end_word = "Ravi's" if L == 'en' else 'రవి'; t8e = cutpoint([w for w in ws8 if w[0] == end_word and w[1] > t8 + .5][0][1]) + .12
 def box():
     y = tighten(load(f'/home/claude/upi/raw3/{L}box.mp3'), cap=.3)
     y = sosfilt(butter(4, [380, 3800], 'bandpass', fs=SR, output='sos'), y)     # small-speaker voice
-    y = np.tanh(y / (np.abs(y).max() + 1e-6) * 2.2) * .55; return y.astype(np.float32)
+    y = np.tanh(y / (np.abs(y).max() + 1e-6) * 2.2) * .95; return y.astype(np.float32)
 B = box()
-new = lambda n, cap=.38: tighten(load(f'/home/claude/upi/raw3/{L}{n}.mp3'), cap=cap)
-SEQ = [('1a', new('1a', .5), 0), ('box1', B, .75), ('1b', new('1b', .45), .65), ('2', new('2'), .35), ('3', oldseg(3), .3), ('4a', new('4a'), .3),
-       ('4', oldseg(4), .2), ('5', oldseg(5), .3), ('6', oldseg(6), .25), ('7', new('7', .5), .3), ('box2', B, .45), ('8', new('8', .6), .7),
-       ('8t', oldseg(8, t8), .3), ('9', new('9', .45), .35), ('9o', oldseg(9), .35), ('10', oldseg(10), .5)]
+new = lambda n, cap=.3: tighten(load(f'/home/claude/upi/raw3/{L}{n}.mp3'), cap=cap)
+SEQ = [('1a', new('1a', .45), 0), ('box1', B, .7), ('1b', new('1b', .4), .55), ('2', new('2'), .25), ('3', oldseg(3), .2), ('4a', new('4a'), .2),
+       ('4', oldseg(4), .15), ('5', oldseg(5), .2), ('6', oldseg(6), .15), ('7', new('7', .45), .2), ('box2', B, .45), ('8', new('8', .55), .6),
+       ('8t', oldseg(8, t8, t8e), .25), ('9', new('9', .4), .25), ('9o', oldseg(9), .25), ('10', oldseg(10), .35)]
 parts, marks, t = [], [], 0.
 for nm, y, g in SEQ:
     if g: parts.append(np.zeros(int(g * SR), np.float32)); t += g
