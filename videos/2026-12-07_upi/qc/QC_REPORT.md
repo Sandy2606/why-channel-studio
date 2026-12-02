@@ -10,8 +10,8 @@ Method: 30 frames sampled every 3.9 s from the caption-free edit (EN), read in o
 ## Automated
 | Check | EN | TE |
 |---|---|---|
-| qc_video (QC-06/ED-03/FMT-01) | PASS: no freezes, −13.7 LUFS, −2.6 dBTP | first pass flagged 7 holds (Telugu lines run longer between reveals) → slow "breathing" push added to both languages, re-rendered; re-run below |
-| check_exports | see re-run | |
+| qc_video (QC-06/ED-03/FMT-01) | PASS: no freezes, −13.7 LUFS, −2.6 dBTP | first pass flagged 7 holds (Telugu lines run longer between reveals) → slow "breathing" push added to both languages and re-rendered. Re-run: PASS, no freezes, −13.9 LUFS, −3.5 dBTP |
+| check_exports | PASS: 4 files, bodies identical across platforms, audio in sync | |
 | check_copy | PASS (REVIEW: provisional IG caption / YT title / tag limits) | |
 
 ## Statistics (verified Dec 1, 2026)
