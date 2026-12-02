@@ -980,6 +980,8 @@ Channel: "Why?" (YouTube @WhyEveryQuestionHasaStory, Instagram @whyeveryquestion
 
 - [UPI · EVIDENCE · Dec 1] Delivered v3.1 (script approved Dec 1): EN 122.9 s, TE 135.4 s, 4 exports, covers, post copy, QC. Credits 15,701 / 16,000. Score: awaiting the user's review.
 
+- [UPI · EVIDENCE · Dec 1] User review of the v3.1 delivery: 6.8/10 (topic 9, human connection 8, script 8.5, footage 8.5, visual clarity 5, animation composition 5, information presentation 6, pacing 5.5, thumbnails 5). The 3D banking city made a simple digital process visually complicated: the payment got lost among skyscrapers, rings, lines and camera moves; the NPCI cylinder didn't say what NPCI does; the ₹15 − ₹10 = ₹5 discovery was surrounded by clutter; covers had three competing subjects and a misleading lock. Approved as permanent rules DIR-15 Visual Clarity First and QC-08 Mute test. Redesign in 2D motion graphics; covers redesigned with UPI dominant.
+
 ## TEST (lessons awaiting approval)
 - [BAG v1 · TEST] Generated footage: decide the shot list from the Telugu voice durations before generating; it let every shot play at 0.90–1.03× with no visible slow motion.
 - [BAG v1 · TEST] When an AI clip shows a fact (tag number), fix it with a code overlay tracked on the white region (contour fill, not pixel count, because the barcode breaks the blob); where two white objects touch (tag + boarding pass), cut to a code panel instead.

@@ -56,8 +56,14 @@
   - **Footage establishes, the animation reveals.** Never show the same action twice, once filmed and once animated: the footage sets up the situation and the animation shows what the footage can't.
   - **Reveal Lens transitions** are short (about 0.3–0.6 s) and play over moving footage, never a noticeable freeze. They open from, and close onto, the story's object. The object keeps the same colour, size, orientation, movement, lighting and tag in both techniques, and sound and music continue unbroken across the change.
   - Mixing techniques never adds runtime: the transitions sit inside the existing narration timeline.
+- **[DIR-15]** (P, user Dec 1) **Visual Clarity First.** The best visual is not necessarily the most complex one. Pick the technique that communicates the subject most clearly: 3D for physical and mechanical systems where spatial relationships matter; premium 2D motion graphics for digital systems, finance, data and abstract processes wherever that communicates better. Never use a tool (such as the Three.js engine) just because we have it.
+  - Every frame has **one dominant focal point**; decorative elements (background buildings, glows, rings, extra lines, decorative camera moves) never compete with the information.
+  - "Something new about every 2 s" (→ DIR-04, DIR-13) means new information revealed naturally, not compulsory cuts, camera moves or effects.
+  - Reveal components progressively as the narration introduces them, with consistent colours, readable labels and clear directional arrows; follow the story's subject continuously.
+  - A **mute test** is part of visual QC (→ QC-08).
 
 ## Checklist
+- One dominant focal point per frame; the technique chosen for clarity, not for the tool (→ DIR-15).
 1. Every line has a stated visual purpose and a named style (→ DIR-01).
 2. No unneeded slideshow beats; deliberate stills are marked HOLD (→ DIR-02).
 3. Processes are shown on the object (→ DIR-03).
