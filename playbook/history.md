@@ -984,6 +984,8 @@ Channel: "Why?" (YouTube @WhyEveryQuestionHasaStory, Instagram @whyeveryquestion
 
 - [UPI · EVIDENCE · Dec 1] v4 delivered: 2D motion-graphics journey (one payment-request card; components appear as named; zoom-through close-ups into an NPCI UPI ID lookup, Ravi's bank account screen with PIN check, balance check and −₹15 debit, the stall account's +₹15 credit, and Ravi's phone), a separate navy settlement treatment (done vs not yet, ₹15/₹10 → ₹5 discovery, "our ₹5 example" pinned when zooming out to many banks with their own amounts, RBI settlement accounts). Audio trimmed from existing takes (pauses capped at 0.3 s, gaps shortened, the repeated "Ravi's bank now owes…" sentence dropped): EN 1:57 (was 2:03), TE 2:09 (was 2:15), short of the 1:50 / 2:00 wish without cutting approved lines. Covers v5 (UPI dominant, WHY? logo, phone −10%, Ravi visible, inside the IG 3:4 grid). Credits unchanged at 15,701. The user declined to approve sign-off until seeing the final videos; asked for the UPI logo on covers (not drawn: it's NPCI's trademark artwork).
 
+- [UPI · EVIDENCE · Dec 2] Production closed: the user moved to the next topic after the v4 delivery (2D motion graphics, covers v5). Final credits 15,701.
+
 ## TEST (lessons awaiting approval)
 - [BAG v1 · TEST] Generated footage: decide the shot list from the Telugu voice durations before generating; it let every shot play at 0.90–1.03× with no visible slow motion.
 - [BAG v1 · TEST] When an AI clip shows a fact (tag number), fix it with a code overlay tracked on the white region (contour fill, not pixel count, because the barcode breaks the blob); where two white objects touch (tag + boarding pass), cut to a code panel instead.
