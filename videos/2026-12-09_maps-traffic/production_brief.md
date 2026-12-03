@@ -46,3 +46,8 @@ Notes:
 - City: `pipeline/why_engine/productions/maps/city2.*` — real OSM geometry (Erragadda → SR Nagar → Ameerpet; route 2.03 km to the jam start, jam 0.9 km on the Mumbai Highway SE carriageway under the metro), built by `osm_prep.py` → `media/city.json` (ODbL, see `media/ATTRIBUTION.md`). Phone screens (alarm, Maps +15 min on the same route): `phones.html`.
 - Edit: `edit/compose_open.py <lang>`. Speeds on screen now match the script (8 km/h jam, 40 km/h normal).
 - Credits used so far: 13,681 (images 2,164 · SFX 93 · clips 10,908 · voices 516). Left in the approved ceiling: 6,319 (C5 8 s ≈ 2,909 + remaining voices ≈ 2,000).
+
+## Script v3 + opening v3 — approved plan, built Dec 2
+- User (Dec 2, after ChatGPT review): problem first. 0 s Maps +15 MIN + nav alert + reaction R → "EARLIER · 6:00 AM" flashback (alarm → STOP, shirt, keys, door; ≈ 3.3 s, desaturated memory) → car door → narrator question (v3 wording) over the empty lane → push into the red road → Reveal Lens on "Come, let's go there" (EN 15.3 s, TE 15.9 s) → city3 driver's-eye shots on the real route → hard cut to the jam on "There it is!" (EN 20.9 s, TE 21.5 s) → into a car → the phone on "Your phone." Old N1/N2 takes unused (kept in voice_lib).
+- City v3 (`city3.*`): camera at 1.25 m in its lane; queue backs up onto the route's highway stretch; lane kept clear at build time (no trees/vehicles in the camera path); extruded car bodies, wheels on all vehicles; brighter light; larger, brighter phone with ILLUSTRATIVE; pins: one car, then six nearby, everyone else as collective dots; LIVE TRAFFIC · ILLUSTRATIVE chip; thicker map ribbons and larger labels.
+- Edit: `edit/compose_open2.py <lang>`. Credits so far: 14,205 (v3 voices 524).

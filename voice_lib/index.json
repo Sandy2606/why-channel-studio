@@ -11126,5 +11126,59 @@
   "model": "eleven_v4",
   "source": "Maps traffic opening, Dec 2 2026",
   "tag": "maps_N2"
+ },
+ {
+  "lang": "en",
+  "text": "Sandeep hasn't even left his parking spot. He can't see the traffic. So how does his phone already know there's a jam two kilometres away? Come, let's go there.",
+  "file": "voice_lib/en/04623fffc99e.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps traffic v3 opening, Dec 2 2026",
+  "tag": "maps_v3_V1"
+ },
+ {
+  "lang": "en",
+  "text": "There it is! Look at all these cars.",
+  "file": "voice_lib/en/3b71829176b3.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps traffic v3 opening, Dec 2 2026",
+  "tag": "maps_v3_V2"
+ },
+ {
+  "lang": "en",
+  "text": "And inside many of them is something you carry every day. Your phone.",
+  "file": "voice_lib/en/82fd9e27b740.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps traffic v3 opening, Dec 2 2026",
+  "tag": "maps_v3_V3"
+ },
+ {
+  "lang": "te",
+  "text": "సందీప్ ఇంకా పార్కింగ్‌లోనే ఉన్నాడు. ఆ ట్రాఫిక్‌ని చూడనే లేదు. మరి రెండు కిలోమీటర్ల అవతల ట్రాఫిక్ జామ్ ఉందని తన ఫోన్‌కి ఎలా తెలిసింది? రండి, అక్కడికి వెళ్దాం.",
+  "file": "voice_lib/te/fe696e295a67.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps traffic v3 opening, Dec 2 2026",
+  "tag": "maps_v3_V1"
+ },
+ {
+  "lang": "te",
+  "text": "అదిగో! అక్కడ ఎన్ని కార్లు ఉన్నాయో చూడండి.",
+  "file": "voice_lib/te/fd0187e78252.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps traffic v3 opening, Dec 2 2026",
+  "tag": "maps_v3_V2"
+ },
+ {
+  "lang": "te",
+  "text": "వాటిలో చాలామంది దగ్గర మనం రోజూ వాడే ఒక వస్తువు ఉంది. మన ఫోన్.",
+  "file": "voice_lib/te/a00806adcc8c.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps traffic v3 opening, Dec 2 2026",
+  "tag": "maps_v3_V3"
  }
 ]
