@@ -11072,5 +11072,59 @@
   "speaker": "SOUNDBOX (raw; small-speaker EQ is applied in the edit)",
   "line": "box",
   "dur": 1.72
+ },
+ {
+  "lang": "en",
+  "text": "Six in the morning. Sandeep is getting ready for work.",
+  "file": "voice_lib/en/70835587f683.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps traffic opening, Dec 2 2026",
+  "tag": "maps_N1"
+ },
+ {
+  "lang": "en",
+  "text": "Oh, shit! Fifteen minutes of traffic?",
+  "file": "voice_lib/en/84c63148bfa6.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps traffic opening, Dec 2 2026",
+  "tag": "maps_R"
+ },
+ {
+  "lang": "en",
+  "text": "But wait. He hasn't even started driving. He hasn't seen the traffic. So how does his phone already know there's a traffic jam two kilometres ahead? Come, let's find out.",
+  "file": "voice_lib/en/86934cf661ea.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps traffic opening, Dec 2 2026",
+  "tag": "maps_N2"
+ },
+ {
+  "lang": "te",
+  "text": "పొద్దున ఆరు గంటలు. సందీప్ ఆఫీస్‌కి రెడీ అవుతున్నాడు.",
+  "file": "voice_lib/te/c21eff6500cd.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps traffic opening, Dec 2 2026",
+  "tag": "maps_N1"
+ },
+ {
+  "lang": "te",
+  "text": "అబ్బా! ఇంకో పదిహేను నిమిషాల ట్రాఫిక్కా?",
+  "file": "voice_lib/te/2e112dfb6b7d.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps traffic opening, Dec 2 2026",
+  "tag": "maps_R"
+ },
+ {
+  "lang": "te",
+  "text": "కానీ ఒక్క నిమిషం. తను ఇంకా కారు స్టార్ట్ కూడా చేయలేదు. ఆ ట్రాఫిక్‌ని చూడలేదు. మరి రెండు కిలోమీటర్ల అవతల ట్రాఫిక్ జామ్ ఉందని తన ఫోన్‌కి ఎలా తెలిసింది? రండి, చూద్దాం.",
+  "file": "voice_lib/te/d370a62fb7ee.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps traffic opening, Dec 2 2026",
+  "tag": "maps_N2"
  }
 ]

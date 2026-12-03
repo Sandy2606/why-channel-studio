@@ -1,0 +1,45 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Archivo Black';src:url(../../engine/fonts/ArchivoBlack-Regular.ttf)}
+@font-face{font-family:'Space Mono';src:url(../../engine/fonts/SpaceMono-Bold.ttf);font-weight:700}
+@font-face{font-family:'WhyTelugu';src:url(../../engine/fonts/WhyTeluguBlack.ttf);font-weight:900}
+body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden;font-family:'Archivo Black'}
+.ph{position:absolute;left:190px;top:170px;width:700px;height:1500px;border-radius:96px;background:#050505;box-shadow:0 40px 120px rgba(0,0,0,.8),inset 0 0 0 4px #2b2b2b}
+.sc{position:absolute;inset:26px;border-radius:72px;overflow:hidden}
+canvas{position:absolute;inset:0}
+</style></head><body><div class="ph"><div class="sc" id="sc"><canvas id="cv" width="648" height="1448"></canvas></div></div>
+<script type="module">
+const Q=new URLSearchParams(location.search), MODE=Q.get('mode'), LANG=Q.get('lang')||'en', TE=LANG==='te';
+await Promise.all([document.fonts.load("700 40px 'Space Mono'"),document.fonts.load("40px 'Archivo Black'"),document.fonts.load("900 40px 'WhyTelugu'")]);
+const F=(s,te)=> te&&TE? `900 ${s}px 'WhyTelugu'` : `${s}px 'Archivo Black'`;
+const x=document.getElementById('cv').getContext('2d'); const W=648,H=1448;
+if(MODE==='alarm'){
+  const g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,'#1b2640'); g.addColorStop(1,'#0b0f19'); x.fillStyle=g; x.fillRect(0,0,W,H);
+  x.fillStyle='#F4F1EA'; x.textAlign='center'; x.font=F(36,1); x.fillText(TE?'అలారం':'ALARM',W/2,330);
+  x.font="700 190px 'Space Mono'"; x.fillText('6:00',W/2,560); x.font="700 54px 'Space Mono'"; x.fillStyle='#9fb0cc'; x.fillText('AM',W/2,640);
+  x.font=F(30,1); x.fillStyle='#9fb0cc'; x.fillText(TE?'ఆఫీస్':'WORK',W/2,720);
+  x.fillStyle='#FFB224'; x.beginPath(); x.arc(W/2,1180,92,0,7); x.fill(); x.fillStyle='#0A0A0A'; x.font=F(30,1); x.fillText(TE?'ఆపు':'STOP',W/2,1192);
+  x.strokeStyle='rgba(255,178,36,.35)'; x.lineWidth=6; for(const r of [125,160]){x.beginPath();x.arc(W/2,1180,r,0,7);x.stroke();}
+} else {
+  // maps: the real route (OSM) drawn dark, route blue then red near the jam, +15 min card
+  const d=await (await fetch('media/city.json')).json();
+  x.fillStyle='#1d2127'; x.fillRect(0,0,W,H);
+  let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9; for(const p of d.route.concat(d.jam)){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);z0=Math.min(z0,p[1]);z1=Math.max(z1,p[1]);}
+  const S=Math.min((W-120)/(x1-x0),(H-560)/(z1-z0)), cx=(x0+x1)/2, cz=(z0+z1)/2, X=v=>W/2+(v-cx)*S, Z=v=>760+(v-cz)*S;
+  x.fillStyle='#262c34'; for(const b of d.blds){x.beginPath();b.p.forEach((q,i)=>i?x.lineTo(X(q[0]),Z(q[1])):x.moveTo(X(q[0]),Z(q[1])));x.fill();}
+  x.lineCap=x.lineJoin='round';
+  for(const r of d.roads){x.strokeStyle=['trunk','secondary','primary','tertiary'].includes(r.t)?'#59626f':'#3a414b';x.lineWidth=Math.max(1.5,r.w*S*.9);x.beginPath();r.p.forEach((q,i)=>i?x.lineTo(X(q[0]),Z(q[1])):x.moveTo(X(q[0]),Z(q[1])));x.stroke();}
+  const line=(pts,c,w)=>{x.strokeStyle=c;x.lineWidth=w;x.beginPath();pts.forEach((q,i)=>i?x.lineTo(X(q[0]),Z(q[1])):x.moveTo(X(q[0]),Z(q[1])));x.stroke();};
+  line(d.route,'#0d1a33',20); line(d.route,'#4c8dff',13); line(d.jam,'#5a1210',20); line(d.jam,'#e8392e',13);
+  const h=d.home; x.fillStyle='#fff';x.beginPath();x.arc(X(h[0]),Z(h[1]),20,0,7);x.fill();x.fillStyle='#4c8dff';x.beginPath();x.arc(X(h[0]),Z(h[1]),13,0,7);x.fill();
+  // top card
+  x.fillStyle='#0f1216';x.beginPath();x.roundRect(28,110,W-56,190,34);x.fill();
+  x.textAlign='left';x.fillStyle='#ff6a5c';x.font=F(46,1);x.fillText(TE?'+15 నిమిషాలు':'+15 MIN',60,190);
+  x.fillStyle='#d9dde2';x.font=F(28,1);x.fillText(TE?'2 కి.మీ ముందు భారీ ట్రాఫిక్':'HEAVY TRAFFIC 2 KM AHEAD',60,250);
+  // bottom card
+  x.fillStyle='#0f1216';x.beginPath();x.roundRect(28,H-270,W-56,210,34);x.fill();
+  x.fillStyle='#ff6a5c';x.font="700 60px 'Space Mono'";x.fillText('32 min',60,H-175);x.fillStyle='#9aa3ad';x.font="700 30px 'Space Mono'";x.fillText(TE?'అమీర్‌పేట్ వైపు':'TO AMEERPET',60,H-118);
+  x.fillStyle='#4c8dff';x.beginPath();x.roundRect(W-230,H-220,170,100,50);x.fill();x.fillStyle='#fff';x.textAlign='center';x.font=F(30,1);x.fillText(TE?'వెళ్దాం':'GO',W-145,H-158);
+  x.fillStyle='rgba(255,255,255,.55)';x.font="700 15px 'Space Mono'";x.fillText('MAP DATA © OPENSTREETMAP',W/2,H-24);
+}
+window.READY=1;
+</script></body></html>

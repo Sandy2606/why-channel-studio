@@ -40,3 +40,9 @@ Notes:
 - Estimated length: EN ≈ 1:26, TE ≈ 1:40 (measured rates: EN ≈16 chars/s, TE ≈14.8 chars/s, plus the alarm, reaction, look-out and Berlin sound moments and the closing line).
 - Credits ≈ 18,100: images (face-based character + 4 start frames) ≈ 2,165; footage 36 s at 768p ≈ 13,100 (C1 8 s, C2 6 s, C3 6 s, C4 10 s, C5 8 s); voices ≈ 2,560 (EN 1,217 + TE 1,317 characters); story sounds ≈ 300 (approved).
 - Opening preview (WF-02) uses the real production assets (images + C1–C4 + the opening voice lines): ≈ 13,700 of the total, not extra.
+
+## Opening preview — built Dec 2 (WF-02)
+- Flow `Lh28yoCsvR8Sp83JeGNX` (private): face reference uploaded by the user; frames F1–F5 (gpt-image-2.5-sunburst, 9:16); clips C1 8 s (F1→F2), C2 6 s, C3 6 s, C4 10 s (minimax-h3 768p); voices N1, R, N2 EN + TE (eleven_v4, one take, saved to voice_lib); story SFX: colony dawn, traffic jam, alarm, keys + door, car door + belt, nav alert. Footage and frames stay in `/home/claude/private_refs/maps`, never in the repo.
+- City: `pipeline/why_engine/productions/maps/city2.*` — real OSM geometry (Erragadda → SR Nagar → Ameerpet; route 2.03 km to the jam start, jam 0.9 km on the Mumbai Highway SE carriageway under the metro), built by `osm_prep.py` → `media/city.json` (ODbL, see `media/ATTRIBUTION.md`). Phone screens (alarm, Maps +15 min on the same route): `phones.html`.
+- Edit: `edit/compose_open.py <lang>`. Speeds on screen now match the script (8 km/h jam, 40 km/h normal).
+- Credits used so far: 13,681 (images 2,164 · SFX 93 · clips 10,908 · voices 516). Left in the approved ceiling: 6,319 (C5 8 s ≈ 2,909 + remaining voices ≈ 2,000).
