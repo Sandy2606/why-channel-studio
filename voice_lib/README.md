@@ -24,3 +24,6 @@ Reuse in the six Delhi Rain Shorts: filter by `tag == "delhirain_film"` and `lin
 
 ## Flush Journey (Dec 2026), tag `flush_journey`
 38 clips (19 EN + 19 TE), narrator only, one take per line, eleven_v4. `line` = locked script line in `videos/2026-12-12_flush-journey/` (EN line 16 is the revised "And finally, the treated water flows into the East River."). `tts_prompt` has numbers spelled out. 2,085 credits.
+
+## Flush Journey treatment revision (Dec 3 2026), tag `flush_journey_v2`
+29 clips (13 TE + 16 EN), one take each, eleven_v4, 2,347 credits. `line` keys: te_pump, te_n01–te_n12, en_pump, en_e01–en_e15 (texts in the entries). en_e14 replaces `flush_journey` EN line 17 (that take said "the system"; marked `active: false`).
