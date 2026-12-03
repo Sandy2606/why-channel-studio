@@ -109,7 +109,7 @@ def n3_frame(t, T, outflow=False):
         rr = 1300 * ease(prog(t, T['net0'], T['net0'] + 2.6))
         rev = np.clip((rr - dist) / 120, 0, 1) * cv2.erode(rd, np.ones((2, 2), np.uint8)) * .38
         fr = fr * (1 - rev[..., None]) + np.array([1.0, .70, .14], np.float32) * rev[..., None]
-        kc = ease(prog(t, T['net0'] + .3, T['net0'] + .7)) * (1 - prog(t, T['cross0'] - .3, T['cross0']))
+        kc = ease(prog(t, T.get('miles', T['net0'] + .3), T.get('miles', T['net0'] + .3) + .4)) * (1 - prog(t, T['cross0'] - .3, T['cross0']))
         if kc > 0:
             c = text_card(['6,000+ miles'], size=72, pad=(38, 22), sub='of sewer pipes', subsize=40, amber_first=True)
             over(fr, c, (W - c.shape[1]) / 2, 300, kc)
@@ -145,7 +145,7 @@ def n3_frame(t, T, outflow=False):
         over(fr, card, min(W - 150 - card.shape[1], px - card.shape[1] / 2), cy_, kp)
     note = text_card(['Routes illustrative · © OpenStreetMap contributors'], size=28, pad=(18, 8), fill=(10, 10, 10, 170))
     over(fr, note, 64, 1585, 1.0)
-    fr = fr * prog(lt, 0, .4)
+    if globals().get('N3_FADE', False): fr = fr * prog(lt, 0, .4)
     return fr
 
 def n9_frame(t, T): return n3_frame(t, T, outflow=True)

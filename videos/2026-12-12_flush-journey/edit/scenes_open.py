@@ -176,9 +176,9 @@ def s3_frame(t, T):
     p = ease_io(prog(lt, 0, d))
     fr = camera(img, .5, lerp(.40, .58, p), 1.06)
     wi = 1 - prog(lt, 0, .2)
-    if wi > 0: fr = hblur(fr, int(2 + 60 * wi ** 2))
-    wo = prog(lt, d - .3, d)
-    if wo > 0: fr = vblur(fr, int(2 + 140 * wo ** 2))
+    if wi > 0: fr = hblur(fr, int(2 + 22 * wi ** 2))
+    wo = prog(lt, d - .22, d)
+    if wo > 0: fr = vblur(fr, int(2 + 34 * wo ** 2))
     return fr
 
 # ---------------- S4 · sewer (clean) ----------------

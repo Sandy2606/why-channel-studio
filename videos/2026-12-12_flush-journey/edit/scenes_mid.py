@@ -130,7 +130,7 @@ def s5_frame(t, T):
     note = text_card(['మార్గాలు సూచనప్రాయం · © OpenStreetMap contributors'], size=30, pad=(18, 8), fill=(10, 10, 10, 170))
     over(fr, note, 64, 1585, 1.0)
     fi = prog(lt, 0, .45)
-    fr = fr * fi
+    if globals().get('MAP_FADE', False): fr = fr * fi
     fo = prog(t, T['end'] - .3, T['end'])
     if fo > 0: fr = fr * (1 - fo) + fo * 1.0 * .0 + fr * 0
     return fr
@@ -422,7 +422,7 @@ def s11_frame(t, T):
             fr = fr * (1 - ka) + ov * ka
         fr = over(fr, c, cxp, cyp, ka)
     wi = 1 - prog(t, T['start'], T['start'] + .3)
-    if wi > 0: fr = fr * (1 - wi)
+    if wi > 0 and globals().get('S11_FADE', False): fr = fr * (1 - wi)
     return fr
 
 ORDER = ['S5', 'S6', 'S7', 'S8', 'S10', 'S11']

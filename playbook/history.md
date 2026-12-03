@@ -1100,3 +1100,11 @@ Channel: "Why?" (YouTube @WhyEveryQuestionHasaStory, Instagram @whyeveryquestion
 - Narration: 38 lines generated once (EN 1,026 + TE 1,059 = 2,085 credits; approved max 2,653), saved to voice_lib tag `flush_journey`. Cumulative film spend 57,993.
 - Method: fixed artwork plates as virtual sets (ESRGAN x4, free/local) + code motion fitted to each plate (flow maps, cutaway slots, floc extraction from HY-X02, real OSM maps, lens inserts labelled as illustration). No paid images or video.
 - Known defects: EN line 17 TTS reads "through the system" (script "this system") — retake needed (≈48 credits, within the approved max); the flush and sewer sounds are built from library water recordings (no real toilet-flush recording in sfx/); the NYC ending (lines 17–19) and NYC settling/outfall/CSO plates are still missing.
+
+## 2026-12-03 · Flush Journey v2 (TE Hyderabad + EN New York), treatment-correction revision
+- EVIDENCE: Delivered both revised films. TE 1:56 (1.10×), EN 1:58 (1.08×); YT and IG masters at −14.1 LUFS, true peak −2.7 / −1.8 dBFS. Score: pending owner review.
+- EVIDENCE: Treatment now shown step by step: rake lifting debris + conveyor sound, grit section, oxygen lens and floc formation, HYD SBR stage dial with withdrawal cutaway, NYC final settling on plate A (chain-and-flight band tiled along the floor run), return/excess sludge insert, digester → biogas → gas network (B), chlorine contact with dose_two only in NYC (E), submerged outlets (C), combined sewer regulator dry/wet (D). No dips to black; whip blur cut to ~25 %.
+- EVIDENCE: Mixed-media pattern works: render the supplied SVGs once with static dashes removed, animate flows in code; small context crops shown at native size on a blurred fill (LAY-05), then the full-width cutaway at y 330–1380 so captions stay at 1446.
+- DEFECT: EN line 23 retake still says "through the system" (ASR, two takes); captions match the audio.
+- DEFECT: C/D/E context crops are small (412–801 px wide); they read as insets, not full-frame plates.
+- Credits this revision: 0 new (narration v2 spent earlier: 2,347). Film total ≈ 60,340.
