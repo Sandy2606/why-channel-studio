@@ -1,0 +1,18 @@
+asset_id,shots,status,native_size,file,notes
+NY-A01,N-S01/02,PRIOR ACCEPTED,992x1586,art/NYC/NY-A01_master_1080x1920.png,Retain matching mask.
+NY-A02,N-S02/03,NEW CANDIDATE,941x1672,art/NYC/NY-A02_1080x1920.png,"Stack opaque; create local interior reveal, not glowing exterior; match flow direction."
+HY-A01,H-S01,NEW CANDIDATE,941x1672,art/HYD/HY-A01_1080x1920.png,Move water inside inspection window; closed lid; no vortex.
+HY-A02,H-S02/03,NEW CANDIDATE,941x1672,art/HYD/HY-A02_1080x1920.png,Animate sequential branches via illustrative reveal; not exact same fixture as bathroom.
+HY-X01_clean,H-S04,NEW CANDIDATE,941x1672,art/HYD/HY-X01_clean_1080x1920.png,Empty viaduct and road; end-on gravity sewer; vehicles need perspective-matched layers.
+HY-X01_populated,H-S04 ALT,NEW CANDIDATE,941x1672,art/HYD/HY-X01_populated_1080x1920.png,"Separate composition, not matched clean plate; baked vehicles, use short context shot if no clean extraction."
+SH-A04,N/H-S07/08,NEW CANDIDATE,941x1672,art/shared/SH-A04_1080x1920.png,"Generic screening and grit illustration; animate flow and debris, use separate crops."
+SH-A04_ALT,N/H-S07 ALT,NEW CANDIDATE,941x1672,art/shared/SH-A04_ALT_1080x1920.png,"Alternative composition, not matched geometry."
+HY-A08,H-S13/14/15,NEW CANDIDATE,941x1672,art/HYD/HY-A08_1080x1920.png,Illustrative release and separate dry-weather nala; no exact Nagole claim.
+HY-X02,H-S09/11,PRIOR LOW RES,543x724,art/HYD/HY-X02_1080x1920.png,Reuse Claude tested ESRGAN and floc separation locally; no decanter claim.
+NY-A03,N-S03/04,LOW RES DRAFT,265x412,art/drafts/NY-A03_crop.png,Baked sign; generic street/subway/sewer layout only.
+NY-X01,N-S06,LOW RES DRAFT,268x413,art/drafts/NY-X01_crop.png,"Partial-fill pipe inaccurate for pressure crossing; layout only, not final."
+NY-A06,N-S09,LOW RES DRAFT,265x304,art/drafts/NY-A06_crop.png,Generic aeration surface; not plant evidence.
+NY-A08,N-S13,LOW RES DRAFT,268x304,art/drafts/NY-A08_crop.png,Generic outfall; not actual site.
+SH-A02_illustrative,N/H-S10,LOW RES DRAFT,265x353,art/drafts/SH-A02_illustrative_crop.png,"Generated microscopic art, not actual micrograph."
+NY-A07,N-S11,LOW RES DRAFT,251x544,art/drafts/NY-A07_crop.png,Generic circular clarifier; verify configuration; layout only.
+SH-A04_grit_detail,N/H-S07,LOW RES DRAFT,251x434,art/drafts/SH-A04_grit_detail_crop.png,Generic grit channel; prefer standalone screen plate.
