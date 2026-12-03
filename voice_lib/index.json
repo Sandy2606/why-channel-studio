@@ -11180,5 +11180,149 @@
   "model": "eleven_v4",
   "source": "Maps traffic v3 opening, Dec 2 2026",
   "tag": "maps_v3_V3"
+ },
+ {
+  "lang": "en",
+  "text": "Sandeep hasn't even left his parking spot. So how does his phone know there's a traffic jam two kilometres away?",
+  "file": "voice_lib/en/51c7c07d1428.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps traffic v4 sample, Dec 2 2026",
+  "tag": "maps_v4_Q"
+ },
+ {
+  "lang": "en",
+  "text": "Come, let's follow that red line.",
+  "file": "voice_lib/en/ad14556331c4.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps traffic v4 sample, Dec 2 2026",
+  "tag": "maps_v4_F"
+ },
+ {
+  "lang": "en",
+  "text": "Just two kilometres from where he's sitting…",
+  "file": "voice_lib/en/3cc42c7dccf8.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps traffic v4 sample, Dec 2 2026",
+  "tag": "maps_v4_D"
+ },
+ {
+  "lang": "en",
+  "text": "But the answer isn't just in the cars. It's inside them. Their phones.",
+  "file": "voice_lib/en/2fd517e30384.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps traffic v4 sample, Dec 2 2026",
+  "tag": "maps_v4_A"
+ },
+ {
+  "lang": "en",
+  "text": "When drivers use navigation with location permission, their phones can share location data.",
+  "file": "voice_lib/en/b071d2950f02.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps traffic v4 sample, Dec 2 2026",
+  "tag": "maps_v4_S1"
+ },
+ {
+  "lang": "en",
+  "text": "By combining data from many phones, Maps estimates how fast traffic is moving.",
+  "file": "voice_lib/en/f3f2cf10d8e1.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps traffic v4 sample, Dec 2 2026",
+  "tag": "maps_v4_S2"
+ },
+ {
+  "lang": "en",
+  "text": "Look at this road. Usually, it's forty kilometres an hour. Right now? Barely eight.",
+  "file": "voice_lib/en/89d34c8b8efa.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps traffic v4 sample, Dec 2 2026",
+  "tag": "maps_v4_S3"
+ },
+ {
+  "lang": "en",
+  "text": "That's why the road turns red. Reports of accidents and road closures help too.",
+  "file": "voice_lib/en/0faea72f03a8.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps traffic v4 sample, Dec 2 2026",
+  "tag": "maps_v4_S4"
+ },
+ {
+  "lang": "te",
+  "text": "సందీప్ ఇంకా పార్కింగ్‌లోనే ఉన్నాడు. మరి రెండు కిలోమీటర్ల అవతల ట్రాఫిక్ ఉందని తన ఫోన్‌కి ఎలా తెలిసింది?",
+  "file": "voice_lib/te/e2b49f92d389.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps traffic v4 sample, Dec 2 2026",
+  "tag": "maps_v4_Q"
+ },
+ {
+  "lang": "te",
+  "text": "రండి, మ్యాప్స్‌లో ఉన్న ఆ ఎర్రటి గీత వెంటే వెళ్దాం.",
+  "file": "voice_lib/te/dc982aad6826.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps traffic v4 sample, Dec 2 2026",
+  "tag": "maps_v4_F"
+ },
+ {
+  "lang": "te",
+  "text": "సందీప్ ఉన్న చోటు నుంచి కేవలం రెండు కిలోమీటర్ల దూరంలో…",
+  "file": "voice_lib/te/e69a290d0eb1.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps traffic v4 sample, Dec 2 2026",
+  "tag": "maps_v4_D"
+ },
+ {
+  "lang": "te",
+  "text": "కానీ మన ప్రశ్నకి సమాధానం ఆ కార్లలోనే ఉంది. వాటిలో ఉన్న ఫోన్లు.",
+  "file": "voice_lib/te/96f31ef13fa5.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps traffic v4 sample, Dec 2 2026",
+  "tag": "maps_v4_A"
+ },
+ {
+  "lang": "te",
+  "text": "మనం లొకేషన్‌కి పర్మిషన్ ఇచ్చి నావిగేషన్ వాడుతున్నప్పుడు, మన ఫోన్ నుంచి లొకేషన్ డేటా అందొచ్చు.",
+  "file": "voice_lib/te/89e2c06ddcd8.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps traffic v4 sample, Dec 2 2026",
+  "tag": "maps_v4_S1"
+ },
+ {
+  "lang": "te",
+  "text": "ఇలా చాలా ఫోన్ల నుంచి వచ్చిన డేటాని కలిపి, వాహనాలు ఎంత వేగంగా వెళ్తున్నాయో మ్యాప్స్ అంచనా వేస్తుంది.",
+  "file": "voice_lib/te/86b26f5a70aa.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps traffic v4 sample, Dec 2 2026",
+  "tag": "maps_v4_S2"
+ },
+ {
+  "lang": "te",
+  "text": "ఈ రోడ్డు చూడండి. మామూలుగా గంటకి నలభై కిలోమీటర్ల వేగంతో వెళ్తారు. ఇప్పుడు? ఎనిమిది కూడా కష్టమే.",
+  "file": "voice_lib/te/4c820bd79060.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps traffic v4 sample, Dec 2 2026",
+  "tag": "maps_v4_S3"
+ },
+ {
+  "lang": "te",
+  "text": "అందుకే మ్యాప్స్‌లో ఆ రోడ్డు ఎర్రగా కనిపిస్తుంది. యాక్సిడెంట్లు, రోడ్లు మూసేసినప్పుడు వచ్చే రిపోర్టులు కూడా ఉపయోగపడతాయి.",
+  "file": "voice_lib/te/e16822c5f6e9.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps traffic v4 sample, Dec 2 2026",
+  "tag": "maps_v4_S4"
  }
 ]
