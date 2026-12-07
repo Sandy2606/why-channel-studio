@@ -12226,5 +12226,113 @@
   "dur": 5.15,
   "tts_prompt": "During heavy rain, some combined sewers can overflow directly into waterways.",
   "active": true
+ },
+ {
+  "lang": "en",
+  "text": "But wait. Sandeep hasn't reached this road yet. What if the traffic changes by then?",
+  "file": "voice_lib/en/c3a17563a5c8.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps traffic Short v5 tail, Dec 7 2026",
+  "tag": "maps_v5_P1"
+ },
+ {
+  "lang": "en",
+  "text": "Maps combines live traffic with past traffic patterns. Using machine learning, it predicts what conditions might be like when he arrives. And suggests a faster route.",
+  "file": "voice_lib/en/5b7d428a6e01.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps traffic Short v5 tail, Dec 7 2026",
+  "tag": "maps_v5_P2"
+ },
+ {
+  "lang": "en",
+  "text": "And here's something interesting. In 2020, an artist in Berlin pulled 99 smartphones along a street in a handcart.",
+  "file": "voice_lib/en/cf0783947531.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps traffic Short v5 tail, Dec 7 2026",
+  "tag": "maps_v5_B1"
+ },
+ {
+  "lang": "en",
+  "text": "Google Maps showed a traffic jam. But there wasn't an actual jam!",
+  "file": "voice_lib/en/d83ce5571194.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps traffic Short v5 tail, Dec 7 2026",
+  "tag": "maps_v5_B2"
+ },
+ {
+  "lang": "en",
+  "text": "Now Sandeep's phone can help Maps understand traffic for the drivers behind him.",
+  "file": "voice_lib/en/9fd9258bcab8.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps traffic Short v5 tail, Dec 7 2026",
+  "tag": "maps_v5_E1"
+ },
+ {
+  "lang": "en",
+  "text": "So the next time you see a road turning red on Maps, you know how it got there. Your phone isn't just helping you. It can help other drivers too.",
+  "file": "voice_lib/en/a68a1568c620.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps traffic Short v5 tail, Dec 7 2026",
+  "tag": "maps_v5_E2"
+ },
+ {
+  "lang": "te",
+  "text": "కానీ ఒక్క నిమిషం. సందీప్ ఇంకా అక్కడికి చేరలేదు. తను చేరేసరికి ట్రాఫిక్ మారిపోవచ్చు కదా?",
+  "file": "voice_lib/te/9ae3d5a4fb97.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps traffic Short v5 tail, Dec 7 2026",
+  "tag": "maps_v5_P1"
+ },
+ {
+  "lang": "te",
+  "text": "అందుకే ఇప్పుడున్న ట్రాఫిక్‌ని, గతంలో ఆ రోడ్డు మీద ఉన్న ట్రాఫిక్ డేటాతో కలిపి చూస్తుంది. మెషీన్ లెర్నింగ్‌తో తను చేరేసరికి ట్రాఫిక్ ఎలా ఉండొచ్చో అంచనా వేసి, త్వరగా వెళ్లగలిగే రూట్‌ని చూపిస్తుంది.",
+  "file": "voice_lib/te/3ea5bc51d33e.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps traffic Short v5 tail, Dec 7 2026",
+  "tag": "maps_v5_P2"
+ },
+ {
+  "lang": "te",
+  "text": "ఇంకో విచిత్రమైన విషయం ఏంటో తెలుసా? రెండు వేల ఇరవైలో బెర్లిన్‌లో ఒక ఆర్టిస్ట్ తొంభై తొమ్మిది ఫోన్లని తోపుడు బండిలో పెట్టుకుని రోడ్డు మీద వెళ్లాడు.",
+  "file": "voice_lib/te/605fc99ca04d.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps traffic Short v5 tail, Dec 7 2026",
+  "tag": "maps_v5_B1"
+ },
+ {
+  "lang": "te",
+  "text": "గూగుల్ మ్యాప్స్ అక్కడ ట్రాఫిక్ జామ్ ఉన్నట్టు చూపించింది. కానీ నిజానికి అక్కడ జామే లేదు!",
+  "file": "voice_lib/te/02310107a83f.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps traffic Short v5 tail, Dec 7 2026",
+  "tag": "maps_v5_B2"
+ },
+ {
+  "lang": "te",
+  "text": "ఇప్పుడు సందీప్ ఫోన్ కూడా వెనకాల వచ్చే డ్రైవర్లకి ట్రాఫిక్ గురించి తెలియడానికి సాయపడొచ్చు.",
+  "file": "voice_lib/te/f78460ef1439.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps traffic Short v5 tail, Dec 7 2026",
+  "tag": "maps_v5_E1"
+ },
+ {
+  "lang": "te",
+  "text": "సో, ఈసారి మ్యాప్స్‌లో రోడ్డు ఎర్రగా కనిపిస్తే, దాని వెనకాల ఏం జరుగుతుందో మీకు తెలుసు. మీ ఫోన్ మీకే కాదు… మిగతా డ్రైవర్లకి కూడా దారి చూపించడంలో సాయపడుతుంది.",
+  "file": "voice_lib/te/18054d3563d0.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps traffic Short v5 tail, Dec 7 2026",
+  "tag": "maps_v5_E2"
  }
 ]
