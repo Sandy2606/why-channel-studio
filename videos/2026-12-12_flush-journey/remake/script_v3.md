@@ -18,6 +18,9 @@ v3 = v2 + the owner/ChatGPT corrections: narration tightened (visuals carry what
 - Capacity: 'built for' 320 MLD (design capacity), not actual daily flow.
 - Green Water Tankers: launched Nov 1, 2026, supplying treated water for construction and landscaping (owner/ChatGPT review; New Indian Express).
 
+- Sludge: no centrifuge (machine at Nagole not confirmed); generic 'water is removed' only.
+- Pollution control board: TGPCB regularly monitors the outlet water of HMWSSB STPs (e.g. Lingamkunta STP, TGPCB report to the NGT); worded as 'checks plants like this', not a Nagole-specific claim.
+
 ## Visual language (applies to every scene)
 - One world: shared lighting, materials, camera lens and colour grade across pipes, machines, tanks and the microscope.
 - Water colour/texture changes gradually by stage: 1 inlet (dark grey-brown, debris) → 2 screened → 3 de-gritted (still murky) → 4 treated (clearer, not crystal blue). Labelled illustrative once.
@@ -121,14 +124,14 @@ TE: బయటికి వెళ్లే దారిలో, క్లోరి
 > Chlorine contact tank: the long zig-zag channel with water flowing through (no germ-killing animation; the tank's existence is confirmed, its operation is not).
 
 **20**  
-EN: And the dirt? Bacteria turned part of it into gas and water, and part into more bacteria. The extra flakes are spun dry and trucked away as sludge.  
-TE: మరి ఆ మురికి? కొంత గ్యాస్‌గా, నీళ్లుగా మారింది. కొంత కొత్త బ్యాక్టీరియాగా. ఎక్కువైన ముద్దల్ని పిండి, స్లడ్జ్‌గా తీసుకెళ్తారు.  
-> Sludge line: a few flakes become bubbles + water drops, some split into new bacteria; then thickener → centrifuge spins → cake into a truck.
+EN: And the dirt? Bacteria turned part of it into gas and water, and part into more bacteria. The extra flakes are collected as sludge. Water is removed before it's taken away.  
+TE: మరి ఆ మురికి? కొంత గ్యాస్‌గా, నీళ్లుగా మారింది. కొంత కొత్త బ్యాక్టీరియాగా. మిగిలిన ముద్దల్ని స్లడ్జ్‌గా సేకరిస్తారు. అందులోని నీటిని తీసేసి, బయటికి తరలిస్తారు.  
+> Sludge line: a few flakes become bubbles + water drops, some split into new bacteria; then the excess sludge is collected, water drains/presses out of it (generic dewatering, no specific machine), and the drier sludge leaves in a truck.
 
 **21**  
-EN: The water is tested, and the pollution control board samples it too.  
-TE: నీళ్లని టెస్ట్ చేస్తారు. పొల్యూషన్ కంట్రోల్ బోర్డ్ కూడా శాంపిల్స్ తీసుకుంటుంది.  
-> Lab: sample bottle, test tube; a sampling officer (no logo).
+EN: The water is tested. And the pollution control board checks plants like this too.  
+TE: నీళ్లని టెస్ట్ చేస్తారు. పొల్యూషన్ కంట్రోల్ బోర్డ్ కూడా ఇలాంటి ప్లాంట్లని తనిఖీ చేస్తుంది.  
+> Plant lab: sample bottle, test tube (no logo). No shot claiming the board samples Nagole itself.
 
 **22**  
 EN: Then it goes back into the Musi, or into tankers for construction and gardens. Not drinking water, but far cleaner than what came in.  
