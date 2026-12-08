@@ -917,5 +917,37 @@
   "category": "airport/baggage",
   "note": "",
   "hit_at": 1.6
+ },
+ "toilet_flush": {
+  "file": "toilet_flush.wav",
+  "source": "ElevenLabs Sound Effects v3, generated for WHY? (flow dquImiidu2KQmchkv3wl), Dec 8 2026",
+  "license": "ElevenLabs paid plan (commercial use)",
+  "dur": 5.0,
+  "use": "flush close-ups; the gurgle (from 1.6 s) for drains",
+  "note": "button click, rushing swirl, gurgle, refill"
+ },
+ "sewer_flow_amb": {
+  "file": "sewer_flow_amb.wav",
+  "source": "ElevenLabs Sound Effects v3, generated for WHY? (flow dquImiidu2KQmchkv3wl), Dec 8 2026",
+  "license": "ElevenLabs paid plan (commercial use)",
+  "dur": 12.0,
+  "use": "underground pipe ambience, keep under -16 dB",
+  "note": "inside a concrete sewer: flow, echo, drips"
+ },
+ "blower_spin_down": {
+  "file": "blower_spin_down.wav",
+  "source": "ElevenLabs Sound Effects v3, generated for WHY? (flow dquImiidu2KQmchkv3wl), Dec 8 2026",
+  "license": "ElevenLabs paid plan (commercial use)",
+  "dur": 8.0,
+  "use": "the AIR OFF / settling moment",
+  "note": "aeration blowers + bubbling, then switch-off and spin-down to near silence"
+ },
+ "sludge_drain": {
+  "file": "sludge_drain.wav",
+  "source": "ElevenLabs Sound Effects v3, generated for WHY? (flow dquImiidu2KQmchkv3wl), Dec 8 2026",
+  "license": "ElevenLabs paid plan (commercial use)",
+  "dur": 5.0,
+  "use": "sludge dewatering (generic)",
+  "note": "wet sludge squeezed, water dripping out, press creak"
  }
 }

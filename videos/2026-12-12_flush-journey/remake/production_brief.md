@@ -171,10 +171,10 @@ TE: మనం ఫ్లష్ నొక్కి వెళ్లిపోతా�
 | Item | Credits |
 |---|---|
 | Narration, 12 takes (EN + TE), one take each | 4,005 (spent Dec 8) |
-| Flush macro clip (minimax-h3, 6 s, hand only) + start frame | ≈ 2,620 (estimate, run once) |
-| Musi still, plant aerial still, lab still, tanker still (image model, 4 × 433) | ≈ 1,730 (estimate) |
-| Missing SFX | ≈ 200 |
-| **Total** | **≈ 8,550** |
+| Flush macro clip (minimax-h3, 6 s, no people) + start frame | 2,372 (spent Dec 8) |
+| Musi, plant aerial, lab, tanker stills (gpt-image-2.5, 4 × 190) | 762 (spent Dec 8) |
+| Missing SFX (flush, sewer, blower stop, sludge; saved to sfx/) | 101 (spent Dec 8) |
+| **Total so far** | **7,328** |
 
 ## Next (WF-01, WF-02)
 1. Voices downloaded, cut to lines, saved to voice_lib (CR-03).
