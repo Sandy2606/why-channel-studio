@@ -16,9 +16,15 @@ d1, d2, d3 = (dur(f'{VO}/lines/{L}_{n:02d}.wav') for n in (1, 2, 3))
 w1 = LN[f'{L}_1']['words']; s1 = LN[f'{L}_1']['a']
 k = next(i for i, w in enumerate(w1) if w[0].lower().strip(',.') in ('can', 'ఈ'))   # match-cut word: "can end up in this river" / "ఈ నదిలోకి"
 v1 = .45; cut = r30(v1 + w1[k][1] - s1 - .05)
-musi_end = r30(v1 + d1 + .35); v2 = musi_end + .05
-swirl0 = r30(v2 + d2 + .15); pipe0 = r30(swirl0 + .4); v3 = pipe0 + .35
-END = r30(max(v3 + d3 + 2.2, pipe0 + 4.5))
+kq = next(i for i, w in enumerate(w1) if w[0].strip(',.').lower() in ('so', 'మరి'))     # "So how does…" / "మరి టాయిలెట్…"
+back = r30(v1 + w1[kq][1] - s1 - .08)                       # river → back to the bowl for the question
+v2 = r30(v1 + d1 + .3)                                       # "Let's follow it" starts the building cutaway
+cut_d = r30(v2 - .1)
+v3 = r30(v2 + d2 + .15)
+w3 = LN[f'{L}_3']['words']; s3 = LN[f'{L}_3']['a']
+k3 = next(i for i, w in enumerate(w3) if w[0].strip(',.').lower() in ('into', 'ఇంకా'))
+cut_e = r30(v3 + w3[k3][1] - s3 - .1)                        # "into bigger and bigger sewers" → the sewer tunnel
+END = r30(max(v3 + d3 + 2.0, cut_e + 4.0))
 CLIP = f'{A}/V1_flush.mp4'
 # ---- pictures ----
 def clip(ss, d, out, z0=1.0, z1=1.06):
@@ -54,14 +60,21 @@ def swirl(a_src, b_src, out, n=12):
         p.stdin.write(Image.composite(b, a, m.filter(ImageFilter.GaussianBlur(60))).tobytes())
     p.stdin.close(); assert p.wait() == 0
 S = f'{OUT}/w_{L}'; os.makedirs(S, exist_ok=True)
-clip(0, cut, f'{S}/a.mp4', 1.0, 1.05)                         # flush, push in
-musi(musi_end - cut, f'{S}/b.mp4')                             # the river
-clip(min(3.0, dur(CLIP) - (swirl0 - musi_end) - .2), swirl0 - musi_end, f'{S}/c.mp4', 1.08, 1.22)   # back into the swirl
-pipe = '/home/claude/flush/s03_pipe.mp4'
-run(['ffmpeg', '-v', 'error', '-y', '-i', pipe, '-vf', f'trim=start_frame=0:end_frame={round((END - pipe0 + .4) * FPS)},setpts=PTS-STARTPTS', *ENC, f'{S}/dfull.mp4'])
-swirl(f'{S}/c.mp4', f'{S}/dfull.mp4', f'{S}/x.mp4', 12)
-run(['ffmpeg', '-v', 'error', '-y', '-i', f'{S}/dfull.mp4', '-vf', f'trim=start_frame=12,setpts=PTS-STARTPTS', '-frames:v', str(round((END - pipe0) * FPS)), *ENC, f'{S}/d.mp4'])
-open(f'{S}/l.txt', 'w').write(''.join(f"file '{S}/{x}.mp4'\n" for x in 'abcxd'))
+def gen(src, ss, d, out, z0=1.0, z1=1.05):
+    n = round(d * FPS)
+    run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{ss:.3f}', '-i', src, '-vf', f"scale=1097:1920:flags=lanczos,crop=1080:1920,fps={FPS},scale=w='trunc(1080*({z0}+({z1}-{z0})*n/{n})/2)*2':h=-2:eval=frame,crop=1080:1920,setsar=1", '-frames:v', str(n), *ENC, out])
+def label(src, out, txt):
+    font = ImageFont.truetype(f'{REPO}/brand/fonts/SpaceMono-Bold.ttf' if L == 'en' else f'{FONTS}/WhyTeluguBlack.ttf', 24 if L == 'en' else 28)
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dr = ImageDraw.Draw(im); tw = dr.textlength(txt, font=font)
+    dr.rounded_rectangle([540 - tw / 2 - 20, 124, 540 + tw / 2 + 20, 176], 14, fill=(10, 11, 13, 230)); dr.text((540, 151), txt, font=font, fill=(244, 241, 234), anchor='mm'); im.save(f'{S}/lab.png')
+    run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-i', f'{S}/lab.png', '-filter_complex', 'overlay=0:0', *ENC, out])
+gen(CLIP, 0, cut, f'{S}/a.mp4', 1.0, 1.05)
+gen(f'{A}/V2_musi.mp4', .3, back - cut, f'{S}/b0.mp4', 1.0, 1.03)
+label(f'{S}/b0.mp4', f'{S}/b.mp4', 'ILLUSTRATIVE · MUSI RIVER, HYDERABAD' if L == 'en' else 'ఉదాహరణ చిత్రం · మూసీ నది, హైదరాబాద్')
+gen(CLIP, max(0, 6.4 - (cut_d - back)), cut_d - back, f'{S}/c.mp4', 1.06, 1.18)
+gen(f'{A}/V3_cutaway.mp4', 0, cut_e - cut_d, f'{S}/d.mp4', 1.0, 1.02)
+gen(f'{A}/V4_sewer.mp4', 0, END - cut_e, f'{S}/e.mp4', 1.0, 1.06)
+open(f'{S}/l.txt', 'w').write(''.join(f"file '{S}/{x}.mp4'\n" for x in 'abcde'))
 run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{S}/l.txt', '-c', 'copy', f'{S}/pic.mp4'])
 # ---- sound ----
 N = int(END * SR) + SR; vox = np.zeros(N); amb = np.zeros(N)
@@ -76,10 +89,10 @@ def put(buf, y, at, g=0, fi=.01, fo=.05):
 def bed(y, a, z, g, fi=.4, fo=.5): n = int((z - a) * SR); put(amb, np.tile(y, n // len(y) + 2)[:n], a, g, fi, fo)
 for n, at in ((1, v1), (2, v2), (3, v3)): put(vox, nrm(load(f'{VO}/lines/{L}_{n:02d}.wav')), at, 0, .005, .03)
 fl = nrm(load(f'{A}/sfx_flush.mp3')); put(amb, fl, 0, -7, .002, .4)
-bed(nrm(load(f'{REPO}/sfx/waterfall.wav')), cut - .1, musi_end + .2, -27, .15, .3)
-put(amb, fl[int(1.6 * SR):], musi_end - .05, -12, .05, .3)          # back to the swirl: gurgle
-put(amb, nrm(load(f'{REPO}/sfx/woosh_deep.wav')), swirl0 - .25, -18, .05, .4)
-bed(nrm(load(f'{A}/sfx_sewer.mp3')), pipe0 - .1, END, -17, .3, .4)
+bed(nrm(load(f'{REPO}/sfx/waterfall.wav')), cut - .1, back + .2, -27, .15, .3)
+put(amb, fl[int(1.6 * SR):], back - .05, -12, .05, .3)               # back to the bowl: gurgle
+put(amb, fl[int(2.2 * SR):], cut_d, -16, .05, .6)                  # water dropping down the stack
+bed(nrm(load(f'{A}/sfx_sewer.mp3')), cut_e - .3, END, -16, .3, .4)
 mu = load(f'{REPO}/music/the_quiet_meridian.mp3')[:N]; mu = np.pad(mu, (0, max(0, N - len(mu))))
 tt = np.arange(N) / SR; k_ = int(.25 * SR); env = np.convolve(np.abs(vox), np.ones(k_) / k_, 'same')
 mus = mu * (.16 - .1 * np.clip(env / .04, 0, 1)) * np.clip((tt - cut) / 1.0, 0, 1) * np.clip((END - tt) / .6, 0, 1)
@@ -94,4 +107,4 @@ ass = f'{S}/caps.ass'; write_ass(ass, caps, L, 'yt', END + 10, 1)
 out = f'{OUT}/WHY_Flush_opening_preview_{L.upper()}.mp4'
 run(['ffmpeg', '-v', 'error', '-y', '-i', f'{S}/pic.mp4', '-i', f'{S}/mixn.wav', '-vf', f'ass={ass}:fontsdir={FONTS}', '-map', '0:v', '-map', '1:a', '-shortest',
      '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out])
-print(L, 'END', END, 'cut', cut, 'pipe0', pipe0, out)
+print(L, 'END', END, 'cut', cut, 'back', back, 'cut_d', cut_d, 'cut_e', cut_e, out)
