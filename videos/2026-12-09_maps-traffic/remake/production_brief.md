@@ -1,28 +1,37 @@
-# Maps traffic · fresh production · production brief (script v1, Dec 9, 2026)
+# Maps traffic · fresh production · production brief (script v2, Dec 9, 2026)
 Owner of this video's plan (precedence level 2). Rules: main `7e1dac3` (WF-08). EN + TE, YT + IG (FMT-09). Release: next free slot after approval (WF-01 step 11 onwards).
 ## Decisions (the user's words, dated)
 | Date | Decision | Scope |
 |---|---|---|
 | Dec 9 | "For the maps, start from fresh as new and make the new video… instead of joining the pieces and re-rendering the same one again and again." | this video |
+| Dec 9 | Script v1 rejected: "The script is same one as the last one" — v2 is a new story, not a reworded v1 | this video |
 | Dec 9 | Follow the playbook as the primary rule, step by step (WF-08); DIR-16 one subject marker; DIR-03 v2 timing from word timestamps; QC-08 v2; BR-10 | channel |
 ## Exceptions to shared rules
 None.
 ## Central question and payoff (→ ST-01, ST-12)
-- **Question:** At 6 am, with an empty road outside, how does Sandeep's phone already know there's a jam two kilometres away?
-- **Payoff:** Phones in the cars ahead share anonymous location and speed; combined, they show how fast the road is moving, so it turns red; history + machine learning predict it for when he arrives. Berlin's 99 phones prove it. Now his phone helps others, maybe yours too.
-- **Disputed / careful wording:** "anonymous" as Google states it; Google Maps is the documented example, not every app; speeds and distances are illustrative.
+- **Hook:** a man with 99 phones in a handcart turns an empty Berlin street red on Google Maps.
+- **Question:** so how does Maps decide a road is jammed?
+- **Payoff:** phones in the cars share anonymous location and speed; hundreds of slow dots on one road turn it red, and that warning reaches drivers 2 km behind before they see a single stopped car; history + machine learning predict it and send them another way. Berlin worked because 99 slow dots in a cart look exactly like 99 stuck cars.
+- **Careful wording:** "anonymous" as Google states it; Google Maps is the documented example; speeds, distances and the 15 minutes are illustrative.
+## What is new compared with v1 (the user's note)
+| | v1 (rejected) | v2 |
+|---|---|---|
+| Hook | Sandeep's +15 MIN at 6 am | cold open: Berlin's 99 phones turning an empty street red |
+| Sandeep | at home, receiving the warning | stuck in the jam, his phone *sending* the warning |
+| Journey | the camera goes to the jam | we follow **his dot**: out of his phone → joined by hundreds → the road turns red → the red travels 2 km back → a stranger's screen shows +15 MIN → rerouted |
+| Berlin | a side fact near the end | the opening mystery, explained at the end as a callback |
+| Ending | his phone helps others | a stranger was saved by his slow dot; one day your phone will be the one warning others |
 ## The subject (→ DIR-16, ST-14, ST-15)
-We follow **Sandeep** (a person who naturally lives the problem) and, on screen, **the blue location dot of a phone**: his dot at the start, a phone's dot in the jam, the 99 dots in Berlin, his dot helping others, YOUR PHONE at the end. Every cut joins on the dot; all drawn scenes share one look (dark navigation map ↔ the 3D city of the same streets).
+On screen we follow **Sandeep's blue location dot**: born on his dashboard, joined by hundreds, turning the road red, and its warning travelling to a stranger's phone. Berlin's 99 dots open and close the film. Every cut joins on a dot; all drawn scenes share one look (the 3D city ↔ the dark navigation map).
 ## Beat map
 | # | Beat | Asks or reveals | Why the next beat follows |
 |---|---|---|---|
-| 1 | +15 min at 6 am, empty road (L1–L3) | asks the central question | we must go and see |
-| 2 | Follow the red line to the jam (L4–L5) | reveals the jam is real | but how did the phone know? |
-| 3 | Inside the cars: phones (L6–L7) | reveals the source: phones share location and speed | one phone isn't enough |
-| 4 | Many dots → speed → red (L8–L11) | reveals how a road turns red | but he isn't there yet |
-| 5 | Prediction + faster route (L12–L14) | reveals history + live + ML | is it really just phones? |
-| 6 | Berlin, 99 phones (L15–L17) | proof worth sharing | so what does Sandeep's phone do? |
-| 7 | His dot helps others; yours too (L18–L19) | payoff, viewer included | closing line |
+| 1 | Berlin cold open (L1–L3) | a jam with no traffic → how does Maps decide? | the answer is in a pocket: meet one |
+| 2 | Sandeep stuck; his phone sends an update (L4–L6) | the source is a phone | what does it send? |
+| 3 | One dot, then hundreds, slow (L7–L9) | location + speed; many slow dots | what does Maps do with them? |
+| 4 | The road turns red (L10) | how red is made | who is that red for? |
+| 5 | The red reaches a stranger 2 km back (L11–L14) | warning before seeing; prediction; reroute | so that's why Berlin fooled it |
+| 6 | Berlin explained, the viewer included (L15–L16) | callback + payoff | closing line |
 ## Source register (→ RS-01 – RS-04)
 | ID | Claim | Source | Date checked | Wording note |
 |---|---|---|---|---|
@@ -33,151 +42,130 @@ We follow **Sandeep** (a person who naturally lives the problem) and, on screen,
 | C5 | Historical patterns + live traffic + machine learning predict traffic ahead; DeepMind partnership | Google Maps 101 (2020), above; Google Roads Management Insights docs https://developers.google.com/maps/documentation/roads-management-insights/data | 2026-12-09 | "predict", not "know" |
 | C6 | Maps finds lower-traffic alternatives | Google Maps 101 (2020), above | 2026-12-09 |  |
 | C7 | Simon Weckert, Feb 2020, Berlin: 99 second-hand phones with Maps in a handcart created a virtual jam on a street with few cars | 9to5Google (Feb 4, 2020) https://9to5google.com/2020/02/04/google-maps-hack/; CNN https://amp.cnn.com/cnn/style/article/artist-google-traffic-jam-alert-trick-scli-intl | 2026-12-09 | recreation, labelled; credit the artist |
-| — | 40 km/h usual vs 8 km/h now; "two kilometres"; "hundreds of cars" | Illustrative example for this story | — | labelled ILLUSTRATIVE on screen |
+| — | 40 km/h usual vs 8 km/h today; "two kilometres"; "hundreds of dots"; "saved fifteen minutes" | Illustrative example for this story | — | labelled ILLUSTRATIVE on screen |
 
-## Script v1 (→ ST-07) — audiovisual
-Bold = stress. ⏸ = pause. On-screen events are placed at the word (DIR-03 v2). TE is natural spoken Telugu, not a translation.
+## Script v2 (→ ST-07) — audiovisual
+Bold = stress. ⏸ = pause. On-screen events are placed at the word (DIR-03 v2). TE is natural spoken Telugu.
 
-**L1** · SANDEEP (his own voice) [surprised · low, to himself]
-- EN: Fifteen minutes of traffic? At six in the morning?
-- TE: ఉదయం ఆరు గంటలకే పదిహేను నిమిషాల ట్రాఫిక్కా?
-- On screen: C4 car interior, dawn: phone in the mount wakes with a soft nav chime: route home → office, a red stretch, **+15 MIN**. Sandeep's face. The blue dot (SANDEEP'S PHONE) sits at the route start.
-- Why: Strong first 2 s (DIR-08): the problem before any explanation; his reaction is the viewer's.
-- Sound / transition: nav chime (owned story SFX) at 0.0; his line; birds outside
+**L1** · NARRATOR [curious · storytelling]
+- EN: In 2020, a man walked down an empty Berlin street, pulling a handcart. Inside: ninety-nine phones.
+- TE: 2020లో, బెర్లిన్‌లో ఒక వ్యక్తి ఖాళీ రోడ్డు మీద ఒక తోపుడు బండి లాక్కుంటూ నడిచాడు. అందులో తొంభై తొమ్మిది ఫోన్లు.
+- On screen: Cold open, BERLIN · 2020 · RECREATION, in the film's 3D street look: an empty street at dusk, a man's silhouette pulling a handcart; on "ninety-nine phones" the cart glows with 99 blue dots.
+- Why: Strong first 2 s (DIR-08): a strange image before any explanation.
+- Sound / transition: cart wheels on cobbles, empty street
 
-**L2** · NARRATOR [curious]
-- EN: Sandeep hasn't even left his parking spot. The road outside is empty.
-- TE: సందీప్ ఇంకా పార్కింగ్ నుంచి కదల్లేదు. బయట రోడ్డు ఖాళీగా ఉంది.
-- On screen: He looks up through the windshield: the street outside is empty, grey dawn.
-- Why: The contradiction that creates the question.
-- Sound / transition: quiet street, one bird
+**L2** · NARRATOR 
+- EN: On Google Maps, that empty street turned red. A traffic jam… with no traffic.
+- TE: గూగుల్ మ్యాప్స్‌లో ఆ ఖాళీ రోడ్డు ఎర్రగా మారింది. ట్రాఫిక్ లేని ట్రాఫిక్ జామ్.
+- On screen: Split: ON THE STREET (empty) / ON THE MAP; on "turned red" the map street turns red; on "no traffic" a beat of silence. Credit: Simon Weckert, "Google Maps Hacks" (2020).
+- Why: The paradox that sets the question.
+- Sound / transition: red sweep, then silence
 
-**L3** · NARRATOR 
-- EN: So how does his phone already know there's a jam two kilometres away?
-- TE: మరి రెండు కిలోమీటర్ల అవతల జామ్ ఉందని తన ఫోన్‌కి ఇప్పటికే ఎలా తెలిసింది?
-- On screen: Push into the phone in his hand; on "his phone" his blue dot pulses; on "two kilometres" the red stretch flashes.
-- Why: The central question, on the subject (DIR-16).
-- Sound / transition: low pulse on "two kilometres"
+**L3** · NARRATOR [conversational]
+- EN: So how does Maps decide a road is jammed? The answer is in your pocket.
+- TE: అసలు ఒక రోడ్డు జామ్ అయిందని మ్యాప్స్ ఎలా నిర్ణయిస్తుంది? సమాధానం మీ జేబులోనే ఉంది.
+- On screen: Push into one glowing dot in the cart; on "your pocket" match cut to a phone in a pocket.
+- Why: The central question, handed to the viewer.
+- Sound / transition: soft pulse
 
-**L4** · NARRATOR [warm]
-- EN: Come, let's follow that red line.
-- TE: రండి, ఆ ఎర్ర గీత వెంట వెళ్దాం.
-- On screen: Reveal Lens opens from his blue dot into the drawn map (one look: dark navigation map). On "red line" the red stretch glows; the camera starts along the route.
-- Why: Invitation into the journey (ST-15).
-- Sound / transition: lens swell; music enters
+**L4** · NARRATOR 
+- EN: Meet Sandeep. Nine in the morning, stuck in Hyderabad traffic.
+- TE: ఇతను సందీప్. ఉదయం తొమ్మిది గంటలు, హైదరాబాద్ ట్రాఫిక్‌లో ఇరుక్కుపోయాడు.
+- On screen: NEW clip: Sandeep in his car in a Hyderabad jam, 9 am, horns, brake lights all around.
+- Why: We follow a person who lives it (ST-14). Role reversal from v1: he's the one stuck.
+- Sound / transition: horns, idling engines
 
 **L5** · NARRATOR 
-- EN: Two kilometres ahead… there it is. Hundreds of cars, barely moving.
-- TE: రెండు కిలోమీటర్లు ముందు… ఇదిగో. వందల కార్లు, అసలు కదలట్లేదు.
-- On screen: A km counter runs 0 → 2.0 and lands on "two kilometres"; the map tilts and rises into the 3D city of the same streets (continuous, no cut); on "there it is" the camera pulls back to reveal the queue.
-- Why: Arrival: the jam made real.
-- Sound / transition: engines idling, horns rise with the reveal
+- EN: His phone is on the dashboard, navigation on. And while he waits, it quietly sends out a tiny, anonymous update.
+- TE: ఫోన్ డాష్‌బోర్డ్ మీద ఉంది, నావిగేషన్ ఆన్‌లో ఉంది. తను వెయిట్ చేస్తుంటే, అది నిశ్శబ్దంగా ఒక చిన్న, పేరు లేని అప్‌డేట్ పంపుతుంది.
+- On screen: Close-up: the phone on the dashboard; on "tiny, anonymous update" his blue dot (SANDEEP'S PHONE) lifts off the screen.
+- Why: The subject is born (DIR-16): his dot.
+- Sound / transition: soft ping
 
-**L6** · NARRATOR [slightly serious]
-- EN: But the answer isn't the cars. It's what's inside them.
-- TE: కానీ సమాధానం కార్లు కాదు. వాటి లోపల ఉన్నది.
-- On screen: The camera descends towards one car; on "inside them" its roof turns see-through.
-- Why: Turn: the answer isn't what we expected.
-- Sound / transition: engine hum closes in
+**L6** · NARRATOR [warm]
+- EN: Come, let's follow it.
+- TE: రండి, దాని వెనకే వెళ్దాం.
+- On screen: Reveal Lens opens from the dot; we rise with it above the car into the 3D city of the jam.
+- Why: The journey invitation (ST-15).
+- Sound / transition: lens swell; music enters
 
 **L7** · NARRATOR 
-- EN: A phone. With location on, it sends tiny, anonymous updates: where it is, and how fast it's moving.
-- TE: ఒక ఫోన్. లొకేషన్ ఆన్‌లో ఉంటే, అది చిన్న చిన్న, పేరు లేని అప్‌డేట్స్ పంపుతుంది: ఎక్కడ ఉంది, ఎంత వేగంగా కదులుతోంది.
-- On screen: On "A phone" the phone glows in the mount and the blue dot rises out of it (A PHONE); on "where it is" a pin ping; on "how fast" a small speed tick.
-- Why: The subject arrives; what a phone shares (C1).
-- Sound / transition: soft ping on each update
+- EN: It's just a dot: where the phone is, and how fast it's moving. No name attached.
+- TE: అది ఒక చిన్న డాట్ మాత్రమే: ఫోన్ ఎక్కడ ఉంది, ఎంత వేగంగా కదులుతోంది. పేరు ఉండదు.
+- On screen: The dot up close: two tags on it, WHERE (a pin) on "where", HOW FAST (a speed tick) on "how fast"; on "no name" a name tag fades away.
+- Why: What a phone shares, simply (C1).
+- Sound / transition: two ticks
 
 **L8** · NARRATOR 
-- EN: Now look at the other phones. Hundreds of dots, all on the same road.
-- TE: ఇప్పుడు మిగతా ఫోన్లని చూడండి. వందల డాట్లు, అన్నీ ఒకే రోడ్డు మీద.
-- On screen: On "other phones" a blue dot rises from every car in the queue; on "same road" they line up along it.
+- EN: But it isn't alone. Many cars around him have phones doing the same thing.
+- TE: కానీ అది ఒంటరి కాదు. తన చుట్టూ చాలా కార్లలో ఫోన్లు ఇదే చేస్తున్నాయి.
+- On screen: Camera pulls back: on "many cars" dots rise from cars all around his.
 - Why: From one dot to many.
 - Sound / transition: pings cascade
 
 **L9** · NARRATOR 
-- EN: Put them together, and Maps can tell how fast this road is moving.
-- TE: అన్నీ కలిపితే, ఈ రోడ్డు ఎంత వేగంగా కదులుతోందో మ్యాప్స్‌కి తెలుస్తుంది.
-- On screen: On "put them together" the dots flow into one reading above the road; on "how fast" a speed chip appears.
-- Why: Combining (C1, C2).
-- Sound / transition: merge tick
+- EN: Hundreds of dots on one road. Normally they move at about forty kilometres an hour. Today? Eight.
+- TE: ఒకే రోడ్డు మీద వందల డాట్లు. మామూలుగా అవి గంటకి దాదాపు నలభై కిలోమీటర్లు వెళ్తాయి. ఈరోజు? ఎనిమిది.
+- On screen: On "hundreds of dots" the whole queue lights; sped-up clock (ILLUSTRATIVE): on "forty" a dot on the open road runs a long trail; on "eight" his dot crawls a short one.
+- Why: Speed made visible.
+- Sound / transition: clock ticks
 
 **L10** · NARRATOR 
-- EN: On a normal morning, these dots move at about forty kilometres an hour. Right now? Barely eight.
-- TE: మామూలు రోజు ఈ డాట్లు గంటకి దాదాపు నలభై కిలోమీటర్ల వేగంతో వెళ్తాయి. ఇప్పుడు? ఎనిమిది కూడా కష్టమే.
-- On screen: Sped-up clock (ILLUSTRATIVE): on "forty" a dot on the open carriageway leaves a long trail; on "eight" our dot leaves a short one.
-- Why: Speed made visible: why it's a jam.
-- Sound / transition: clock ticks; whoosh-free
+- EN: Maps puts them together, and the road turns red. Drivers reporting a crash add the reason.
+- TE: మ్యాప్స్ వాటన్నిటినీ కలుపుతుంది, రోడ్డు ఎర్రగా మారుతుంది. ప్రమాదం జరిగిందని డ్రైవర్లు రిపోర్ట్ చేస్తే, కారణం కూడా తెలుస్తుంది.
+- On screen: On "puts them together" the dots stream into one reading; on "red" the road turns red outward from his dot as the city flattens into the map; on "crash" a report icon drops at the head of the queue.
+- Why: How a road turns red (C2–C4).
+- Sound / transition: red sweep; report blip
 
 **L11** · NARRATOR 
-- EN: So the road turns red. And when drivers report a crash or a closed lane, that shows up too.
-- TE: అందుకే రోడ్డు ఎర్రగా మారుతుంది. డ్రైవర్లు ప్రమాదం గానీ, మూసిన లేన్ గానీ రిపోర్ట్ చేస్తే, అది కూడా కనిపిస్తుంది.
-- On screen: On "red" the road turns red outward from our dot while the 3D city flattens back into the map; on "crash" and "closed lane" report icons drop in.
-- Why: The road turns red; reports help (C3, C4).
-- Sound / transition: red sweep tone; report blips
+- EN: Now follow that red… two kilometres back, to a phone that isn't even in the jam yet.
+- TE: ఇప్పుడు ఆ ఎర్ర రంగు వెంట వెళ్దాం… రెండు కిలోమీటర్లు వెనక్కి, ఇంకా జామ్‌లోకి రాని ఒక ఫోన్ దగ్గరికి.
+- On screen: The red flows back along the road on the map; the camera follows it 2 km back (km counter on "two kilometres") to a second phone's dot, still on a green road.
+- Why: The red travels to someone else: the journey continues.
+- Sound / transition: soft whoosh-free glide
 
-**L12** · NARRATOR [curious]
-- EN: But Sandeep is still at home. Will the jam still be there when he gets there?
-- TE: కానీ సందీప్ ఇంకా ఇంట్లోనే ఉన్నాడు. తను అక్కడికి చేరేసరికి జామ్ ఇంకా ఉంటుందా?
-- On screen: Lens back along the route to Sandeep's dot at home (SANDEEP'S PHONE); on "gets there" a ghost dot travels to the jam and a "?" appears.
-- Why: New question: prediction.
-- Sound / transition: soft question pulse
+**L12** · NARRATOR 
+- EN: This driver hasn't seen a single stopped car. But his screen already says: plus fifteen minutes.
+- TE: ఈ డ్రైవర్ ఇంకా ఆగిన కారు ఒక్కటీ చూడలేదు. కానీ తన స్క్రీన్ మీద అప్పుడే: ప్లస్ పదిహేను నిమిషాలు.
+- On screen: Lens down from that dot into a phone on another car's dashboard (hands and screen only); on "plus fifteen minutes" the screen shows +15 MIN; the road ahead through his windshield is clear.
+- Why: The warning arrives before the jam is seen.
+- Sound / transition: nav chime
 
 **L13** · NARRATOR 
-- EN: Maps mixes how this road usually behaves at this hour with what's happening now, and uses machine learning to predict it.
-- TE: ఈ టైమ్‌లో ఈ రోడ్డు మామూలుగా ఎలా ఉంటుందో, ఇప్పుడు ఏం జరుగుతోందో కలిపి, మెషీన్ లెర్నింగ్‌తో మ్యాప్స్ అంచనా వేస్తుంది.
-- On screen: Chart card in the map look (ILLUSTRATIVE): on "usually behaves" the USUAL curve; on "happening now" the LIVE point; on "machine learning" the model mark; on "predict" a dashed line to WHEN HE ARRIVES.
-- Why: How prediction works (C5).
+- EN: Maps even guesses how the jam will look when he gets there. It mixes how this road usually behaves with what's happening now, using machine learning.
+- TE: తను అక్కడికి చేరేసరికి జామ్ ఎలా ఉంటుందో కూడా మ్యాప్స్ అంచనా వేస్తుంది. ఈ రోడ్డు మామూలుగా ఎలా ఉంటుందో, ఇప్పుడేం జరుగుతోందో, మెషీన్ లెర్నింగ్‌తో కలిపి.
+- On screen: Chart card in the map look (ILLUSTRATIVE): on "usually behaves" the USUAL curve; on "happening now" the LIVE point from Sandeep's road; on "machine learning" the model mark; dashed PREDICTED line to WHEN HE ARRIVES.
+- Why: Prediction (C5).
 - Sound / transition: chart ticks
 
-**L14** · NARRATOR 
-- EN: Then it finds him a faster way around.
-- TE: తర్వాత తనకి ఇంకా వేగమైన దారి వెతుకుతుంది.
-- On screen: On "faster way" a green route draws out of his dot around the jam.
-- Why: The payoff for Sandeep (C6).
-- Sound / transition: route draw tone
+**L14** · NARRATOR [warm]
+- EN: So it sends him another way. Sandeep's slow dot just saved a stranger fifteen minutes.
+- TE: అందుకే తనని ఇంకో దారిలో పంపిస్తుంది. సందీప్ నెమ్మదైన డాట్, ఒక తెలియని వ్యక్తికి పదిహేను నిమిషాలు మిగిల్చింది.
+- On screen: On "another way" a green route draws around the jam; split: Sandeep's slow dot / the stranger's dot turning off; on "fifteen minutes" +15 MIN fades to 0.
+- Why: Payoff: one person's jam becomes another's warning (C6).
+- Sound / transition: route tone
 
-**L15** · NARRATOR [conversational]
-- EN: And here's proof it's really the phones.
-- TE: ఇది నిజంగా ఫోన్ల వల్లే అని చెప్పే రుజువు ఒకటి ఉంది.
-- On screen: Lens from a dot to a quiet street.
-- Why: Re-engage: a surprising proof.
-- Sound / transition: quiet street
+**L15** · NARRATOR [slightly serious]
+- EN: And that's how Berlin worked. Ninety-nine slow dots in one cart looked just like ninety-nine stuck cars.
+- TE: బెర్లిన్‌లో జరిగింది కూడా అదే. ఒక బండిలో తొంభై తొమ్మిది నెమ్మదైన డాట్లు, తొంభై తొమ్మిది ఇరుక్కున్న కార్ల లాగే కనిపించాయి.
+- On screen: Callback: the Berlin cart again; on "ninety-nine slow dots" its dots line up to look like a queue of 99 cars on the map.
+- Why: The cold open finally explained.
+- Sound / transition: cart wheels
 
-**L16** · NARRATOR 
-- EN: In 2020, an artist in Berlin pulled ninety-nine phones down a quiet street in a handcart.
-- TE: 2020లో బెర్లిన్‌లో ఒక ఆర్టిస్ట్ తొంభై తొమ్మిది ఫోన్లని తోపుడు బండిలో పెట్టి ఒక ఖాళీ రోడ్డు మీద లాక్కెళ్లాడు.
-- On screen: BERLIN · 2020 · RECREATION in the same 3D street engine: an empty street, a man pulling a handcart; on "ninety-nine phones" a counter to 99 and the cart fills with blue dots.
-- Why: The revelation worth sharing (C7).
-- Sound / transition: cart wheels on cobbles
-
-**L17** · NARRATOR 
-- EN: Ninety-nine slow dots. Google Maps turned the street red. But there wasn't a single car.
-- TE: తొంభై తొమ్మిది నెమ్మదిగా కదిలే డాట్లు. గూగుల్ మ్యాప్స్ ఆ రోడ్డుని ఎర్రగా చూపించింది. కానీ అక్కడ ఒక్క కారు కూడా లేదు.
-- On screen: On "slow dots" the 99 dots crawl; on "turned the street red" the map of the street turns red; on "not a single car" split ON THE MAP / ON THE STREET, NO CARS! Credit: Simon Weckert, "Google Maps Hacks" (2020).
-- Why: Proof the jam came from phones.
-- Sound / transition: red sweep; silence on the street half
-
-**L18** · NARRATOR [warm]
-- EN: Sandeep takes the new route. And now his dot is on the road too, helping the drivers behind him.
-- TE: సందీప్ కొత్త దారిలో బయలుదేరాడు. ఇప్పుడు తన డాట్ కూడా రోడ్డు మీద ఉంది, వెనకాల వచ్చే డ్రైవర్లకి సాయం చేస్తూ.
-- On screen: Lens from his dot into C5: he taps the faster route and drives off; his blue dot over the dash; on "drivers behind him" rings travel back along the road.
-- Why: Callback: he becomes part of the system.
-- Sound / transition: engine start, indicator, road
-
-**L19** · NARRATOR 
-- EN: So the next time a road turns red, remember: it's not magic. It's thousands of phones. Maybe even yours.
-- TE: సో, ఈసారి రోడ్డు ఎర్రగా మారితే గుర్తుంచుకోండి: అది మ్యాజిక్ కాదు. వేల ఫోన్లు. బహుశా మీదది కూడా.
-- On screen: Back to the map: on "turns red" a road reddens; on "thousands of phones" it resolves into moving dots; on "yours" one dot turns blue, YOUR PHONE. Closing line + CTA over the moving map.
-- Why: Payoff answers the question; viewer included.
+**L16** · NARRATOR [warm]
+- EN: So the next time a road turns red, remember: somewhere ahead, someone's phone is warning you. One day, it'll be yours.
+- TE: సో, ఈసారి రోడ్డు ఎర్రగా మారితే గుర్తుంచుకోండి: ముందు ఎక్కడో ఎవరిదో ఫోన్ మిమ్మల్ని హెచ్చరిస్తోంది. ఒకరోజు, అది మీదే అవుతుంది.
+- On screen: Back to the map at city scale: thousands of moving dots; on "warning you" rings travel down a road; on "yours" one dot turns blue, YOUR PHONE. Closing line + CTA over the moving map.
+- Why: Payoff includes the viewer.
 - Sound / transition: music resolves
 
 **Closing** (FMT-04): the approved follow line from the voice library, YT/IG versions, CTA card over the moving map.
 
 ## Duration and credits
-- Estimated runtime from measured speech (EN 16.1 chars/s, TE 14.6 chars/s) + pauses + the opening sound moment + closing: **EN ≈ 1:40, TE ≈ 1:52** (under 3:00, FMT-01).
-- Voice library (CR-03): L4 EN reuses `maps_v4_F`; everything else is new.
-- **Estimated credits (CR-02):** narration EN 1,384 + TE 1,470 characters ≈ **2,850**, one take each. Footage: reuse the owned character clips C4 (car, phone) and C5 (drives off) from the private Maps flow (ART-08), so no new video credits; all map, city and Berlin scenes are built fresh in code in one look. New character clips are possible if you want them (≈ 2,200 per 6 s clip); I'll list them in the scene sheet with prices before any generation.
+- Estimated runtime from measured speech (EN 16.1, TE 14.6 chars/s) + pauses + closing: **EN ≈ 1:36, TE ≈ 1:54** (under 3:00, FMT-01).
+- Voice library (CR-03): no exact matches; all 16 lines are new.
+- **Estimated credits:** narration EN 1,420 + TE 1,554 characters ≈ **3,000** (one take each). New footage: Sandeep stuck in traffic (frame + 6 s clip ≈ 2,370) and the stranger's dashboard phone, hands only (frame + 6 s clip ≈ 2,370). **Total ≈ 7,750.** Berlin, the city, the map and the chart are built in code (no credits). Prices are confirmed with an estimate before each generation.
 
 ## Read-through (WF-01 step 3)
-- **As a viewer:** the question lands in 6 s; every beat answers the last and raises the next; Berlin is the shareable surprise; the end includes the viewer.
-- **As a director:** every line has a visual on its words; one subject (the dot); one drawn look; owned footage for Sandeep; no line needs a real Google interface (our own design, no logo or tiles).
+- **As a viewer:** a strange image in 2 s, a paradox, then a person we follow; the red travelling back to a stranger is the emotional turn; the Berlin callback closes the loop.
+- **As a director:** one subject (the dot) from start to end; every line has its picture on its words; our own map design (no Google interface, logo or tiles); two new short clips, priced.
