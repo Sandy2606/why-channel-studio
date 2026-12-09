@@ -12,6 +12,7 @@ Channel-wide look. Role guides link here and never restate these values. Rule fo
 - **[BR-07]** (P, user Oct 28) **Accounts.** YouTube EN "Why?" @WhyEveryQuestionHasAStory · YouTube TE "why?telugu" @WhyTeluguStories · Instagram EN "Why?" why_everyquestionhasastory · Instagram TE "Why? Telugu" whytelugu. Profile pictures are in `brand/avatars/*_2160.png`.
 - **[BR-08]** (P, user Oct 28–29) **Covers and thumbnails** are delivered with every video in EN and TE. They carry the WHY? logo and the series tag; match the topic exactly; look human-made, stylish and modern (no red-box text); show no recognisable person's face; and avoid graphic blood. The layout is set in the series plan.
 - **[BR-09]** (P, user Oct 29) **CTA card:** a realistic animated subscribe/follow card (`pipeline/style_v2/cta_card.py`). YT: profile picture, channel name and handle, Subscribe → "Subscribed", then the bell → "All". IG: profile picture, handle, Follow → "Following" with a check mark. Real click, bell and tick sounds.
+- **[BR-10]** (P, user Dec 9) **Glyph check.** Before any render, check every character used in on-screen text, chips, covers and captions against the font that will draw it (fontTools cmap), per language. A missing glyph (e.g. WhyTelugu Black has no → ↘ ↔ ₂ ≈; Space Mono has no ✕) is reworded or drawn as a shape, never left to render as a box.
 
 ## Layout
 - **[LAY-01]** (P, v2 user Nov 11; earlier Oct 2026 and Nov 10) **Use the whole frame as the storytelling canvas.**

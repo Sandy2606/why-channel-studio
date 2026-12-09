@@ -1122,3 +1122,9 @@ Channel: "Why?" (YouTube @WhyEveryQuestionHasaStory, Instagram @whyeveryquestion
 - TEST: Check every glyph against the font before rendering: WhyTelugu Black has no → ↘ ↔ ₂ ≈, Space Mono has no ✕ (found on the cover; fixed before the Telugu render).
 - TEST: Drawn scenes need motion after their last event (clumped flakes, a dirt blob waiting for its word), or qc_video flags freezes; intentional stillness ("Everything goes still") is marked HOLD.
 - Credits: v4 narration 4,309 + 7 frames/stills 1,330 + 3 clips 6,545 = 12,184 (approved ≈ 12,076). Video total 26,438 (target 35,000).
+
+## 2026-12-09 · Rule changes approved by the user (WF-05)
+User, Dec 9: "Add those rules to the playbook and make sure for making every video it should follow the playbook as the primary rule and follow the steps as stated in the playbook."
+- NEW **DIR-16** One subject marker (director.md). NEW **BR-10** Glyph check (brand.md). NEW **WF-08** Playbook first, every video, every step (master playbook).
+- SUPERSEDED **DIR-03 v1** (user Nov 10) → DIR-03 v2 (Dec 9), scope channel-wide. Old text: "When the narration names the steps that change an object, show each change happening on the object itself, at the word, as precisely as in the film. Chips listed over a still are not enough." Reason: add timing from word timestamps per language (Flush remake lesson).
+- SUPERSEDED **QC-08 v1** (user Dec 1) → QC-08 v2 (Dec 9), scope channel-wide. Old text: "Mute test. Watch the video (or its frame sheets in order) with the narration off and check that the essential actions, relationships and sequence are understandable from the picture alone: what moves, from where to where, what changes, and the result. Report it as performed with method, or NOT PERFORMED (→ DIR-15)." Reason: frame sheets in both languages, subject traceable, HOLD marks.

@@ -13,7 +13,7 @@
     - an image that doesn't communicate the intended information;
     - a process that is described but not shown.
   - **A scene passes with:** intentional stillness, archival evidence held long enough to read, and emotionally restrained beats. Mark each deliberate still as HOLD with its purpose.
-- **[DIR-03]** (P, user Nov 10) When the narration names the steps that change an object, show each change happening on the object itself, at the word, as precisely as in the film. Chips listed over a still are not enough.
+- **[DIR-03]** (P, user Nov 10; v2 user Dec 9) When the narration names the steps that change an object, show each change happening on the object itself, at the word, as precisely as in the film. Chips listed over a still are not enough. **Timing comes from the narration's word timestamps:** every visual action (a reveal, a merge, a label, a sound) is placed at the word that names it in each language separately, never spread evenly over the line.
 - **[DIR-04]** (C, user Nov 10) Every visual change should reveal information or advance the story. Avoid static illustrations, but don't force cuts every two seconds. A visual reset every 8–12 s is a guideline (user Nov 1).
 - **[DIR-05]** (P, v2 user Nov 4 and Nov 10) Where a character appears to speak on screen, its mouth moves naturally with its own lines (never drum-like flapping) and it blinks. No stick figures. Body explanations go inside the body, follow the substance step by step, and start from human scale.
 - **[DIR-12]** (C, v2 user Nov 28; v1 Nov 4) **A film, not slides.** Keep one continuous world and camera where the story allows. That world may mix real or generated footage with drawn reveals, joined by the WHY? Reveal Lens (→ DIR-14). Reusing the Anna and Chelli rigs, recast per story, is an option. Characters are mandatory only where the series or project plan approves them (→ ST-06).
@@ -73,6 +73,8 @@
 6. The whole frame is used deliberately, and captions stay readable without covering essential information (→ LAY-01, LAY-02).
 7. Subscribe reminders follow FMT-04 and FMT-05.
 8. Whole-film review before render: repetition, slideshow risk, a dead middle.
+
+- **[DIR-16]** (P, user Dec 9) **One subject marker.** Every film has one on-screen subject that the story follows (the amber YOUR WATER drop in Flush; a phone's blue location dot in Maps), with the same look, colour and size in footage, stills and drawings, labelled as the story changes ("YOUR WATER", "YOUR PHONE"). Every change of shot joins on it: a Reveal Lens opening from the subject at its screen position, a continuous transform, or the subject itself growing into a closer view (→ DIR-14). When the narration adds to it, the growth is shown on the subject at the word (→ DIR-03). All drawn scenes in a film share one drawn look (→ DIR-12, BR-05).
 
 **Failure conditions:** DIR-02 failures; a style not agreed; a composition that leaves the lower frame unused without a reason, or where captions cover essential information.
 **Handoff:** the scene sheet and the asset needs go to the art director; motion previews (→ WF-02) go to the motion designer.

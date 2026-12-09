@@ -20,14 +20,14 @@ Channel: "Why?" and "Why? Telugu" (handles → BR-07). Faceless explainers and s
 ## Rule index
 | Topic | Rule IDs | Owner |
 |---|---|---|
-| Workflow, previews, release dates, after delivery, honest review, light workflow | WF-01 – WF-07 | this file |
+| Workflow, previews, release dates, after delivery, honest review, light workflow, playbook first | WF-01 – WF-08 | this file |
 | Shorts length, three standalone Shorts a week, long films (paused), reminders, endings, exports | FMT-01 – FMT-11 | this file |
 | Credits, voice generation, voice library | CR-01 – CR-03 | this file |
-| Palette, fonts, series tag, components, look, Telugu text, handles, covers, CTA card | BR-01 – BR-09 | `brand.md` |
+| Palette, fonts, series tag, components, look, Telugu text, handles, covers, CTA card, glyph check | BR-01 – BR-10 | `brand.md` |
 | Full frame, captions, safe zones, captions as main text, image scale | LAY-01 – LAY-05 | `brand.md` |
 | Fact checking, sources, numbers, estimates, licences | RS-01 – RS-08 | `roles/research.md` |
 | Screenwriting standard, hooks, voice, examples, characters, formats, voice direction, Connected Curiosity, topic selection, following a person, Experiential Storytelling | ST-01 – ST-15 | `roles/story.md` |
-| Styles in the scene sheet, failing scenes, process shown, rhythm, film-not-slides, toolkit, long-film structure, generated-footage continuity, technique per scene and the Reveal Lens, Visual Clarity First | DIR-01 – DIR-15 | `roles/director.md` |
+| Styles in the scene sheet, failing scenes, process shown, rhythm, film-not-slides, toolkit, long-film structure, generated-footage continuity, technique per scene and the Reveal Lens, Visual Clarity First, one subject marker | DIR-01 – DIR-16 | `roles/director.md` |
 | Right place, labels, real imagery, image sourcing, maps, image size, real captures, owned assets first, clip sources | ART-01 – ART-09 | `roles/art.md` |
 | Moves within native resolution, animate information, historical look, libraries | MO-01 – MO-04 | `roles/motion.md` |
 | Music source (Gemini or ElevenLabs), calm under voice, cue sheet | MU-01 – MU-03 | `roles/music.md` |
@@ -69,6 +69,7 @@ Templates (`templates/`) hold structure and rule IDs only, never rule text.
 - **[WF-05]** (P, user Nov 10; Phase 2A approval Nov 10) After delivery: the score, defects and lessons go to `history.md` (EVIDENCE or TEST); a rule changes only when the user approves it, by the replace procedure above; commit and push every time.
 - **[WF-06]** (P, user Oct 24) After every delivery give a full, honest review: score each area, name every mistake and the upgrade needed. Never inflate.
 - **[WF-07]** (P, user Nov 10) Keep the workflow light. For straightforward Shorts, the role outputs are combined into three documents: one research-and-story brief (the production brief), one director's scene sheet with assets, music and sound cues, and one QC report. The roles are professional passes, not eleven separate reports.
+- **[WF-08]** (P, user Dec 9) **Playbook first, every video, every step.** The playbook is the primary rule for every video: at the start of a session run `setup.sh` and load the files in "How rules work"; then follow WF-01 step by step in order, without skipping or merging steps. At each step act as the role whose guide owns it (`roles/`), apply that guide's rules, and tell the user which WF-01 step you are on, which rules you applied and what approval the next step needs. Never wait to be reminded of a rule; where a rule is unclear, ask before acting. A new video starts from step 1 (fresh research and script), not by re-cutting an old one, unless the user asks for a re-edit.
 
 ## Formats
 - **[FMT-01]** (P, user Nov 10, replaces the Oct 31 targets) Every Short and Reel is under 3:00 including the ending, in both languages. The story sets the length. Plan with an internal safety margin from measured speech (method in `roles/editor.md`). Never pad to reach a duration or rush narration to meet a target. If a script is over budget, cut at script stage, not after voicing (user Oct 31).
