@@ -13126,5 +13126,311 @@
   "model": "eleven_v4",
   "source": "Flush Journey remake v4, Dec 8 2026",
   "tag": "flush_v4_21"
+ },
+ {
+  "lang": "en",
+  "text": "In 2020, a man walked down an empty Berlin street, pulling a handcart. Inside: ninety-nine phones.",
+  "file": "voice_lib/en/579ba005e2a3.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_01"
+ },
+ {
+  "lang": "en",
+  "text": "On Google Maps, that empty street turned red. A traffic jam… with no traffic.",
+  "file": "voice_lib/en/28658fa8ce58.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_02"
+ },
+ {
+  "lang": "en",
+  "text": "So how does Maps decide a road is jammed? The answer is in your pocket.",
+  "file": "voice_lib/en/7ec4bb6c8b5f.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_03"
+ },
+ {
+  "lang": "en",
+  "text": "Meet Sandeep. Nine in the morning, stuck in Hyderabad traffic.",
+  "file": "voice_lib/en/edf369f42cf2.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_04"
+ },
+ {
+  "lang": "en",
+  "text": "His phone is on the dashboard, navigation on. And while he waits, it quietly sends out a tiny, anonymous update.",
+  "file": "voice_lib/en/edee4b13fc61.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_05"
+ },
+ {
+  "lang": "en",
+  "text": "Come, let's follow it.",
+  "file": "voice_lib/en/a992f9b07c79.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_06"
+ },
+ {
+  "lang": "en",
+  "text": "It's just a dot: where the phone is, and how fast it's moving. No name attached.",
+  "file": "voice_lib/en/f3ea464c2cb6.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_07"
+ },
+ {
+  "lang": "en",
+  "text": "But it isn't alone. Many cars around him have phones doing the same thing.",
+  "file": "voice_lib/en/0860321e73f1.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_08"
+ },
+ {
+  "lang": "en",
+  "text": "Hundreds of dots on one road. Normally they move at about forty kilometres an hour. Today? Eight.",
+  "file": "voice_lib/en/52aa34f71369.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_09"
+ },
+ {
+  "lang": "en",
+  "text": "Maps puts them together, and the road turns red. Drivers reporting a crash add the reason.",
+  "file": "voice_lib/en/5ad4cb80dbd7.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_10"
+ },
+ {
+  "lang": "en",
+  "text": "Now follow that red… two kilometres back, to a phone that isn't even in the jam yet.",
+  "file": "voice_lib/en/da06c9fcb0f4.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_11"
+ },
+ {
+  "lang": "en",
+  "text": "This driver hasn't seen a single stopped car. But his screen already says: plus fifteen minutes.",
+  "file": "voice_lib/en/bcfc34d2dd93.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_12"
+ },
+ {
+  "lang": "en",
+  "text": "Maps even guesses how the jam will look when he gets there. It mixes how this road usually behaves with what's happening now, using machine learning.",
+  "file": "voice_lib/en/2a22d2564d4a.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_13"
+ },
+ {
+  "lang": "en",
+  "text": "So it sends him another way. Sandeep's slow dot just saved a stranger fifteen minutes.",
+  "file": "voice_lib/en/913f99ca0c31.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_14"
+ },
+ {
+  "lang": "en",
+  "text": "And that's how Berlin worked. Ninety-nine slow dots in one cart looked just like ninety-nine stuck cars.",
+  "file": "voice_lib/en/7ede88ea98e0.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_15"
+ },
+ {
+  "lang": "en",
+  "text": "So the next time a road turns red, remember: somewhere ahead, someone's phone is warning you. One day, it'll be yours.",
+  "file": "voice_lib/en/ec53125a3009.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_16"
+ },
+ {
+  "lang": "en",
+  "text": "So how does your Maps find the fastest way? That's a story for another day.",
+  "file": "voice_lib/en/204bd9a7cab0.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_17"
+ },
+ {
+  "lang": "te",
+  "text": "2020లో, బెర్లిన్‌లో ఒక వ్యక్తి ఖాళీ రోడ్డు మీద ఒక తోపుడు బండి లాక్కుంటూ నడిచాడు. అందులో తొంభై తొమ్మిది ఫోన్లు.",
+  "file": "voice_lib/te/c522deeea89f.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_01"
+ },
+ {
+  "lang": "te",
+  "text": "గూగుల్ మ్యాప్స్‌లో ఆ ఖాళీ రోడ్డు ఎర్రగా మారింది. ట్రాఫిక్ లేని ట్రాఫిక్ జామ్.",
+  "file": "voice_lib/te/6dfd3aa9ac54.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_02"
+ },
+ {
+  "lang": "te",
+  "text": "అసలు ఒక రోడ్డు జామ్ అయిందని మ్యాప్స్ ఎలా నిర్ణయిస్తుంది? సమాధానం మీ జేబులోనే ఉంది.",
+  "file": "voice_lib/te/1c790ca5c3af.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_03"
+ },
+ {
+  "lang": "te",
+  "text": "ఇతను సందీప్. ఉదయం తొమ్మిది గంటలు, హైదరాబాద్ ట్రాఫిక్‌లో ఇరుక్కుపోయాడు.",
+  "file": "voice_lib/te/c1993ea72a74.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_04"
+ },
+ {
+  "lang": "te",
+  "text": "ఫోన్ డాష్‌బోర్డ్ మీద ఉంది, నావిగేషన్ ఆన్‌లో ఉంది. తను వెయిట్ చేస్తుంటే, అది నిశ్శబ్దంగా ఒక చిన్న, పేరు లేని అప్‌డేట్ పంపుతుంది.",
+  "file": "voice_lib/te/1b50635cf095.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_05"
+ },
+ {
+  "lang": "te",
+  "text": "రండి, దాని వెనకే వెళ్దాం.",
+  "file": "voice_lib/te/8bb8879a82e7.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_06"
+ },
+ {
+  "lang": "te",
+  "text": "అది ఒక చిన్న డాట్ మాత్రమే: ఫోన్ ఎక్కడ ఉంది, ఎంత వేగంగా కదులుతోంది. పేరు ఉండదు.",
+  "file": "voice_lib/te/b5145f70582d.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_07"
+ },
+ {
+  "lang": "te",
+  "text": "కానీ అది ఒంటరి కాదు. తన చుట్టూ చాలా కార్లలో ఫోన్లు ఇదే చేస్తున్నాయి.",
+  "file": "voice_lib/te/2d45052063a6.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_08"
+ },
+ {
+  "lang": "te",
+  "text": "ఒకే రోడ్డు మీద వందల డాట్లు. మామూలుగా అవి గంటకి దాదాపు నలభై కిలోమీటర్లు వెళ్తాయి. ఈరోజు? ఎనిమిది.",
+  "file": "voice_lib/te/204967690fc0.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_09"
+ },
+ {
+  "lang": "te",
+  "text": "మ్యాప్స్ వాటన్నిటినీ కలుపుతుంది, రోడ్డు ఎర్రగా మారుతుంది. ప్రమాదం జరిగిందని డ్రైవర్లు రిపోర్ట్ చేస్తే, కారణం కూడా తెలుస్తుంది.",
+  "file": "voice_lib/te/fc7e138cdf77.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_10"
+ },
+ {
+  "lang": "te",
+  "text": "ఇప్పుడు ఆ ఎర్ర రంగు వెంట వెళ్దాం… రెండు కిలోమీటర్లు వెనక్కి, ఇంకా జామ్‌లోకి రాని ఒక ఫోన్ దగ్గరికి.",
+  "file": "voice_lib/te/24ce28ac3784.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_11"
+ },
+ {
+  "lang": "te",
+  "text": "ఈ డ్రైవర్ ఇంకా ఆగిన కారు ఒక్కటీ చూడలేదు. కానీ తన స్క్రీన్ మీద అప్పుడే: ప్లస్ పదిహేను నిమిషాలు.",
+  "file": "voice_lib/te/4b9512782f8d.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_12"
+ },
+ {
+  "lang": "te",
+  "text": "తను అక్కడికి చేరేసరికి జామ్ ఎలా ఉంటుందో కూడా మ్యాప్స్ అంచనా వేస్తుంది. ఈ రోడ్డు మామూలుగా ఎలా ఉంటుందో, ఇప్పుడేం జరుగుతోందో, మెషీన్ లెర్నింగ్‌తో కలిపి.",
+  "file": "voice_lib/te/475ee886fee9.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_13"
+ },
+ {
+  "lang": "te",
+  "text": "అందుకే తనని ఇంకో దారిలో పంపిస్తుంది. సందీప్ నెమ్మదైన డాట్, ఒక తెలియని వ్యక్తికి పదిహేను నిమిషాలు మిగిల్చింది.",
+  "file": "voice_lib/te/d36a472df103.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_14"
+ },
+ {
+  "lang": "te",
+  "text": "బెర్లిన్‌లో జరిగింది కూడా అదే. ఒక బండిలో తొంభై తొమ్మిది నెమ్మదైన డాట్లు, తొంభై తొమ్మిది ఇరుక్కున్న కార్ల లాగే కనిపించాయి.",
+  "file": "voice_lib/te/65c577dbddbe.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_15"
+ },
+ {
+  "lang": "te",
+  "text": "సో, ఈసారి రోడ్డు ఎర్రగా మారితే గుర్తుంచుకోండి: ముందు ఎక్కడో ఎవరిదో ఫోన్ మిమ్మల్ని హెచ్చరిస్తోంది. ఒకరోజు, అది మీదే అవుతుంది.",
+  "file": "voice_lib/te/2d14ec38e900.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_16"
+ },
+ {
+  "lang": "te",
+  "text": "మరి మీ మ్యాప్స్ వేగమైన దారిని ఎలా కనిపెడుతుంది? అది ఇంకో రోజు కథ.",
+  "file": "voice_lib/te/f49ee9689c72.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Maps fresh production v2, Dec 9 2026",
+  "tag": "maps6_17"
  }
 ]

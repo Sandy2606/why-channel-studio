@@ -1,10 +1,11 @@
-# Maps traffic · fresh production · production brief (script v2, Dec 9, 2026)
+# Maps traffic · fresh production · production brief (script v2, approved Dec 9, 2026)
 Owner of this video's plan (precedence level 2). Rules: main `7e1dac3` (WF-08). EN + TE, YT + IG (FMT-09). Release: next free slot after approval (WF-01 step 11 onwards).
 ## Decisions (the user's words, dated)
 | Date | Decision | Scope |
 |---|---|---|
 | Dec 9 | "For the maps, start from fresh as new and make the new video… instead of joining the pieces and re-rendering the same one again and again." | this video |
 | Dec 9 | Script v1 rejected: "The script is same one as the last one" — v2 is a new story, not a reworded v1 | this video |
+| Dec 9 | Script v2 approved, with one added line before the closing: "so how does your map find the fastest way? That's a story for another day" (L17) | this video |
 | Dec 9 | Follow the playbook as the primary rule, step by step (WF-08); DIR-16 one subject marker; DIR-03 v2 timing from word timestamps; QC-08 v2; BR-10 | channel |
 ## Exceptions to shared rules
 None.
@@ -159,13 +160,25 @@ Bold = stress. ⏸ = pause. On-screen events are placed at the word (DIR-03 v2).
 - Why: Payoff includes the viewer.
 - Sound / transition: music resolves
 
+**L17** · NARRATOR [conversational]
+- EN: So how does your Maps find the fastest way? That's a story for another day.
+- TE: మరి మీ మ్యాప్స్ వేగమైన దారిని ఎలా కనిపెడుతుంది? అది ఇంకో రోజు కథ.
+- On screen: the green route from L14 glows on the city map; on "fastest way" several possible routes flicker and one locks in; on "another day" a "?" over the map.
+- Why: closes the last open thread (how Maps chose his new route) and points to a future video (user's addition, Dec 9).
+- Sound / transition: soft route ticks; music holds for the closing line.
+
 **Closing** (FMT-04): the approved follow line from the voice library, YT/IG versions, CTA card over the moving map.
 
 ## Duration and credits
 - Estimated runtime from measured speech (EN 16.1, TE 14.6 chars/s) + pauses + closing: **EN ≈ 1:36, TE ≈ 1:54** (under 3:00, FMT-01).
-- Voice library (CR-03): no exact matches; all 16 lines are new.
-- **Estimated credits:** narration EN 1,420 + TE 1,554 characters ≈ **3,000** (one take each). New footage: Sandeep stuck in traffic (frame + 6 s clip ≈ 2,370) and the stranger's dashboard phone, hands only (frame + 6 s clip ≈ 2,370). **Total ≈ 7,750.** Berlin, the city, the map and the chart are built in code (no credits). Prices are confirmed with an estimate before each generation.
+- Voice library (CR-03): no exact matches; all 17 lines are new.
+- **Estimated credits:** narration EN 1,497 + TE 1,623 characters ≈ **3,120** (one take each). New footage: Sandeep stuck in traffic (frame + 6 s clip ≈ 2,370) and the stranger's dashboard phone, hands only (frame + 6 s clip ≈ 2,370). **Total ≈ 7,860.** Berlin, the city, the map and the chart are built in code (no credits). Prices are confirmed with an estimate before each generation.
 
 ## Read-through (WF-01 step 3)
 - **As a viewer:** a strange image in 2 s, a paradox, then a person we follow; the red travelling back to a stranger is the emotional turn; the Berlin callback closes the loop.
 - **As a director:** one subject (the dot) from start to end; every line has its picture on its words; our own map design (no Google interface, logo or tiles); two new short clips, priced.
+
+## Credits used
+| Item | Approved | Actual |
+|---|---|---|
+| Narration EN + TE (12 chunks, 1 take, Dec 9) | ≈ 3,120 | 3,236 |
