@@ -12748,5 +12748,383 @@
   "model": "eleven_v4",
   "source": "Flush Journey remake, script v3 (Dec 8, 2026), cut from chapter takes",
   "tag": "flush_remake_23"
+ },
+ {
+  "lang": "en",
+  "text": "You flush… and it's gone. But your water's journey is just starting, and it can end in this river. So how does dirty water get clean enough to go back?",
+  "file": "voice_lib/en/b7e0874aee79.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_01"
+ },
+ {
+  "lang": "en",
+  "text": "Come, let's follow your water.",
+  "file": "voice_lib/en/e9a5a4dfdd32.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_02"
+ },
+ {
+  "lang": "en",
+  "text": "First, it drops down your building's pipe, joined by water from every flat above and below you.",
+  "file": "voice_lib/en/21686f1267b0.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_03"
+ },
+ {
+  "lang": "en",
+  "text": "Under the road, that pipe joins the colony drain… which joins a bigger one… and a bigger one.",
+  "file": "voice_lib/en/8e63b02c75b4.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_04"
+ },
+ {
+  "lang": "en",
+  "text": "Now it travels with water from thousands of homes, mostly downhill by gravity. Where the ground rises, pumps lift it.",
+  "file": "voice_lib/en/bc8ff4c494f3.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_05"
+ },
+ {
+  "lang": "en",
+  "text": "Its stop: Nagole, beside the Musi. A plant built for three hundred and twenty million litres a day.",
+  "file": "voice_lib/en/8d8eafa87184.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_06"
+ },
+ {
+  "lang": "en",
+  "text": "Giant pumps lift your water into the plant.",
+  "file": "voice_lib/en/f44e39e19624.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_07"
+ },
+ {
+  "lang": "en",
+  "text": "First, steel bars. Bottles, plastic, cloth… anything big stops here, before it can jam the pumps. A rake drags it out.",
+  "file": "voice_lib/en/cbc8d9aeef09.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_08"
+ },
+ {
+  "lang": "en",
+  "text": "Finer screens catch the hair and wet wipes.",
+  "file": "voice_lib/en/cbc752e932f4.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_09"
+ },
+ {
+  "lang": "en",
+  "text": "Then the water slows, and the sand sinks, so it can't wear the machines out.",
+  "file": "voice_lib/en/57350e512483.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_10"
+ },
+ {
+  "lang": "en",
+  "text": "Your water looks cleaner now. It isn't. The real dirt is dissolved in it: food, soap, human waste.",
+  "file": "voice_lib/en/213e6d056403.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_11"
+ },
+ {
+  "lang": "en",
+  "text": "So it flows into a giant tank… full of hungry bacteria.",
+  "file": "voice_lib/en/62de09fdae49.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_12"
+ },
+ {
+  "lang": "en",
+  "text": "Blowers push air in. The bacteria breathe it, eat the dirt in your water, and clump into tiny brown flakes.",
+  "file": "voice_lib/en/80217619ab51.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_13"
+ },
+ {
+  "lang": "en",
+  "text": "In tanks like these, the air goes on and off. With air, one team of bacteria turns the ammonia from urine into nitrate. Without air, another team turns it into nitrogen gas, the same gas most of our air is made of.",
+  "file": "voice_lib/en/6b0ea941c1da.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_14"
+ },
+ {
+  "lang": "en",
+  "text": "Then the air stops. Everything goes still. The flakes sink… and your water, on top, is much clearer.",
+  "file": "voice_lib/en/9fe46891abcc.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_15"
+ },
+ {
+  "lang": "en",
+  "text": "A pipe draws off just that top layer.",
+  "file": "voice_lib/en/072f68fc90af.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_16"
+ },
+ {
+  "lang": "en",
+  "text": "It passes one more tank, built to disinfect it with chlorine.",
+  "file": "voice_lib/en/f224553b321f.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_17"
+ },
+ {
+  "lang": "en",
+  "text": "And the dirt? Bacteria turned part of it into gas and water, and part into more bacteria. The extra flakes leave as sludge, with the water removed.",
+  "file": "voice_lib/en/e2d3247780a7.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_18"
+ },
+ {
+  "lang": "en",
+  "text": "Your water is tested, and the pollution control board checks plants like this too.",
+  "file": "voice_lib/en/2e4a300d3cf8.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_19"
+ },
+ {
+  "lang": "en",
+  "text": "Then it flows into the Musi, or into tankers for gardens and building sites. Not drinking water, but far cleaner than what you flushed.",
+  "file": "voice_lib/en/4af59351e55b.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_20"
+ },
+ {
+  "lang": "en",
+  "text": "For you, it was just a flush. But under our city, a whole system cleaned your water and gave it back. And its hardest workers were too small to see.",
+  "file": "voice_lib/en/c502e579310c.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_21"
+ },
+ {
+  "lang": "te",
+  "text": "ఫ్లష్ నొక్కుతారు… నీళ్లు పోతాయి. కానీ మీ నీళ్ల ప్రయాణం అప్పుడే మొదలు. అది ఈ నది దగ్గర ముగియొచ్చు. మరి మురికి నీళ్లు అంత శుభ్రంగా ఎలా అవుతాయి?",
+  "file": "voice_lib/te/c6b6511ed39c.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_01"
+ },
+ {
+  "lang": "te",
+  "text": "రండి, మీ నీళ్ల వెనకే వెళ్దాం.",
+  "file": "voice_lib/te/79a3e7253840.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_02"
+ },
+ {
+  "lang": "te",
+  "text": "ముందు అవి మీ బిల్డింగ్ పైప్‌లో కిందకి దిగుతాయి. పైనా కిందా ఉన్న ప్రతి ఫ్లాట్ నీళ్లూ వచ్చి కలుస్తాయి.",
+  "file": "voice_lib/te/07871a8fada9.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_03"
+ },
+ {
+  "lang": "te",
+  "text": "రోడ్డు కింద, ఆ పైప్ కాలనీ డ్రైనేజీలో కలుస్తుంది… అది ఇంకా పెద్ద దాంట్లో… ఇంకా పెద్ద దాంట్లో.",
+  "file": "voice_lib/te/f8960d6b1972.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_04"
+ },
+ {
+  "lang": "te",
+  "text": "ఇప్పుడు వేల ఇళ్ల నీళ్లతో కలిసి వెళ్తాయి, ఎక్కువగా గ్రావిటీతో కిందకి. ఎత్తు వచ్చిన చోట పంపులు లేపుతాయి.",
+  "file": "voice_lib/te/f05f9a356ebd.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_05"
+ },
+ {
+  "lang": "te",
+  "text": "వాటి స్టాప్: మూసీ పక్కనే నాగోల్. రోజుకి ముప్పై రెండు కోట్ల లీటర్ల కోసం కట్టిన ప్లాంట్.",
+  "file": "voice_lib/te/f297058999db.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_06"
+ },
+ {
+  "lang": "te",
+  "text": "పెద్ద పంపులు మీ నీళ్లని ప్లాంట్‌లోకి లేపుతాయి.",
+  "file": "voice_lib/te/71407ad53e92.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_07"
+ },
+ {
+  "lang": "te",
+  "text": "ముందు ఇనుప కడ్డీలు. బాటిల్స్, ప్లాస్టిక్, బట్టలు… పెద్దవన్నీ పంపుల్ని జామ్ చేయకముందే ఇక్కడ ఆగిపోతాయి. రేక్ వాటిని బయటికి లాగేస్తుంది.",
+  "file": "voice_lib/te/54aac9dbfb08.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_08"
+ },
+ {
+  "lang": "te",
+  "text": "సన్నని స్క్రీన్లు వెంట్రుకలు, వెట్ వైప్స్ ఆపేస్తాయి.",
+  "file": "voice_lib/te/bfddd1cde8d3.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_09"
+ },
+ {
+  "lang": "te",
+  "text": "తర్వాత నీళ్లు నెమ్మదిస్తాయి, ఇసుక దిగిపోతుంది. లేకపోతే మెషీన్లు అరిగిపోతాయి.",
+  "file": "voice_lib/te/fe8677af6118.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_10"
+ },
+ {
+  "lang": "te",
+  "text": "ఇప్పుడు మీ నీళ్లు శుభ్రంగా కనిపిస్తాయి. కానీ కాదు. అసలు మురికి అందులో కరిగి ఉంది.",
+  "file": "voice_lib/te/f118d73a9b27.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_11"
+ },
+ {
+  "lang": "te",
+  "text": "అందుకే అవి ఒక పెద్ద ట్యాంక్‌లోకి వెళ్తాయి… ఆకలితో ఉన్న బ్యాక్టీరియా ఉన్న ట్యాంక్.",
+  "file": "voice_lib/te/aeec1ebb04b6.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_12"
+ },
+ {
+  "lang": "te",
+  "text": "బ్లోయర్లు గాలి పంపిస్తాయి. బ్యాక్టీరియా గాలి పీల్చుకుని, మీ నీళ్లలోని మురికి తినేసి, చిన్న గోధుమ రంగు ముద్దలవుతాయి.",
+  "file": "voice_lib/te/15ef129d96dc.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_13"
+ },
+ {
+  "lang": "te",
+  "text": "ఇలాంటి ట్యాంకుల్లో గాలి ఆన్, ఆఫ్ అవుతుంది. గాలి ఉంటే, ఒక టీమ్ బ్యాక్టీరియా మూత్రంలోని అమ్మోనియాని నైట్రేట్‌గా మారుస్తుంది. గాలి లేకపోతే, ఇంకో టీమ్ దాన్ని నైట్రోజన్ గ్యాస్‌గా మారుస్తుంది. మనం పీల్చే గాలిలో ఎక్కువ ఉండేది అదే.",
+  "file": "voice_lib/te/070b459e86f2.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_14"
+ },
+ {
+  "lang": "te",
+  "text": "తర్వాత గాలి ఆగిపోతుంది. అంతా నిశ్శబ్దం. ముద్దలు కిందకి దిగుతాయి… పైన మీ నీళ్లు చాలా శుభ్రంగా మిగులుతాయి.",
+  "file": "voice_lib/te/7e642fc0afb7.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_15"
+ },
+ {
+  "lang": "te",
+  "text": "ఒక పైప్ పైనున్న పొరని మాత్రమే తీసుకెళ్తుంది.",
+  "file": "voice_lib/te/a26401fad5ef.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_16"
+ },
+ {
+  "lang": "te",
+  "text": "తర్వాత క్లోరిన్‌తో శుద్ధి చేయడానికి కట్టిన ఇంకో ట్యాంక్ దాటుతాయి.",
+  "file": "voice_lib/te/c98c04aaabfe.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_17"
+ },
+ {
+  "lang": "te",
+  "text": "మరి ఆ మురికి? కొంత బ్యాక్టీరియా గ్యాస్‌గా, నీళ్లుగా మార్చేశాయి, కొంత కొత్త బ్యాక్టీరియాగా. ఎక్కువైన ముద్దలు, నీళ్లు తీసేశాక, స్లడ్జ్‌గా బయటికి వెళ్తాయి.",
+  "file": "voice_lib/te/86eac542e6d3.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_18"
+ },
+ {
+  "lang": "te",
+  "text": "మీ నీళ్లని టెస్ట్ చేస్తారు. పొల్యూషన్ కంట్రోల్ బోర్డ్ కూడా ఇలాంటి ప్లాంట్లని తనిఖీ చేస్తుంది.",
+  "file": "voice_lib/te/0c705f46d4ea.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_19"
+ },
+ {
+  "lang": "te",
+  "text": "తర్వాత అవి మూసీలోకి, లేదా ట్యాంకర్లలో గార్డెన్లకీ కన్‌స్ట్రక్షన్ సైట్లకీ. తాగే నీళ్లు కావు, కానీ మీరు ఫ్లష్ చేసిన దానికంటే చాలా శుభ్రం.",
+  "file": "voice_lib/te/a34188ab2251.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_20"
+ },
+ {
+  "lang": "te",
+  "text": "మీకు అది ఒక్క ఫ్లష్ మాత్రమే. కానీ మన సిటీ కింద, ఒక వ్యవస్థ మొత్తం మీ నీళ్లని శుభ్రం చేసి వెనక్కి ఇచ్చింది. అందులో కష్టపడ్డవాళ్లు, కంటికి కనిపించనంత చిన్నవాళ్లు.",
+  "file": "voice_lib/te/55c3efcebe39.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Flush Journey remake v4, Dec 8 2026",
+  "tag": "flush_v4_21"
  }
 ]

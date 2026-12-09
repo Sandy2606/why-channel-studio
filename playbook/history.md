@@ -1112,3 +1112,13 @@ Channel: "Why?" (YouTube @WhyEveryQuestionHasaStory, Instagram @whyeveryquestion
 - DEFECT: EN line 23 retake still says "through the system" (ASR, two takes); captions match the audio.
 - DEFECT: C/D/E context crops are small (412–801 px wide); they read as insets, not full-frame plates.
 - Credits this revision: 0 new (narration v2 spent earlier: 2,347). Film total ≈ 60,340.
+
+## 2026-12-08 · Flush Journey remake (Short, Sat Dec 12) — "follow your water", delivered for review
+- EVIDENCE: Script v4 (approved Dec 8) makes the water the subject of every line, like the ₹15 in UPI. Full Short built EN 2:30, TE 2:45; four exports at −14 LUFS; check_exports PASS; post copy check_copy PASS (human review pending). Score: pending owner review.
+- EVIDENCE: Opening v1 preview (separate Remotion looks: cream isometric, dark map, blue blueprint; lines drawn on footage) was rejected by the owner: "voice and explanation are connected, but the visuals are separate, no pattern", "drops from different flats should merge into a bigger drop", "visuals not matched to the audio". Fixed in opening v2 with no new credits, then carried through lines 8–21.
+- TEST: One subject + one join + one drawn look makes a hybrid film read as one film (DIR-12/14/15): a single amber YOUR WATER drop with the same size and colour in footage and drawings; every cut is a Reveal Lens opening from the drop at its screen position (or the drop itself growing into a magnified "inside your water" view); all drawn scenes in one WHY? engine look.
+- TEST: Show growth on the subject at the word: drops from upper flats fall in, lower flats join from their tracked branch pipes, each merge with a splash sound; pipes widen on each "bigger"; the camera pulls back on "thousands of homes". Track real features in generated footage (branch pipes, the stack bend) from a few sampled frames rather than placing overlays by guess.
+- TEST: Footage establishes, the drawing reveals (DIR-14): bar-screen clip ("bottles, plastic, cloth" chips on the real debris) → drawn cross-section (big things stop at the bars, the drop passes, PROTECTS THE PUMPS) → back to the clip for "a rake drags it out".
+- TEST: Check every glyph against the font before rendering: WhyTelugu Black has no → ↘ ↔ ₂ ≈, Space Mono has no ✕ (found on the cover; fixed before the Telugu render).
+- TEST: Drawn scenes need motion after their last event (clumped flakes, a dirt blob waiting for its word), or qc_video flags freezes; intentional stillness ("Everything goes still") is marked HOLD.
+- Credits: v4 narration 4,309 + 7 frames/stills 1,330 + 3 clips 6,545 = 12,184 (approved ≈ 12,076). Video total 26,438 (target 35,000).

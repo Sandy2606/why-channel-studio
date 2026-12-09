@@ -175,7 +175,10 @@ TE: మనం ఫ్లష్ నొక్కి వెళ్లిపోతా�
 | Musi, plant aerial, lab, tanker stills (gpt-image-2.5, 4 × 190) | 762 (spent Dec 8) |
 | Missing SFX (flush, sewer, blower stop, sludge; saved to sfx/) | 101 (spent Dec 8) |
 | Opening v2 (owner feedback Dec 8): Musi clip, building pipe cutaway clip, sewer tunnel clip + 2 start frames | 6,926 (spent Dec 8) |
-| **Total so far** | **14,254** |
+| v4 narration EN+TE, 12 chunks, 1 take each (spent Dec 8; est. ≈4,200) | 4,309 |
+| v4 7 frames/stills (pump, bar screen, aeration, fine screen, grit, chlorine, sludge truck) (est. 1,330) | 1,330 |
+| v4 3 clips minimax-h3 768p 6 s (pump, bar screen + rake, aeration) (est. 6,546) | 6,545 |
+| **Total so far** | **26,438** (v4 approved ≈12,076, actual 12,184) |
 
 ## Next (WF-01, WF-02)
 1. Voices downloaded, cut to lines, saved to voice_lib (CR-03).
