@@ -38,7 +38,7 @@ Compare against the previous Shorts (→ AN-01): viewed vs swiped away, 3-second
 2. 2026-12-02_microwave: What happens inside a microwave? (delivered Nov 30)
 3. 2026-12-05_elevator: How does an elevator know where to stop? (delivered Dec 1)
 4. 2026-12-07_upi: What happens in the 2 seconds after you scan a UPI QR? (v4 delivered Dec 1; closed Dec 2)
-5. 2026-12-09_maps-traffic: How does Google Maps know there's a traffic jam? (script v1, Dec 2)
+5. 2026-12-09_maps-traffic: How does Google Maps know there's a traffic jam? SCRAPPED by the owner Dec 10, 2026 (concept not interesting; no further time or credits).
 
 ## Main character (user, Dec 1, 2026)
 From the next new main character on, build the character from the user's own face photo (upload it to the ElevenLabs flow as the image reference; keep the face, change clothes, setting and style per story) instead of generating a random person. The photo stays outside this public repository and is never committed. The UPI Short keeps Ravi (its clips were generated before this instruction).

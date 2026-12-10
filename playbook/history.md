@@ -1143,3 +1143,8 @@ User, Dec 9: "Add those rules to the playbook and make sure for making every vid
 - TEST: Phone screens over footage use label-free page stills (clean=1) zoomed on the subject so explainer labels and other subjects never appear on a nav screen.
 - DEFECT (process): edits while a render job was running produced a corrupt chart file and a cut-off line; stop the job, then edit, then restart. Inline comments after ';' in one-line Python statements cut the statement.
 - Credits: frames 793 + 275, SFX 60, clips 11,029 + 4,727, narration 3,236 = 20,120 (target 35,000).
+
+## 2026-12-10 · Maps scrapped by the owner
+- EVIDENCE: Owner: "this video is not interesting. The concept we have chosen is not interesting… scrap this." Honest review (WF-06) scored v3 5.5/10: strong Berlin hook, then a map-and-label lecture; 1:53 EN / 2:14 TE was too long for one answer.
+- TEST: Choose topics where the answer itself is surprising and personal to the viewer (a twist they can repeat to a friend), with a person or a place they know. "How a system works" topics turn into diagrams; avoid them unless the answer has a twist.
+- Credits spent before scrapping: 20,120.
