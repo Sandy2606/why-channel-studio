@@ -949,5 +949,21 @@
   "dur": 5.0,
   "use": "sludge dewatering (generic)",
   "note": "wet sludge squeezed, water dripping out, press creak"
+ },
+ "handcart_wheels_bridge": {
+  "file": "handcart_wheels_bridge.mp3",
+  "source": "ElevenLabs SFX v3 (Dec 9, Maps fresh): handcart wheels on a bridge, slow walk",
+  "dur": 8.05,
+  "use": "Berlin handcart / anything pulled by hand on a street (story sound, SD-06)",
+  "note": "continuous; cut any length",
+  "hit_at": 0.0
+ },
+ "city_bridge_air": {
+  "file": "city_bridge_air.mp3",
+  "source": "ElevenLabs SFX v3 (Dec 9, Maps fresh): quiet daytime bridge ambience",
+  "dur": 10.03,
+  "use": "empty city street / bridge by day, under recreations",
+  "note": "bed; loopable with a crossfade",
+  "hit_at": 0.0
  }
 }

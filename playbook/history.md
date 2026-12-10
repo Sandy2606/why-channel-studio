@@ -1135,3 +1135,11 @@ User, Dec 9: "Add those rules to the playbook and make sure for making every vid
 - DEFECT: No still of any drawn scene was shown to the owner before rendering, and "choose the best option" (an answer about 2K vs 768p) was treated as approval of the whole look. CLAUDE.md item 7 says rendering waits until the owner has agreed the style of every scene.
 - TEST: Before any render, send one full-size still per scene in its final look and wait for approval. Never introduce a new drawing engine mid-production; use footage, artwork plates, the ready styles or the existing map pipeline.
 - Kept: script v2, EN/TE narration, word timings, V1/V2 2K clips (credits so far 15,118).
+
+## 2026-12-09 · Maps fresh v3 — rebuilt after the rejected preview, delivered for review
+- EVIDENCE: Stills board (one frame per line) approved by the owner before any render ("if you are certain, go ahead"). Exports EN 1:53, TE 2:14; four files check_exports PASS; qc_video PASS (flat-map sharpness REVIEWs only). Score: pending owner review.
+- TEST: Footage for the story moments (Berlin R1 2K, Sandeep V1, other driver V2) + the channel's existing 3D Hyderabad engine (city5 = city4 re-timed to the new words; page time = film time − start of line 6) + a ready style (3D Data Chart) reads as one film; far stronger than a new procedural engine.
+- TEST: Re-time an existing engine page by writing a new beats file from word timings and adding only the beats the script lacks (L11 2 km counter, L14 real OSM detour, L16 city dots + rings, L17 route flicker) instead of rebuilding scenes.
+- TEST: Phone screens over footage use label-free page stills (clean=1) zoomed on the subject so explainer labels and other subjects never appear on a nav screen.
+- DEFECT (process): edits while a render job was running produced a corrupt chart file and a cut-off line; stop the job, then edit, then restart. Inline comments after ';' in one-line Python statements cut the statement.
+- Credits: frames 793 + 275, SFX 60, clips 11,029 + 4,727, narration 3,236 = 20,120 (target 35,000).

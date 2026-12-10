@@ -182,3 +182,12 @@ Bold = stress. ⏸ = pause. On-screen events are placed at the word (DIR-03 v2).
 | Item | Approved | Actual |
 |---|---|---|
 | Narration EN + TE (12 chunks, 1 take, Dec 9) | ≈ 3,120 | 3,236 |
+
+### Actual (Dec 9, delivered v3)
+| Item | Credits |
+|---|---|
+| Narration EN + TE (one take each) | 3,236 |
+| Start frames V1, V2 (2K) + R1 Berlin (2K) | 793 + 275 |
+| SFX (handcart wheels, bridge air) | 60 |
+| Clips V1 6 s + V2 8 s (2K) + R1 Berlin 6 s (2K) | 11,029 + 4,727 |
+| **Total** | **20,120** (target 35,000) |
