@@ -1148,3 +1148,15 @@ User, Dec 9: "Add those rules to the playbook and make sure for making every vid
 - EVIDENCE: Owner: "this video is not interesting. The concept we have chosen is not interesting… scrap this." Honest review (WF-06) scored v3 5.5/10: strong Berlin hook, then a map-and-label lecture; 1:53 EN / 2:14 TE was too long for one answer.
 - TEST: Choose topics where the answer itself is surprising and personal to the viewer (a twist they can repeat to a friend), with a person or a place they know. "How a system works" topics turn into diagrams; avoid them unless the answer has a twist.
 - Credits spent before scrapping: 20,120.
+
+## 2026-12-12 · Mosquito Magnets — made end to end under the owner's delegation
+- EVIDENCE: The owner delegated every decision ("Take every decision yourself and give me the final output. But follow all the rules."). Script v2 came after the owner's ChatGPT critique, which was evaluated point by point: the myth is spoken by the friend; ×100 is stated exactly; the soap claim was cut because iScience 2023 contradicts it.
+- EVIDENCE: Exports EN 1:22, TE 1:35. check_exports PASS; qc_video PASS on all automated checks (−13.6 LUFS); check_copy PASS. Score: pending owner review.
+- TEST: One subject marker that is an idea, not an object: an amber "YOUR SMELL" scent marker that travels arm → nylon → box → chart → skin → box → terrace, with every join a Reveal Lens from it. The opening slap is a hard cut, matched on the arm.
+- TEST: Opener = the macro clip's last 0.6 s (mosquito about to bite) under the whine, then a hard cut to the slap on T1's first frame. The clip's slap happened at frame 0, so the sound needed a picture before it.
+- TEST: 5 short 2K clips (40.6 s) + moving plates of their last frames + one ready style (3D Data Chart) cover a 95 s Short with no freezes. Plates must keep pushing in and add a chip or marker change within ~2 s.
+- DEFECT (fixed before export): the chart_3d `start` was keyed to "hundred", so the scene opened with ~4 s of empty bars. Start the bars on the scene's first spoken item.
+- DEFECT (caught by BR-10 before render): WhyTelugu Black has no → or ≈. Run the glyph check on the compose script's strings before the first TE render, not after.
+- Story sounds added to `sfx/` (ElevenLabs SFX v2): mosquito_whine, skin_slap, amb_rooftop_evening, amb_lab.
+- Credits: voices 1,082 + frames ≈ 336 + clips ≈ 7,880 (list 15,756, 50% MCP discount) + SFX 47 ≈ 9,350 (target 35,000).
+

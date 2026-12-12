@@ -965,5 +965,37 @@
   "use": "empty city street / bridge by day, under recreations",
   "note": "bed; loopable with a crossfade",
   "hit_at": 0.0
+ },
+ "mosquito_whine": {
+  "file": "mosquito_whine_ear.mp3",
+  "source": "ElevenLabs Sound Effects v2 (generated for WHY?, owned output)",
+  "dur": 4.0,
+  "use": "a single mosquito passing close to the ear (story sound: mosquito videos)",
+  "note": "ElevenLabs SFX v2, Dec 12 2026",
+  "hit_at": 1.98
+ },
+ "skin_slap": {
+  "file": "skin_slap.mp3",
+  "source": "ElevenLabs Sound Effects v2 (generated for WHY?, owned output)",
+  "dur": 1.0,
+  "use": "hand slapping own forearm (swatting a mosquito)",
+  "note": "ElevenLabs SFX v2, Dec 12 2026",
+  "hit_at": 0.142
+ },
+ "amb_rooftop_evening": {
+  "file": "amb/rooftop_evening_city.mp3",
+  "source": "ElevenLabs Sound Effects v2 (generated for WHY?, owned output)",
+  "dur": 12.0,
+  "use": "Indian city rooftop at dusk: distant traffic, birds (loop, low)",
+  "note": "ElevenLabs SFX v2, Dec 12 2026; seamless loop",
+  "hit_at": 4.79
+ },
+ "amb_lab": {
+  "file": "amb/lab_room_tone.mp3",
+  "source": "ElevenLabs Sound Effects v2 (generated for WHY?, owned output)",
+  "dur": 10.0,
+  "use": "quiet laboratory room tone (loop, low)",
+  "note": "ElevenLabs SFX v2, Dec 12 2026; seamless loop",
+  "hit_at": 1.173
  }
 }

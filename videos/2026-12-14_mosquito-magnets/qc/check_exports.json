@@ -1,0 +1,72 @@
+{
+ "tool": "check_exports",
+ "target": "/home/claude/mosq/final/WHY_Mosquito",
+ "overall": "PASS",
+ "generated": "2026-12-12T02:32:02",
+ "coverage": {
+  "expected": 4,
+  "found": 4
+ },
+ "checks": [
+  {
+   "check": "WHY_Mosquito_EN_YT.mp4",
+   "status": "PASS",
+   "detail": "1080x1920, h264/aac, 81.97 s, 30 fps",
+   "rule": "FMT-09"
+  },
+  {
+   "check": "WHY_Mosquito_EN_IG.mp4",
+   "status": "PASS",
+   "detail": "1080x1920, h264/aac, 81.97 s, 30 fps",
+   "rule": "FMT-09"
+  },
+  {
+   "check": "WHY_Mosquito_TE_YT.mp4",
+   "status": "PASS",
+   "detail": "1080x1920, h264/aac, 94.93 s, 30 fps",
+   "rule": "FMT-09"
+  },
+  {
+   "check": "WHY_Mosquito_TE_IG.mp4",
+   "status": "PASS",
+   "detail": "1080x1920, h264/aac, 94.93 s, 30 fps",
+   "rule": "FMT-09"
+  },
+  {
+   "check": "EN: video body identical at 8 points (ending excluded)",
+   "status": "PASS",
+   "detail": "max difference 0.00 (limit 2.0); points [4.5, 13.5, 22.5, 31.5, 40.5, 49.5, 58.5, 67.5]",
+   "rule": "FMT-09"
+  },
+  {
+   "check": "EN: audio in sync across platforms (3 windows, ending excluded)",
+   "status": "PASS",
+   "detail": "12s lag +0 ms r=1.00; 33s lag +0 ms r=1.00; 55s lag +0 ms r=1.00 (limits: |lag| <= 40 ms, r >= 0.9)",
+   "rule": "FMT-09"
+  },
+  {
+   "check": "EN: platform endings",
+   "status": "PASS",
+   "detail": "durations [81.97, 81.97] s; the last 10.0 s may differ by design (FMT-06)",
+   "rule": "FMT-06"
+  },
+  {
+   "check": "TE: video body identical at 8 points (ending excluded)",
+   "status": "PASS",
+   "detail": "max difference 0.00 (limit 2.0); points [5.3, 15.9, 26.5, 37.2, 47.8, 58.4, 69.0, 79.6]",
+   "rule": "FMT-09"
+  },
+  {
+   "check": "TE: audio in sync across platforms (3 windows, ending excluded)",
+   "status": "PASS",
+   "detail": "14s lag +0 ms r=1.00; 40s lag +0 ms r=1.00; 65s lag +0 ms r=1.00 (limits: |lag| <= 40 ms, r >= 0.9)",
+   "rule": "FMT-09"
+  },
+  {
+   "check": "TE: platform endings",
+   "status": "PASS",
+   "detail": "durations [94.93, 94.93] s; the last 10.0 s may differ by design (FMT-06)",
+   "rule": "FMT-06"
+  }
+ ]
+}
