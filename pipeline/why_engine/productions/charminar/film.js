@@ -387,14 +387,14 @@ const proj = p => { const v = new THREE.Vector3(...p).project(cam); return [(v.x
 const KEYS = [
   [0, [60, 560, 300], [0, 0, 0]],
   [E.four, [70, 430, 250], [0, 0, 0]],
-  [E.monument, [95, 120, 165], [0, 26, 0]],
-  [E.b2 + 1.2, [88, 30, 96], [0, 24, 0]],
-  [E.why + .2, [-100, 34, 92], [0, 26, 0]],
+  [Math.min(E.monument, E.b2), [95, 120, 165], [0, 26, 0]],
+  [Math.max(E.monument, E.b2) + 1.2, [88, 30, 96], [0, 24, 0]],
+  [Math.max(E.why + .2, Math.max(E.monument, E.b2) + 3.7), [-100, 34, 92], [0, 26, 0]],
   [E.take + .3, [-60, 120, 160], [0, 10, 0]],
   [E.away + 2.2, [150, 420, 430], [0, 0, 0]],
   [E.golconda - .2, [-860, 210, 520], [-1150, 20, 160]],
   [E.water + .4, [-940, 120, 440], [-1040, 6, 300]],
-  [E.trade + .2, [-420, 26, 40], [-300, 2, 0]],
+  [Math.min(E.trade + .2, E.port - 2.5), [-440, 62, 70], [-280, 2, 0]],
   [E.port - 2.2, [-260, 30, 40], [-120, 4, 0]],
   [E.port + 1.6, [-80, 80, 140], [0, 6, 0]],
   [E.river, [200, 150, 330], [0, 0, -260]],
@@ -414,7 +414,9 @@ const KEYS = [
   [E.end, [60, 560, 300], [0, 0, 0]],
   [D, [80, 480, 280], [0, 0, 0]],
 ];
+const CAMO = P.get('cam') ? P.get('cam').split(',').map(Number) : null;
 function camAt(t) {
+  if (CAMO) { cam.position.set(CAMO[0], CAMO[1], CAMO[2]); cam.lookAt(CAMO[3], CAMO[4], CAMO[5]); return; }
   let i = 0; while (i < KEYS.length - 2 && t > KEYS[i + 1][0]) i++;
   const [ta, pa, la] = KEYS[i], [tb, pb, lb] = KEYS[i + 1]; const k = ss((t - ta) / (tb - ta));
   /* arc via a higher midpoint for long flights so the camera never clips buildings */
@@ -569,6 +571,7 @@ function frame(t) {
     L.dot.setAttribute('cx', sx); L.dot.setAttribute('cy', dy); L.dot.style.opacity = k;
   });
   document.getElementById('year').style.opacity = 1 - (+mapC.style.opacity || 0);
+  if (P.get('nolabels')) { ui.style.display = 'none'; svg.style.display = 'none'; }
 }
 
 window.WHY_RENDER = { ready: false, duration: D, start: 0, cues: () => [], seek: t => { frame(t); return true; } };

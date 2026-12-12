@@ -1,0 +1,125 @@
+{
+ "tool": "check_copy",
+ "target": "videos/2026-12-16_charminar/Charminar_Post_Copy.md",
+ "overall": "INCOMPLETE",
+ "generated": "2026-12-12T15:26:05",
+ "coverage": {
+  "sections": 4
+ },
+ "checks": [
+  {
+   "check": "English YT title length",
+   "status": "PASS",
+   "detail": "54 characters (limit 100)",
+   "rule": "PLT-05"
+  },
+  {
+   "check": "English YT tags length",
+   "status": "PASS",
+   "detail": "177 characters (limit 500; a ceiling, not a target)",
+   "rule": "PLT-04"
+  },
+  {
+   "check": "English YT description has sources and credits",
+   "status": "PASS",
+   "detail": "present",
+   "rule": "PUB-01"
+  },
+  {
+   "check": "English YT brand hashtag",
+   "status": "PASS",
+   "detail": "#whyeveryquestionhasastory present",
+   "rule": "PUB-03"
+  },
+  {
+   "check": "English IG caption length",
+   "status": "PASS",
+   "detail": "544 characters (546 UTF-16 units; limit 2200)",
+   "rule": "PLT-03"
+  },
+  {
+   "check": "English IG hashtags",
+   "status": "PASS",
+   "detail": "5 (limit 5)",
+   "rule": "PLT-02"
+  },
+  {
+   "check": "English IG brand hashtag",
+   "status": "PASS",
+   "detail": "#whyeveryquestionhasastory present",
+   "rule": "PUB-03"
+  },
+  {
+   "check": "Telugu YT title length",
+   "status": "PASS",
+   "detail": "66 characters (limit 100)",
+   "rule": "PLT-05"
+  },
+  {
+   "check": "Telugu YT tags length",
+   "status": "PASS",
+   "detail": "164 characters (limit 500; a ceiling, not a target)",
+   "rule": "PLT-04"
+  },
+  {
+   "check": "Telugu YT description has sources and credits",
+   "status": "PASS",
+   "detail": "present",
+   "rule": "PUB-01"
+  },
+  {
+   "check": "Telugu YT brand hashtag",
+   "status": "PASS",
+   "detail": "#whytelugu present",
+   "rule": "PUB-03"
+  },
+  {
+   "check": "Telugu IG caption length",
+   "status": "PASS",
+   "detail": "465 characters (467 UTF-16 units; limit 2200)",
+   "rule": "PLT-03"
+  },
+  {
+   "check": "Telugu IG hashtags",
+   "status": "PASS",
+   "detail": "5 (limit 5)",
+   "rule": "PLT-02"
+  },
+  {
+   "check": "Telugu IG brand hashtag",
+   "status": "PASS",
+   "detail": "#whytelugu present",
+   "rule": "PUB-03"
+  },
+  {
+   "check": "disclosure decision recorded",
+   "status": "PASS",
+   "detail": "Altered or synthetic content: No** (PUB-05, PLT-09).",
+   "rule": "PUB-05"
+  },
+  {
+   "check": "central limits are current",
+   "status": "REVIEW",
+   "detail": "older than 30 days: ['ig_caption_max_chars', 'ig_hashtags_max', 'yt_title_max_chars', 'yt_tags_max_chars']; update platform_rules.md",
+   "rule": "PLT-01..05"
+  },
+  {
+   "check": "limits with only secondary sources",
+   "status": "REVIEW",
+   "detail": "ig_caption_max_chars (PLT-03), yt_title_max_chars (PLT-05), yt_tags_max_chars (PLT-04): no official page found; treat as provisional",
+   "rule": "PLT-03..05"
+  },
+  {
+   "check": "platform limits re-checked for this upload",
+   "status": "PASS",
+   "detail": "limits re-checked 2026-12-12 (0 days ago)",
+   "rule": "PUB-02"
+  },
+  {
+   "check": "claims match the video; tone; Telugu naturalness",
+   "status": "NOT PERFORMED",
+   "detail": "human review",
+   "rule": "PUB-07"
+  }
+ ]
+}

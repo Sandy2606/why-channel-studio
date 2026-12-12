@@ -13432,5 +13432,29 @@
   "model": "eleven_v4",
   "source": "Maps fresh production v2, Dec 9 2026",
   "tag": "maps6_17"
+ },
+ {
+  "lang": "en",
+  "text": "Charminar Short full narration (14 lines, script v2)",
+  "file": "voice_lib/en/ba5bf2f5b550.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Charminar Short, Dec 12 2026 (one take, whole script; exact text in videos/2026-12-16_charminar/edit/build_audio.py SCRIPT)",
+  "tag": "charminar_short",
+  "speaker": "NARRATOR",
+  "line": "ALL",
+  "dur": 76.04
+ },
+ {
+  "lang": "te",
+  "text": "Charminar Short full narration (14 lines, script v2)",
+  "file": "voice_lib/te/fca927fcabdc.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Charminar Short, Dec 12 2026 (one take, whole script; exact text in videos/2026-12-16_charminar/edit/build_audio.py SCRIPT)",
+  "tag": "charminar_short",
+  "speaker": "NARRATOR",
+  "line": "ALL",
+  "dur": 84.69
  }
 ]

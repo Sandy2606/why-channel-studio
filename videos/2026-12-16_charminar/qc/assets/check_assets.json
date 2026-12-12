@@ -1,0 +1,47 @@
+{
+ "tool": "check_assets",
+ "target": "videos/2026-12-16_charminar/asset_register.md",
+ "overall": "INCOMPLETE",
+ "generated": "2026-12-12T15:26:05",
+ "coverage": {
+  "rows": 5
+ },
+ "checks": [
+  {
+   "check": "source and licence recorded",
+   "status": "PASS",
+   "detail": "5 rows",
+   "rule": "RS-07"
+  },
+  {
+   "check": "image scale <= 1.0 (no enlargement)",
+   "status": "PASS",
+   "detail": "none enlarged",
+   "rule": "LAY-05"
+  },
+  {
+   "check": "scale known for every image",
+   "status": "REVIEW",
+   "detail": "native or on-screen size missing for: ['A4', 'A5']",
+   "rule": "LAY-05"
+  },
+  {
+   "check": "AI and composite images labelled",
+   "status": "PASS",
+   "detail": "ok",
+   "rule": "ART-02"
+  },
+  {
+   "check": "named files exist",
+   "status": "PASS",
+   "detail": "all found",
+   "rule": "ART-08"
+  },
+  {
+   "check": "licences are actually correct",
+   "status": "NOT PERFORMED",
+   "detail": "human check of each source page",
+   "rule": "RS-07"
+  }
+ ]
+}

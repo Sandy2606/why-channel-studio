@@ -1,0 +1,36 @@
+{
+ "tool": "check_sources",
+ "target": "production_brief.md",
+ "overall": "INCOMPLETE",
+ "generated": "2026-12-12T15:26:01",
+ "coverage": {
+  "claims": 9,
+  "register_entries": 11
+ },
+ "checks": [
+  {
+   "check": "every marked claim has a register entry",
+   "status": "PASS",
+   "detail": "9 claims",
+   "rule": "RS-02"
+  },
+  {
+   "check": "entries have a source and a check date",
+   "status": "PASS",
+   "detail": "ok",
+   "rule": "RS-01"
+  },
+  {
+   "check": "register entries not used in the script",
+   "status": "REVIEW",
+   "detail": "['C4', 'C5']",
+   "rule": "RS-02"
+  },
+  {
+   "check": "sources actually support the claims",
+   "status": "NOT PERFORMED",
+   "detail": "human check",
+   "rule": "RS-01"
+  }
+ ]
+}
