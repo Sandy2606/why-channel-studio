@@ -997,5 +997,23 @@
   "use": "quiet laboratory room tone (loop, low)",
   "note": "ElevenLabs SFX v2, Dec 12 2026; seamless loop",
   "hit_at": 1.173
+ },
+ "amb_oldcity_traffic": {
+  "file": "amb/oldcity_traffic.mp3",
+  "dur": 12.04,
+  "role": "Busy Indian old-city street: auto horns, bikes, chatter (loop)",
+  "source": "ElevenLabs SFX v2, Dec 12 2026 (Charminar Short)"
+ },
+ "amb_stone_masons": {
+  "file": "amb/stone_masons.mp3",
+  "dur": 10.03,
+  "role": "Masons chiselling and hammering stone (loop)",
+  "source": "ElevenLabs SFX v2, Dec 12 2026 (Charminar Short)"
+ },
+ "amb_fountain": {
+  "file": "amb/fountain_trickle.mp3",
+  "dur": 6.03,
+  "role": "Small courtyard fountain trickle (loop)",
+  "source": "ElevenLabs SFX v2, Dec 12 2026 (Charminar Short)"
  }
 }
