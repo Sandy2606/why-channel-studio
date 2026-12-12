@@ -1,51 +1,125 @@
-# Production brief · "How did seven islands become Mumbai?" (standalone Short, EN + TE)
+# Production brief · "Could you turn 7 islands into one city?" (Mumbai, standalone Short, EN + TE)
 
 Rules: main `ff6954e` (Mode A, Dec 12, 2026).
-- **Status:** script v2 (the one revision, Dec 12) for approval. No credits spent.
-- **Topic:** agreed Dec 12, 2026 (owner: "Let's go with Mumbai"). Slot: Sat Dec 19 (FMT-02).
-- **Story approach (owner direction, Dec 12):** the viewer builds Mumbai. "I'm giving you seven islands." Each problem the viewer would face is then revealed as what Bombay actually did, and who did it.
-- **Star of the film:** the land itself changing shape. Tides flood the flats and pull back, gaps close, new ground appears. Amber markers on the open gaps work like a game's progress, closing one by one (no invented counts).
-- **Style:** the City-Builder world from Charminar, plus a cutaway of the wall and five different looks (dawn flats, storm surge, golden-hour building, day, night).
-  - Human-scale shots: a boat at water level, wading at low tide, stone dumped from boats, the collapse, the crowded ferry.
-  - Designed final shot: the lit city at night with the seven outlines glowing and the old sea between them filled in amber.
-- **Cut from v1, on purpose:**
-  - The 1853 train: it doesn't answer our question.
-  - Sion and Mahim causeways (Avabai): they link out to Salsette, not between the seven.
-  - The dowry and the population today.
-  - Hornby is no longer the start; the small creek fills come first.
-- **Length:** EN ≈ 2:05, TE ≈ 2:25 with the closing (under 3:00, FMT-01). The story sets the length.
+- **Status:** script v3 = the owner's participatory script (EN + TE, written with ChatGPT, Dec 12), with timing trims only. For the owner's final go.
+- **Approach (owner, Dec 12):** the viewer and narrator build the city together. Every problem leads to a decision, every decision gets a visible result, and that result sets up the next problem. The changing geography is the main character. The name "Mumbai" is held back until the reveal.
+- **Title / cover (hide the reveal):** EN "Could you turn 7 islands into one city?"; TE "7 దీవులతో ఒక నగరం కట్టగలరా?". Neither names Mumbai.
+- **Slot:** Sat Dec 19 (FMT-02).
 
-## Central question → payoff
-- **Question:** How do you turn seven islands into one city?
-- **Payoff:** You make land: fill the creeks, wall out the sea, let the flats dry, fill the rest. Bombay took more than a century, thousands of workers and walls that kept falling down.
-- **Callback:** Breach Candy is the gap where it all began.
+## What changed from the owner's script
+- **Facts:** checked line by line against the source register. No correction was needed. Two notes:
+  - Pydhonie stays "one of the early reclaimed areas", which matches the source's "probably the first".
+  - The hills-to-marsh line is shown as a general method, not dated.
+- **Timing (FMT-01):** measured against our real speaking rate from Charminar (EN 0.362 s/word, TE 0.0844 s/char).
+  - Before trims: EN ≈ 3:18 and TE ≈ 3:35 with the closing, both over the 3:00 limit.
+  - Trims merge repeated beats rather than speeding up the voice: "need more houses / where", "why not / look at this gap", "stop the sea / embankment / not ordinary", "go back up / remember", and the labour list.
+  - After trims: EN ≈ 2:48 and TE ≈ 2:54, including about 8 s of holds for the visual payoffs. Measured again after voicing; if TE runs over, a hold is cut, never the pace.
+- **Kept out by the owner's choice:** the temple legend, the train and the Salsette causeways.
 
-## Script v2 (N = Sandeep EN/TE clones; light tags only)
-| # | EN | TE | Picture (the land changes) |
-|---|---|---|---|
-| 1 | [curious] Here's a challenge. I'm giving you seven islands... and you have to turn them into one city. | [curious] ఒక challenge. మీ చేతికి ఏడు దీవులు ఇస్తున్నా... వీటన్నింటినీ కలిపి ఒక్క నగరం కట్టాలి. | DAWN aerial: seven green islands in a shining sea, each outline traced in amber; amber markers pulse on every gap. |
-| 2 | This is what you start with: rocky hills, mangroves, and mudflats that disappear under the sea twice a day. | మీ దగ్గర ఉన్నదల్లా ఇదే: రాతి కొండలు, మడ అడవులు, రోజుకు రెండుసార్లు సముద్రంలో మునిగిపోయే బురద నేలలు. | Time-lapse: the tide floods the flats between the islands, then drains away, twice (the land isn't fixed: that's the problem). |
-| 3 | Koli fishing families already live here. To get from one island to the next, you take a boat. Between two of them, at low tide, you can even walk across. | ఇక్కడ ఇప్పటికే కోలీ మత్స్యకార కుటుంబాలు ఉన్నాయి. ఒక దీవి నుంచి ఇంకోదానికి వెళ్లాలంటే పడవ ఎక్కాల్సిందే. రెండు దీవుల మధ్య మాత్రం, ఆటు సమయంలో నీళ్లు తగ్గినప్పుడు నడిచి కూడా దాటొచ్చు. | Water level: a Koli boat between the islands, then people wading across a drained flat (Bombay–Mazagaon). |
-| 4 | So far, so good. But then your town starts filling up. Traders arrive, ships come into the harbour... and in fourteen years, the population grows six times. | ఇంతవరకు బాగానే ఉంది. కానీ మెల్లగా మీ ఊరు నిండిపోతోంది. వ్యాపారులు వస్తున్నారు, ఓడలు వస్తున్నాయి... పద్నాలుగేళ్లలో జనాభా ఆరు రెట్లు పెరిగింది. | Ships anchor and houses pack around the fort until there's no room. Card: 1661 ≈ 10,000 → 1675 ≈ 60,000 · ESTIMATE. |
-| 5 | Where will all these people live? You need land. And there's only one place to get it from... the sea. | ఇంతమంది ఎక్కడ ఉండాలి? నేల కావాలి. అది దొరికే చోటు ఒక్కటే... సముద్రం. | The camera pushes from the crowded town out over the water. |
-| 6 | So you start small. You fill in a narrow creek. That's exactly what Bombay did first. Pydhonie, today a crowded bazaar, was probably the first land taken from the sea. Its name even means "foot wash". | అందుకే చిన్నగా మొదలుపెడతారు. ఒక సన్నని పాయని మట్టితో నింపుతారు. బొంబాయి మొదట చేసింది కూడా అదే. ఇప్పుడు జనంతో కిటకిటలాడే పైధోనీ బజార్, బహుశా సముద్రం నుంచి తీసుకున్న మొదటి నేల. ఆ పేరుకి అర్థమే "కాళ్లు కడుక్కునే చోటు". | Workers tip baskets of earth into a narrow creek and it closes; a brief match-dissolve to today's bazaar on the same spot. PYDHONIE label; the first amber gap marker closes. |
-| 7 | Over the years, more little creeks are dammed and filled. Slowly, the islands creep closer. | ఏళ్లు గడిచే కొద్దీ ఇంకా చిన్న చిన్న పాయలకి అడ్డుకట్టలు వేసి నింపారు. దీవులు మెల్లగా దగ్గరవుతున్నాయి. | Aerial time-lapse: small gaps close one after another. 1700s. |
-| 8 | But then you hit the big one. Between Malabar Hill and Worli, there's a wide gap. And at every high tide, the sea rushes through it and floods everything behind. | కానీ అప్పుడే అసలు సమస్య ఎదురవుతుంది. మలబార్ హిల్‌కీ వర్లీకీ మధ్య ఒక పెద్ద ఖాళీ. ప్రతి పోటు సమయంలో సముద్రం దాంట్లోంచి దూసుకొచ్చి వెనకున్నదంతా ముంచేస్తుంది. | STORM light, low angle at THE GAP: surf pours through and the flats behind go under. GREAT BREACH label (this is the film's subject marker). |
-| 9 | You'd build a wall, right? So did they. Boatloads of stone, dumped into the gap... and the wall collapsed. They rebuilt it... and it collapsed again. | గోడ కట్టేద్దాం అనుకుంటాం కదా? వాళ్లూ అదే చేశారు. పడవల నిండా రాళ్లు తెచ్చి ఆ ఖాళీలో వేశారు... గోడ కూలిపోయింది. మళ్లీ కట్టారు... మళ్లీ కూలిపోయింది. | Human scale: boats tip stone into the gap and the wall rises, then a wave breaks it (×2). |
-| 10 | Legend says the engineer, Ramji Shivji Prabhu, then dreamt that idols of the goddess Mahalakshmi lay at the bottom of the creek. They were lifted out, a temple was built on the shore... and this time, the wall held. | అప్పుడు ఇంజినీర్ రామ్‌జీ శివ్‌జీ ప్రభుకి ఒక కల వచ్చిందని కథ చెప్తారు. ఆ పాయ అడుగున మహాలక్ష్మి విగ్రహాలు ఉన్నాయని. వాటిని బయటికి తీసి, ఒడ్డున గుడి కట్టారు... ఈసారి గోడ నిలబడింది. | Fishermen's nets in the creek at dusk; a small temple on the shore hillock; the wall rises a third time and the waves break against it but it stands. LEGEND label. No portraits or idols shown in detail (respectful, ART-02). |
-| 11 | The governor who pushed this wall through, William Hornby, did it even after his own company's directors said no. In 1784, it was finished. | కంపెనీ పెద్దలు వద్దన్నా సరే, ఈ గోడ కట్టించిన గవర్నర్ విలియం హార్న్‌బీ. 1784లో అది పూర్తయింది. | The finished wall from the sea side, with the sun breaking through. HORNBY VELLARD · 1784. |
-| 12 | Now look inside it: a core of packed earth and clay, with stone on the sea side so the waves can't eat it away. | ఇప్పుడు దాని లోపల చూడండి: మధ్యలో గట్టిగా కుదించిన మట్టి, బంకమట్టి. సముద్రం వైపు రాతి కవచం, అలలు కోసేయకుండా. | Engineering cutaway: the wall slices open (earth/clay core, stone facing), with sea level on one side and the dry flat on the other. SIMPLIFIED. |
-| 13 | And here's the magic. With the sea locked out, the flooded flats behind the wall dry up... and suddenly you have around four hundred acres of new land. | ఇక్కడే అసలు మ్యాజిక్. సముద్రం బయటే ఆగిపోవడంతో, గోడ వెనక మునిగిపోయే నేల ఎండిపోయింది... దాదాపు నాలుగు వందల ఎకరాల కొత్త నేల దొరికింది. | The hero transformation: water drains from the whole flat basin and the ground turns from mud to green to buildable. ≈ 400 ACRES. |
-| 14 | People move straight in. Whole neighbourhoods grow where the sea used to be: Mahalaxmi, Tardeo, Byculla. | జనం వెంటనే వచ్చేశారు. ఒకప్పుడు సముద్రం ఉన్న చోట మహాలక్ష్మి, తార్‌దేవ్, బైకుల్లా లాంటి ప్రాంతాలు వెలిశాయి. | Street level: houses and lanes spread across the new ground (the Charminar growth system); labels. |
-| 15 | Now the rest gets easier. Gaps are dammed, low ground is filled... the city even flattens its own hills and dumps the rubble into the marsh. | ఇక మిగతాది కొంచెం సులువు. ఖాళీలకు అడ్డుకట్టలు, లోతట్టు నేలల్లో మట్టి... నగరం తన కొండల్నే తవ్వి, ఆ రాళ్లని బురదలో నింపింది. | A hill is cut down and carts carry its earth into a marsh, which turns to land; more gap markers close. |
-| 16 | One gap is left, in the south. Boats to Colaba are so overloaded that some capsize, and people drown. So a causeway is built across, using a tiny island as a stepping stone. In 1838, it opens. | దక్షిణాన ఒక్క ఖాళీ మిగిలింది. కొలాబాకి వెళ్లే పడవలు ఎంతగా కిక్కిరిసేవంటే, కొన్ని బోల్తా పడి మనుషులు మునిగిపోయేవారు. అందుకే ఒక చిన్న దీవిని మెట్టులా వాడుకుంటూ ఒక రాతి దారి కట్టారు. 1838లో అది తెరుచుకుంది. | Water level: a crowded ferry rolls over. Then the causeway grows across, touching Old Woman's Island on the way. COLABA CAUSEWAY · 1838; the last marker closes. |
-| 17 | And just like that... your seven islands are one. | అంతే... మీ ఏడు దీవులూ ఒక్కటయ్యాయి. | High aerial: the seven amber outlines melt into a single shape. A beat of quiet. |
-| 18 | But a city that has learned to make land doesn't stop. Docks, new streets... and in the twentieth century, Marine Drive, built on land taken from the sea. | కానీ నేలని తయారుచేయడం నేర్చుకున్న నగరం అక్కడితో ఆగదు. రేవులు, కొత్త వీధులు... ఇరవయ్యో శతాబ్దంలో మెరైన్ డ్రైవ్ కూడా సముద్రం నుంచి తీసుకున్న నేల మీదే కట్టారు. | Docks fill the east shore and the Back Bay curve forms; dusk falls and the Marine Drive lights come on. |
-| 19 | [warm] You just built it in two minutes. Bombay took more than a hundred years, thousands of workers, and walls that kept falling down. That's how seven islands became Mumbai. | [warm] మీరు దీన్ని రెండు నిమిషాల్లో కట్టేశారు. బొంబాయికి వందేళ్లకు పైగా పట్టింది, వేలాది మంది కూలీలు, మళ్లీ మళ్లీ కూలిన గోడలు. ఏడు దీవులు ముంబై అయింది ఇలాగే. | **Final shot:** the night city aerial. The seven outlines glow, then the old sea between them fills with amber light: all of that was water. Label THE ISLAND CITY. |
-| 20 | And if you're ever near Breach Candy, look at the sea... that's the gap where it all began. | ఎప్పుడైనా బ్రీచ్ క్యాండీ దగ్గరికి వెళ్తే సముద్రం వైపు ఒక్కసారి చూడండి... ఇదంతా మొదలైన ఖాళీ అదే. | Street level at THE GAP today: the road on the sea wall, waves on one side and the city on the other (callback to 8). |
-| CL | Closing line, voice library | | CTA card + WHY? logo |
+## Script v3: English
+Imagine these seven islands are yours.
+Your job? Turn them into one enormous city.
+Where do we begin?
+Let's build a few houses here. Fishing communities, known as the Kolis, already live on these islands.
+There's a good natural harbour, so trade begins to grow. Ships arrive. More people move in.
+And before long, we're running out of space. So where do the next houses go?
+Look between these two islands.
+When the tide goes out, the ground underneath shows. The water here isn't deep.
+What if we fill this little channel with earth and stone?
+There we go. More land, room for houses and shops.
+That's actually what happened here. One of those early reclaimed areas is now a busy market called Pydhonie.
+Why not do the same everywhere? Well... look at this enormous gap.
+Every time the tide rises, seawater rushes through it and floods the land behind.
+So first, we stop the sea. An embankment, right across this opening... strong enough to take the waves.
+A governor named William Hornby undertook that very project. The embankment was completed in 1784.
+Now look behind our wall.
+The sea can't flood it anymore, so we can drain the low ground and fill it.
+And look how much space we've gained. Around four hundred acres!
+Let's turn it into streets, homes and markets.
+But some of our islands are still separated. Filling those gaps needs a lot of earth and stone.
+Well, our islands have hills.
+Why not dig into some of them and use that material to fill the marshes?
+We're flattening the ground in one place... and creating new ground in another.
+Our city's entire shape is beginning to change.
+But look at this island in the south. It's called Colaba.
+People still need boats to reach it. Some of those boats get so overcrowded that they capsize.
+See that smaller island in between?
+We could use it as a stepping stone for a permanent crossing.
+And in 1838, that's exactly what happened.
+Now let's go back up. Remember our seven islands? Now you can walk from one to the next.
+But our city doesn't stop growing. It keeps reclaiming land along the coast.
+And on some of that new land, a long road begins to curve beside the sea.
+Look familiar?
+That's Marine Drive.
+The city we've been building isn't imaginary.
+People really did this, over generations, with an enormous amount of human labour.
+We've just built the foundations of modern Mumbai.
+Where there was once seawater, an extraordinary city now stands.
 
-**Sound plan (ST-15):** gulls and lapping water → the tide's rush → the town's bustle → earth tipping → surf through the gap → stone splashes and two collapses (the story sounds) → waves breaking against a wall that holds → silence as the water drains → town life → hill-cutting picks → ferry splash → quiet at "one" → night traffic and sea (callback).
+## Script v3: Telugu
+ఇదిగో... ఈ ఏడు దీవులూ మీవే అనుకోండి.
+వీటన్నింటినీ కలిపి మనం ఒక పెద్ద నగరం కట్టాలి.
+ఎలా కడదాం?
+ముందు ఇక్కడ కొన్ని ఇళ్లు కడదాం. అప్పటికే ఈ దీవుల్లో చేపలు పట్టుకొని బతికే కోలీ కుటుంబాలు ఉన్నాయి.
+ఇక్కడ మంచి ఓడరేవు కూడా ఉంది కాబట్టి వ్యాపారం మొదలవుతుంది. ఓడలు వస్తున్నాయి. కొత్తగా జనాలు వస్తున్నారు.
+మెల్లగా స్థలం సరిపోవడం లేదు. మరి కొత్త ఇళ్లు ఎక్కడ కడతాం?
+ఒక్కసారి ఈ రెండు దీవుల మధ్య చూడండి.
+సముద్రంలో నీళ్లు తగ్గినప్పుడు ఇక్కడ నేల కనిపిస్తోంది. అంటే మరీ లోతు లేదన్నమాట.
+ఇక్కడ మట్టి, రాళ్లు వేసి నింపితే?
+ఇదిగో... కొత్త స్థలం. ఇక్కడ ఇళ్లు, దుకాణాలు కట్టొచ్చు.
+నిజంగా అప్పట్లో చేసింది కూడా ఇదే. అలా పూడ్చిన తొలి ప్రాంతాల్లో ఒకటి... ఇప్పుడు పైధోనీ అనే బజార్.
+సరే, అంతటా ఇలాగే నింపేద్దామా? కానీ ఇక్కడో సమస్య ఉంది.
+ఈ పెద్ద సందులోంచి సముద్రం లోపలికి వస్తోంది. ఎంత మట్టి వేసినా అలలు కొట్టుకుపోతాయి.
+అంటే ముందు ఆ నీళ్లని ఆపాలి. ఈ రెండు వైపులనీ కలుపుతూ ఒక పెద్ద అడ్డుగోడ... అలలను తట్టుకునేంత బలంగా.
+మనం ఇప్పుడు ఆలోచించిన పనినే అప్పట్లో విలియం హార్న్‌బీ అనే గవర్నర్ చేపట్టాడు. 1784లో ఆ అడ్డుకట్ట పూర్తయింది.
+ఇప్పుడు గోడ వెనక చూడండి.
+సముద్రం ఇక లోపలికి రావడం లేదు. మునిగిపోయే నేలని ఆరబెట్టి, నింపి వాడుకోవచ్చు.
+ఎంత స్థలం వచ్చిందో తెలుసా? దాదాపు నాలుగు వందల ఎకరాలు!
+ఇక్కడ వీధులు, ఇళ్లు, మార్కెట్లు కట్టుకుందాం.
+కానీ కొన్ని దీవులు ఇంకా విడిగానే ఉన్నాయి. వాటి మధ్య నింపడానికి ఇంత మట్టి ఎక్కడి నుంచి తెస్తాం?
+మన దీవుల్లోనే కొండలు ఉన్నాయి కదా!
+వాటిని కొంత తవ్వి, ఆ మట్టితో నింపుదాం.
+ఒకచోట నేల చదునవుతోంది... ఇంకోచోట కొత్త నేల తయారవుతోంది.
+మన నగరం ఆకారమే మారిపోతోంది.
+ఇప్పుడు దక్షిణాన ఈ దీవిని చూడండి. దీని పేరు కొలాబా.
+ఇక్కడికి ఇంకా పడవలోనే వెళ్లాలి. జనం ఎక్కువై పడవలు బోల్తా పడిన రోజులూ ఉన్నాయి.
+ఈ మధ్యలో ఒక చిన్న దీవి ఉంది కదా?
+దాన్ని కూడా కలుపుతూ ఒక రాతి దారి కడితే?
+1838లో వాళ్లు అదే చేశారు.
+ఇప్పుడు పైనుంచి చూడండి. మొదట చూసిన ఏడు దీవులు గుర్తున్నాయా? ఇప్పుడు ఒక దీవి నుంచి ఇంకోదానికి నడిచే వెళ్లొచ్చు.
+కానీ నగరం ఇక్కడితో ఆగలేదు. సముద్రం వైపు ఇంకా పెరుగుతూనే ఉంది.
+ఇక్కడ సముద్రం నుంచి మరికొంత నేలను తయారుచేశారు. దానిమీద ఒక పొడవైన రోడ్డు వచ్చింది.
+దాని ఆకారాన్ని గమనించండి...
+గుర్తుపట్టారా?
+అదే మెరైన్ డ్రైవ్!
+మనం ఇప్పటిదాకా కలిసి కట్టుకున్న ఈ నగరం ఊహాజనితమైన నగరం కాదు.
+వందల ఏళ్ల క్రితం మొదలైన నిజమైన కథ ఇది.
+మనం నిర్మించింది... నేటి ముంబై నగరానికి పునాది.
+ఒకప్పుడు సముద్రం ఉన్న చోట... ఇప్పుడు ఒక మహానగరం ఉంది.
+
+## Audiovisual plan (my additions; the narration is untouched)
+- **Decision device:** whenever the narrator proposes something ("What if we fill…", "an embankment…", "dig into the hills…", "a stepping stone…"), a dashed amber ghost of the change appears first, then it gets built for real. The viewer sees their idea become land.
+- **Land as the main character:** one terrain in code, with the sea level animated by the tide. Reclamation raises the ground inside a mask; hill-cutting lowers a hill while the marsh beside it rises; draining pulls the water back across the flats.
+- **Progress view:** at three moments (start, after the wall, "go back up") the camera returns to the same high angle with the seven island outlines, and the open gaps close one by one. Viewers literally see their progress.
+- **Human scale at each decision:**
+  - a basket of earth tipped into the shallow channel (low tide, people wading);
+  - storm waves pouring through the big gap at eye level;
+  - stone laid along the embankment, then waves breaking on it while it holds;
+  - picks on the hill and carts to the marsh;
+  - the overloaded ferry at water level;
+  - the Marine Drive curve at night, at street height.
+- **Cutaway (one moment, no extra narration):** as the wall finishes, a quick slice shows the earth core with its stone sea face (SIMPLIFIED).
+- **Light runs through the day:** dawn islands → day trade → storm at the gap → golden embankment → day of building → dusk at Colaba → night reveal.
+- **The reveal:**
+  - "Look familiar?" is held on the curve as the streetlights switch on one by one into the Queen's Necklace.
+  - "That's Marine Drive."
+  - The camera rises over the lit city, the seven amber outlines glow, and the old sea between them is shown in amber.
+  - Then "…modern Mumbai".
+- **On-screen labels:** RECONSTRUCTION · ILLUSTRATIVE and ISLAND SHAPES APPROXIMATE. GREAT BREACH appears on screen only, so the narration stays the owner's.
+- **Sound (ST-15):** gulls and lapping water → harbour bustle → earth tipping and wading feet → surf rushing through the gap → stone laying and waves on a wall that holds → water draining to silence → picks and carts → ferry splash → quiet at the progress view → night traffic and the sea under the reveal. Music grows across the build.
+- **Reuse from Charminar:** the engine, houses, shops, people, labels, captions, finalize and QC. New pieces: the terrain and tide system, boats and ships, the embankment, hill-cutting, and the Marine Drive lights.
+- **Approvals:** voice (one take each) → a preview with sound in EN + TE covering the opening and the wall-and-drain sequence (the new terrain technique, WF-02) → full render → 4 exports, covers, post copy and QC.
+- **Credits:** voice ≈ 1,900 + new sounds ≈ 100. Visuals cost nothing.
 
 ## Source register (RS-01, checked Dec 12, 2026)
 | ID | Claim | Source | Date checked |
@@ -72,9 +146,3 @@ Rules: main `ff6954e` (Mode A, Dec 12, 2026).
 - **The "first land":** Pydhonie is said as "probably", as the source has it.
 - **Population:** marked ESTIMATE.
 - **Joining date:** said as "in 1838 it opens" for the Colaba Causeway. Some sources date the full joining to 1845; that is when the Mahim–Bandra link to Salsette opened, which is outside the seven.
-
-## Credits estimate
-- **Voice:** about 2,300 credits (longer script).
-- **New sounds:** about 100 credits (surf through a gap, wall collapse, tide rush, hill-cutting, ferry splash).
-- **Visuals:** code-built, so 0. No paid footage.
-- **Total:** about 2,400 credits.
