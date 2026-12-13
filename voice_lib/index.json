@@ -13456,5 +13456,65 @@
   "speaker": "NARRATOR",
   "line": "ALL",
   "dur": 84.69
+ },
+ {
+  "lang": "en",
+  "text": "Mumbai Short full narration (script v3, 38 lines; lines 0-2 later replaced)",
+  "file": "voice_lib/en/f13215d77eb7.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Mumbai Short, Dec 12 2026 (one take; exact text in /home/claude/mumbai tts files / videos/2026-12-19_mumbai-islands)",
+  "tag": "mumbai_short",
+  "speaker": "NARRATOR",
+  "line": "ALL",
+  "dur": 141.09
+ },
+ {
+  "lang": "te",
+  "text": "Mumbai Short narration lines 0-29 (script v3; generation stopped after line 29)",
+  "file": "voice_lib/te/b2822897997c.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Mumbai Short, Dec 12 2026 (one take; exact text in /home/claude/mumbai tts files / videos/2026-12-19_mumbai-islands)",
+  "tag": "mumbai_short",
+  "speaker": "NARRATOR",
+  "line": "0-29",
+  "dur": 162.69
+ },
+ {
+  "lang": "te",
+  "text": "Mumbai Short narration lines 30-39 (script v3)",
+  "file": "voice_lib/te/5eb106a490d8.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Mumbai Short, Dec 12 2026 (one take; exact text in /home/claude/mumbai tts files / videos/2026-12-19_mumbai-islands)",
+  "tag": "mumbai_short",
+  "speaker": "NARRATOR",
+  "line": "30-39",
+  "dur": 40.52
+ },
+ {
+  "lang": "en",
+  "text": "Mumbai Short new opening: \"This is Mumbai. But the land beneath this city was once... seven separate islands. Imagine I gave you those seven islands. How would you turn them into this?\"",
+  "file": "voice_lib/en/b83329fb4689.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Mumbai Short, Dec 12 2026 (one take; exact text in /home/claude/mumbai tts files / videos/2026-12-19_mumbai-islands)",
+  "tag": "mumbai_short",
+  "speaker": "NARRATOR",
+  "line": "0-2",
+  "dur": 9.56
+ },
+ {
+  "lang": "te",
+  "text": "Mumbai Short new opening: \"ఇది మన ముంబై. కానీ ఒకప్పుడు ఇదంతా ఒకే నేల కాదు... ఏడు వేర్వేరు దీవులు. సరే, ఈ ఏడు దీవులూ మీకిస్తే... వీటిని కలిపి ఈ నగరాన్ని ఎలా కడతారు?\"",
+  "file": "voice_lib/te/ea4cfbc081a7.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Mumbai Short, Dec 12 2026 (one take; exact text in /home/claude/mumbai tts files / videos/2026-12-19_mumbai-islands)",
+  "tag": "mumbai_short",
+  "speaker": "NARRATOR",
+  "line": "0-2",
+  "dur": 11.89
  }
 ]

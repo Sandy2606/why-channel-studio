@@ -13,6 +13,7 @@ const LANG = P.get('lang') === 'te' ? 'te' : 'en';
 const B = window.MB_BEATS[LANG], D = B.D, G = window.MB_GEO, IN = window.MB_INDIA;
 const S = k => B.S[String(k)] ?? B.S[String(Math.floor(k))], E = k => B.E[String(k)] ?? B.E[String(Math.floor(k))];
 document.body.classList.add(LANG); if (RENDER) document.body.classList.add('render');
+if (P.get('cover') === '1') { const st = document.createElement('style'); st.textContent = '#ui,#year,#src,svg#lines{display:none!important}'; document.head.appendChild(st); }
 
 /* ---------- helpers ---------- */
 let seed = 21; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;

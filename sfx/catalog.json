@@ -1015,5 +1015,53 @@
   "dur": 6.03,
   "role": "Small courtyard fountain trickle (loop)",
   "source": "ElevenLabs SFX v2, Dec 12 2026 (Charminar Short)"
+ },
+ "amb_surf_gap": {
+  "file": "amb/surf_gap.mp3",
+  "dur": 10.03,
+  "role": "Surf pouring through a gap in a sea wall (loop)",
+  "source": "ElevenLabs SFX v2, Dec 12 2026 (Mumbai Short)"
+ },
+ "amb_tide_flats": {
+  "file": "amb/tide_flats.mp3",
+  "dur": 12.04,
+  "role": "Low tide on mud flats: trickles, birds (loop)",
+  "source": "ElevenLabs SFX v2, Dec 12 2026 (Mumbai Short)"
+ },
+ "amb_earth_dump": {
+  "file": "amb/earth_dump.mp3",
+  "dur": 8.05,
+  "role": "Baskets of earth and stone dumped (loop)",
+  "source": "ElevenLabs SFX v2, Dec 12 2026 (Mumbai Short)"
+ },
+ "amb_waves_wall": {
+  "file": "amb/waves_wall.mp3",
+  "dur": 10.03,
+  "role": "Waves hitting a stone sea wall (loop)",
+  "source": "ElevenLabs SFX v2, Dec 12 2026 (Mumbai Short)"
+ },
+ "amb_picks_carts": {
+  "file": "amb/picks_carts.mp3",
+  "dur": 10.03,
+  "role": "Picks on rock and handcarts (loop)",
+  "source": "ElevenLabs SFX v2, Dec 12 2026 (Mumbai Short)"
+ },
+ "sfx_boat_capsize": {
+  "file": "amb/boat_capsize.mp3",
+  "dur": 4.05,
+  "role": "Small boat tipping over, splash",
+  "source": "ElevenLabs SFX v2, Dec 12 2026 (Mumbai Short)"
+ },
+ "amb_water_drain": {
+  "file": "amb/water_drain.mp3",
+  "dur": 6.03,
+  "role": "Water draining away over mud (loop)",
+  "source": "ElevenLabs SFX v2, Dec 12 2026 (Mumbai Short)"
+ },
+ "amb_night_seafront": {
+  "file": "amb/night_seafront.mp3",
+  "dur": 12.04,
+  "role": "Seafront at night: distant traffic, sea (loop)",
+  "source": "ElevenLabs SFX v2, Dec 12 2026 (Mumbai Short)"
  }
 }
