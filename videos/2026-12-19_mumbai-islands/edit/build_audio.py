@@ -9,7 +9,7 @@ import numpy as np, soundfile as sf
 REPO = '/home/claude/why-channel-studio'; SR = 48000
 WD = sys.argv[1]; BEATS = json.loads(open(f'{REPO}/pipeline/why_engine/productions/mumbai/media/beats.js').read().split('=', 1)[1].rstrip(';\n'))
 CLOSE = {('en', 'yt'): 'f4f5713943b7', ('en', 'ig'): '0af613292892', ('te', 'yt'): 'f8ba48f18ee6', ('te', 'ig'): '1b82e8e9fc8b'}
-MUSIC = f'{REPO}/music/beneath_the_heavy_swell.m4a'   # rough cut: library track (curiosity/progress), pending the owner's listen
+MUSIC = f'{REPO}/music/the_last_threshold.m4a'   # owner left the choice to Claude (Dec 12): the only major-key, most rhythmic and brightest library track — curiosity, adventure, building
 
 def load(p):
     o = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
@@ -30,7 +30,11 @@ def build(L):
     def hit(x, at, db, fo=.4):
         n0 = int(at * SR); m = min(len(x), N - n0); env = np.minimum(1, (m - np.arange(m)) / max(1, fo * SR)); amb[n0:n0 + m] += x[:m] * env * 10 ** (db / 20)
     harb, vill, surf, tidef, earth, waves, picks, boat, drain, night = F('amb_harbour'), F('amb_village'), own('surf_gap'), own('tide_flats'), own('earth_dump'), own('waves_wall'), own('picks_carts'), own('boat_capsize'), own('water_drain'), own('night_seafront')
-    bed(harb, 0, S(7), -27, 1.0, 1.0)                                  # islands, open water
+    city = F('amb_oldcity_traffic')
+    bed(city, 0, S(1) + .3, -22, .3, .6)                               # real Mumbai: traffic on Marine Drive
+    bed(harb, S(1), S(7), -27, 1.0, 1.0)                               # islands, open water
+    bed(city, S(33) + .2, S(34), -26, .3, .5)                          # the real promenade
+    bed(city, S(37) - .3, D, -27, .6, 2.0)                             # and the real city at the end
     bed(vill, S(3) - .3, S(11), -29, .8, 1.0)                          # Koli village, the town grows
     bed(F('sfx_ship_bell'), S(4) + .6, S(4) + 4, -26, .1, 1.0)         # ships arrive
     bed(tidef, S(7) - .2, E(8) + .5, -22, .8, .8)                      # low tide on the flats

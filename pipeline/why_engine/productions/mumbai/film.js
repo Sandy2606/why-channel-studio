@@ -405,10 +405,10 @@ const KEYS = [
   [S(20) + .2, [300, 190, -220], [90, 12, -380]],                     // hills on Parel
   [S(22), [320, 240, -160], [-20, 0, -360]],
   [E(23) + .3, [300, 340, -80], [-60, 0, -330]],
-  [S(24), [40, 260, 990], [-170, 0, 760]],                            // Colaba, golden light
-  [S(25) + .4, [-10, 55, 740], [-110, 2, 680]],
-  [S(27), [40, 190, 830], [-130, 0, 640]],
-  [S(28) + .6, [20, 160, 840], [-130, 0, 640]],
+  [S(24), [-150, 360, 1010], [-210, 0, 780]],                            // Colaba, golden light
+  [S(25) + .4, [-60, 300, 900], [-160, 0, 700]],
+  [S(27), [-40, 330, 860], [-120, 0, 660]],
+  [S(28) + .6, [-60, 360, 900], [-150, 0, 690]],
   [S(29) + .3, OVER[0], OVER[1]],                                     // joined (flash compare)
   [S(31), [-560, 240, 280], [-190, 0, 400]],                          // Back Bay
   [S(32), MD_CAM[0], MD_CAM[1]],
@@ -434,7 +434,7 @@ const FLASH = [
   { a: S(17) + .1, before: S(11), dur: 1.2 },                          // behind the wall: sea → 400 acres
   { a: S(29) + .6, before: .5, dur: 1.2 },                             // seven islands → one island
 ];
-const GROW = { a: S(34) + .7, b: S(34) + 3.2 };                        // ending: islands → city in a rush
+const GROW = { a: S(34) + .7, b: Math.min(S(34) + 3.2, S(36) - .2) };                        // ending: islands → city in a rush
 function stateTime(t) {
   for (const f of FLASH) { const u = t - f.a; if (u >= 0 && u < f.dur) { const ph = Math.floor(u / (f.dur / 4)); return ph % 2 === 0 ? f.before : t; } }
   if (t >= GROW.a - .45 && t < GROW.a) return .5;                     // the seven islands, at night

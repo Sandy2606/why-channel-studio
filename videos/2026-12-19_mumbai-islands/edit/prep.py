@@ -12,7 +12,7 @@ WD = sys.argv[1]; REPO = '/home/claude/why-channel-studio'; SR = 48000; V0 = 1.0
 BREATH = {'en': .12, 'te': .14}
 # holds after semantic lines (seconds): decisions and their results get time to land
 # v4 recovery (owner, Dec 12 evening): keep it moving. Narration and construction overlap; only a few short beats after a result.
-HOLD = {9: .4, 14: .6, 16: .5, 17: .4, 28: .4, 33: .6, 37: .6}
+HOLD = {1: .6, 9: .4, 14: .6, 16: .5, 17: .4, 28: .4, 33: .6, 37: .6}
 # Trims made by cutting the existing takes at sentence boundaries (no new voice, no speed-up). Index = line in tts_<L>.txt (0-based);
 # '*' drops the whole line (its beats S/E collapse to the cut, so the film's keys stay valid).
 CUTS = {'en': {4: ['More people move in.'], 7: ["The water here isn't deep."], 10: ["That's actually what happened here."], 22: '*',
