@@ -9,11 +9,57 @@ Reads vo_<L>.mp3, words_en.json, chunks_te.json, tts_<L>.txt (exact voiced lines
 import json, re, sys, difflib, subprocess
 import numpy as np, soundfile as sf
 WD = sys.argv[1]; REPO = '/home/claude/why-channel-studio'; SR = 48000; V0 = 1.0
-BREATH = {'en': .12, 'te': .26}
+BREATH = {'en': .12, 'te': .14}
 # holds after semantic lines (seconds): decisions and their results get time to land
-# v2 (owner, Dec 12: "feel the transformation"): the sea gets time to be a threat, the closing of the wall gets a beat,
-# the drain plays with no words, and the 400 acres get a moment before the city starts.
-HOLD = {8: 1.2, 9: .5, 11: .4, 12: 2.0, 13: 1.4, 14: 2.4, 15: 1.0, 16: 3.2, 17: 1.8, 18: 1.4, 22: 1.0, 25: .6, 27: 1.3, 29: 1.0, 32: 1.8, 33: .6, 37: 1.2}
+# v4 recovery (owner, Dec 12 evening): keep it moving. Narration and construction overlap; only a few short beats after a result.
+HOLD = {9: .4, 14: .6, 16: .5, 17: .4, 28: .4, 33: .6, 37: .6}
+# Trims made by cutting the existing takes at sentence boundaries (no new voice, no speed-up). Index = line in tts_<L>.txt (0-based);
+# '*' drops the whole line (its beats S/E collapse to the cut, so the film's keys stay valid).
+CUTS = {'en': {4: ['More people move in.'], 7: ["The water here isn't deep."], 10: ["That's actually what happened here."], 22: '*',
+               25: ['Some of those boats get so overcrowded that they capsize.'], 29: ["Now let's go back up."], 30: '*', 35: '*'},
+        'te': {4: ['కొత్తగా జనాలు వస్తున్నారు.'], 7: ['అంటే మరీ లోతు లేదన్నమాట.'], 10: ['నిజంగా అప్పట్లో చేసింది కూడా ఇదే.'],
+               12: ['ఎంత మట్టి వేసినా అలలు కొట్టుకుపోతాయి.'], 22: '*', 25: ['జనం ఎక్కువై పడవలు బోల్తా పడిన రోజులూ ఉన్నాయి.'],
+               29: ['ఇప్పుడు పైనుంచి చూడండి.'], 30: '*', 32: '*', 36: '*'}}
+
+def trim(L, tts, shown, sw, times, vo):
+    """Drop the cut sentences from the voice, the word list and both texts. Returns new (tts, shown, sw, times, vo)."""
+    keep = [True] * len(sw); shown = list(shown); tts = list(tts)
+    for g, spec in CUTS[L].items():
+        idx = [i for i, (w, gg) in enumerate(sw) if gg == g]
+        if spec == '*':
+            for i in idx: keep[i] = False
+            shown[g] = ''; tts[g] = ''; continue
+        toks = [norm(sw[i][0]) for i in idx]
+        for sent in spec:
+            st = [norm(w) for w in sent.split()]
+            pos = next(k for k in range(len(toks) - len(st) + 1) if toks[k:k + len(st)] == st)
+            for k in range(pos, pos + len(st)): keep[idx[k]] = False
+            assert sent in shown[g], (L, g, sent); shown[g] = ' '.join(shown[g].replace(sent, ' ').split())
+            tts[g] = ' '.join(tts[g].replace(sent, ' ').split())
+    # delete each run of dropped words: from 0.25 s after the last kept word to just before the next kept word
+    dele, i = [], 0
+    while i < len(sw):
+        if keep[i]: i += 1; continue
+        j = i
+        while j < len(sw) and not keep[j]: j += 1
+        a = (times[i - 1][1] - .12 + .25) if i > 0 else 0.0
+        b = (times[j][0] - .05) if j < len(sw) else len(vo) / SR
+        def quiet(t0, w=.3):   # snap a cut to the quietest 20 ms nearby (Telugu word times are estimates within each phrase)
+            best, tb = 9, t0
+            for k in np.arange(max(0, t0 - w), min(len(vo) / SR - .02, t0 + w), .01):
+                r = float(np.sqrt(np.mean(vo[int(k * SR):int(k * SR) + 960] ** 2) + 1e-12))
+                if r < best - 1e-4 or (abs(r - best) < 1e-4 and abs(k - t0) < abs(tb - t0)): best, tb = r, k + .01
+            return tb
+        a, b = quiet(a) if i > 0 else a, quiet(b) if j < len(sw) else b
+        if b > a: dele.append((a, b))
+        i = j
+    parts, prev = [], 0.0
+    for a, b in dele: parts.append(vo[int(prev * SR):int(a * SR)]); prev = b
+    parts.append(vo[int(prev * SR):]); vo2 = np.concatenate(parts)
+    rm = lambda t: t - sum(min(b, max(a, t)) - a for a, b in dele)
+    sw2 = [x for x, k in zip(sw, keep) if k]; t2 = [(rm(s0), rm(e0)) for (s0, e0), k in zip(times, keep) if k]
+    print(L, 'trimmed', round(sum(b - a for a, b in dele), 1), 's')
+    return tts, shown, sw2, t2, vo2
 # Telugu has one extra line ("notice its shape") before "Look familiar?": map TE line -> semantic key
 SEM = {'en': lambda i: i, 'te': lambda i: i if i <= 31 else (31.5 if i == 32 else i - 1)}
 norm = lambda s: re.sub(r'[^\w]', '', s.lower().replace('‌', ''))
@@ -57,14 +103,19 @@ def build(L):
     shown = [l for l in open(f'{WD}/script_{L}.txt').read().split('\n') if l.strip()]
     assert len(tts) == len(shown), (L, len(tts), len(shown))
     sw, times = align(L, tts)
-    vo = load(f'{WD}/vo_{L}.mp3'); dur = len(vo) / SR
+    vo = load(f'{WD}/vo_{L}.mp3')
+    tts, shown, sw, times, vo = trim(L, tts, shown, sw, times, vo); dur = len(vo) / SR
+    open(f'{WD}/script_{L}_v4.txt', 'w').write('\n'.join(x for x in shown if x) + '\n')
     nl = len(tts); ls = [None] * nl; le = [None] * nl
     for (w, g), (s, e) in zip(sw, times):
         ls[g] = s if ls[g] is None else min(ls[g], s); le[g] = e if le[g] is None else max(le[g], e)
-    # cut points: middle of the gap after each line; added time = breath + hold
+    for g in range(nl):                       # dropped lines: zero-length at the previous line's end
+        if ls[g] is None: ls[g] = le[g] = le[g - 1]
+    full = [g for g in range(nl) if any(gg == g for _, gg in sw)]
+    # cut points: between consecutive spoken lines; added time = breath + hold (hold keyed by the earlier line)
     cuts, add = [], []
-    for i in range(nl - 1):
-        a0, a1 = min(le[i] - .12, ls[i + 1]) - .05, max(le[i] - .12, ls[i + 1]) + .05   # search the quietest 20 ms between the lines
+    for i, i2 in zip(full, full[1:]):
+        a0, a1 = min(le[i] - .12, ls[i2]) - .05, max(le[i] - .12, ls[i2]) + .05   # search the quietest 20 ms between the lines
         best, cp = 9, (a0 + a1) / 2
         for k in np.arange(a0, a1, .01):
             r = float(np.sqrt(np.mean(vo[int(k * SR):int(k * SR) + 960] ** 2) + 1e-12))
@@ -80,7 +131,7 @@ def build(L):
     sf.write(f'{WD}/voice_{L}.wav', out, SR)
     # captions: words shown exactly as the on-screen script (numbers as digits); voiced/spelled-out words are matched per line
     caps = []
-    for g in range(nl):
+    for g in full:
         idx = [i for i, (w, gg) in enumerate(sw) if gg == g]; s0, e0 = times[idx[0]][0], times[idx[-1]][1]
         words = shown[g].split(); n = sum(len(w) for w in words) or 1
         if len(words) == len(idx):   # same tokens: use real word times

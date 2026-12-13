@@ -10,7 +10,7 @@ const { chromium } = require('playwright'); const path = require('path'); const 
   const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--allow-file-access-from-files', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); const errs = [];
   p.on('pageerror', e => errs.push(e.message));
-  await p.goto('file://' + path.resolve(page) + `?render=1&p=${prod}&lang=${lang}`);
+  await p.goto('file://' + path.resolve(page) + `?render=1&p=${prod}&lang=${lang}${process.env.QS ? "&" + process.env.QS : ""}`);
   await p.waitForFunction(() => window.WHY_RENDER && window.WHY_RENDER.ready, null, { timeout: 30000 });
   const info = await p.evaluate(() => ({ dur: window.WHY_RENDER.duration, start: window.WHY_RENDER.start, cues: window.WHY_RENDER.cues() }));
   if (cuesOut) fs.writeFileSync(cuesOut, JSON.stringify(info, null, 1));
