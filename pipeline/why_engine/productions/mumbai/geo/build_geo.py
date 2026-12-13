@@ -52,11 +52,23 @@ def organic(poly, amp, wl, seed, step=3.0):
     g = Polygon(out).buffer(0)
     g = g.buffer(amp * .6).buffer(-amp * 1.2).buffer(amp * .6)
     return max(g.geoms, key=lambda q: q.area) if g.geom_type == 'MultiPolygon' else g
-# v2: the islands come from the TIFR 'Seven Islands of Bombay' map (CC BY-SA 3.0, via Wikimedia Commons), fitted onto today's coastline
-# (fit_svg.py: similarity + one stretch, 98% of the island area falls on today's land). The hand-drawn ISL_LL above is the fallback.
-SVGI = json.load(open('/home/claude/mumbai/ref/svg_islands_world.json'))['islands']
+# v3: the islands are traced from the 1843 Murphy map (public domain; ref/fit1843.py registers it onto today's coast, IoU 0.73 with the
+# first fit). The hand-drawn ISL_LL above only names the islands.
+SVGI = json.load(open(sys.argv[4] if len(sys.argv) > 4 else '/home/claude/mumbai/ref/islands_1843_world.json'))['islands']   # traced from the public-domain 1843 map, registered onto the ward outline
 isl = {k: Polygon(SVGI[k]).buffer(3).buffer(-3).intersection(city.buffer(6)).buffer(0) for k in ISL_LL}
-rocks = unary_union([Polygon(SVGI[k]).buffer(0) for k in ('bA', 'bB', 'bC')])
+isl = {k: (max(g.geoms, key=lambda q: q.area) if g.geom_type == 'MultiPolygon' else g) for k, g in isl.items()}
+rocks = Polygon()
+# keep the islands apart (the 1843 map's dotted joins and labels can touch): every pair gets a channel of open water
+names_ = list(isl)
+for ia in range(len(names_)):
+    for ib in range(ia + 1, len(names_)):
+        a_, b_ = names_[ia], names_[ib]
+        if isl[a_].distance(isl[b_]) < 14:
+            cut = isl[a_].buffer(7).intersection(isl[b_].buffer(7)).buffer(10)
+            isl[a_] = isl[a_].difference(cut).buffer(0); isl[b_] = isl[b_].difference(cut).buffer(0)
+            isl[a_] = max(isl[a_].geoms, key=lambda q: q.area) if isl[a_].geom_type == 'MultiPolygon' else isl[a_]
+            isl[b_] = max(isl[b_].geoms, key=lambda q: q.area) if isl[b_].geom_type == 'MultiPolygon' else isl[b_]
+            print('separated', a_, b_)
 isl = {k: (max(g.geoms, key=lambda q: q.area) if g.geom_type == 'MultiPolygon' else g) for k, g in isl.items()}
 islands = unary_union(list(isl.values()) + [rocks])
 reclaim = city.difference(islands).buffer(0)

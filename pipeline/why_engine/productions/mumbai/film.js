@@ -66,7 +66,9 @@ const TOD = [
   [S(29), 10, 258, '#ffb27a', 2.6, .85, '#5b6e9c', '#eab08c', '#d6b4a2', 1.0],
   [S(31), 3, 265, '#ff9e6a', 1.6, .7, '#34477a', '#d98f72', '#a48b8a', 1.02],          // dusk on Back Bay
   [S(32), -8, 270, '#a9bcff', .95, .85, '#1a2c55', '#465a86', '#33415e', 1.6],       // night, moonlit and readable
-  [D, -8, 270, '#a9bcff', .95, .85, '#1a2c55', '#465a86', '#33415e', 1.6],
+  [S(36) + 1.6, -8, 270, '#a9bcff', .95, .85, '#1a2c55', '#465a86', '#33415e', 1.6],
+  [S(37) - .3, 1, 235, '#ff8a4a', .45, .4, '#1b2440', '#e3753a', '#5a4a52', 1.3],     // last light: a dark skyline against the glow, like the real dusk shot that follows
+  [D, 1, 235, '#ff8a4a', .45, .4, '#1b2440', '#e3753a', '#5a4a52', 1.3],
 ];
 let NIGHT = 0;
 function applyTOD(t) {
@@ -78,7 +80,7 @@ function applyTOD(t) {
   const top = mixC(C(a[6]), C(b[6]), k), hor = mixC(C(a[7]), C(b[7]), k), fog = mixC(C(a[8]), C(b[8]), k);
   scene.fog.color.copy(fog); R.toneMappingExposure = lerp(a[9], b[9], k);
   const pos = skyG.attributes.position, col = skyG.attributes.color;
-  for (let j = 0; j < pos.count; j++) { const y = pos.getY(j) / 11000; const c = y < 0 ? fog : hor.clone().lerp(top, ss(y * 2.2)); col.setXYZ(j, c.r, c.g, c.b); }
+  for (let j = 0; j < pos.count; j++) { const y = pos.getY(j) / 11000; const c = y < 0 ? fog : hor.clone().lerp(top, ss(y * 6)); col.setXYZ(j, c.r, c.g, c.b); }
   col.needsUpdate = true;
   NIGHT = ss(seg(t, S(32) - 2.5, S(32) + .6));
   return dir;
@@ -382,10 +384,10 @@ const KEYS = [
   [S(3), [140, 330, 760], [-20, 0, 470]],                             // down to the Fort shore
   [S(4) + .4, [330, 170, 650], [120, 0, 470]],                        // the harbour
   [S(5) + .3, [90, 55, 580], [-20, 8, 480]],                          // into the town
-  [S(6), [260, 210, 360], [60, 0, 170]],                              // the next houses go where?
-  [S(7) + .4, [150, 40, 190], [44, 0, 125]],                          // low tide in the Pydhonie channel
-  [S(9), [170, 95, 215], [44, 0, 122]],
-  [S(10) + .6, [150, 75, 195], [44, 2, 120]],
+  [S(6), [G1C[0] + 220, 210, G1C[1] + 220], [G1C[0] + 10, 0, G1C[1] + 30]],                              // the next houses go where?
+  [S(7) + .4, [G1C[0] + 105, 40, G1C[1] + 70], [G1C[0], 0, G1C[1]]],                          // low tide in the Pydhonie channel
+  [S(9), [G1C[0] + 125, 95, G1C[1] + 95], [G1C[0], 0, G1C[1]]],
+  [S(10) + .6, [G1C[0] + 105, 75, G1C[1] + 75], [G1C[0], 2, G1C[1]]],
   [S(11) + .3, [-60, 520, 180], [-260, 0, -110]],                     // the great gap
   [S(12) + .2, [-580, 110, -80], [-250, 0, -120]],                     // the sea pours in
   [E(12) + .3, [-540, 80, -190], [-240, 0, -120]],
@@ -413,8 +415,8 @@ const KEYS = [
   [S(34) - .3, [-470, 150, 170], [-160, 0, 500]],
   [S(34) + .4, OVER[0], OVER[1]],                                     // the whole story from above
   [S(36) + 1.6, OVER[0], OVER[1]],
-  [S(37) - .2, MD_CAM[0], MD_CAM[1]],                                 // back to Marine Drive → real footage
-  [D, [MD_CAM[0][0] + 10, MD_CAM[0][1] + 8, MD_CAM[0][2] - 12], MD_CAM[1]],
+  [S(37) - .2, [-275, 8, 300], [-170, 30, 620]],                     // low over the bay, looking at the skyline → the same view, for real
+  [D, [-270, 9, 310], [-170, 30, 620]],
 ];
 const CAMO = P.get('cam') ? P.get('cam').split(',').map(Number) : null;
 function camAt(t) {
@@ -484,7 +486,7 @@ function frame(tR) {
   sun.target.position.copy(gpt).setY(0); sun.position.copy(sun.target.position).addScaledVector(sdir, 3000);
 
   const lp = landProgress(t); const ty = tide(t); updateTerrain(t, lp, ty); water.position.y = ty;
-  waterMat.color.copy(mixC(C('#3f8590'), C('#14284a'), NIGHT)); waterMat.color.lerp(C('#5b6b72'), ss(seg(tR, S(11), S(12))) * (1 - ss(seg(tR, E(13), S(14) + 1))));
+  waterMat.color.copy(mixC(C('#3f8590'), C('#14284a'), NIGHT)); waterMat.color.lerp(C('#4a3a3c'), ss(seg(tR, S(37) - 1.2, S(37) - .3))); waterMat.color.lerp(C('#5b6b72'), ss(seg(tR, S(11), S(12))) * (1 - ss(seg(tR, E(13), S(14) + 1))));
 
   /* the surge through the breach */
   const surge = ss(seg(t, S(11) + .5, S(12) + .5)) * (1 - ss(seg(t, S(13) + 1, E(13) + .5)));
