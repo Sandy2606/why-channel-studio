@@ -28,11 +28,12 @@ canvas{position:absolute;inset:0;width:1080px;height:1920px}
 svg#lines{position:absolute;inset:0;width:1080px;height:1920px}
 </style></head>
 <body>
-<div id="stage"><canvas id="c" width="1080" height="1920"></canvas><div id="grade"></div><canvas id="map" width="1080" height="1920"></canvas><svg id="lines" viewBox="0 0 1080 1920"></svg><div id="ui"><div id="year"><b>TODAY</b><i></i></div></div></div>
+<div id="stage"><canvas id="c" width="1080" height="1920"></canvas><div id="grade"></div><canvas id="map" width="1080" height="1920"></canvas><svg id="lines" viewBox="0 0 1080 1920"></svg><div id="ui"><div id="src" style="position:absolute;left:50%;bottom:520px;transform:translateX(-50%);font:700 30px 'Space Mono';color:#0A0A0A;background:rgba(244,241,234,.9);padding:8px 22px;border-radius:12px;opacity:0;white-space:nowrap"></div><div id="year"><b>TODAY</b><i></i></div></div></div>
 <div id="bar"><button id="play">Play</button><input id="seek" type="range" min="0" max="180" step="0.02" value="0" style="flex:1"><span id="time"></span></div>
 <script src="media/beats.js"></script>
 <script src="media/geo.js"></script>
 <script src="media/india.js"></script>
+<script src="media/map1843.js"></script>
 <script type="importmap">{"imports":{"three":"../../engine3d/vendor/three.module.min.js"}}</script>
 <script type="module" src="film.js"></script>
 </body></html>

@@ -94,7 +94,7 @@ const zoneAt = (x, z) => { for (const k of ['bb', 'cause', 'g1', 'flats', 'docks
 const landAt = (x, z) => islandAt(x, z) || (inPoly(x, z, CITY) ? (zoneAt(x, z) || 'misc') : null);
 const big = k => ZONES[k].reduce((a, p) => (p.length > a.length ? p : a), []);
 const HILLC = G.hillC, HILLR = G.hillR;
-const FORT = [-30, 470], MANDVI = [48, 350];   // the Koli village sits on the east shore, just north of where our town starts
+const FORT = [-30, 490], MANDVI = [-5, 330];   // the Koli village sits on the east shore, just north of where our town starts
 const ROADF = (() => { const f = big('flats'); const [cx, cz] = cen(f); return [[WALL[0][0] + 8, WALL[0][1] - 25], [cx - 10, cz + 10], [cx + 70, cz + 30], [-120, 90]]; })();   // first road across the wall's land
 
 /* ---------- terrain ---------- */
@@ -131,11 +131,11 @@ function updateTerrain(t, lp, ty) {
   for (let i = 0; i < NV; i++) {
     const x = TP.getX(i), z = TP.getZ(i); let h = base[i], fresh = 0; const n = nz[i];
     let m = MK.g1[i]; if (m > 0) { h = lerp(h, 1.5 + n * .2, m * lp.g1); fresh = Math.max(fresh, m * lp.g1); }
-    m = MK.flats[i]; if (m > 0) { const u = clamp((x - WALL[0][0]) / 170); const dp = clamp((lp.drain * 1.3 - u) / .3); h = lerp(h, .7 + n * .5, m * dp); h = lerp(h, 1.4 + n * .25, m * lp.fillF); fresh = Math.max(fresh, m * Math.max(dp * .35, lp.fillF) * (1 - settleF * .8)); }
+    m = MK.flats[i]; if (m > 0) { const u = clamp((x + 300) / 150); const dp = clamp((lp.drain * 1.3 - u) / .3); h = lerp(h, .7 + n * .5, m * dp); h = lerp(h, 1.4 + n * .25, m * lp.fillF); fresh = Math.max(fresh, m * Math.max(dp * .35, lp.fillF) * (1 - settleF * .8)); }
     if (mH[i] > 0) h -= Math.max(0, h - (1.8 + n * .2)) * lp.hill * clamp(mH[i] * 3);
     m = MK.marsh[i]; if (m > 0) { const d = Math.hypot(x - HILLC[0], z - HILLC[1]); const p = clamp((lp.hill * 1.6 - d / 700) / .6); h = lerp(h, 1.4 + n * .2, m * p); fresh = Math.max(fresh, m * p * (1 - settleM * .8)); }
     m = MK.marsh2[i]; if (m > 0) { h = lerp(h, 1.4 + n * .2, m * lp.marsh2); fresh = Math.max(fresh, m * lp.marsh2 * (1 - settleM * .8)); }
-    m = MK.cause[i]; if (m > 0) { const u = clamp((z - 470) / 330); const p = clamp((lp.cause * 1.25 - u) / .25); h = lerp(h, 1.5 + n * .15, m * p); fresh = Math.max(fresh, m * p * (1 - settleC * .8)); }
+    m = MK.cause[i]; if (m > 0) { const u = clamp((z - 540) / 350); const p = clamp((lp.cause * 1.25 - u) / .25); h = lerp(h, 1.5 + n * .15, m * p); fresh = Math.max(fresh, m * p * (1 - settleC * .8)); }
     m = Math.max(MK.docks[i], MK.misc[i]); if (m > 0) { h = lerp(h, 1.5, m * lp.dk); fresh = Math.max(fresh, m * lp.dk * (1 - settleC * .8)); }
     m = MK.bb[i]; if (m > 0) { const u = clamp((z - 230) / 310); const p = clamp((lp.bb * 1.3 - (1 - u) * .3) / .7); h = lerp(h, 1.5, m * p); fresh = Math.max(fresh, m * p); }
     TP.setY(i, h);
@@ -248,7 +248,7 @@ const AWN = LOTS.filter(l => l.type === 'old' && rnd() < .18).map(l => ({ x: l.x
 const awnI = new THREE.InstancedMesh(new THREE.BoxGeometry(1, .25, 1), new THREE.MeshStandardMaterial({ roughness: .8 }), AWN.length); AWN.forEach((a, i) => awnI.setColorAt(i, C(['#c0392b', '#e1a23a', '#2e7d6b', '#d35400', '#8e44ad'][i % 5]))); scene.add(awnI);
 
 /* ---------- Koli villages: thatched huts, beached boats, nets drying, palms ---------- */
-const KOLI = [[-242, -520], [-205, 820], [-18, -820], MANDVI, [-300, -60]];
+const KOLI = [[-205, -520], [-235, 830], [-20, -600], MANDVI];
 const HUTS = [], BEACH = [], NETS = [];
 for (const [cx, cz] of KOLI) { for (let i = 0; i < 16; i++) { const x = cx + (rnd() - .5) * 46, z = cz + (rnd() - .5) * 46; if (islandAt(x, z)) HUTS.push([x, z, rnd() * 6]); }
   for (let i = 0; i < 6; i++) { const a = rnd() * 6.28, r = 28 + rnd() * 18; const x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r; if (!islandAt(x, z)) BEACH.push([x, z, rnd() * 6]); }
@@ -269,7 +269,7 @@ const palmT = new THREE.InstancedMesh(new THREE.CylinderGeometry(.2, .32, 1, 5),
 const NS = 8; const shipI = new THREE.InstancedMesh(hullG, plain('#4a3222'), NS), mastI = new THREE.InstancedMesh(new THREE.CylinderGeometry(.35, .45, 1, 6).translate(0, .5, 0), plain('#3d2a1a'), NS * 2), shipSail = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ color: '#f3ede0', side: THREE.DoubleSide }), NS * 2);
 shipI.castShadow = mastI.castShadow = true; scene.add(shipI, mastI, shipSail);
 const SHIPS = []; for (let i = 0; i < NS; i++) SHIPS.push({ x: 120 + (i % 4) * 55 + rnd() * 15, z: 380 + Math.floor(i / 4) * 90 + rnd() * 20, a: S(4) + i * .3, sx: 520 + rnd() * 200 });
-const QUAY = [20, 450];
+const QUAY = [10, 470];
 const NB = 30; const boatI = new THREE.InstancedMesh(hullG, plain('#6e4b2c'), NB), sailI = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ color: '#efe6d2', side: THREE.DoubleSide }), NB); boatI.castShadow = true; scene.add(boatI, sailI);
 const routes = [...SHIPS.slice(0, 6).map(s => [[s.x - 8, s.z], [QUAY[0] + 15, QUAY[1] + (s.z - 450) * .2]]), [[-260, -480], [-330, -430], [-380, -520]], [[-260, 800], [-320, 760], [-360, 860]], [[-20, -860], [-80, -900], [10, -940]], [[90, 240], [160, 260], [230, 200]]];
 const BOATS = []; for (let i = 0; i < NB; i++) BOATS.push({ r: routes[i % routes.length], o: rnd(), sp: .03 + rnd() * .025, cargo: i % routes.length < 6 });
@@ -335,7 +335,7 @@ const CITY_D = amberLine(CITY, true, true, 5, 6, 22, '#FFD27A');                
 const GH_G1 = amberLine(big('g1'), true, true, 3, 1.4, 5), GH_WALL = amberLine([[WALL[0][0] - 7, WALL[0][1] + 8], [WALL[1][0] - 7, WALL[1][1] - 8]], false, true, 9, 2.6, 7);
 const GH_HILL = amberLine(Array.from({ length: 40 }, (_, i) => [HILLC[0] + Math.cos(i / 40 * 6.28) * HILLR, HILLC[1] + Math.sin(i / 40 * 6.28) * HILLR]), true, true, 32, 4, 14);
 const GH_MARSH = amberLine(big('marsh'), true, true, 4, 4, 18), GH_ARROW = amberLine([[HILLC[0] - 50, HILLC[1]], [-90, -300]], false, true, 24, 5, 14);
-const CAUSE_L = [cen(ISL.bombay).map((v, i) => i ? 470 : -95), cen(ISL.owi), cen(ISL.colaba)];
+const CAUSE_L = [[-55, 560], cen(ISL.owi), cen(ISL.colaba)];
 const GH_CAUSE = amberLine(CAUSE_L, false, true, 4, 3, 9);
 const GF_G1 = ghostFill(ZONES.g1, 3), GF_MARSH = ghostFill(ZONES.marsh, 4), GF_FLATS = ghostFill(ZONES.flats, 3), GF_CITY = ghostFill([CITY], 2, '#FFD27A');
 const TR_FLATS = amberLine(big('flats'), true, false, 4, 4.5); const TR_N = TR_FLATS.geometry.attributes.position.count;
@@ -354,7 +354,7 @@ seaOver.rotation.x = -Math.PI / 2; seaOver.position.set((X0 + X1) / 2, 7, (Z0 + 
 const ui = document.getElementById('ui'), svg = document.getElementById('lines'), yearB = document.querySelector('#year b'), yearI = document.querySelector('#year i'), yearD = document.getElementById('year');
 const WC = cen(big('flats')), CAUSEC = cen(big('cause'));
 const LBL = [
-  ...Object.keys(ISL).map(k => ({ t: TX.isl[k], p: [...(k === 'bombay' ? [-150, 4, 300] : [cen(ISL[k])[0], 4, cen(ISL[k])[1]])], a: S(1) + 2.2 + .12 * Object.keys(ISL).indexOf(k), b: S(2) + 1.2, mini: true })),
+  ...Object.keys(ISL).map(k => ({ t: TX.isl[k], p: [...(k === 'bombay' ? [-150, 4, 300] : [cen(ISL[k])[0], 4, cen(ISL[k])[1]])], a: S(1) + 3.6 + .1 * Object.keys(ISL).indexOf(k), b: S(2) + 1.4, mini: true })),
   { t: TX.koli, p: [MANDVI[0], 4, MANDVI[1]], a: S(3) + .6, b: S(4) + .3 },
   { t: TX.harbour, p: [200, 4, 430], a: S(4) + .3, b: S(5) },
   { t: TX.pyd, s: TX.pydSub, p: [G1C[0], 6, G1C[1]], a: S(10) + .3, b: S(11) },
@@ -381,29 +381,30 @@ const KEYS = [
   [S(2) + .6, OVER[0], OVER[1]],
   [S(3), [140, 330, 760], [-20, 0, 470]],                             // down to the Fort shore
   [S(4) + .4, [330, 170, 650], [120, 0, 470]],                        // the harbour
-  [S(5) + .3, [110, 55, 560], [10, 8, 470]],                          // into the town
+  [S(5) + .3, [90, 55, 580], [-20, 8, 480]],                          // into the town
   [S(6), [260, 210, 360], [60, 0, 170]],                              // the next houses go where?
-  [S(7) + .4, [150, 40, 210], [40, 0, 150]],                          // low tide in the Pydhonie channel
-  [S(9), [170, 95, 235], [40, 0, 148]],
-  [S(10) + .6, [150, 75, 215], [40, 2, 145]],
-  [S(11) + .3, [-120, 520, 330], [-250, 0, -30]],                     // the great gap
-  [S(12) + .2, [-560, 110, -10], [-260, 0, -40]],                     // the sea pours in
-  [E(12) + .3, [-520, 80, -120], [-240, 0, -40]],
-  [S(13) + 1.6, [-380, 95, 120], [-292, 0, -50]],                     // stop the sea: along the wall line
-  ...(() => { const [ax, az] = frontAt(S(14) + 1), [bx, bz] = frontAt(lerp(S(14), E(14), .5)); return [
-    [S(14), [ax - 34, 12, az + 26], [ax, 2, az - 6]],
-    [lerp(S(14), E(14), .5), [bx - 38, 16, bz + 30], [bx, 3, bz - 4]],
-    [lerp(S(14), E(14), .82), [-470, 130, 150], [-270, 0, -50]]]; })(),
-  [S(15) + .3, [-430, 190, 80], [-200, 0, -30]],                      // behind the wall
-  [E(16), [-470, 420, 160], [-170, 0, -40]],
-  [S(17) + .2, [-470, 420, 160], [-170, 0, -40]],                     // (flash compare happens here)
-  [E(18), [-360, 470, 260], [-140, 0, -20]],
+  [S(7) + .4, [150, 40, 190], [44, 0, 125]],                          // low tide in the Pydhonie channel
+  [S(9), [170, 95, 215], [44, 0, 122]],
+  [S(10) + .6, [150, 75, 195], [44, 2, 120]],
+  [S(11) + .3, [-60, 520, 180], [-260, 0, -110]],                     // the great gap
+  [S(12) + .2, [-580, 110, -80], [-250, 0, -120]],                     // the sea pours in
+  [E(12) + .3, [-540, 80, -190], [-240, 0, -120]],
+  [S(13) + 1.6, [-350, 95, 60], [-270, 0, -130]],                     // stop the sea: along the wall line
+  ...(() => { const [ax, az] = frontAt(S(14) + .2), [bx, bz] = frontAt(lerp(S(14), E(14), .5)); const dx = (WALL[1][0] - WALL[0][0]) / WLEN, dz = (WALL[1][1] - WALL[0][1]) / WLEN, nx = dz, nzz = -dx;   // along the wall, and its sea side
+    return [
+    [S(14), [ax - dx * 55 + nx * 30, 18, az - dz * 55 + nzz * 30], [ax + dx * 6, 2, az + dz * 6]],
+    [lerp(S(14), E(14), .5), [bx - dx * 48 + nx * 26, 17, bz - dz * 48 + nzz * 26], [bx + dx * 10, 3, bz + dz * 10]],
+    [lerp(S(14), E(14), .82), [-480, 140, 90], [-270, 0, -130]]]; })(),
+  [S(15) + .3, [-470, 200, 40], [-230, 0, -120]],                      // behind the wall
+  [E(16), [-520, 430, 120], [-220, 0, -120]],
+  [S(17) + .2, [-520, 430, 120], [-220, 0, -120]],                     // (flash compare happens here)
+  [E(18), [-420, 480, 160], [-200, 0, -100]],
   [S(19) + .4, OVER[0], OVER[1]],                                     // progress view
-  [S(20) + .2, [260, 190, -260], [60, 12, -420]],                     // hills on Parel
-  [S(22), [280, 230, -200], [0, 0, -400]],
-  [E(23) + .3, [250, 330, -120], [-60, 0, -380]],
+  [S(20) + .2, [300, 190, -220], [90, 12, -380]],                     // hills on Parel
+  [S(22), [320, 240, -160], [-20, 0, -360]],
+  [E(23) + .3, [300, 340, -80], [-60, 0, -330]],
   [S(24), [40, 260, 990], [-170, 0, 760]],                            // Colaba, golden light
-  [S(25) + .4, [-60, 55, 720], [-150, 2, 660]],
+  [S(25) + .4, [-10, 55, 740], [-110, 2, 680]],
   [S(27), [40, 190, 830], [-130, 0, 640]],
   [S(28) + .6, [20, 160, 840], [-130, 0, 640]],
   [S(29) + .3, OVER[0], OVER[1]],                                     // joined (flash compare)
@@ -441,10 +442,12 @@ function stateTime(t) {
 
 /* ---------- the India locator (2D, drawn over the 3D view at the start) ---------- */
 const mapC = document.getElementById('map'), mx = mapC.getContext('2d');
+const M43 = window.MB_MAP1843, m43 = new Image(); m43.src = M43.src; const srcEl = document.getElementById('src');
+const SRC = { en: '1843 MAP OF THE ISLANDS · PUBLIC DOMAIN', te: '1843 నాటి దీవుల మ్యాప్ · PUBLIC DOMAIN' }[LANG];
 const LL = G.ll, PX_LON = (H / 2) / (TOP_H * Math.tan(17 * Math.PI / 180)) * LL.kx, PX_LAT = PX_LON * LL.kz / LL.kx;
 function drawMap(t) {
-  const a0 = S(1) + .2, z1 = S(1) + 2.1, x0 = S(1) + 2.2, x1 = S(1) + 3.0;
-  const vis = t < x1 ? 1 - ss(seg(t, x0, x1)) : 0; mapC.style.opacity = vis; if (vis <= 0) return;
+  const a0 = S(1) + .2, z1 = S(1) + 2.1, x0 = S(1) + 3.3, x1 = S(1) + 3.9, mA = S(1) + 2.0, mB = S(1) + 2.5;
+  srcEl.style.opacity = 0; const vis = t < x1 ? 1 - ss(seg(t, x0, x1)) : 0; mapC.style.opacity = vis; if (vis <= 0) return;
   const k = Math.pow(ss(seg(t, a0, z1)), 1.6); const s0 = 34, s1 = PX_LON; const s = s0 * Math.pow(s1 / s0, k);
   const cIndia = [79.5, 21.5], cM = [LL.lon0, LL.lat0]; const f = 1 - Math.pow(s0 / s, 1.0) * (1 - 0) ; const w = clamp((Math.log(s) - Math.log(s0)) / (Math.log(s1) - Math.log(s0)));
   const cx = lerp(cIndia[0], cM[0], ss(Math.min(1, w * 3.2))), cy = lerp(cIndia[1], cM[1], ss(Math.min(1, w * 3.2)));
@@ -459,6 +462,9 @@ function drawMap(t) {
       mx.fillStyle = '#a9a487'; mx.fill(); mx.globalAlpha = 1; }
   const cityA = ss(seg(t, z1 - .9, z1 - .2)); if (cityA > 0) { mx.beginPath(); CITY.forEach(([x, z], i) => { const lo = LL.lon0 + x / LL.kx, la = LL.lat0 - z / LL.kz; i ? mx.lineTo(X(lo), Y(la)) : mx.moveTo(X(lo), Y(la)); }); mx.closePath();
     mx.globalAlpha = Math.max(cityA, fine); mx.fillStyle = '#e8dcc0'; mx.fill(); mx.lineWidth = 8; mx.strokeStyle = '#FFD27A'; mx.setLineDash([22, 14]); mx.stroke(); mx.setLineDash([]); mx.globalAlpha = 1; }
+  const mk = ss(seg(t, mA, mB)); srcEl.textContent = SRC; srcEl.style.opacity = mk * (1 - ss(seg(t, x0, x1)));
+  if (mk > 0 && m43.complete) { const A = M43.A; const P0 = proj([A[0][2], 0, A[1][2]]), PX = proj([A[0][0] * m43.width + A[0][2], 0, A[1][0] * m43.width + A[1][2]]), PY = proj([A[0][1] * m43.height + A[0][2], 0, A[1][1] * m43.height + A[1][2]]);
+    mx.save(); mx.globalAlpha = mk; mx.setTransform((PX[0] - P0[0]) / m43.width, (PX[1] - P0[1]) / m43.width, (PY[0] - P0[0]) / m43.height, (PY[1] - P0[1]) / m43.height, P0[0], P0[1]); mx.drawImage(m43, 0, 0); mx.restore(); }
   const pinA = 1 - ss(seg(t, z1 - 1.0, z1 - .4)); if (pinA > 0) { const px = X(72.84), py = Y(18.98); const r = 16 + 8 * Math.sin(t * 6);
     mx.globalAlpha = pinA; mx.fillStyle = '#FFB224'; mx.beginPath(); mx.arc(px, py, r, 0, 6.29); mx.fill(); mx.lineWidth = 6; mx.strokeStyle = '#0A0A0A'; mx.stroke();
     mx.font = LANG === 'te' ? "900 64px WhyTelugu" : "64px 'Archivo Black'"; mx.fillStyle = '#F4F1EA'; const right = px < 420; mx.textAlign = right ? 'left' : 'right'; mx.fillText(TX.mumbai, right ? px + 34 : px - 34, py + 20);
@@ -563,10 +569,10 @@ function frame(tR) {
   { const [x, z] = inl(.5, -40); refl.position.set(x, ty + .05, z); refl.scale.set(260, 1, 320); refl.material.opacity = .12 * NIGHT * lampOn; }
 
   /* overlays */
-  const outK = Math.max(ss(seg(tR, S(1) + 1.9, S(1) + 2.6)) * (1 - seg(tR, S(2) + 1.2, S(3) + .2)), ss(seg(tR, S(19) + .2, S(19) + 1)) * (1 - seg(tR, S(20) - .4, S(20) + .2)),
+  const outK = Math.max(ss(seg(tR, S(1) + 3.3, S(1) + 3.9)) * (1 - seg(tR, S(2) + 1.2, S(3) + .2)), ss(seg(tR, S(19) + .2, S(19) + 1)) * (1 - seg(tR, S(20) - .4, S(20) + .2)),
     ss(seg(tR, S(29) + .2, S(29) + .8)) * (1 - seg(tR, S(30) - .2, S(30) + .5)), ss(seg(tR, GROW.a - .45, GROW.a)) * (1 - ss(seg(tR, S(36) + 1.4, S(36) + 2))));
   OUT.forEach(l => l.material.opacity = outK * .95);
-  const cityK = Math.max(ss(seg(tR, S(1) + 2.0, S(1) + 2.6)) * (1 - seg(tR, S(2) + 1.4, S(3) + .3)), ss(seg(tR, S(29) + 1.9, S(29) + 2.4)) * (1 - seg(tR, S(30), S(30) + .6)));
+  const cityK = Math.max(ss(seg(tR, S(1) + 3.4, S(1) + 4.0)) * (1 - seg(tR, S(2) + 1.4, S(3) + .3)), ss(seg(tR, S(29) + 1.9, S(29) + 2.4)) * (1 - seg(tR, S(30), S(30) + .6)));
   CITY_D.material.opacity = cityK; GF_CITY.material.opacity = .14 * Math.sin(Math.PI * seg(tR, lerp(S(2), E(2), .45), E(2) + .6));
   const ghost = (l, a, b, done) => { const k = eo(seg(tR, a, a + .8)) * (1 - ss(seg(tR, done, done + .6))); l.material.opacity = k; };
   ghost(GH_G1, S(8) + .2, E(8) + .8, E(9)); ghost(GH_WALL, S(13) + .4, S(13) + 1.5, E(13) + .6); ghost(GH_HILL, S(21) + .2, S(21) + 1.2, S(23)); ghost(GH_MARSH, S(21) + .5, S(21) + 1.2, S(23)); ghost(GH_ARROW, S(21) + .8, S(21) + 1.2, S(23)); ghost(GH_CAUSE, S(27) + .3, S(27) + 1.4, S(28) + .4);
@@ -601,7 +607,7 @@ function frame(tR) {
 }
 
 window.WHY_RENDER = { ready: false, duration: D, start: 0, cues: () => [], seek: t => { frame(t); return true; } };
-document.fonts.ready.then(() => { window.WHY_RENDER.ready = true; frame(+(P.get('t') || 0)); });
+Promise.all([document.fonts.ready, m43.decode().catch(() => {})]).then(() => { window.WHY_RENDER.ready = true; frame(+(P.get('t') || 0)); });
 if (!RENDER) {
   const seek = document.getElementById('seek'); seek.max = D; seek.oninput = () => frame(+seek.value);
   let t0 = null, playing = false; const loop = () => { if (!playing) return; const t = ((performance.now() - t0) / 1000) % D; seek.value = t; frame(t); requestAnimationFrame(loop); };

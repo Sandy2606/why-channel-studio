@@ -52,26 +52,41 @@ def organic(poly, amp, wl, seed, step=3.0):
     g = Polygon(out).buffer(0)
     g = g.buffer(amp * .6).buffer(-amp * 1.2).buffer(amp * .6)
     return max(g.geoms, key=lambda q: q.area) if g.geom_type == 'MultiPolygon' else g
-isl = {k: organic(W(v), 9, 140, i).intersection(city.buffer(6)).buffer(0) for i, (k, v) in enumerate(ISL_LL.items())}
+# v2: the islands come from the TIFR 'Seven Islands of Bombay' map (CC BY-SA 3.0, via Wikimedia Commons), fitted onto today's coastline
+# (fit_svg.py: similarity + one stretch, 98% of the island area falls on today's land). The hand-drawn ISL_LL above is the fallback.
+SVGI = json.load(open('/home/claude/mumbai/ref/svg_islands_world.json'))['islands']
+isl = {k: Polygon(SVGI[k]).buffer(3).buffer(-3).intersection(city.buffer(6)).buffer(0) for k in ISL_LL}
+rocks = unary_union([Polygon(SVGI[k]).buffer(0) for k in ('bA', 'bB', 'bC')])
 isl = {k: (max(g.geoms, key=lambda q: q.area) if g.geom_type == 'MultiPolygon' else g) for k, g in isl.items()}
-islands = unary_union(list(isl.values()))
+islands = unary_union(list(isl.values()) + [rocks])
 reclaim = city.difference(islands).buffer(0)
 
 # --- reclamation zones, in order of precedence (each takes what the earlier ones left)
 coast = city.exterior
 bb_band = city.intersection(coast.buffer(24)).intersection(W([(72.80, 18.921), (72.829, 18.921), (72.829, 18.957), (72.80, 18.957)]))
-ZONES_LL = [
-    ('bb', None),                                                                                                  # Back Bay strip: Marine Drive
-    ('cause', [(72.80, 18.885), (72.845, 18.885), (72.845, 18.931), (72.80, 18.931)]),                             # gaps Colaba–Old Woman's–Bombay
-    ('g1', [(72.835, 18.954), (72.847, 18.954), (72.847, 18.969), (72.835, 18.969)]),                              # Pydhonie channel
-    ('flats', [(72.8095, 18.9710), (72.8215, 18.9710), (72.8215, 18.9835), (72.8095, 18.9835)]),                   # low ground behind the breach (~400 acres)
-    ('docks', [(72.834, 18.924), (72.86, 18.924), (72.86, 18.962), (72.834, 18.962)]),                             # east-shore reclamation
-    ('marsh', [(72.795, 18.955), (72.848, 18.955), (72.848, 19.06), (72.795, 19.06)]),                             # remaining flats & marshes, west/central
-    ('marsh2', [(72.84, 18.955), (72.90, 18.955), (72.90, 19.07), (72.84, 19.07)]),                                # east (Sewri–Wadala side)
+# derived from the islands: the wall closes the Great Breach between Bombay's north-west arm and Worli's south tip
+bw = [c for c in isl['bombay'].exterior.coords if c[0] < -120]; A = min(bw, key=lambda c: c[1])
+B = max(isl['worli'].exterior.coords, key=lambda c: c[1])
+WALL = [(A[0] - 6, A[1] + 4), (B[0] - 6, B[1] - 4)]
+from shapely.geometry import box as _box
+def near(a, b):
+    from shapely.ops import nearest_points
+    p1, p2 = nearest_points(a, b); return ((p1.x + p2.x) / 2, (p1.y + p2.y) / 2)
+G1P = near(isl['bombay'], isl['mazagaon'])
+bz = isl['bombay'].bounds
+FLATS_W = float(sys.argv[3]) if len(sys.argv) > 3 else 150
+ZW = [
+    ('bb', bb_band),
+    ('cause', _box(-700, bz[3] - 70, 200, 1100)),
+    ('g1', Point(G1P).buffer(70)),
+    ('flats', _box(min(A[0], B[0]) - 20, B[1] - 10, min(A[0], B[0]) + FLATS_W, A[1] + 10)),
+    ('docks', _box(0, 150, 400, bz[3] - 70)),
+    ('marsh', _box(-700, -1100, 60, 1100)),
+    ('marsh2', _box(0, -1100, 800, 1100)),
 ]
 left = reclaim; zones = {}
-for name, ll in ZONES_LL:
-    g = bb_band if name == 'bb' else organic(W(ll), 16, 260, hash(name) % 1000)
+for k_, (name, g) in enumerate(ZW):
+    g = g if name == 'bb' else organic(g, 14, 240, 40 + k_)
     z = left.intersection(g).buffer(0); zones[name] = z; left = left.difference(z).buffer(0)
 zones['misc'] = left
 for k, z in zones.items(): print(f'{k:7s} {z.area / 1e4 * 1e2:8.1f} ha')   # unit^2 = 100 m^2
@@ -110,7 +125,10 @@ for lon, lat, r, hh in HILLS_LL:
     x, z = w(lon, lat); q = np.hypot(GX - x, GZ - z) / r
     h += np.where((q < 1) & m_isl, hh * (np.cos(q * np.pi) * .5 + .5), 0)
 # the hill we cut for fill (Parel side, next to the marsh) — illustrative
-HC = w(72.843, 19.012); HCR, HCH = 46, 20
+pc = isl['parel']; cx_, cz_ = pc.centroid.x, pc.centroid.y
+HCR, HCH = 40, 20
+inner = pc.buffer(-HCR * .8); cands = [(cx_ - dx, cz_ + dz) for dx in range(0, 200, 10) for dz in range(-60, 140, 20)]
+HC = next((c for c in sorted(cands, key=lambda c: -(cx_ - c[0]) + .2 * abs(c[1] - cz_ - 40)) if inner.contains(Point(c))), (cx_, cz_))
 q = np.hypot(GX - HC[0], GZ - HC[1]) / HCR; m_hill = np.where(q < 1, np.cos(q * np.pi) * .5 + .5, 0) * m_isl
 h += HCH * m_hill
 # the Great Breach: a deeper channel through the gap between Bombay and Worli
@@ -142,7 +160,7 @@ cs = list(city.exterior.coords); idx = [i for i, c in enumerate(cs) if -260 < c[
 arc = [cs[i] for i in range(min(idx), max(idx) + 1)]
 if arc[0][1] < arc[-1][1]: arc = arc[::-1]
 arc = LineString(arc).simplify(2).coords[:]
-WALL = [w(72.8105, 18.9715), w(72.8100, 18.9895)]
+print('wall', WALL)
 geo = {
     'grid': {'X0': X0, 'X1': X1, 'Z0': Z0, 'Z1': Z1, 'STEP': STEP, 'NX': NX, 'NZ': NZ},
     'h': b64(np.round(h * 100), np.int16), 'nz': b64(np.round(nz * 100), np.int16),
@@ -155,6 +173,10 @@ geo = {
     'ARC': [[round(x, 1), round(y, 1)] for x, y in arc],
     'WALL': [[round(x, 1), round(y, 1)] for x, y in WALL],
     'OUTER': outer_coords,
+    'POI': {'fort': [round(v, 1) for v in max(isl['bombay'].exterior.coords, key=lambda c: c[1] + .3 * c[0])], 'g1': [round(v, 1) for v in G1P],
+            'mandvi': [round(v, 1) for v in max([c for c in isl['bombay'].exterior.coords if c[1] < G1P[1] + 200], key=lambda c: c[0])],
+            'worliN': [round(v, 1) for v in min(isl['worli'].exterior.coords, key=lambda c: c[1])], 'colabaS': [round(v, 1) for v in max(isl['colaba'].exterior.coords, key=lambda c: c[1])],
+            'mahim': [round(v, 1) for v in isl['mahim'].centroid.coords[0]], 'bombayS': [round(bz[0], 1), round(bz[3], 1)]},
     'll': {'lon0': LON0, 'lat0': LAT0, 'kx': KX, 'kz': KZ},
 }
 out = sys.argv[2] if len(sys.argv) > 2 else '../media/geo.js'
