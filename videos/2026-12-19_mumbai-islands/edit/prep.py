@@ -11,7 +11,9 @@ import numpy as np, soundfile as sf
 WD = sys.argv[1]; REPO = '/home/claude/why-channel-studio'; SR = 48000; V0 = 1.0
 BREATH = {'en': .12, 'te': .26}
 # holds after semantic lines (seconds): decisions and their results get time to land
-HOLD = {8: 1.2, 9: .5, 12: 1.0, 13: 1.6, 14: .9, 15: 1.3, 17: .8, 18: 1.4, 22: 1.0, 25: .6, 27: 1.3, 29: 1.0, 32: 1.8, 33: .6, 37: 1.2}
+# v2 (owner, Dec 12: "feel the transformation"): the sea gets time to be a threat, the closing of the wall gets a beat,
+# the drain plays with no words, and the 400 acres get a moment before the city starts.
+HOLD = {8: 1.2, 9: .5, 11: .4, 12: 2.0, 13: 1.4, 14: 2.4, 15: 1.0, 16: 3.2, 17: 1.8, 18: 1.4, 22: 1.0, 25: .6, 27: 1.3, 29: 1.0, 32: 1.8, 33: .6, 37: 1.2}
 # Telugu has one extra line ("notice its shape") before "Look familiar?": map TE line -> semantic key
 SEM = {'en': lambda i: i, 'te': lambda i: i if i <= 31 else (31.5 if i == 32 else i - 1)}
 norm = lambda s: re.sub(r'[^\w]', '', s.lower().replace('‌', ''))

@@ -94,7 +94,7 @@ const pmask = (x, z, p, f = 10) => clamp(1 - Math.max(0, polyD(x, z, p)) / f);
 
 /* reclamation areas */
 const G1 = [[228, 600], [292, 596], [292, 700], [236, 700]];                      // Pydhonie / Umarkhadi channel (shallow)
-const FLATS = [[-185, 372], [40, 352], [170, 312], [255, 400], [292, 596], [235, 605], [40, 610], [-120, 605], [-235, 620], [-185, 480]];   // the Flats behind the Great Breach
+const FLATS = [[-185, 372], [40, 352], [170, 312], [255, 400], [292, 596], [235, 605], [40, 610], [-120, 605], [-235, 620], [-238, 505], [-185, 470]];   // the Flats (incl. the water just behind the wall line) behind the Great Breach
 const BREACH = [[-300, 490], [-180, 470], [-180, 630], [-300, 640]];               // the Great Breach (open to the west)
 const MARSH = [[-175, -250], [-95, -260], [-90, 330], [-160, 360], [-210, 110], [-180, 40]];   // flats between Mahim, Worli and Parel
 const MARSH2 = [[160, 300], [255, 330], [300, 430], [285, 600], [255, 400]];            // Parel–Mazagaon flats
@@ -103,6 +103,9 @@ const DOCKS = [[230, 700], [280, 700], [262, 1100], [196, 1100], [212, 950]];
 const CAUSE = [[150, 1125], [132, 1198], [146, 1268]];                               // Colaba causeway path
 const WALL = [[-248, 500], [-236, 622]];                                                // Hornby Vellard line
 const HILL = { x: -15, z: 165, r: 55, h: 26 };
+const FIELDS = [[-226, 611], [-40, 607], [-28, 662], [-120, 676], [-214, 672]];   // low paddy fields on Bombay's north shore, behind the breach
+const HAMLET = [-118, 648];
+const ROADF = [[-205, 640], [-90, 560], [40, 500], [160, 455], [262, 470]];        // first road across the reclaimed Flats
 
 /* ---------- terrain ---------- */
 const X0 = -520, X1 = 620, Z0 = -380, Z1 = 1760, STEP = 6;
@@ -110,7 +113,7 @@ const NX = Math.round((X1 - X0) / STEP) + 1, NZ = Math.round((Z1 - Z0) / STEP) +
 const tg = new THREE.PlaneGeometry(X1 - X0, Z1 - Z0, NX - 1, NZ - 1); tg.rotateX(-Math.PI / 2); tg.translate((X0 + X1) / 2, 0, (Z0 + Z1) / 2);
 const TP = tg.attributes.position, NV = TP.count;
 const tcol = new Float32Array(NV * 3); tg.setAttribute('color', new THREE.BufferAttribute(tcol, 3));
-const base = new Float32Array(NV), mG1 = new Float32Array(NV), mF = new Float32Array(NV), mM = new Float32Array(NV), mM2 = new Float32Array(NV), mBB = new Float32Array(NV), mDK = new Float32Array(NV), mC = new Float32Array(NV), mH = new Float32Array(NV), nz = new Float32Array(NV), orig = new Uint8Array(NV), hillB = new Float32Array(NV);
+const mFld = new Float32Array(NV), base = new Float32Array(NV), mG1 = new Float32Array(NV), mF = new Float32Array(NV), mM = new Float32Array(NV), mM2 = new Float32Array(NV), mBB = new Float32Array(NV), mDK = new Float32Array(NV), mC = new Float32Array(NV), mH = new Float32Array(NV), nz = new Float32Array(NV), orig = new Uint8Array(NV), hillB = new Float32Array(NV);
 const hills = [[-215, 760, 45, 16], [-205, 930, 40, 14], [170, 640, 30, 9], [-235, 330, 30, 8], [-235, 200, 26, 6], [150, 1560, 22, 4], [330, 560, 30, 7], [-240, -180, 30, 7]];
 for (let i = 0; i < NV; i++) {
   const x = TP.getX(i), z = TP.getZ(i);
@@ -121,6 +124,7 @@ for (let i = 0; i < NV; i++) {
   const fm = Math.max(pmask(x, z, FLATS, 14), pmask(x, z, MARSH, 12), pmask(x, z, MARSH2, 12)); if (d > -6) h = lerp(h, -.9 + n * .25, fm * (d > 0 ? 1 : .6));
   const g1 = pmask(x, z, G1, 8); h = lerp(h, -.6 + n * .15, g1);
   const br = pmask(x, z, BREACH, 10); h = lerp(h, -3, br * (1 - pmask(x, z, ISL.worli, 2)) * (1 - pmask(x, z, ISL.bombay, 2)));
+  const fl = pmask(x, z, FIELDS, 10); h = lerp(h, .62 + n * .06, fl); mFld[i] = fl;
   base[i] = h; orig[i] = h > .3 ? 1 : 0;
   mG1[i] = pmask(x, z, G1, 6); mF[i] = pmask(x, z, FLATS, 6) * (1 - mG1[i]); mM[i] = pmask(x, z, MARSH, 8); mM2[i] = pmask(x, z, MARSH2, 8); mBB[i] = pmask(x, z, BACKBAY, 6); mDK[i] = pmask(x, z, DOCKS, 6);
   let cd = 1e9; for (let s = 0; s < CAUSE.length - 1; s++) cd = Math.min(cd, segD(x, z, CAUSE[s], CAUSE[s + 1])); mC[i] = clamp(1 - (cd - 5) / 5);
@@ -128,15 +132,15 @@ for (let i = 0; i < NV; i++) {
 }
 const terrain = new THREE.Mesh(tg, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .97, flatShading: false }));
 terrain.receiveShadow = true; terrain.castShadow = true; scene.add(terrain);
-const COLS = { bed: C('#2a5257'), mud: C('#7d7660'), wet: C('#857a5a'), sand: C('#bba679'), grass: C('#86a04e'), grass2: C('#6f8f3f'), hill: C('#5f7f3c'), rock: C('#8c826a'), fresh: C('#8f7d55'), urban: C('#c4b796') };
+const COLS = { bed: C('#2a5257'), mud: C('#7d7660'), wet: C('#857a5a'), sand: C('#bba679'), grass: C('#86a04e'), grass2: C('#6f8f3f'), hill: C('#5f7f3c'), rock: C('#8c826a'), fresh: C('#8f7d55'), paddy: C('#8fae4f'), mudwet: C('#5e5544'), urban: C('#c4b796') };
 const HC = new THREE.Color();
 
 /* ---------- state of the land at time t ---------- */
 function landProgress(t) {
   return {
     g1: ss(seg(t, E(8) + .2, E(9) - .2)),                    // the channel fill
-    drain: seg(t, lerp(S(16), E(16), .45), E(16) + 1.6),    // flats behind the wall dry out (front sweeps west → east, from the wall)
-    fillF: ss(seg(t, E(16) + .6, S(18) + .6)),              // …and are filled
+    drain: seg(t, lerp(S(16), E(16), .3), E(16) + 3.0),    // flats behind the wall dry out (front sweeps west → east, from the wall)
+    fillF: ss(seg(t, S(17) - .4, S(18) + .3)),              // …and are filled
     hill: ss(seg(t, S(22) - .2, E(22) + .8)),               // hill cut ↔ marsh fill
     marsh2: ss(seg(t, S(23), E(23))),
     cause: seg(t, E(27) - .6, S(28) + .6),                  // causeway grows
@@ -149,7 +153,7 @@ function updateTerrain(t, lp) {
   for (let i = 0; i < NV; i++) {
     const x = TP.getX(i), z = TP.getZ(i); let h = base[i], fresh = 0;
     if (mG1[i] > 0) { const p = lp.g1; const hh = lerp(h, 1.5 + nz[i] * .2, mG1[i] * p); fresh = Math.max(fresh, mG1[i] * p); h = hh; }
-    if (mF[i] > 0) { const u = clamp((x + 200) / 480); const dp = clamp((lp.drain * 1.5 - u) / .5); h = lerp(h, .47 + nz[i] * .05, mF[i] * dp); h = lerp(h, 1.4 + nz[i] * .25, mF[i] * lp.fillF); fresh = Math.max(fresh, mF[i] * Math.max(dp * .35, lp.fillF) * (1 - settleF * .8)); }
+    if (mF[i] > 0) { const u = clamp((x + 200) / 480); const dp = clamp((lp.drain * 1.3 - u) / .3); h = lerp(h, .7 + nz[i] * .5, mF[i] * dp); h = lerp(h, 1.4 + nz[i] * .25, mF[i] * lp.fillF); fresh = Math.max(fresh, mF[i] * Math.max(dp * .35, lp.fillF) * (1 - settleF * .8)); }
     if (mH[i] > 0) h -= hillB[i] * lp.hill * .85;
     if (mM[i] > 0) { const u = clamp((z + 260) / 620); const p = clamp((lp.hill * 1.3 - (1 - u) * .3) / .7); h = lerp(h, 1.4 + nz[i] * .2, mM[i] * p); fresh = Math.max(fresh, mM[i] * p * (1 - settleM * .8)); }
     if (mM2[i] > 0) { h = lerp(h, 1.4 + nz[i] * .2, mM2[i] * lp.marsh2); fresh = Math.max(fresh, mM2[i] * lp.marsh2 * (1 - settleM * .8)); }
@@ -160,7 +164,9 @@ function updateTerrain(t, lp) {
     let c;
     if (h < -1.6) c = COLS.bed; else if (h < -.4) c = HC.copy(COLS.bed).lerp(COLS.mud, (h + 1.6) / 1.2); else if (h < .35) c = HC.copy(COLS.mud).lerp(COLS.wet, (h + .4) / .75); else if (h < 1.15) c = HC.copy(COLS.wet).lerp(COLS.sand, (h - .35) / .8);
     else if (h < 6) c = HC.copy(COLS.grass).lerp(COLS.grass2, clamp(.5 + nz[i])); else c = HC.copy(COLS.hill).lerp(COLS.rock, clamp((h - 12) / 10));
+    if (mFld[i] > .3 && h > .35) c = HC.clone().lerp(COLS.paddy, mFld[i]);
     if (h > .35 && fresh > 0) c = HC.clone().lerp(COLS.fresh, fresh * .85);
+    if (mF[i] > .2 && h > .2 && lp.fillF < 1) c = HC.clone().copy(c).lerp(COLS.mudwet, mF[i] * (1 - lp.fillF) * .9);
     if (h > 1.1 && !fresh && x > 40 && z > 610 && z < 1140 && inPoly(x, z, ISL.bombay)) c = HC.clone().lerp(COLS.urban, ss(seg(t, S(3), E(5))) * .55);
     tcol[i * 3] = c.r; tcol[i * 3 + 1] = c.g; tcol[i * 3 + 2] = c.b;
   }
@@ -174,10 +180,11 @@ function hAt(x, z) { const fx = clamp((x - X0) / STEP, 0, NX - 1.001), fz = clam
 const waterMat = new THREE.MeshStandardMaterial({ color: '#3f7f8c', roughness: .22, metalness: .2, transparent: true, opacity: .9 });
 const bed = new THREE.Mesh(new THREE.PlaneGeometry(14000, 14000), new THREE.MeshBasicMaterial({ color: '#1f4650' })); bed.rotation.x = -Math.PI / 2; bed.position.y = -7.5; scene.add(bed);
 const water = new THREE.Mesh(new THREE.PlaneGeometry(14000, 14000), waterMat); water.rotation.x = -Math.PI / 2; water.receiveShadow = true; scene.add(water);
+const CLOSE = lerp(S(14), E(14), .78);   // the moment the wall closes
 function tide(t) {
   let y = .25 + .15 * Math.sin(t * .7);
   y = lerp(y, -1.35, ss(seg(t, S(7) - .2, S(7) + 1.6)) * (1 - ss(seg(t, S(10), S(11)))));   // low tide: the channel shows
-  y = lerp(y, .85, ss(seg(t, S(12) - .4, S(12) + 1.2)) * (1 - ss(seg(t, S(14), S(15)))));     // high tide: the sea pours in
+  y = lerp(y, 1.05, ss(seg(t, S(12) - .2, S(12) + 2.6)) * (1 - ss(seg(t, CLOSE + .2, CLOSE + 3.5))));     // storm tide pours in, floods the fields; drops once the wall closes
   return y;
 }
 /* surge foam through the breach, spray on the wall */
@@ -205,12 +212,15 @@ for (let x = -320; x < 440; x += 8) for (let z = -340; z < 1660; z += 8) {
   if (Math.abs(polyD(jx, jz, ISL[zone] || G1)) < 3 && ISL[zone]) continue;
   if (Math.hypot(jx - HILL.x, jz - HILL.z) < 60) continue;
   if (Math.hypot(jx - 185, jz - 880) < 38) continue;
+  if (pmask(jx, jz, FIELDS, 14) > 0) continue;
+  let rd = 1e9; for (let q = 0; q < ROADF.length - 1; q++) rd = Math.min(rd, segD(jx, jz, ROADF[q], ROADF[q + 1]));
+  if (rd < 6) continue;
   let on = 1e9, h = 3 + rnd() * 4, w = 5 + rnd() * 2;
   const df = Math.hypot(jx - 140, jz - 1010);
   if (zone === 'bombay' && jx > 40) on = S(3) + (df / 420) * (E(5) - S(3)) + rnd() * .4;                       // the first town by the harbour
   else if (zone === 'bombay') on = S(10) + rnd() * (E(18) - S(10));
   else if (zone === 'g1') on = E(9) - .3 + rnd() * .8;
-  else if (zone === 'flats') on = S(18) + (clamp((jx + 180) / 470) * .7 + rnd() * .3) * (E(18) + 1.2 - S(18));
+  else if (zone === 'flats') { if (rd > 90 && rnd() < .5) continue; const along = clamp((jx + 205) / 470); on = S(18) + .5 + along * 1.6 + rd / 14 + rnd() * .6; }
   else if (zone === 'marsh' || zone === 'parel' || zone === 'worli' || zone === 'mahim' || zone === 'mazagaon') on = S(23) + rnd() * (S(24) - S(23) + .5);
   else if (zone === 'colaba' || zone === 'owi') on = S(28) + rnd() * 1.5;
   else if (zone === 'bb' || zone === 'docks') on = S(31) + rnd() * 2;
@@ -225,14 +235,14 @@ LOTS.forEach((l, i) => houseI.setColorAt(i, C(HCOL[(rnd() * HCOL.length) | 0])))
 const winMat = new THREE.MeshBasicMaterial({ color: '#ffcf7a', transparent: true, opacity: 0, fog: false });
 const winI = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), winMat, LOTS.length); scene.add(winI);
 /* Koli huts (present from the start) */
-const HUTS = []; for (const [cx, cz, n] of [[-250, 300, 14], [150, 1480, 10], [360, 600, 10], [-250, -150, 10], [-150, 940, 6], [185, 880, 16]]) for (let i = 0; i < n; i++) HUTS.push([cx + (rnd() - .5) * 60, cz + (rnd() - .5) * 60]);
+const HUTS = []; for (const [cx, cz, n] of [[-250, 300, 14], [150, 1480, 10], [360, 600, 10], [-250, -150, 10], [-150, 940, 6], [185, 880, 16], [-118, 648, 16]]) for (let i = 0; i < n; i++) HUTS.push([cx + (rnd() - .5) * 60, cz + (rnd() - .5) * 60]);
 const hutI = new THREE.InstancedMesh(new THREE.ConeGeometry(3.4, 4.2, 6).translate(0, 2.1, 0), plain('#b08a52'), HUTS.length); hutI.castShadow = true; scene.add(hutI);
 /* trees */
-const TREES = []; for (let i = 0; i < 1800; i++) { const x = -320 + rnd() * 760, z = -340 + rnd() * 2000; const zn = finalLand(x, z); if (!zn || !ISL[zn]) continue; TREES.push([x, z, 5 + rnd() * 6]); }
+const TREES = []; for (let i = 0; i < 1800; i++) { const x = -320 + rnd() * 760, z = -340 + rnd() * 2000; const zn = finalLand(x, z); if (!zn || !ISL[zn] || pmask(x, z, FIELDS, 12) > 0) continue; TREES.push([x, z, 5 + rnd() * 6]); }
 const trunkI = new THREE.InstancedMesh(new THREE.CylinderGeometry(.35, .5, 1, 5), plain('#6b5133'), TREES.length);
 const crownI = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), TREES.length);
 trunkI.castShadow = crownI.castShadow = true; scene.add(trunkI, crownI); TREES.forEach((tr, i) => crownI.setColorAt(i, new THREE.Color().setHSL(.25 + rnd() * .06, .4, .28 + rnd() * .1)));
-const PALMS = []; for (let i = 0; i < 380; i++) { const k = Object.keys(ISL)[(rnd() * 7) | 0]; const p = ISL[k]; const a = p[(rnd() * p.length) | 0], b = p[((rnd() * p.length) | 0)]; const u = rnd(); const x = lerp(a[0], b[0], u * .3), z = lerp(a[1], b[1], u * .3); if (polyD(x, z, p) > -2) continue; PALMS.push([x, z, 7 + rnd() * 4]); }
+const PALMS = []; for (let i = 0; i < 380; i++) { const k = Object.keys(ISL)[(rnd() * 7) | 0]; const p = ISL[k]; const a = p[(rnd() * p.length) | 0], b = p[((rnd() * p.length) | 0)]; const u = rnd(); const x = lerp(a[0], b[0], u * .3), z = lerp(a[1], b[1], u * .3); if (polyD(x, z, p) > -2 || pmask(x, z, FIELDS, 12) > 0) continue; PALMS.push([x, z, 7 + rnd() * 4]); }
 const palmT = new THREE.InstancedMesh(new THREE.CylinderGeometry(.25, .4, 1, 5), plain('#7a5b3a'), PALMS.length), palmC = new THREE.InstancedMesh(new THREE.ConeGeometry(2.6, 1.2, 7), plain('#4f7d33'), PALMS.length); palmT.castShadow = palmC.castShadow = true; scene.add(palmT, palmC);
 
 /* ---------- boats, ships ---------- */
@@ -251,7 +261,7 @@ const ferry = new THREE.Group(); scene.add(ferry);
 /* ---------- people (workers, waders, walkers, promenade) ---------- */
 const NP = 700; const pplI = new THREE.InstancedMesh(new THREE.CapsuleGeometry(.22, .6, 2, 6), new THREE.MeshStandardMaterial({ roughness: .8 }), NP); pplI.castShadow = true; scene.add(pplI);
 const CL = ['#efe9dc', '#e4dccb', '#efe9dc', '#9c4a34', '#3e5f7e', '#c99a3e', '#e4dccb', '#4d4a44'];
-const PPL = []; for (let i = 0; i < NP; i++) { PPL.push({ k: i < 90 ? 'wade' : i < 190 ? 'fill' : i < 300 ? 'wall' : i < 400 ? 'dig' : i < 480 ? 'cause' : i < 640 ? 'prom' : 'town', a: rnd(), b: rnd(), p: rnd() * 6.28 }); pplI.setColorAt(i, C(CL[(rnd() * CL.length) | 0])); }
+const PPL = []; for (let i = 0; i < NP; i++) { PPL.push({ k: i < 90 ? 'wade' : i < 190 ? 'fill' : i < 300 ? 'wall' : i < 400 ? 'dig' : i < 480 ? 'cause' : i < 600 ? 'prom' : i < 660 ? 'field' : 'town', a: rnd(), b: rnd(), p: rnd() * 6.28 }); pplI.setColorAt(i, C(CL[(rnd() * CL.length) | 0])); }
 const basketI = new THREE.InstancedMesh(new THREE.BoxGeometry(.6, .4, .6), plain('#8a6a42'), 60); scene.add(basketI);
 const cartI = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, .8, 1).translate(0, .4, 0), plain('#7d5a35'), 24); cartI.castShadow = true; scene.add(cartI);
 
@@ -271,6 +281,16 @@ const frontAt = t => { const fr = clamp(wbAt(t), 0, 1) / 2; return [lerp(WALL[0]
 const WLEN = Math.hypot(WALL[1][0] - WALL[0][0], WALL[1][1] - WALL[0][1]), WANG = Math.atan2(WALL[1][0] - WALL[0][0], WALL[1][1] - WALL[0][1]);
 /* earlier attempt that washes away (TE line "however much earth we throw, the waves wash it away") */
 const pileI = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), plain('#8b6a45'), 40); scene.add(pileI);
+
+/* ---------- the struggle: spray bursts on the sea face, baskets on heads, stranded boats, the first road ---------- */
+const NSP = 110; const sprayI = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ color: '#f4f8f7', roughness: .6, transparent: true, opacity: .6, depthWrite: false }), NSP); scene.add(sprayI);
+const SPR = []; for (let i = 0; i < NSP; i++) SPR.push({ u: rnd(), ph: rnd(), sp: .5 + rnd() * .4, r: .22 + rnd() * .4, dz: (rnd() - .5) * 4 });
+const headI = new THREE.InstancedMesh(new THREE.BoxGeometry(.55, .28, .55), plain('#8a6a42'), 60); headI.castShadow = true; scene.add(headI);
+const STR = [[-120, 520], [10, 470], [120, 420], [-40, 560], [200, 520], [60, 545]];   // boats left on the mud when the water goes
+const strI = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0), plain('#6e4b2c'), STR.length); strI.castShadow = true; scene.add(strI);
+const NRD = 40; const road2I = new THREE.InstancedMesh(new THREE.BoxGeometry(1, .3, 1), plain('#8a7a62'), NRD); road2I.receiveShadow = true; scene.add(road2I);
+const roadPt = u => { const n = ROADF.length - 1, f = clamp(u) * n, i = Math.min(n - 1, Math.floor(f)), k = f - i; return [lerp(ROADF[i][0], ROADF[i + 1][0], k), lerp(ROADF[i][1], ROADF[i + 1][1], k)]; };
+const NCT = 10; const cart2I = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, .8, 1).translate(0, .4, 0), plain('#7d5a35'), NCT); cart2I.castShadow = true; scene.add(cart2I);
 
 /* ---------- Marine Drive: road + streetlights (the Queen's Necklace) ---------- */
 const ARC = [[-132, 912], [-60, 884], [4, 904], [36, 958], [50, 1035], [56, 1092]];
@@ -301,7 +321,8 @@ const OUT = Object.values(ISL).map(p => amberLine(p, true, false, 4, 10));
 const GH_G1 = amberLine(G1, true, true, 3, 1.0, 4), GH_WALL = amberLine([[WALL[0][0] - 6, WALL[0][1] - 8], [WALL[1][0] - 6, WALL[1][1] + 8]], false, true, 8, 2.4, 7), GH_HILL = amberLine(Array.from({ length: 40 }, (_, i) => [HILL.x + Math.cos(i / 40 * 6.28) * HILL.r, HILL.z + Math.sin(i / 40 * 6.28) * HILL.r]), true, true, 30, 4, 14), GH_MARSH = amberLine(MARSH, true, true, 4, 4, 16), GH_CAUSE = amberLine(CAUSE, false, true, 4, 2.4, 7), GH_ARROW = amberLine([[HILL.x - 30, HILL.z], [-130, 120]], false, true, 22, 4, 14);
 const ghostFill = (poly, y) => { const sh = new THREE.Shape(poly.map(([x, z]) => new THREE.Vector2(x, -z))); const g = new THREE.ShapeGeometry(sh); g.rotateX(-Math.PI / 2); g.translate(0, y, 0);
   const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: '#FFB224', transparent: true, opacity: 0, depthTest: false, depthWrite: false, fog: false })); m.renderOrder = 9; scene.add(m); return m; };
-const GF_G1 = ghostFill(G1, 3), GF_MARSH = ghostFill(MARSH, 4);
+const GF_G1 = ghostFill(G1, 3), GF_MARSH = ghostFill(MARSH, 4), GF_FLATS = ghostFill(FLATS, 3);
+const TR_FLATS = amberLine(FLATS, true, false, 4, 4.5); const TR_N = TR_FLATS.geometry.attributes.position.count;
 const RINGS = [[260, 648], [-246, 560], [-130, 140], [272, 470], [138, 1200]].map(([x, z]) => { const m = new THREE.Mesh(new THREE.RingGeometry(16, 22, 48), new THREE.MeshBasicMaterial({ color: '#FFB224', transparent: true, opacity: 0, depthTest: false, fog: false, side: THREE.DoubleSide })); m.rotation.x = -Math.PI / 2; m.position.set(x, 5, z); m.renderOrder = 11; scene.add(m); return m; });
 /* "was sea" overlay: amber where today's land was water at the start */
 const seaTex = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 480; const x = c.getContext('2d'); const img = x.createImageData(256, 480);
@@ -320,7 +341,7 @@ const LBL = [
   { t: TX.face, p: 'face', a: S(14) - .5, b: lerp(S(14), E(14), .5), side: -1 },
   { t: TX.core, p: 'core', a: S(14) - .2, b: lerp(S(14), E(14), .5), side: 1 },
   { t: TX.hornby, s: '1784', p: [-242, 8, 561], a: lerp(S(14), E(14), .55), b: S(15) + 1 },
-  { t: TX.acres, p: [40, 8, 480], a: S(17) + .4, b: S(18) + .5 },
+  { t: TX.acres, p: [40, 8, 500], a: S(17) + 1.6, b: S(18) + .8 },
   { t: TX.colaba, p: [150, 8, 1380], a: S(24) + .4, b: S(25) + 1 },
   { t: TX.owi, p: [132, 6, 1200], a: S(26), b: S(27) + .5 },
   { t: TX.causeway, s: '1838', p: [138, 6, 1200], a: S(28), b: S(29) },
@@ -345,17 +366,24 @@ const KEYS = [
   [S(7) + .4, [330, 32, 720], [258, 0, 650]],
   [S(9), [360, 90, 760], [258, 0, 646]],
   [S(10) + .6, [330, 70, 700], [258, 2, 640]],
-  [S(11) + .3, [-430, 420, 900], [-160, 0, 540]],
-  [S(12) + .2, [-600, 120, 610], [-200, 0, 560]],
-  [E(12) + .3, [-560, 90, 520], [-180, 0, 565]],
-  [S(13) + 1.6, [-300, 95, 720], [-243, 0, 535]],
+  [S(11) + .3, [-30, 120, 790], [-235, 0, 560]],
+  [S(12) + .2, [-30, 10, 684], [-235, 0, 598]],
+  [E(12) + 1.6, [-20, 13, 694], [-235, 0, 596]],
+  [S(13) + 1.2, [-226, 9, 664], [-248, 3, 560]],
+  [lerp(S(13), E(13), .85), [-232, 13, 650], [-246, 3, 545]],
   ...(() => { const [ax, az] = frontAt(S(14) + 1), [bx, bz] = frontAt(lerp(S(14), E(14), .5)); return [
     [S(14), [ax - 26, 12, az + 34], [ax + 2, 2, az - 4]],
     [lerp(S(14), E(14), .5), [bx - 30, 16, bz + 40], [bx + 2, 3, bz - 2]],
-    [lerp(S(14), E(14), .82), [-282, 30, 615], [-243, 4, 556]]]; })(),
-  [S(15) + .3, [-420, 170, 700], [-160, 0, 520]],
-  [E(16), [-460, 420, 820], [0, 0, 470]],
-  [E(18), [-300, 480, 900], [40, 0, 470]],
+    [CLOSE - 1.6, [-284, 9, 585], [-243, 3, 560]],
+    [CLOSE + .4, [-288, 10, 583], [-243, 4, 559]],
+    [E(14) + 1.8, [-318, 30, 612], [-232, 3, 556]]]; })(),
+  [S(15) + .3, [-272, 26, 590], [-200, 0, 545]],
+  [E(15) + .8, [-236, 22, 572], [-120, 0, 520]],
+  [lerp(S(16), E(16), .5), [-222, 18, 566], [-80, 0, 515]],
+  [E(16) + 3.0, [-195, 46, 575], [-10, 0, 500]],
+  [S(17) + 2.4, [-380, 560, 820], [30, 0, 480]],
+  [S(18) + .6, [-250, 230, 700], [40, 0, 490]],
+  [E(18) + 1.4, [-170, 170, 650], [60, 0, 480]],
   [S(19) + .4, OVER[0], OVER[1]],
   [S(20) + .2, [120, 140, 300], [-20, 12, 170]],
   [S(22), [150, 170, 330], [-70, 0, 140]],
@@ -396,8 +424,10 @@ function frame(t) {
   waterMat.color.copy(mixC(C('#3f7f8c'), C('#0e1d33'), NIGHT)); waterMat.color.lerp(C('#56656e'), ss(seg(t, S(11), S(12))) * (1 - ss(seg(t, E(13), S(14) + 1))));
 
   /* surge foam through the breach (before the wall), spray at the wall after */
-  const surge = ss(seg(t, S(11) + .5, S(12) + .5)) * (1 - ss(seg(t, S(13) + 1, E(13) + .5)));
-  FOAM.forEach((f, i) => { const u = ((f.o + t * f.sp) % 1); const x = -330 + u * 300; const vis = surge * Math.sin(u * Math.PI); setI(foamI, i, x, ty + .15, f.z + Math.sin(u * 9 + i) * 4, f.l * vis, 1, f.w * vis); });
+  const surge = ss(seg(t, S(11) + .3, S(12) + .3)) * (1 - ss(seg(t, CLOSE - .1, CLOSE + .3)));
+  const gapHalf = (1 - clamp(wbAt(t), 0, 1)) * WLEN / 2 + 2, gapMid = (WALL[0][1] + WALL[1][1]) / 2;
+  FOAM.forEach((f, i) => { const u = ((f.o + t * f.sp * (1 + .8 * ss(seg(t, S(12), S(12) + 2)))) % 1); const x = -340 + u * 330; const vis = surge * Math.sin(u * Math.PI);
+    const z = gapMid + (f.z - 558) / 62 * Math.min(60, gapHalf * (x < -230 ? 1 : 1 + (x + 230) / 60)); setI(foamI, i, x, ty + .15, z + Math.sin(u * 9 + i) * 3, f.l * vis, 1, f.w * vis * clamp(gapHalf / 30, .35, 1)); });
   foamI.instanceMatrix.needsUpdate = true;
 
   /* the wall: built from both ends toward the middle; cutaway = we see the end face */
@@ -411,9 +441,26 @@ function frame(t) {
     wallFoam.position.set((WALL[0][0] + WALL[1][0]) / 2 - 9.5, tide(t) + .12, (WALL[0][1] + WALL[1][1]) / 2); wallFoam.scale.set(1 + .3 * Math.sin(t * 2.1), 1, WLEN); wallFoam.rotation.y = WANG; }
   wallCore.instanceMatrix.needsUpdate = wallFace.instanceMatrix.needsUpdate = wallTop.instanceMatrix.needsUpdate = true;
   /* the earth pile that the waves wash away (line 12) */
-  const wash = seg(t, S(12) + .3, E(12) + .8);
-  for (let i = 0; i < 40; i++) { const a = i / 40 * 6.28; const r = 6 + (i % 5) * 2; const k = t > S(12) - .2 && t < S(13) ? 1 - wash : 0; setI(pileI, i, -150 + Math.cos(a) * r + wash * 40 * (i % 3), lerp(1.2, -2, wash), 560 + Math.sin(a) * r, 3 * k, 2 * k, 3 * k, i); }
+  const wash = seg(t, lerp(S(12), E(12), .6), E(12) + 1.2);
+  for (let i = 0; i < 40; i++) { const a = i / 40 * 6.28; const r = 6 + (i % 5) * 2; const grow = ss(seg(t, S(11) - 1, S(12) + .3)); const k = t > S(11) - 1 && t < S(13) ? grow * (1 - wash) : 0; setI(pileI, i, -150 + Math.cos(a) * r + wash * 30 * (i % 3), lerp(.9, -2, wash), 606 + Math.sin(a) * r * .6 + wash * 12, 2.4 * k, 1.6 * k, 2.4 * k, i); }
   pileI.instanceMatrix.needsUpdate = true;
+
+  /* waves hit the building front, then the whole sea face once it is closed */
+  { const closed = t > CLOSE; const on = t > S(13) && t < E(16) + 1;
+    SPR.forEach((p, i) => { let u, z, x; const fr = clamp(wb, 0, 1) / 2;
+      if (!closed) { const side = i % 2; u = side ? fr - p.u * .08 : 1 - fr + p.u * .08; } else u = p.u;
+      x = lerp(WALL[0][0], WALL[1][0], clamp(u)) - 9.5; z = lerp(WALL[0][1], WALL[1][1], clamp(u)) + p.dz;
+      const ph = ((t * p.sp + p.ph) % 1); const k = (on && wb > .02 ? 1 : 0) * Math.sin(ph * Math.PI) * (closed ? 1.25 - .5 * ss(seg(t, E(14) + 1, E(16))) : 1);
+      const k2 = k * k; setI(sprayI, i, x - ph * 1.2, ty + ph * 14 * p.r, z, p.r * k2, p.r * k2 * 2.2, p.r * k2); }); sprayI.instanceMatrix.needsUpdate = true; }
+  /* stranded boats: afloat on the lagoon, then left on the mud as it drains */
+  STR.forEach(([x, z], i) => { const yG = hAt(x, z), aground = yG > ty - .2; const k = t > S(11) && t < S(18) + 1 ? 1 : 0; const y = aground ? yG - .1 : ty - .2 + Math.sin(t * 1.6 + i) * .12;
+    setI(strI, i, x, y, z, 2.2 * k, 1.1 * k, 6.5 * k, i * 1.3, aground ? .32 : 0); }); strI.instanceMatrix.needsUpdate = true;
+  /* the first road across the new land, then carts */
+  { const rk = ss(seg(t, S(18) - .3, S(18) + 1.4)); for (let i = 0; i < NRD; i++) { const u0 = i / NRD, u1 = (i + 1) / NRD; const [x0, z0] = roadPt(u0), [x1, z1] = roadPt(u1); const vis = u0 < rk && t < S(30) ? 1 : 0;
+      setI(road2I, i, (x0 + x1) / 2, hAt((x0 + x1) / 2, (z0 + z1) / 2) + .15, (z0 + z1) / 2, 5 * vis, 1, Math.hypot(x1 - x0, z1 - z0) * 1.05 * vis, Math.atan2(x1 - x0, z1 - z0)); }
+    road2I.instanceMatrix.needsUpdate = true;
+    for (let i = 0; i < NCT; i++) { const u = ((i / NCT + t * .02 * (i % 2 ? 1 : -1)) % 1 + 1) % 1; const [x, z] = roadPt(u); const [x2, z2] = roadPt(Math.min(1, u + .01)); const k = rk > .95 && t < S(24) ? 1 : 0;
+      setI(cart2I, i, x + (i % 2 ? 1.2 : -1.2), hAt(x, z) + .2, z, k, k, k, Math.atan2(x2 - x, z2 - z)); } cart2I.instanceMatrix.needsUpdate = true; }
 
   /* lots */
   const towerK = ss(seg(t, S(30), S(32)));
@@ -440,18 +487,24 @@ function frame(t) {
 
   /* people */
   const wadeK = ss(seg(t, S(7) + .6, S(7) + 1.4)) * (1 - ss(seg(t, S(8) + .3, E(8)))), fillK = ss(seg(t, S(8) + .8, E(8))) * (1 - ss(seg(t, S(10), S(10) + .6))),
-        wallK = ss(seg(t, S(13) + .4, S(13) + 1)) * (1 - ss(seg(t, E(14), E(14) + .6))), digK = ss(seg(t, S(21), S(21) + .6)) * (1 - ss(seg(t, S(23) + 1, S(24)))),
+        wallK = ss(seg(t, S(13) + .4, S(13) + 1)) * (1 - ss(seg(t, S(15) + .4, S(15) + 1.2))), digK = ss(seg(t, S(21), S(21) + .6)) * (1 - ss(seg(t, S(23) + 1, S(24)))),
         causeK = ss(seg(t, S(28), S(28) + .8)) * (1 - ss(seg(t, S(29) + 1, S(30)))), promK = ss(seg(t, S(32), S(33)));
   PPL.forEach((p, i) => { let x = 0, z = 0, k = 0, y = null;
     if (p.k === 'wade') { const u = (p.a + t * .03) % 1; x = lerp(238, 288, u); z = 610 + p.b * 85; k = wadeK; y = Math.max(hAt(x, z), ty - .9); }
     else if (p.k === 'fill') { x = 232 + p.a * 58; z = 600 + p.b * 100; k = fillK; }
-    else if (p.k === 'wall') { const fr = clamp(wb, 0, 1) / 2; const u = p.a < .5 ? clamp(fr - p.b * .14, .005, .5) : clamp(1 - fr + p.b * .14, .5, .995); x = lerp(WALL[0][0], WALL[1][0], u) + (p.p / 6.28 - .5) * 5; z = lerp(WALL[0][1], WALL[1][1], u); k = wallK * (wb > .02 ? 1 : 0) * (i % 2); y = 6.3; }
+    else if (p.k === 'wall') { const fr = clamp(wb, 0, 1) / 2; const lane = (p.p / 6.28 - .5) * 4; const walk = ((p.b + t * .07) % 1);
+      const u = p.a < .5 ? clamp(fr * walk, .005, .5) : clamp(1 - fr * walk, .5, .995); x = lerp(WALL[0][0], WALL[1][0], u) + lane; z = lerp(WALL[0][1], WALL[1][1], u); k = wallK * (wb > .02 ? 1 : 0) * (i % 2);
+      y = 6.3 + (t > CLOSE && t < CLOSE + 2.2 ? Math.abs(Math.sin((t - CLOSE) * 9 + p.p)) * .9 : 0);
+      const hb = (i >> 1) % 60; if (i % 2) setI(headI, hb, x, y + 1.25, z, k * (walk < .9 ? 1 : 0), k, k, p.p); }
+    else if (p.k === 'field') { const flee = ss(seg(t, S(12) + .6 + p.b * 1.2, S(12) + 3.5 + p.b)); const dump = t < S(12) + .5 + p.b * 1.2;
+      const sx = -205 + p.a * 170, sz = 612 + p.b * 50; x = dump && p.a < .45 ? lerp(sx, -150, .7) + Math.sin(t * 2 + p.p) * 2 : sx + flee * 25; z = lerp(sz, 700 + p.b * 25, flee);
+      k = t > S(11) - 1.5 && t < S(15) ? 1 : 0; y = Math.max(hAt(x, z), ty - .5); }
     else if (p.k === 'dig') { const u = (((p.a + t * .05 * (p.b < .5 ? 1 : -1)) % 1) + 1) % 1; x = lerp(HILL.x - 20, -130, u * .9) + (p.b - .5) * 18; z = lerp(HILL.z, 120, u * .9) + (p.b - .5) * 18; k = digK; }
     else if (p.k === 'cause') { const u = (((p.a + t * .025 * (p.b < .5 ? 1 : -1)) % 1) + 1) % 1; const f = u * 2, j = Math.min(1, Math.floor(f)); x = lerp(CAUSE[j][0], CAUSE[j + 1][0], f - j) + (p.b - .5) * 5; z = lerp(CAUSE[j][1], CAUSE[j + 1][1], f - j); k = causeK; }
     else if (p.k === 'prom') { const [ax, az] = arcPt((((p.a + t * .004 * (p.b < .5 ? 1 : -1)) % 1) + 1) % 1); x = ax + 8 + p.b * 4; z = az - 4; k = promK; }
     else { x = 70 + p.a * 130; z = 820 + p.b * 280; k = ss(seg(t, S(4), S(5))) * (t < S(11) ? 1 : 0); }
     if (y === null) y = hAt(x, z); const ok = y > ty - 1 ? 1 : 0; setI(pplI, i, x, y + .52 + Math.abs(Math.sin(t * 6 + p.p)) * .08, z, k * ok, k * ok, k * ok); });
-  pplI.instanceMatrix.needsUpdate = true;
+  pplI.instanceMatrix.needsUpdate = true; headI.instanceMatrix.needsUpdate = true;
   for (let i = 0; i < 60; i++) { const u = ((i * .137 + t * .9) % 1); const x = 236 + (i % 10) * 5.4, z = 606 + Math.floor(i / 10) * 15; const k = fillK; setI(basketI, i, x, lerp(5, hAt(x, z) + .5, u), z, k, k, k, i); } basketI.instanceMatrix.needsUpdate = true;
   for (let i = 0; i < 24; i++) { const u = ((i / 24 + t * .06) % 1); const back_ = i % 2; const x = lerp(HILL.x - 25, -140, back_ ? 1 - u : u), z = lerp(HILL.z + (i % 3 - 1) * 10, 110, back_ ? 1 - u : u); setI(cartI, i, x, hAt(x, z), z, digK, digK, digK, Math.atan2(-125, -55)); } cartI.instanceMatrix.needsUpdate = true;
 
@@ -470,6 +523,8 @@ function frame(t) {
   OUT.forEach(l => l.material.opacity = outK * .95);
   const ghost = (l, a, b, done) => { const k = eo(seg(t, a, a + .8)) * (1 - ss(seg(t, done, done + .6))); l.material.opacity = k; };
   ghost(GH_G1, S(8) + .2, E(8) + .8, E(9)); ghost(GH_WALL, S(13) + .4, S(13) + 1.5, E(13) + .6); ghost(GH_HILL, S(21) + .2, S(21) + 1.2, S(23)); ghost(GH_MARSH, S(21) + .5, S(21) + 1.2, S(23)); ghost(GH_ARROW, S(21) + .8, S(21) + 1.2, S(23)); ghost(GH_CAUSE, S(27) + .3, S(27) + 1.4, S(28) + .4);
+  { const tr = eo(seg(t, S(17) - .2, S(17) + 2.2)); TR_FLATS.geometry.setDrawRange(0, Math.floor(TR_N * tr / 6) * 6); TR_FLATS.material.opacity = (tr > 0 ? 1 : 0) * (1 - ss(seg(t, S(18) + .6, S(18) + 1.6)));
+    GF_FLATS.material.opacity = .28 * Math.sin(Math.PI * seg(t, S(17) + 1.2, S(18) + 1.2)); }
   GF_G1.material.opacity = GH_G1.material.opacity * .22; GF_MARSH.material.opacity = GH_MARSH.material.opacity * .18;
   const ringClose = [E(9), E(13) + 1, E(22) + .8, E(23), S(28) + .6];
   const ringVis = Math.max(1 - seg(t, S(2) + .5, S(3)), ss(seg(t, S(19) + .2, S(19) + 1)) * (1 - seg(t, S(20) - .4, S(20) + .2)), ss(seg(t, S(29) + .4, S(29) + 1.2)) * (1 - seg(t, S(30) - .2, S(30) + .5))) * (t > S(0) + .8 ? 1 : 0);
