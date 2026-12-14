@@ -9,7 +9,7 @@ Rules: main `536f703` (Dec 14, 2026). Playbook loaded per WF-08.
   - **Recurring object:** the **temple chariot**. It rolls in 1520, the street is empty in 1567 and the chariot rolls again today (callback).
   - No presenter or character; the place is the better subject here (ST-14).
 - **Experiential plan (ST-15):** the viewer hears the street change. A loud bazaar (ox bells, carts, haggling) → festival drums and ropes → silence and wind → a tiger's footsteps → the same drums returning today.
-- **Length (FMT-01):** EN ≈ 1:35, TE ≈ 1:45 with the closing, estimated at 2.4 words/s with TE about 12% longer. Measure after voicing; cut at script stage if needed.
+- **Length (FMT-01):** EN ≈ 2:05, TE ≈ 2:15 with the closing (EN 285 words at 2.4 words/s; TE measured against past TE/EN ratios). This is under 3:00 but longer than recent Shorts. Trim candidates if the owner wants it tighter: beats 4, 9 and 12.
 - **Sensitivity:** told as politics, war and its consequences, never as a religious conflict. No gore: the battle and the sack are shown from a distance (miniature scale, smoke, falling roofs, an empty street). The coalition is named only as "an alliance of the Deccan sultanates". Disputed details are left out (defecting generals, casualty numbers, the "hundred millions sterling" valuation).
 
 ## Central question → payoff
@@ -43,7 +43,7 @@ Rules: main `536f703` (Dec 14, 2026). Playbook loaded per WF-08.
 | 17 | But one thing that traveller saw in 1520... still happens. ⏸ Every year, a **temple chariot** is pulled down this same street. [C15] | కానీ పదిహేను వందల ఇరవైలో ఆ యాత్రికుడు చూసిన ఒకటి... ఇప్పటికీ జరుగుతోంది. ⏸ ప్రతి ఏడాదీ, ఒక **గుడి రథాన్ని** ఇదే వీధిలో లాగుతారు. | TODAY: the Virupaksha chariot festival on the ruined street, crowds on the ropes; the beat 6 framing (callback). | Beat 6's drums and ropes return |
 | CL | Closing line, voice library (EN/TE × YT/IG) | | CTA card and WHY? logo over the final festival aerial (FMT-04) | click, bell |
 
-**Word counts:** EN ≈ 245 words, TE ≈ 210 words, with years spelled out for the voice.
+**Word counts (measured):** EN 285 words (1,612 characters); TE 238 words (1,760 characters), with years spelled out.
 
 ## Source register (RS-01; historical claims rest on primary accounts and scholarship; checked Dec 14, 2026)
 | ID | Claim | Source | Checked |
