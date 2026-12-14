@@ -24,7 +24,24 @@ The runtime was **terminated**; no sessions are active. Allocation varies by ses
 | **Plain notebook** (colab.research.google.com) | Owner opens a prepared `.ipynb`, picks the runtime, runs all cells. | Simplest first test; no setup. | Manual steps; the notebook must download results to Drive or the browser. |
 | Colab Enterprise (Google Cloud: `gcloud colab`, notebook execution jobs) | Cloud project billing, separate from Colab Pro. | **Not applicable**: it would need a Google Cloud project and separate billing. | Listed only so it isn't confused with Colab Pro. |
 
-**Constraint:** this Claude cloud workspace reaches only an allowlist of hosts, so Claude cannot drive Colab directly from here today. Practical options, in order: (1) a prepared notebook the owner runs; (2) the Colab CLI on the owner's laptop (WSL), driven by Claude through the desktop app; (3) a Colab MCP connection if one becomes available in claude.ai.
+### Does our consumer Google AI Pro plan support these? (researched 2026-12-14)
+| Option | Consumer Google AI Pro | Evidence | Verified by us? |
+|---|---|---|---|
+| Colab notebook in the browser | **Yes.** Google AI Pro lists Google Colab among its benefits; the plans page states 200 Colab compute units per month for AI Pro. | Google One help page; one.google.com plans page; Google Developers Blog, 22 Sep 2026 | Yes — the owner allocated an A100 runtime on 2026-12-14 |
+| Official Colab CLI | **Probably yes.** It signs in with the user's own Google account (OAuth) and shows the account's compute-unit balance (`colab usage`). Its README names no account tiers; high-memory shapes need a Pro/Pro+ entitlement. A third-party write-up shows it working on a consumer AI Ultra account. Linux and macOS only (Windows → WSL). | github.com/googlecolab/google-colab-cli README | **No** — first step: `colab usage` on the owner's laptop |
+| Colab API remote MCP (`colaboratory.googleapis.com/mcp`) | **Unclear.** Its `get_subscription` tool reports free / Pro / Pro+, which suggests consumer tiers, but it must be enabled and authenticated through Google Cloud MCP setup. | developers.google.com/colab/api/reference/mcp | **No** |
+| Local Colab MCP server (`googlecolab/colab-mcp`) | Works with a normal Colab session open in the browser; needs a local agent (Claude Code, Gemini CLI). | github.com/googlecolab/colab-mcp | **No** |
+| Background execution (runtime keeps running after the tab closes) | **Not included in AI Pro** according to third-party reports of the plan benefits (listed for AI Ultra). Keep the Colab tab open during long renders, or rely on the resumable render. | Third-party summaries of the 22 Sep 2026 announcement | No |
+
+### Target agent workflow (later, once verified)
+1. Claude or ChatGPT prepares a render job: studio commit, scene, frame range, resolution, workers.
+2. Job submitted with the official CLI from the owner's laptop: `colab new` (CPU first) → `colab upload` / `git clone` → `colab exec -f job.py` → `colab download` → `colab stop`.
+3. Results land in Drive or locally; Claude reviews and records them in `tests/`.
+4. The runtime is always stopped at the end, success or failure.
+
+Not allowed: unofficial tunnels (ngrok, SSH hacks), sharing OAuth tokens or credentials with any agent or file, bypassing Colab usage limits, buying compute units.
+
+**Constraint today:** this Claude cloud workspace reaches only an allowlist of hosts, so Claude cannot drive Colab directly from here. The owner runs the notebook; Claude prepares it and analyses the results.
 
 ## 3. Two rendering paths
 
@@ -43,6 +60,7 @@ Candidates that genuinely need or benefit from a GPU:
 - SDF/raymarched shaders could be ported to GPU, but that is new engineering, not a free speed-up.
 
 ## 4. First Colab session (proposal, needs owner approval)
+Use `WHY_Colab_Render_Studio.ipynb` (instructions: `RUN_ON_COLAB.md`).
 1. CPU or T4 runtime, ≤ 30 minutes.
 2. `nproc`, `nvidia-smi`, `clang --version`, `ffmpeg -version`.
 3. C++: render Clip C (miniature city) 192 frames at 1080 × 1920 with 1, 6 and 12 workers; record s/frame.

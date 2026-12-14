@@ -10,6 +10,8 @@ Where lab renders can run. Documentation only: **no runtime has been started fro
 
 Next tests are queued in `benchmark_plan.md`.
 
+**Colab notebook:** `WHY_Colab_Render_Studio.ipynb` (how to run: `RUN_ON_COLAB.md`; helper code: `colab_studio/why_colab.py`; regenerate with `colab_studio/make_notebook.py`). Status: tested on Linux, **not yet run on Colab**.
+
 ## Rules for any paid runtime (lab guardrails)
 1. The owner approves each runtime session before it starts (type, expected duration, purpose).
 2. Every session has a written stop step (`colab stop`, `delete_runtime`, or Runtime ▸ Disconnect and delete) and a time limit.
