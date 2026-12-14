@@ -27,3 +27,7 @@ Reuse in the six Delhi Rain Shorts: filter by `tag == "delhirain_film"` and `lin
 
 ## Flush Journey treatment revision (Dec 3 2026), tag `flush_journey_v2`
 29 clips (13 TE + 16 EN), one take each, eleven_v4, 2,347 credits. `line` keys: te_pump, te_n01–te_n12, en_pump, en_e01–en_e15 (texts in the entries). en_e14 replaces `flush_journey` EN line 17 (that take said "the system"; marked `active: false`).
+
+## Hampi Short (Dec 14 2026), tag `hampi_short`
+3 clips, narrator only, eleven_v4, one take per language for the whole script (exact text in `videos/2026-12-21_hampi/edit/lines.py`).
+EN `line: ALL` (888 credits). TE `line: ALL` (915 credits) stops mid-beat 15 at 123.7 s, so use it up to 118.995 s and then the TE beat-15 pickup (`line: 15`, 65 credits). Splice and voice-edit timings: `videos/2026-12-21_hampi/edit/te_splice.json`, `beats.json`.

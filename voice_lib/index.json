@@ -13516,5 +13516,43 @@
   "speaker": "NARRATOR",
   "line": "0-2",
   "dur": 11.89
+ },
+ {
+  "lang": "en",
+  "text": "Five hundred years ago, diamonds were sold on these streets.\n\nThis is the same street today.\n\nSo what happened to Vijayanagara?\n\nLet's go back. Fifteen twenty. This is the capital of the Vijayanagara Empire, and Krishnadevaraya is king. A Portuguese traveller called it \"the best provided city in the world.\" Merchants sell rubies, diamonds and pearls... and there are so many loaded oxen, you have to wait for them to pass.\n\nOn festival days, giant temple chariots were pulled through these streets.\n\nNow here's the thing. This city had been attacked before... and never captured.\n\nBut its real ruler, Rama Raya, spent years playing the Deccan sultans against each other. So they did something new. They joined forces.\n\nIn January, fifteen sixty-five, the two armies met near the Krishna river: the Battle of Talikota. Rama Raya was captured and killed... and the Vijayanagara army broke.\n\nOne Portuguese account says the royal family left the city within hours, with the treasury... on five hundred and fifty elephants.\n\nThe same account says most carts and oxen had gone with the army... so most people couldn't leave.\n\nThe victors reached the city days later. For about six months, it was looted... and torn down.\n\nTwo years later, an Italian traveller wrote that the houses still stood... but empty. Nothing lived there, he was told, but tigers and wild beasts.\n\nSo Hampi wasn't taken by breaking through its defences. It fell because its army was lost far away... leaving the city with no one to defend it.\n\nThe empire carried on, from Penukonda, and later Chandragiri, near Tirupati. But this city was never the capital again.\n\nBut Hampi's story didn't end there. The Virupaksha temple is still in worship... and every year, its chariot is pulled down this same street.",
+  "file": "voice_lib/en/da5f1b1450d6.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Hampi Short, Dec 14 2026 (one take, whole script; exact text in videos/2026-12-21_hampi/edit/lines.py SCRIPT)",
+  "tag": "hampi_short",
+  "speaker": "NARRATOR",
+  "line": "ALL",
+  "dur": 103.97
+ },
+ {
+  "lang": "te",
+  "text": "ఒకప్పుడు ఈ వీధుల్లో వజ్రాలు అమ్మేవాళ్లు.\n\nఇప్పుడు అదే వీధి ఇలా ఉంది.\n\nఅసలు ఈ విజయనగరానికి ఏమైంది?\n\nఒక్కసారి వెనక్కి వెళ్దాం. పదిహేను వందల ఇరవై. ఇది విజయనగర సామ్రాజ్యం రాజధాని. రాజు శ్రీకృష్ణదేవరాయలు... తెలుగులో ఆముక్తమాల్యద రాసిన రాయలే. \"ప్రపంచంలోనే అన్ని సరుకులూ బాగా దొరికే నగరం\" అని ఒక పోర్చుగీసు యాత్రికుడు రాశాడు. వీధుల్లో కెంపులు, వజ్రాలు, ముత్యాలు అమ్మే వ్యాపారులు. సామాన్లు మోసే ఎద్దులు ఎన్ని అంటే... అవి వెళ్లేదాకా ఆగాల్సిందే.\n\nపండగ రోజుల్లో, పెద్ద పెద్ద గుడి రథాలను ఈ వీధుల్లో లాగేవాళ్లు.\n\nఇక్కడే అసలు విషయం. ఈ నగరం మీద ఇంతకు ముందూ దాడులు జరిగాయి... కానీ ఎవరూ దీన్ని స్వాధీనం చేసుకోలేకపోయారు.\n\nకానీ ఇక్కడ అసలు అధికారం నడిపిన రామరాయలు, చాలా ఏళ్లుగా దక్కన్ సుల్తానులను ఒకరి మీదకు ఒకరిని ఉసిగొల్పుతూ వచ్చాడు. దాంతో వాళ్లు ఒక కొత్త పని చేశారు. అందరూ ఒక్కటయ్యారు.\n\nపదిహేను వందల అరవై ఐదు జనవరిలో, కృష్ణా నది దగ్గర రెండు సైన్యాలు తలపడ్డాయి. అదే తళ్ళికోట యుద్ధం. రామరాయలు పట్టుబడి చనిపోయాడు... విజయనగర సైన్యం చెల్లాచెదురైపోయింది.\n\nకొన్ని గంటల్లోనే రాజకుటుంబం ఖజానాతో సహా నగరం వదిలి వెళ్లిపోయిందని... దానికి ఐదు వందల యాభై ఏనుగులు పట్టాయని ఒక పోర్చుగీసు కథనం చెబుతుంది.\n\nబండ్లు, ఎద్దులు చాలావరకు సైన్యంతోనే వెళ్లిపోవడంతో... చాలామంది జనం బయటికి వెళ్లలేకపోయారని కూడా అదే కథనం చెబుతుంది.\n\nకొన్ని రోజుల్లోనే గెలిచిన సైన్యాలు నగరానికి చేరాయి. దాదాపు ఆరు నెలల పాటు, ఈ నగరాన్ని దోచుకుని... కూల్చేశారు.\n\nరెండేళ్ల తర్వాత వచ్చిన ఒక ఇటాలియన్ యాత్రికుడు రాశాడు: ఇళ్లు ఇంకా నిలబడే ఉన్నాయి, కానీ ఖాళీగా. వాటిలో పులులు, అడవి జంతువులు తప్ప ఎవరూ లేరని విన్నానని.\n\nఅంటే హంపిని రక్షణ గోడలు బద్దలు కొట్టి గెలవలేదు. ఎక్కడో దూరంగా సైన్యం ఓడిపోవడంతో... నగరాన్ని కాపాడేవాళ్లే లేకుండా పోయారు.\n\nసామ్రాజ్యం మాత్రం కొనసాగింది... పెనుకొండ నుంచి, ఆ తర్వాత తిరుపతి దగ్గర చంద్రగిరి నుంచి. కానీ ఈ నగరం మళ్లీ ఎప్పుడూ రాజధాని కాలేదు.\n\nకానీ హంపి కథ అక్కడితో ముగియలేదు. విరూపాక్ష స్వామి ఆలయంలో ఇప్పటికీ పూజలు జరుగుతున్నాయి. ప్రతి ఏడాదీ ఇదే వీధిలో రథోత్సవం జరుగుతోంది.",
+  "file": "voice_lib/te/73c7c6b4c807.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Hampi Short, Dec 14 2026 (one take, whole script; exact text in videos/2026-12-21_hampi/edit/lines.py SCRIPT)",
+  "tag": "hampi_short",
+  "speaker": "NARRATOR",
+  "line": "ALL",
+  "dur": 123.72,
+  "note": "Take stops mid-beat 15 at 123.7 s (generation length limit). Use up to 118.995 s, then the beat-15 pickup (videos/2026-12-21_hampi/edit/prep notes, te_splice)."
+ },
+ {
+  "lang": "te",
+  "text": "కానీ హంపి కథ అక్కడితో ముగియలేదు. విరూపాక్ష స్వామి ఆలయంలో ఇప్పటికీ పూజలు జరుగుతున్నాయి. ప్రతి ఏడాదీ ఇదే వీధిలో రథోత్సవం జరుగుతోంది.",
+  "file": "voice_lib/te/9b829e0daf05.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Hampi Short, Dec 14 2026 (one take, whole script; exact text in videos/2026-12-21_hampi/edit/lines.py SCRIPT)",
+  "tag": "hampi_short",
+  "speaker": "NARRATOR",
+  "line": "15",
+  "dur": 10.27,
+  "note": "Pickup for beat 15 (full beat), 65 credits."
  }
 ]
