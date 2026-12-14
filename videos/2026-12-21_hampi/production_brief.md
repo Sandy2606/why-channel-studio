@@ -1,7 +1,7 @@
 # Production brief · "Why is Hampi in ruins?" (standalone Short, EN + TE)
 
 Rules: main `536f703` (Dec 14, 2026). Playbook loaded per WF-08.
-- **Status:** script **v2.1 FINAL**. v2 was approved Dec 14 (9/10) with minor refinements, applied here without another review cycle (owner). Next: voices (WF-01 step 5), voice edit (step 6), then the scene sheet and resources (step 7).
+- **Status:** script **v2.1 FINAL** (approved Dec 14, 9/10, refinements applied). Voices done (step 5: EN 888 + TE 915 + TE beat-15 pickup 65 = 1,868 credits) and voice edit done (step 6: EN 97.2 s, TE 122.6 s of narration). **Scene sheet v1 + resources (step 7) waiting for owner approval:** `scene_sheet.md`.
 - **Topic agreed:** Dec 14, 2026. The owner chose Hampi from three options ("Let's go with Hampi").
 - **Slot:** Monday Dec 21, 2026 (FMT-02). Mumbai islands is Sat Dec 19.
 - **Format:** Connected Curiosity (ST-12).
