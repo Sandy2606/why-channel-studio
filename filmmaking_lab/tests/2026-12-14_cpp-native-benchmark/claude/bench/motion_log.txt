@@ -1,0 +1,6 @@
+motion/229_540_k2.mp4 540x960 frames=48 workers=2 wall=11.73s per_frame=0.244s fps=4.09
+motion/229_1080_k2.mp4 1080x1920 frames=48 workers=2 wall=47.62s per_frame=0.992s fps=1.01
+motion/503_540_k2.mp4 540x960 frames=48 workers=2 wall=16.57s per_frame=0.345s fps=2.90
+motion/503_1080_k2.mp4 1080x1920 frames=48 workers=2 wall=71.88s per_frame=1.497s fps=0.67
+motion/12_540_k2.mp4 540x960 frames=48 workers=2 wall=22.84s per_frame=0.476s fps=2.10
+motion/12_1080_k2.mp4 1080x1920 frames=48 workers=2 wall=53.50s per_frame=1.115s fps=0.90

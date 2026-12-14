@@ -7,6 +7,7 @@ Record every experiment here, successful or not. Experiments are evidence, not p
 | 2026-12-14 | Pressure-cooker mechanism cutaway (2.5D procedural, synthesised audio) | ChatGPT | Draft only. See below. | `2026-12-14_pressure-cooker/` |
 | 2026-12-14 | Clone all 8 catalog repos at pinned commits | Claude | **Pass:** 8/8 VERIFIED. Nothing installed or run. | `../catalog/CATALOG.md` |
 | 2026-12-14 | Native rendering benchmark, one original sample per repo | Claude | **7 PASS, 1 PARTIAL** (motion-pack: needs a hardware GPU; ran only on its debug software path). All files decode cleanly; sound sync within one frame. | `2026-12-14_native-benchmark/REPORT.md` |
+| 2026-12-14 | C++ 3D Styles native CPU benchmark (ChatGPT package verified + 3-style timing + 3 original 1080×1920 proof clips) | ChatGPT, then Claude | **Pass with limits:** river 7/10, mechanism 5.5/10, miniature city 7.5/10; 1.0–2.2 s per Full-HD frame on 2 cores. 5-minute render of 2.5 min not reachable on CPU (≈1 h measured-basis). | `2026-12-14_cpp-native-benchmark/` |
 
 ## 2026-12-14: pressure-cooker (ChatGPT)
 Files:

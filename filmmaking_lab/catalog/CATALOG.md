@@ -26,6 +26,7 @@ Pinned list: `repos.tsv` (name, GitHub repo, commit, code licence). Fetch with `
 | hyperframes | heygen-com/hyperframes | e7dd4e6c11a1b2fbc02d2946840625f55c036794 | 2026-12-14 | Apache-2.0 | 394 MB / 11,841 | HTML-based motion and compositing renderer |
 | motion-canvas | motion-canvas/motion-canvas | 7b91435c301d530351dcf5ebb91dd139c002e405 | 2026-07-02 | MIT | 9 MB / 1,059 | Continuous diagrams and technical process animation (TypeScript) |
 | manim | ManimCommunity/manim | 637c86fd63af247eee6adde55fb9280a8e2ac422 | 2026-11-30 | MIT (2 MIT files: 3Blue1Brown + Community) | 29 MB / 1,460 | Maths and science visualisation (Python) |
+| cpp-3d-styles | petergpt/cpp-3d-styles | 839fc738a85513fc7bd14fb36076029e3d6ac89f | — | MIT (code, recipes, original films; third-party footage excluded) | 134 MB / 6,584 | 630 code-made cinematic styles (CPU software rasteriser, C++20). **Built and run** by Claude on 2026-12-14: see `tests/2026-12-14_cpp-native-benchmark/` |
 | givemotion | givemotion/givemotion | 5d7080a6b2c2481bccdf261f182a59bff424e1b9 | 2026-12-12 | MIT | 269 MB / 619 | HTML-to-video with preview and frame checks |
 
 ## Commercial-use status

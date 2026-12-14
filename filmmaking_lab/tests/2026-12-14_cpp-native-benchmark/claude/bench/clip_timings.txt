@@ -1,0 +1,4 @@
+Final renders, 1080x1920, 192 frames (8 s @ 24 fps), 2 workers (prender.py), encode included, Claude cloud workspace (2 cores)
+ClipA_River_Sunrise          wall=423.97s per_frame=2.208s
+ClipB_Engine_Hall            wall=261.68s per_frame=1.363s
+ClipC_Miniature_Indian_City  wall=274.95s per_frame=1.432s

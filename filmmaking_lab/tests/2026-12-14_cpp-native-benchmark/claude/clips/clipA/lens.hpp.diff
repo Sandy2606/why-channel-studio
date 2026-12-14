@@ -1,0 +1,18 @@
+--- /tmp/ex/615/src/154/lens.hpp	2026-12-14 12:18:52.685850911 -0600
++++ clipA/lens.hpp	2026-12-14 12:39:14.008074067 -0600
+@@ -44,6 +44,7 @@
+  vector<Film> hit;
+  Frame image;
+  bool cast=true;
++ bool clipOn=false;float clipY=0; // WHY? lab addition
+  Stage(int W,int H,int scale=2):w(W*scale),h(H*scale),ss(scale),w0(W),h0(H),z(w*h,9999),hit(w*h),image(w,h){}
+  void aim(V from,V at,float width,V up=Y){eye.aim(w,h,from,at,width,up);}
+  void light(V dir,V at,float width,int res=1280){
+@@ -77,6 +78,7 @@
+   tri(a.r,b.r,c.r,w,h,[&](int k,float u,float v){
+    float x=ia*(1-u-v),y=ib*u,t=ic*v,d=1/(x+y+t);
+    if(d>=z[k])return;
++   if(clipOn){int pi=k%w,pj=k/w;if(eye.p.y+eye.ray(pi+.5f,pj+.5f).y*d<clipY)return;} // WHY? lab: mirror-pass clip plane
+    z[k]=d;hit[k]={(a.n*x+b.n*y+c.n*t)*d,(a.a.c*x+b.a.c*y+c.a.c*t)*d,(a.a.s*x+b.a.s*y+c.a.s*t)*d,a.a.tag};
+   });
+  }
