@@ -1,0 +1,8 @@
+video@ /home/claude/bench/03_motion-skills
++-- @remotion/cli@4.0.523
++-- @remotion/player@4.0.523
++-- gsap@3.15.1
++-- react-dom@19.2.1
++-- react@19.2.1
+`-- remotion@4.0.523
+

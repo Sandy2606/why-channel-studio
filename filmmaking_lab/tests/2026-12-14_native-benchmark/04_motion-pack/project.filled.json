@@ -1,0 +1,76 @@
+{
+  "$schema": "/home/claude/external/filmmaking/motion-pack/templates/_shared/project.schema.json",
+  "//": "from mp plan character-spot: fill every TODO, then mp new style-scene <dir> --project project.json",
+  "version": 1,
+  "template": "style-scene",
+  "aspects": [
+    "9:16"
+  ],
+  "platforms": [
+    "reels.organic"
+  ],
+  "brand": {
+    "name": "Lamp and Page",
+    "accent": "#1F7A6E",
+    "ink": "#3A2618",
+    "paper": "#F2E3C6",
+    "fonts": {
+      "display": "Manrope",
+      "text": "Manrope"
+    }
+  },
+  "text": {
+    "end": "Light changes the story."
+  },
+  "claims": [],
+  "playbook": {
+    "format": "character-spot",
+    "length": 12,
+    "quiet_open": false,
+    "tail": "sting",
+    "end_hold_s": 1.8,
+    "first_sound_frame_max": 3,
+    "style": "paper-cut"
+  },
+  "music": "music/bed_acoustic_folk_pluck_loop8",
+  "overrides": {
+    "style-scene": {
+      "sfx.sting": "sfx/logo/fifth_lift",
+      "craft.paperLayers": 4,
+      "craft.boilPx": 1.5,
+      "craft.stepFps": 12,
+      "craft.dof": 0,
+      "craft.grain": 0.03,
+      "craft.bloom": 0.5,
+      "craft.vignette": 0.12,
+      "world": "paper",
+      "transitions.setup": [
+        "transitions/pagePeel",
+        "STORY: establishing -> the reach"
+      ],
+      "transitions.escalation": [
+        "transitions/pagePeel",
+        "STORY: the light lands on the book"
+      ],
+      "transitions.twist": [
+        "transitions/pagePeel",
+        "EMOTION: the delight"
+      ],
+      "transitions.reaction": [
+        "transitions/pagePeel",
+        "EMOTION: the face"
+      ],
+      "transitions.message": [
+        "transitions/pagePeel",
+        "RHYTHM: settle on the title"
+      ],
+      "sfx.bed": "sfx/amb/room_tone",
+      "sfx.wake": "sfx/paper/rustle",
+      "sfx.tap": "sfx/paper/flip",
+      "sfx.on": "sfx/plastic/click",
+      "sfx.open": "sfx/paper/card_riffle",
+      "sfx.flutter": "sfx/paper/rustle",
+      "sfx.delight": "sfx/cartoon/pop_eye"
+    }
+  }
+}

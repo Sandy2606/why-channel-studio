@@ -1,0 +1,294 @@
+{
+ "name": "style-scene",
+ "fps": 30,
+ "world": "paper",
+ "colors": {},
+ "craft": {
+  "stepFps": 12,
+  "squash": 0,
+  "handheld": 0,
+  "rackFocus": false,
+  "push": 0,
+  "rain": false,
+  "streaks": 0,
+  "paperLayers": 4,
+  "boilPx": 1.5,
+  "grain": 0.03,
+  "bloom": 0.5,
+  "vignette": 0.12,
+  "dof": 0,
+  "gate": 0,
+  "lowerThird": false,
+  "archival": false
+ },
+ "brand": {
+  "name": "Lamp and Page",
+  "line": "Light changes the story.",
+  "accent": "#1F7A6E",
+  "ink": "#3A2618",
+  "paper": "#F2E3C6",
+  "font": "Manrope"
+ },
+ "copy": {
+  "lowerThird": "The reading room · 11:40 pm",
+  "archival": [
+   "READING ROOM",
+   "Open after dark.",
+   "card 03 · placeholder"
+  ]
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "dur": 1.8,
+   "cam": {
+    "fov": 22,
+    "elev": [
+     12,
+     11
+    ],
+    "az": [
+     -16,
+     -12
+    ],
+    "dist": [
+     7.6,
+     7.2
+    ],
+    "target": [
+     -0.1,
+     0.9,
+     0
+    ],
+    "tall": {
+     "dist": [
+      13.5,
+      13
+     ]
+    }
+   }
+  },
+  {
+   "id": "setup",
+   "dur": 2.6,
+   "cam": {
+    "fov": 22,
+    "elev": [
+     14,
+     14
+    ],
+    "az": [
+     -8,
+     -4
+    ],
+    "dist": [
+     4.6,
+     4.3
+    ],
+    "target": [
+     -0.75,
+     0.82,
+     0.05
+    ],
+    "tall": {
+     "dist": [
+      8.2,
+      7.8
+     ]
+    }
+   }
+  },
+  {
+   "id": "escalation",
+   "dur": 3.6,
+   "cam": {
+    "fov": 22,
+    "elev": [
+     34,
+     36
+    ],
+    "az": [
+     6,
+     10
+    ],
+    "dist": [
+     3.2,
+     2.9
+    ],
+    "target": [
+     -0.05,
+     0.62,
+     0.05
+    ],
+    "tall": {
+     "dist": [
+      5.6,
+      5.2
+     ]
+    }
+   }
+  },
+  {
+   "id": "twist",
+   "dur": 1.8,
+   "cam": {
+    "fov": 22,
+    "elev": [
+     9,
+     9
+    ],
+    "az": [
+     24,
+     20
+    ],
+    "dist": [
+     4.2,
+     4
+    ],
+    "target": [
+     -0.75,
+     0.85,
+     0.2
+    ],
+    "tall": {
+     "dist": [
+      7.2,
+      6.9
+     ]
+    }
+   }
+  },
+  {
+   "id": "reaction",
+   "dur": 1.1,
+   "cam": {
+    "fov": 22,
+    "elev": [
+     6,
+     6
+    ],
+    "az": [
+     34,
+     32
+    ],
+    "dist": [
+     2.7,
+     2.6
+    ],
+    "target": [
+     -1.05,
+     0.95,
+     0.3
+    ],
+    "tall": {
+     "dist": [
+      4.8,
+      4.6
+     ]
+    }
+   }
+  },
+  {
+   "id": "message",
+   "dur": 2.6,
+   "cam": {
+    "fov": 22,
+    "elev": [
+     14,
+     16
+    ],
+    "az": [
+     -6,
+     -2
+    ],
+    "dist": [
+     9.8,
+     10.6
+    ],
+    "target": [
+     0.1,
+     0.9,
+     0
+    ],
+    "tall": {
+     "dist": [
+      16,
+      17
+     ]
+    }
+   }
+  }
+ ],
+ "transitions": {
+  "setup": [
+   "transitions/pagePeel",
+   "STORY: establishing -> the reach"
+  ],
+  "escalation": [
+   "transitions/pagePeel",
+   "STORY: the light lands on the book"
+  ],
+  "twist": [
+   "transitions/pagePeel",
+   "EMOTION: the delight"
+  ],
+  "reaction": [
+   "transitions/pagePeel",
+   "EMOTION: the face"
+  ],
+  "message": [
+   "transitions/pagePeel",
+   "RHYTHM: settle on the title"
+  ]
+ },
+ "layout": {
+  "worker": [
+   -1.1,
+   0.3
+  ],
+  "lamp": [
+   -0.5,
+   -0.2
+  ],
+  "book": [
+   0.12,
+   0.06
+  ],
+  "mug": [
+   0.82,
+   -0.22
+  ]
+ },
+ "events": {
+  "wake": 1.4,
+  "reach": 2.75,
+  "tap": 3.05,
+  "on": 3.12,
+  "open": [
+   4.6,
+   5.5
+  ],
+  "lean": 5.6,
+  "flip": [
+   6,
+   7.6
+  ],
+  "delight": 8.2,
+  "hop": [
+   8.55,
+   8.9
+  ],
+  "cheer": 9.9
+ },
+ "music": "music/bed_acoustic_folk_pluck_loop8",
+ "sfx": {
+  "bed": "sfx/amb/room_tone",
+  "wake": "sfx/paper/rustle",
+  "tap": "sfx/paper/flip",
+  "on": "sfx/plastic/click",
+  "open": "sfx/paper/card_riffle",
+  "flutter": "sfx/paper/rustle",
+  "delight": "sfx/cartoon/pop_eye",
+  "sting": "sfx/logo/fifth_lift"
+ }
+}

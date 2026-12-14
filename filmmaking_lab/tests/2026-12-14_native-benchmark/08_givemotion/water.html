@@ -1,0 +1,146 @@
+<!doctype html>
+<!--
+DIRECTION (givemotion loop step 0)
+Look: daylight isometric miniature, clay-matte faces lit from top-left (top 100%, left 82%, right 64%), no outlines, one accent: water blue.
+Type: Space Grotesk, small labels on cream pills, only the place names.
+Motion language: one world, one camera. Water is the hero: it is born in the reservoir, travels one pipe, and everything it reaches changes (tanks fill, windows light).
+Shot list (720x1280, 30 fps, 10 s):
+ 0.0-1.8  close on hill reservoir, rain falls, level rises            camera: fit reservoir, slow push
+ 1.8-4.6  water leaves the dam, rides the pipe into the treatment plant, its two tanks fill   camera: follow the water head
+ 4.6-7.0  pumped across and up the water-tower leg, tower tank fills  camera: follow, tilt up with the rise
+ 7.0-8.4  down the main into town, windows light house by house       camera: follow
+ 8.4-10   pull back to the whole system, water keeps streaming        camera: fit all
+-->
+<html data-width="720" data-height="1280" data-fps="30" data-duration="10">
+<head>
+<style>
+  :root { --bg:#cfe6ef; --water:#2f9be8; --ink:#25313a; --pill:#fff8ecee; }
+  body { background: var(--bg); font-family: 'Space Grotesk', sans-serif; color: var(--ink); }
+  .sky { position:absolute; inset:-20%; background: radial-gradient(70% 50% at 40% 30%, #eaf6fb, var(--bg) 70%); }
+  #world { position:absolute; left:0; top:0; width:1800px; height:1700px; }
+  svg { position:absolute; inset:0; overflow:visible; }
+  .lbl { position:absolute; font-size:30px; font-weight:700; padding:6px 18px; border-radius:30px; background:var(--pill); white-space:nowrap; box-shadow:0 6px 14px #0002; transform-origin:50% 100%; }
+  #head { position:absolute; width:26px; height:26px; margin:-13px 0 0 -13px; border-radius:50%; background:#bfe6ff; box-shadow:0 0 18px 6px #5fbcff; }
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<section class="scene" data-duration="10">
+  <div id="world">
+    <svg id="svg" viewBox="0 0 1800 1700" width="1800" height="1700">
+      <g id="ground"></g><g id="pipes"></g><g id="things"></g><g id="rain"></g>
+      <path id="main" fill="none" stroke="none" pathLength="1"/>
+    </svg>
+    <div id="head"></div>
+    <div class="lbl" id="l0" data-check="crop-ok">Reservoir</div><div class="lbl" id="l1">Treatment</div>
+    <div class="lbl" id="l2">Water tower</div><div class="lbl" id="l3">Your tap</div>
+  </div>
+</section>
+<script>
+const $ = (s) => document.querySelector(s);
+const W = 34.64, H = 20, Z = 40, OX = 760, OY = 260;               // isometric unit (40 px cube)
+const P = (x, y, z = 0) => [OX + (x - y) * W, OY + (x + y) * H - z * Z];
+const pts = (a) => a.map((p) => P(...p).map((v) => v.toFixed(1)).join(',')).join(' ');
+const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v * k)); return `rgb(${c})`; };
+// a box: x,y origin, w (along x), d (along y), z0..z1; returns svg string with three lit faces
+function box(x, y, w, d, z0, z1, col, id = '') {
+  const t = [[x, y, z1], [x + w, y, z1], [x + w, y + d, z1], [x, y + d, z1]];
+  const L = [[x, y + d, z1], [x + w, y + d, z1], [x + w, y + d, z0], [x, y + d, z0]];   // front-left face (y+d side)
+  const R = [[x + w, y, z1], [x + w, y + d, z1], [x + w, y + d, z0], [x + w, y, z0]];   // front-right face (x+w side)
+  return `<g ${id ? `id="${id}"` : ''}><polygon points="${pts(L)}" fill="${shade(col, .82)}"/><polygon points="${pts(R)}" fill="${shade(col, .64)}"/><polygon class="top" points="${pts(t)}" fill="${col}"/></g>`;
+}
+// ground plate
+$('#ground').innerHTML = box(-1, -1, 22, 20, -1.2, 0, '#a7d48d') +
+  [[0, 0, 7, 6, 0, 2.2], [0, 6, 4, 3, 0, 1.1]].map((b) => box(...b, '#8fc178')).join('') +            // the hill
+  `<polygon points="${pts([[9, 9, .01], [20, 9, .01], [20, 10, .01], [9, 10, .01]])}" fill="#d9d3c4"/>` +  // a road
+  `<polygon points="${pts([[14, 10, .01], [15, 10, .01], [15, 18, .01], [14, 18, .01]])}" fill="#d9d3c4"/>`;
+
+// things: reservoir basin, plant, tower, houses (painter order: far to near = small x+y first)
+const things = [];
+things.push(box(1, 1, 5, 4, 2.2, 3.1, '#e6e0d2'));                              // dam basin walls (drawn as block)
+things.push(box(1.35, 1.35, 4.3, 3.3, 2.2, 2.4, '#2f9be8', 'res'));            // reservoir water (top rises)
+things.push(box(10, 1, 5, 4, 0, .5, '#e9e4d8'));                                // plant slab
+things.push(box(10.5, 1.5, 1.8, 1.8, .5, 2.4, '#d8d2c4'), box(10.7, 1.7, 1.4, 1.4, .5, .6, '#2f9be8', 'tk1'));
+things.push(box(12.8, 1.5, 1.8, 1.8, .5, 2.4, '#d8d2c4'), box(13.0, 1.7, 1.4, 1.4, .5, .6, '#2f9be8', 'tk2'));
+things.push(box(10.6, 3.7, 3.8, 1, .5, 1.6, '#f3efe6'));                        // plant building
+for (const [lx, ly] of [[4.2, 10.2], [5.6, 10.2], [4.2, 11.6], [5.6, 11.6]]) things.push(box(lx, ly, .3, .3, 0, 5, '#9aa3a8'));   // tower legs
+things.push(box(3.8, 9.8, 2.4, 2.4, 5, 7.4, '#e9e4d8'), box(4.0, 10.0, 2.0, 2.0, 5, 5.1, '#2f9be8', 'tw'));                         // tower tank
+const houses = [];
+let hid = 0;
+for (const [hx, hy] of [[10, 11], [12, 11], [10, 13.5], [16, 11], [18, 11], [12, 13.5], [16, 13.5], [18, 13.5], [10, 16], [16, 16]]) {
+  const c = ['#f2d6b3', '#e9c7c0', '#f4e9cf', '#d9e5c9'][hid % 4];
+  houses.push({ x: hx, y: hy, id: hid });
+  things.push(box(hx, hy, 1.6, 1.6, 0, 1.4, c) +
+    `<polygon points="${pts([[hx - .1, hy - .1, 1.4], [hx + 1.7, hy - .1, 1.4], [hx + .8, hy + .8, 2.3]])}" fill="#c9684a"/>` +
+    `<polygon points="${pts([[hx + 1.7, hy - .1, 1.4], [hx + 1.7, hy + 1.7, 1.4], [hx + .8, hy + .8, 2.3]])}" fill="#a9553c"/>` +
+    `<polygon points="${pts([[hx - .1, hy + 1.7, 1.4], [hx + 1.7, hy + 1.7, 1.4], [hx + .8, hy + .8, 2.3]])}" fill="#d97a58"/>` +
+    `<polygon class="win" id="w${hid}" points="${pts([[hx + .5, hy + 1.6, .5], [hx + 1.1, hy + 1.6, .5], [hx + 1.1, hy + 1.6, 1.0], [hx + .5, hy + 1.6, 1.0]])}" fill="#5a646b"/>`);
+  hid++;
+}
+things.sort((a, b) => 0);  // already listed far to near
+$('#things').innerHTML = things.join('');
+
+// the pipe: one route, reservoir -> plant -> tower (up the leg) -> town
+const route = [[6, 3, 2.3], [8, 3, .25], [10, 3, .25], [12.5, 5.6, .25], [12.5, 8, .25], [6.5, 8, .25], [6.5, 11, .25], [6.1, 11, .25], [6.1, 11, 5.2],
+  [6.4, 11.5, 5.2], [6.4, 11.5, .25], [9, 11.5, .25], [9, 10.3, .25], [19.5, 10.3, .25], [19.5, 12.8, .25], [9.5, 12.8, .25], [9.5, 15.3, .25], [17, 15.3, .25]];
+const d = 'M' + route.map((p) => P(...p).map((v) => v.toFixed(1)).join(' ')).join(' L');
+$('#main').setAttribute('d', d);
+$('#pipes').innerHTML = `<path d="${d}" fill="none" stroke="#7b868c" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="${d}" fill="none" stroke="#b7c0c4" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path id="flow" d="${d}" pathLength="1" fill="none" stroke="var(--water)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="0 2"/>`;
+
+// rain over the reservoir (seeded, a pure function of t)
+const drops = Array.from({ length: 70 }, () => [Math.random(), Math.random(), Math.random()]);
+$('#rain').innerHTML = drops.map((_, i) => `<line id="r${i}" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>`).join('');
+
+// labels anchored to places
+const place = (id, p) => { const [x, y] = P(...p); const e = $('#' + id); e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.translate = '-50% -100%'; };
+place('l0', [3.5, 3, 4.6]); place('l1', [12.4, 3, 3.6]); place('l2', [5, 11, 8.6]); place('l3', [13, 13.5, 3.6]);
+
+// the water head rides the route: gathers speed, slows into each stop, rests, leaves
+const stops = [[1.7, 0], [3.3, 0.16], [4.4, 0.16], [6.2, 0.44], [7.0, 0.47], [8.6, 1]];
+const trip = gm.path.travel('#head', '#main', { stops, ease: 'in-out-sine' });
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const ease = (v) => v * v * (3 - 2 * v);
+const setTop = (id, x, y, w, dd, z) => $(`#${id} .top`).setAttribute('points', pts([[x, y, z], [x + w, y, z], [x + w, y + dd, z], [x, y + dd, z]]));
+const setSides = (id, x, y, w, dd, z0, z) => { const g = $('#' + id).children;
+  g[0].setAttribute('points', pts([[x, y + dd, z], [x + w, y + dd, z], [x + w, y + dd, z0], [x, y + dd, z0]]));
+  g[1].setAttribute('points', pts([[x + w, y, z], [x + w, y + dd, z], [x + w, y + dd, z0], [x + w, y, z0]])); };
+const level = (id, x, y, w, dd, z0, z) => { setTop(id, x, y, w, dd, z); setSides(id, x, y, w, dd, z0, z); };
+gm.onFrame((t) => {
+  const p = trip.progress(t);
+  $('#flow').style.strokeDasharray = p + ' 2';
+  // reservoir fills with the rain, drains a little as the pipe takes it
+  level('res', 1.35, 1.35, 4.3, 3.3, 2.2, 2.4 + 0.62 * ease(clamp(t / 1.7)) - 0.12 * ease(clamp((t - 2) / 6)));
+  level('tk1', 10.7, 1.7, 1.4, 1.4, .5, .6 + 1.6 * ease(clamp((t - 3.2) / 1.3)));
+  level('tk2', 13.0, 1.7, 1.4, 1.4, .5, .6 + 1.6 * ease(clamp((t - 3.5) / 1.3)));
+  level('tw', 4.0, 10.0, 2.0, 2.0, 5, 5.1 + 2.1 * ease(clamp((t - 6.0) / 1.2)));
+  // rain: falls through 0-2.2 s
+  const rainOn = clamp((2.2 - t) / 0.5) * clamp(t / 0.2);
+  drops.forEach(([a, b, c], i) => {
+    const f = (b + t * (1.6 + c)) % 1, [x, y] = P(1.4 + a * 4.4, 1.4 + ((i * 7) % 10) / 10 * 3.2, 2.6 + (1 - f) * 7);
+    const e = $('#r' + i); e.setAttribute('x1', x); e.setAttribute('y1', y); e.setAttribute('x2', x - 2); e.setAttribute('y2', y + 22); e.setAttribute('opacity', (0.8 * rainOn).toFixed(2));
+  });
+  // windows light when the water passes the house
+  const hp = (t - 7.0) / 1.6;
+  houses.forEach((h, i) => { const on = clamp((hp - i * 0.085) * 6); $('#w' + i).setAttribute('fill', on > .5 ? '#ffd35a' : '#5a646b'); });
+  $('#head').style.opacity = (t > 1.5 && t < 8.9) ? 1 : 0;
+});
+
+// many riders: a stream of droplets follows the head down the pipe
+gm.path.stream('#main', { at: 1.8, until: 9.2, rate: 9, trip: 3.2, size: 8, color: '#e6f6ff', limit: (t) => trip.progress(t) });
+
+const tl = gm.timeline('.scene');
+[['#l0', 0.3, 3.0], ['#l1', 3.3, 5.6], ['#l2', 5.7, 7.6], ['#l3', 7.6, 99]].forEach(([s, at, out]) => {
+  tl.fromTo(s, { y: 26, opacity: 0, scale: .8 }, { y: 0, opacity: 1, scale: 1, duration: .5, ease: 'back.out(1.6)' }, at);
+  if (out < 99) tl.to(s, { opacity: 0, y: -14, duration: .3, ease: 'power2.in' }, out).to(s, { opacity: 1, y: 0, duration: .4, ease: 'out-quart' }, 8.6);
+});
+tl.to('.lbl', { scale: 1.15, duration: 1.4, ease: 'in-out-cubic' }, 8.3);           // readable after the pull-back
+
+gm.camera('#world')
+  .shot(0, { fit: '#res', padding: 150, zoom: 1.0 })
+  .shot(1.6, { follow: '#head', zoom: 1.35, lag: 0.25, duration: 0.8 })
+  .shot(8.3, { fit: ['#things', '#l2', '#l0'], padding: [10, 10, 10, 10], duration: 1.6, ease: 'in-out-cubic' });
+</script>
+</body>
+</html>

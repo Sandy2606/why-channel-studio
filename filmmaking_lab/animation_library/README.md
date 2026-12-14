@@ -1,25 +1,29 @@
 # Animation library
 
-Reusable techniques that have **worked in a real test**. The library is empty until the first one passes.
+Techniques that have **worked in a real test**. Every entry is **EXPERIMENTAL**: proven once in a lab test, not a production rule. A technique moves into the playbook only with the owner's approval (WF-05).
 
-One folder per technique: `animation_library/<technique-slug>/`. Each holds:
-- `README.md`:
-  - what it does and which scenes it suits;
-  - producer (Claude or ChatGPT) and tool versions (upstream repo and commit, or our own code);
-  - dependencies and install steps;
-  - how to integrate it with our editors (resolution, fps, handles, alpha or not, audio);
-  - render time and cost measured on a real run;
-  - licence of the code and of every asset used;
-  - limitations and known failures.
-- The source code or config (small), or the exact upstream path at the pinned commit.
-- An example render under about 20 MB, or a link to it.
+Each entry's `README.md` lists:
+- what it suits;
+- the source (in `../tests/…`);
+- how to reuse it;
+- measured cost;
+- licences;
+- limits.
 
-Related production tools, already in the main repository (separate, unchanged, listed here for reference only):
-- the nine Python styles in `pipeline/styles/README.md`;
-- the 30 Remotion effects in `pipeline/remotion_effects/README.md`;
-- the Three.js city-builder engine in `pipeline/why_engine/`.
+Related production tools already in the main repository are separate and unchanged:
+- `pipeline/styles/` (nine Python styles);
+- `pipeline/remotion_effects/` (30 effects);
+- `pipeline/why_engine/` (Three.js city builder).
 
 ## Index
-| Technique | Producer | Proven in | Notes |
-|---|---|---|---|
-| (none yet) | | | |
+| Technique | Engine | Producer | Proven in | Cost per 10 s at 1080 (2 CPU, no GPU) |
+|---|---|---|---|---|
+| [hyperframes-ui-journey](hyperframes-ui-journey/) | HyperFrames 0.10.44 | Claude | 2026-12-14 native benchmark | ~36 s |
+| [givemotion-isometric-flow](givemotion-isometric-flow/) | givemotion 0.1.8 | Claude | same | ~20 s |
+| [manim-physics](manim-physics/) | Manim 0.22.1 | Claude | same | ~12 s |
+| [motion-canvas-linked-mechanism](motion-canvas-linked-mechanism/) | Motion Canvas 3.17.2 | Claude | same | ~16 s |
+| [threejs-section-cutaway](threejs-section-cutaway/) | every-frame-is-code + three r160 | Claude | same | ~160 s |
+| [remotion-gsap-explainer](remotion-gsap-explainer/) | motion-skills method, Remotion 4.0.523 | Claude (licence check first) | same | ~45 s |
+| [sdf-macro-transformation](sdf-macro-transformation/) | make-the-film method, own C renderer | Claude | same | ~25 min |
+
+Not added: the motion-pack paper-cut style scene. It was PARTIAL: it needs a hardware GPU in its documented path and uses a fixed template story. See `../tests/2026-12-14_native-benchmark/REPORT.md`.

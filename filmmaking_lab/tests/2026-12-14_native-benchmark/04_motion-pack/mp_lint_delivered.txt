@@ -1,0 +1,55 @@
+rule                                 grade       verdict  value                                           fix
+delivery.bt709_in_filter_chain       measured    PASS     eyes/encode pass                                
+delivery.clean_tail                  house       PASS     ears/loudness pass                              
+delivery.delivered_tp_minus1         measured    PASS     -1.32 dBTP                                      
+delivery.encode_spec                 house       PASS     eyes/encode pass                                
+delivery.integrated_minus14          house       PASS     -14.19 LUFS-I                                   
+delivery.lra_short_form              house       PASS     ears/loudness pass                              
+delivery.master_house_not_reference  house       PASS     -14.19 LUFS-I                                   
+delivery.master_tp_minus1_5          house       PASS     -1.32 dBTP                                      
+delivery.no_clipping_plr             house       PASS     ears/clipping pass                              
+delivery.render_aspect_check         measured    N/A      no aspect                                       
+delivery.verify_on_mp4               measured    PASS     -14.19 LUFS-I                                   
+distribution.cover_max_4_words       house       N/A      no shotlist.json                                
+honesty.boosted_not_evidence         house       N/A      no study                                        
+honesty.digit_needs_source           house       N/A                                                      
+honesty.label_hold_2s                house       N/A      no honesty label in the plan texts              
+hook.first_sound_by_frame3           house       PASS     first sound on frame 0                          
+hook.frame0_moving                   house       WARN     eyes/frame0 warn                                the first visible change is on frame 8 (0.27 s); the rule is frame 6, and 0.5 s at the latest
+motion.flash_limit                   house       PASS     eyes/flashes pass                               
+motion.pure_function_of_t            measured    N/A      no composition folder                           
+motion.seeded_random                 house       N/A      no composition folder                           
+music.tempo_snap_frames              house       N/A                                                      
+pacing.continuous_ok                 measured-A  N/A                                                      
+pacing.new_thing_every_2_4s          craft       PASS     eyes/pacing pass                                
+pacing.section_asl_curve             measured    N/A                                                      
+pacing.transition_needs_reason       craft       N/A      no shotlist.json                                
+platform.linkedin_spec               house       N/A      no aspect                                       
+platform.reels_tiktok_spec           house       N/A      no aspect                                       
+platform.shorts_spec                 house       N/A      no aspect                                       
+platform.vertical_safe_rect          house       PASS     eyes/safezones pass                             
+platform.wide_square_safe            house       PASS     eyes/safezones pass                             
+platform.x_spec                      house       N/A      no aspect                                       
+sound.hit_hierarchy_spacing          house       N/A                                                      
+sound.hit_on_f_plus_1                house       PASS     ears/sync pass                                  
+sound.master_ends_in_tp_limiter      measured    N/A      no master report (<master>.wav.json)            
+sound.no_dead_air                    house       PASS     ears/structure pass                             
+sound.no_renderer_lowering           measured    N/A      needs the master report and the ears report     
+sound.not_flat                       measured    PASS     ears/structure pass                             
+sound.phone_check                    house       N/A                                                      
+sound.repetition_round_robin         house       PASS     ears/repetition pass                            
+sound.riser_ends_frame_before_hit    house       PASS     ears/sync pass                                  
+sound.speech_over_music              house       N/A      ears/speech n/a                                 
+story.cta_window                     house       N/A                                                      
+story.sound_off_sentence             house       N/A      no shotlist.json                                
+type.caption_standard                house       N/A      no caption track                                
+type.honesty_label_size              house       N/A      eyes/readability n/a                            
+type.read_line_max_words             house       N/A      eyes/readability n/a                            
+type.reading_time_hold               house       N/A      eyes/readability n/a                            
+visual.no_letterbox_vertical         house       PASS     eyes/composition pass                           
+visual.one_hero_per_frame            house       PASS     eyes/composition pass                           
+visual.palette_measured_not_trusted  measured    N/A      no design.json                                  
+visual.safe_zone_every_text_box      measured    PASS     eyes/safezones pass                             
+visual.text_contrast_floor           house       N/A      eyes/readability n/a                            
+score 97.7/100  ·  23 PASS, 1 WARN, 0 FAIL, 0 INFO, 30 N/A
+n/a here (no input for them): lint.honesty.todo, lint.honesty.banned_words

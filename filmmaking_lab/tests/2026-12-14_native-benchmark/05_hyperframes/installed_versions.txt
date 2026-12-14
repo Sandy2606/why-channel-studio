@@ -1,0 +1,6 @@
+05_hyperframes@1.0.0 /home/claude/bench/05_hyperframes
++-- @emnapi/runtime@1.11.3 extraneous
++-- @img/sharp-wasm32@0.35.6 extraneous
++-- hyperframes@0.10.44
+`-- tslib@2.9.1 extraneous
+

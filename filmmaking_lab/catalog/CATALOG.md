@@ -5,7 +5,17 @@ Pinned list: `repos.tsv` (name, GitHub repo, commit, code licence). Fetch with `
 ## Verification (2026-12-14, Claude)
 - `clone.sh` was run in Claude's cloud workspace. All 8 repositories were fetched and **VERIFIED** at their pinned commits (exit 0).
 - The licence files were read from each checkout.
-- **Nothing was installed, built or run.** No upstream render has been tested yet.
+- **Nothing was installed, built or run** in that first check.
+- **Update, same day:** all eight were installed in isolated folders and rendered natively. See `../tests/2026-12-14_native-benchmark/REPORT.md`:
+  - 7 PASS;
+  - motion-pack PARTIAL: its 3D style scenes refuse software WebGL; the render shown used its debug-only `--allow-software` flag.
+- **Extra dependencies used:**
+  - apt: `libpango1.0-dev libcairo2-dev pkg-config` (for Manim).
+  - Python 3.11 venvs (Manim, motion-pack).
+  - npm: `hyperframes@0.10.44` and `@0.8.142`, `@motion-canvas/*@3.17.2`, Remotion 4.0.523, GSAP 3.15.1, `puppeteer-core`, `playwright-core`.
+- **Licence notes found in testing:**
+  - Remotion is free only for individuals and companies of up to 3 people.
+  - GSAP uses its own no-charge standard licence: commercial use is allowed, but it isn't MIT.
 
 | Name | Upstream | Pinned commit | Commit date | Code licence (checked) | Size / files | Best fit |
 |---|---|---|---|---|---|---|

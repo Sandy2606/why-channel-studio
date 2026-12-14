@@ -1,0 +1,148 @@
+<template>
+  <style>
+    #pay { position: absolute; inset: 0; background: #f6f1e9; font-family: Inter, sans-serif; color: #1d1b2e; overflow: hidden; }
+    #pay-glow { position: absolute; width: 1200px; height: 1200px; left: -60px; top: 160px; border-radius: 50%; background: radial-gradient(circle, #ffe2c4 0%, #f6f1e900 65%); }
+    /* the one stage: a phone */
+    #pay-phone { position: absolute; left: 290px; top: 330px; width: 500px; height: 1000px; border-radius: 70px; background: #17152a; box-shadow: 0 40px 80px #2a1a4a40; transform-origin: 50% 0%; }
+    #pay-screen { position: absolute; left: 22px; top: 22px; right: 22px; bottom: 22px; border-radius: 52px; background: #ffffff; overflow: hidden; }
+    .pay-view { position: absolute; inset: 0; }
+    #pay-cam { background: #20203a; }
+    #pay-qr { position: absolute; left: 88px; top: 250px; width: 280px; height: 280px; background: #fff; border-radius: 18px; padding: 22px; }
+    #pay-qr svg { width: 100%; height: 100%; }
+    #pay-scanline { position: absolute; left: 70px; width: 316px; height: 6px; top: 250px; background: #58e1a8; box-shadow: 0 0 24px 6px #58e1a8aa; border-radius: 3px; }
+    .pay-corner { position: absolute; width: 60px; height: 60px; border: 9px solid #58e1a8; }
+    #pay-merchant { position: absolute; left: 0; right: 0; top: 590px; text-align: center; color: #fff; font-size: 36px; font-weight: 700; }
+    #pay-amount-view { background: #fff; }
+    #pay-to { position: absolute; left: 0; right: 0; top: 120px; text-align: center; font-size: 30px; color: #6a6680; }
+    #pay-shop { position: absolute; left: 0; right: 0; top: 165px; text-align: center; font-size: 44px; font-weight: 900; }
+    #pay-amt { position: absolute; left: 0; right: 0; top: 280px; text-align: center; font-size: 120px; font-weight: 900; letter-spacing: -0.03em; }
+    #pay-keys { position: absolute; left: 40px; right: 40px; top: 460px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .pay-key { height: 68px; border-radius: 22px; background: #f1eef7; display: grid; place-items: center; font-size: 38px; font-weight: 700; color: #3b3757; }
+    #pay-btn { position: absolute; left: 50px; right: 50px; bottom: 60px; height: 100px; border-radius: 50px; background: #5b3df5; color: #fff; display: grid; place-items: center; font-size: 40px; font-weight: 700; }
+    #pay-pin-view { background: #f4f2fa; }
+    #pay-pin-title { position: absolute; left: 0; right: 0; top: 260px; text-align: center; font-size: 36px; font-weight: 700; }
+    #pay-dots { position: absolute; left: 0; right: 0; top: 360px; display: flex; justify-content: center; gap: 34px; }
+    .pay-dot { width: 40px; height: 40px; border-radius: 50%; border: 5px solid #5b3df5; }
+    .pay-dot i { display: block; width: 100%; height: 100%; border-radius: 50%; background: #5b3df5; transform: scale(0); }
+    #pay-done-view { background: #12a86b; color: #fff; }
+    #pay-check { position: absolute; left: 128px; top: 250px; width: 200px; height: 200px; }
+    #pay-done-amt { position: absolute; left: 0; right: 0; top: 500px; text-align: center; font-size: 96px; font-weight: 900; }
+    #pay-done-to { position: absolute; left: 0; right: 0; top: 620px; text-align: center; font-size: 36px; }
+    /* the network the request travels */
+    #pay-net { position: absolute; inset: 0; }
+    #pay-net svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .pay-node { position: absolute; width: 250px; margin-left: -125px; text-align: center; }
+    .pay-node b { display: grid; place-items: center; width: 150px; height: 150px; margin: 0 auto 14px; border-radius: 40px; background: #fff; box-shadow: 0 16px 34px #2a1a4a26; font-size: 62px; }
+    .pay-node span { font-size: 34px; font-weight: 700; }
+    .pay-tag { position: absolute; font-size: 44px; font-weight: 900; padding: 6px 20px; border-radius: 30px; color: #fff; }
+    #pay-packet { position: absolute; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 20px; background: #5b3df5; box-shadow: 0 0 0 10px #5b3df533, 0 10px 24px #5b3df566; display: grid; place-items: center; color: #fff; font-size: 30px; font-weight: 900; }
+    #pay-note { position: absolute; left: 0; right: 0; top: 1300px; text-align: center; font-size: 30px; color: #8a8496; }
+  </style>
+  <div id="pay" data-composition-id="pay" data-width="1080" data-height="1920">
+    <div id="pay-glow"></div>
+    <div id="pay-net">
+      <svg viewBox="0 0 1080 1920">
+        <path id="pay-l1" d="M540 560 L540 860" stroke="#c9c0de" stroke-width="10" stroke-linecap="round" fill="none" />
+        <path id="pay-l2" d="M540 860 L250 1110" stroke="#c9c0de" stroke-width="10" stroke-linecap="round" fill="none" />
+        <path id="pay-l3" d="M540 860 L830 1110" stroke="#c9c0de" stroke-width="10" stroke-linecap="round" fill="none" />
+      </svg>
+      <div class="pay-node" id="pay-npci" style="left:540px;top:780px"><b>⇄</b><span>NPCI switch</span></div>
+      <div class="pay-node" id="pay-bank1" style="left:250px;top:1030px"><b>🏦</b><span>Your bank</span></div>
+      <div class="pay-node" id="pay-bank2" style="left:830px;top:1030px"><b>🏪</b><span>Shop's bank</span></div>
+      <div class="pay-tag" id="pay-minus" style="left:150px;top:960px;background:#e4572e">−₹120</div>
+      <div class="pay-tag" id="pay-plus" style="left:740px;top:960px;background:#12a86b">+₹120</div>
+      <div id="pay-packet" data-layout-allow-overlap>₹</div>
+      <div id="pay-note">Simplified · time compressed</div>
+    </div>
+    <div id="pay-phone">
+      <div id="pay-screen">
+        <div class="pay-view" id="pay-done-view">
+          <svg id="pay-check" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="6" /><path id="pay-tick" d="M28 52 L44 67 L73 35" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <div id="pay-done-amt">₹120</div>
+          <div id="pay-done-to">paid to Chai Corner</div>
+        </div>
+        <div class="pay-view" id="pay-pin-view">
+          <div id="pay-pin-title">Enter UPI PIN</div>
+          <div id="pay-dots"><div class="pay-dot"><i></i></div><div class="pay-dot"><i></i></div><div class="pay-dot"><i></i></div><div class="pay-dot"><i></i></div></div>
+        </div>
+        <div class="pay-view" id="pay-amount-view">
+          <div id="pay-to">Paying</div>
+          <div id="pay-shop">Chai Corner</div>
+          <div id="pay-amt">₹<span id="pay-digits">0</span></div>
+          <div id="pay-keys"><div class="pay-key" id="pay-k1">1</div><div class="pay-key" id="pay-k2">2</div><div class="pay-key">3</div><div class="pay-key">4</div><div class="pay-key">5</div><div class="pay-key">6</div><div class="pay-key">7</div><div class="pay-key">8</div><div class="pay-key">9</div><div class="pay-key"></div><div class="pay-key" id="pay-k0">0</div><div class="pay-key">⌫</div></div>
+          <div id="pay-btn">Pay</div>
+        </div>
+        <div class="pay-view" id="pay-cam">
+          <div id="pay-qr"><svg viewBox="0 0 25 25" id="pay-qrsvg"></svg></div>
+          <div id="pay-scanline"></div>
+          <div class="pay-corner" id="pay-c1" style="left:60px;top:228px;border-right:0;border-bottom:0;border-radius:18px 0 0 0"></div>
+          <div class="pay-corner" id="pay-c2" style="left:336px;top:228px;border-left:0;border-bottom:0;border-radius:0 18px 0 0"></div>
+          <div class="pay-corner" id="pay-c3" style="left:60px;top:500px;border-right:0;border-top:0;border-radius:0 0 0 18px"></div>
+          <div class="pay-corner" id="pay-c4" style="left:336px;top:500px;border-left:0;border-top:0;border-radius:0 0 18px 0"></div>
+          <div id="pay-merchant">Chai Corner</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // a placeholder QR pattern (decorative, not a real payment code), seeded
+    (() => {
+      let s = 11; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+      let h = '';
+      const finder = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#1d1b2e"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#1d1b2e"/>`;
+      for (let y = 0; y < 25; y++) for (let x = 0; x < 25; x++) {
+        const inF = (x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16);
+        if (!inF && r() > 0.52) h += `<rect x="${x}" y="${y}" width="1" height="1" fill="#1d1b2e"/>`;
+      }
+      document.getElementById('pay-qrsvg').innerHTML = h + finder(0, 0) + finder(18, 0) + finder(0, 18);
+    })();
+
+    const tl = gsap.timeline({ paused: true });
+    const E = { scan: 0.35, lock: 1.25, amount: 1.55, pay: 2.75, pin: 2.95, shrink: 3.75, hop1: 4.15, debit: 5.0, hop3: 5.35, credit: 6.35, back: 6.75, grow: 7.75, done: 8.15 };
+    // frame 0 is already the hook: a phone pointed at a QR
+    tl.fromTo('#pay-scanline', { y: 0 }, { y: 274, duration: 0.85, ease: 'sine.inOut', yoyo: true, repeat: 1 }, E.scan - 0.25);
+    tl.fromTo('.pay-corner', { scale: 1.25, opacity: 0.4 }, { scale: 1, opacity: 1, duration: 0.25, ease: 'back.out(2.5)' }, E.lock);
+    tl.fromTo('#pay-scanline', { opacity: 1 }, { opacity: 0, duration: 0.15 }, E.lock);
+    tl.fromTo('#pay-merchant', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'expo.out' }, E.lock + 0.05);
+    // the camera view slides away to the amount pad (the views wait unseen until their turn)
+    tl.set('#pay-amount-view', { autoAlpha: 0 }, 0).set('#pay-amount-view', { autoAlpha: 1 }, E.amount);
+    tl.set('#pay-done-view', { autoAlpha: 0 }, 0).set('#pay-done-view', { autoAlpha: 1 }, E.grow);
+    tl.fromTo('#pay-cam', { yPercent: 0 }, { yPercent: -100, duration: 0.4, ease: 'power3.inOut' }, E.amount);
+    const keys = [['#pay-k1', '1'], ['#pay-k2', '12'], ['#pay-k0', '120']];
+    keys.forEach(([k, v], i) => {
+      const at = E.amount + 0.45 + i * 0.22;
+      tl.fromTo(k, { scale: 1, backgroundColor: '#f1eef7' }, { scale: 0.9, backgroundColor: '#d9d1f7', duration: 0.07, yoyo: true, repeat: 1 }, at);
+      tl.set('#pay-digits', { textContent: v }, at + 0.04);
+      tl.fromTo('#pay-amt', { scale: 1.08 }, { scale: 1, duration: 0.2, ease: 'power2.out' }, at + 0.04);
+    });
+    tl.fromTo('#pay-btn', { scale: 1 }, { scale: 0.94, duration: 0.08, yoyo: true, repeat: 1 }, E.pay);
+    tl.fromTo('#pay-amount-view', { xPercent: 0 }, { xPercent: -100, duration: 0.35, ease: 'power3.inOut' }, E.pin - 0.1);
+    tl.fromTo('#pay-pin-view', { xPercent: 100 }, { xPercent: 0, duration: 0.35, ease: 'power3.inOut' }, E.pin - 0.1);
+    document.querySelectorAll('.pay-dot i').forEach((d, i) => tl.fromTo(d, { scale: 0 }, { scale: 1, duration: 0.12, ease: 'back.out(3)' }, E.pin + 0.3 + i * 0.12));
+    // the phone steps back so the journey can be seen; it stays on stage
+    tl.fromTo('#pay-phone', { scale: 1, y: 0 }, { scale: 0.42, y: -150, duration: 0.6, ease: 'power3.inOut' }, E.shrink);
+    tl.fromTo('#pay-net', { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power2.out' }, E.shrink + 0.2);
+    tl.fromTo('.pay-node', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'back.out(1.6)', stagger: 0.08 }, E.shrink + 0.25);
+    tl.fromTo('#pay-packet', { opacity: 0 }, { opacity: 1, duration: 0.1 }, E.hop1 - 0.05);
+    // the request: phone -> NPCI -> your bank (debit) -> NPCI -> shop's bank (credit) -> NPCI -> phone
+    const P = { phone: [540, 560], npci: [540, 860], b1: [250, 1110], b2: [830, 1110] };
+    const hops = [['phone', 'npci', E.hop1], ['npci', 'b1', E.hop1 + 0.45], ['b1', 'npci', E.hop3], ['npci', 'b2', E.hop3 + 0.45], ['b2', 'npci', E.back], ['npci', 'phone', E.back + 0.45]];
+    tl.set('#pay-packet', { x: P.phone[0], y: P.phone[1] }, 0);
+    hops.forEach(([a, b, at]) => tl.fromTo('#pay-packet', { x: P[a][0], y: P[a][1] }, { x: P[b][0], y: P[b][1], duration: 0.4, ease: 'power2.inOut', immediateRender: false }, at));
+    ['#pay-npci b', '#pay-bank1 b', '#pay-npci b', '#pay-bank2 b', '#pay-npci b'].forEach((n, i) =>
+      tl.fromTo(n, { scale: 1 }, { scale: 1.12, duration: 0.12, yoyo: true, repeat: 1, ease: 'power2.out' }, hops[i][2] + 0.4));
+    tl.fromTo('#pay-minus', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'back.out(2)' }, E.debit);
+    tl.fromTo('#pay-plus', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'back.out(2)' }, E.credit);
+    tl.fromTo('#pay-packet', { opacity: 1 }, { opacity: 0, duration: 0.12 }, E.back + 0.85);
+    // back to full size: paid
+    tl.fromTo('#pay-pin-view', { yPercent: 0 }, { yPercent: -100, duration: 0.35, ease: 'power3.inOut' }, E.grow);
+    tl.fromTo('#pay-phone', { scale: 0.42, y: -150 }, { scale: 1, y: 0, duration: 0.6, ease: 'power3.inOut', immediateRender: false }, E.grow);
+    tl.fromTo('#pay-net', { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, E.grow);
+    tl.fromTo('#pay-tick', { strokeDasharray: 80, strokeDashoffset: 80 }, { strokeDashoffset: 0, duration: 0.45, ease: 'power2.out' }, E.done + 0.15);
+    tl.fromTo('#pay-check', { scale: 0.6 }, { scale: 1, duration: 0.5, ease: 'back.out(2)' }, E.done);
+    tl.fromTo('#pay-done-amt', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'expo.out' }, E.done + 0.25);
+    tl.fromTo('#pay-done-to', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'expo.out' }, E.done + 0.35);
+    tl.fromTo('#pay-glow', { scale: 1, x: 0 }, { scale: 1.15, x: 60, duration: 10, ease: 'sine.inOut' }, 0);
+    window.__timelines['pay'] = tl;
+  </script>
+</template>

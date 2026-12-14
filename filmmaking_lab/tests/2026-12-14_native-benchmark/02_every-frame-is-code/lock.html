@@ -1,0 +1,241 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!--
+PLAN (motion-kit 00-agent-brief: plan as data first)
+Thesis: a key works because its cuts lift every pin pair to exactly the shear line; then the plug is free to turn.
+Style: brass and steel product study on a warm graphite stage, one key light from upper left, cutaway faces in brick red.
+Shots (one world, one continuous camera, 10 s @ 30 fps, 9:16):
+  0.0-1.4  the closed lock, slow 3/4 dolly
+  1.2-3.0  section plane sweeps through the housing; camera orbits to the side view
+  3.0-6.4  key slides in, five pin stacks ride its profile; a tick each time a pin drops off a peak
+  6.4-7.1  hold: the gaps line up; shear line glows
+  7.1-8.6  plug turns 50 degrees, drivers stay; clunk
+  8.6-10   push in on the shear line
+Events (read by picture and sound): computed from the same pose function.
+-->
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+#lbl{position:absolute;font:700 30px/1 'DejaVu Sans',sans-serif;color:#ffe9b8;padding:8px 16px;border-radius:24px;background:#1c1712d9;white-space:nowrap;opacity:0;transform:translate(-50%,-140%)}</style>
+</head><body>
+<script src="three.min.js"></script>
+<script>
+const Q = new URLSearchParams(location.search);
+const HD = Q.has('hd'), W = HD ? 1080 : 720, H = HD ? 1920 : 1280, FPS = 30, DURATION = 10;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+const lerp = (a, b, k) => a + (b - a) * k;
+
+// ---------- renderer ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.localClippingEnabled = true;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1b1a18);
+scene.fog = new THREE.Fog(0x1b1a18, 18, 40);
+const camera = new THREE.PerspectiveCamera(30, W / H, 0.3, 80);
+
+// a small studio environment for reflections (core PMREMGenerator, no addons)
+{
+  const env = new THREE.Scene();
+  const box = new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20), new THREE.MeshBasicMaterial({ color: 0x302b26, side: THREE.BackSide }));
+  env.add(box);
+  const panel = (c, x, y, z, w, h) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
+  panel(0xfff1dc, -6, 8, 4, 8, 4); panel(0x9fb4c8, 8, 2, -3, 3, 8); panel(0xffd9a8, 0, -2, 9, 10, 2);
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(env, 0.02).texture;
+}
+scene.add(new THREE.HemisphereLight(0xfff3e0, 0x2a2420, 0.55));
+const key = new THREE.DirectionalLight(0xfff0dd, 2.4); key.position.set(9, 16, 7); key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 40 }); key.shadow.bias = -0.0008;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x9fc0ff, 1.2); rim.position.set(-8, 4, -10); scene.add(rim);
+
+// ---------- the section plane (cutaway): keeps x <= cut ----------
+const cut = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 5);   // keeps x <= constant (the near half is cut away)
+const root = new THREE.Group(); root.rotation.x = -Math.PI / 2; scene.add(root);   // lock axis upright: the key comes down from above
+function solid(geo, color, cap, opts = {}) {
+  const g = new THREE.Group();
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, metalness: opts.metal ?? 0.7, roughness: opts.rough ?? 0.32, clippingPlanes: [cut], clipShadows: true }));
+  m.castShadow = m.receiveShadow = true;
+  const c = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: cap, side: THREE.BackSide, clippingPlanes: [cut], polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 }));   // flat section colour
+  g.add(m, c); return g;
+}
+
+// ---------- geometry (lock axis = z, front face at z = 6, key enters from +z) ----------
+const R = 1.0;                      // plug radius = shear line height
+const PINS = [0.9, 2.0, 3.1, 4.2, 5.3];
+const PR = 0.17, CH = 3.15;         // pin radius, chamber top
+const CUTS = [0.18, 0.52, 0.30, 0.60, 0.24];         // key top height at each pin when fully inserted
+const TIP_IN = 0.35;                // key tip z when fully inserted
+const BLADE_BOTTOM = -0.72, PEAK = 0.74;
+const UPIN = PINS.map((z) => z - TIP_IN);           // cut positions along the key from its tip
+function keyTop(u) {                // key profile height at distance u behind the tip
+  if (u < 0) return -9;
+  let h = Math.min(PEAK, -0.25 + u * 1.6);           // tip ramp
+  for (let i = 0; i < 5; i++) h = Math.min(h, CUTS[i] + Math.abs(u - UPIN[i]) * 1.15);
+  return h;
+}
+// housing: extruded slices; at a pin the bore opens into a chamber
+const circlePts = (r, a0, a1, n = 48) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return new THREE.Vector2(Math.cos(a) * r, Math.sin(a) * r); });
+function housingShape(chamber) {
+  const s = new THREE.Shape([[-1.55, -1.5], [1.55, -1.5], [1.55, 1.7], [0.85, 3.55], [-0.85, 3.55], [-1.55, 1.7]].map(([x, y]) => new THREE.Vector2(x, y)));
+  let hole;
+  if (!chamber) hole = new THREE.Path(circlePts(R + 0.01, 0, Math.PI * 2));
+  else { const a = Math.asin((PR + .02) / (R + .01)); const pts = circlePts(R + 0.01, Math.PI / 2 + a, Math.PI * 2 + Math.PI / 2 - a);
+    pts.push(new THREE.Vector2(PR + .02, CH), new THREE.Vector2(-PR - .02, CH)); hole = new THREE.Path(pts); }
+  s.holes.push(hole); return s;
+}
+function plugShapes(chamber) {
+  const kw = 0.11;                  // keyway half width
+  if (!chamber) { const s = new THREE.Shape(circlePts(R, 0, Math.PI * 2)); s.holes.push(new THREE.Path([[-kw, BLADE_BOTTOM - .05], [kw, BLADE_BOTTOM - .05], [kw, .82], [-kw, .82]].map(([x, y]) => new THREE.Vector2(x, y)))); return [s]; }
+  const w = PR + .02, half = (sgn) => { const a = Math.acos(w / R), pts = sgn > 0 ? circlePts(R, -Math.PI / 2 + 0.0001, a) : circlePts(R, Math.PI - a, Math.PI * 1.5 - .0001);
+    // close through the keyway region
+    if (sgn > 0) pts.push(new THREE.Vector2(w, Math.sin(a) * R), new THREE.Vector2(w, BLADE_BOTTOM - .05), new THREE.Vector2(kw, BLADE_BOTTOM - .05), new THREE.Vector2(kw, -R * .999));
+    else pts.push(new THREE.Vector2(-kw, -R * .999), new THREE.Vector2(-kw, BLADE_BOTTOM - .05), new THREE.Vector2(-w, BLADE_BOTTOM - .05), new THREE.Vector2(-w, Math.sin(a) * R));
+    return new THREE.Shape(pts); };
+  return [half(1), half(-1)];
+}
+// z slices: chambers of width 2*(PR+.02) at each pin
+const slices = []; let z0 = 0;
+for (const zp of PINS) { slices.push([z0, zp - PR - .02, false], [zp - PR - .02, zp + PR + .02, true]); z0 = zp + PR + .02; }
+slices.push([z0, 6, false]);
+const extr = (shape, a, b) => { const g = new THREE.ExtrudeGeometry(shape, { depth: b - a, bevelEnabled: false, curveSegments: 48 }); g.translate(0, 0, a); return g; };
+const housing = new THREE.Group(), plug = new THREE.Group();
+for (const [a, b, ch] of slices) {
+  housing.add(solid(extr(housingShape(ch), a, b), 0xb9b6ae, 0xa9503e, { metal: 0.85, rough: 0.38 }));
+  for (const s of plugShapes(ch)) plug.add(solid(extr(s, a, b), 0xd6a64a, 0xb07a2c, { metal: 0.9, rough: 0.28 }));
+}
+// plug front face lip + keyhole look
+root.add(housing, plug);
+// key: blade with the real profile, extruded across x; bow outside the lock
+const keyShape = new THREE.Shape(); keyShape.moveTo(0, BLADE_BOTTOM);
+for (let i = 0; i <= 400; i++) { const u = i / 400 * 6.3; keyShape.lineTo(u, Math.max(BLADE_BOTTOM + .02, keyTop(u))); }
+keyShape.lineTo(6.3, 0.9); keyShape.lineTo(6.6, 1.15); keyShape.absarc(7.75, 0.15, 1.25, Math.PI * 0.82, -Math.PI * 0.82, true); keyShape.lineTo(6.6, -0.95); keyShape.lineTo(6.3, BLADE_BOTTOM); keyShape.lineTo(0, BLADE_BOTTOM);
+const bowHole = new THREE.Path(); bowHole.absarc(8.3, 0.15, 0.32, 0, Math.PI * 2, false); keyShape.holes.push(bowHole);
+const keyGeo = new THREE.ExtrudeGeometry(keyShape, { depth: 0.2, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2, curveSegments: 40 });
+keyGeo.translate(0, 0, -0.1); keyGeo.rotateY(-Math.PI / 2);     // shape x -> world +z (behind the tip), extrude across x
+const keyMesh = solid(keyGeo, 0xc9ccd0, 0xdfe3e6, { metal: 0.95, rough: 0.22 });
+const keyGroup = new THREE.Group(); keyGroup.add(keyMesh); plug.add(keyGroup);
+// pins: key pins (brass, length to the shear line), drivers (steel), springs
+const pinGeo = (len) => { const g = new THREE.CylinderGeometry(PR, PR, len, 32); g.translate(0, len / 2, 0); return g; };
+const keyPins = [], drivers = [], springs = [];
+const DRV = 0.95;
+for (let i = 0; i < 5; i++) {
+  const kp = solid(pinGeo(R - CUTS[i]), 0xe0b25a, 0xf0c35e, { metal: 0.9, rough: 0.25 }); kp.position.z = PINS[i]; plug.add(kp); keyPins.push(kp);
+  const dp = solid(pinGeo(DRV), 0x9aa3ab, 0x3d454c, { metal: 0.95, rough: 0.3 }); dp.position.z = PINS[i]; root.add(dp); drivers.push(dp);
+  const sp = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({ color: 0xcfd6dc, metalness: 1, roughness: 0.25, clippingPlanes: [cut] })); root.add(sp); springs.push(sp);
+}
+function springGeo(y0, y1, z) {
+  const pts = [], turns = 7;
+  for (let i = 0; i <= 140; i++) { const k = i / 140, a = k * turns * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * 0.12, lerp(y0, y1, k), z + Math.sin(a) * 0.12)); }
+  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 160, 0.025, 6, false);
+}
+// shear line glow on the section
+const shear = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.035, 6.2), new THREE.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: 0 }));
+shear.position.set(0.02, R, 3); root.add(shear);
+// label sprite (drawn into the WebGL frame so every capture path sees it)
+const lc = document.createElement('canvas'); lc.width = 512; lc.height = 128; { const g = lc.getContext('2d');
+  g.fillStyle = 'rgba(28,23,18,.88)'; g.beginPath(); g.roundRect(8, 16, 496, 96, 48); g.fill();
+  g.fillStyle = '#ffe2a0'; g.font = '700 56px DejaVu Sans, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('shear line', 256, 66); }
+const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(lc), transparent: true, opacity: 0, depthTest: false }));
+label.scale.set(3.2, 0.8, 1); label.renderOrder = 9; scene.add(label);
+// stage
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: 0x24211e, roughness: 0.9 }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = -0.03; floor.receiveShadow = true; scene.add(floor);
+
+// ---------- pose: a pure function of t ----------
+const T = { sweep: [1.2, 3.0], insert: [3.0, 6.4], glow: [6.4, 7.1], turn: [7.1, 8.6] };
+const keyTipAt = (t) => lerp(10.6, TIP_IN, ease(seg(t, ...T.insert)));
+function pinBottom(i, tip) { return Math.max(-0.5, keyTop(PINS[i] - tip)); }
+function pose(t) {
+  cut.constant = lerp(5, 0.0, ease(seg(t, ...T.sweep)));
+  const tip = keyTipAt(t);
+  keyGroup.position.z = tip;
+  const turn = ease(seg(t, ...T.turn)) * THREE.MathUtils.degToRad(50);
+  plug.rotation.z = turn;
+  for (let i = 0; i < 5; i++) {
+    const b = pinBottom(i, tip), top = b + (R - CUTS[i]);
+    keyPins[i].position.y = b;
+    const dTop = Math.max(top, R) + DRV;                       // the driver rides the key pin, never enters the plug once turned
+    drivers[i].position.y = (turn > 0.01 ? R : top);
+    springs[i].geometry.dispose(); springs[i].geometry = springGeo((turn > 0.01 ? R : top) + DRV, CH, PINS[i]);
+  }
+  shear.material.opacity = 0.9 * seg(t, 6.4, 6.8) * (1 - seg(t, 8.6, 9.6));
+  // camera: one continuous move
+  const k1 = ease(seg(t, 0, 3.2)), k2 = ease(seg(t, 3.2, 7.0)), k3 = ease(seg(t, 8.4, 10));
+  const p = new THREE.Vector3(
+    lerp(lerp(10.5, 15.5, k1), 15.0, k2) + 2.0 * k3,
+    lerp(lerp(10.5, 7.5, k1), 6.2, k2) - 0.6 * k3,
+    lerp(lerp(13.5, 9.0, k1), 7.0, k2) + 0.8 * k3);
+  const look = new THREE.Vector3(0, lerp(lerp(3.4, 4.6, k1), 3.6, k2) - 0.5 * k3, lerp(lerp(-0.8, -0.6, k1), -0.8, k2) - 0.2 * k3);
+  p.x += Math.sin(t * 0.9) * 0.05; p.y += Math.sin(t * 1.3 + 1) * 0.04;      // a breath of handheld
+  camera.position.copy(p); camera.lookAt(look);
+  // label on the shear line
+  root.updateMatrixWorld(); const lp = root.localToWorld(new THREE.Vector3(0, R, 4.6)).project(camera);
+  label.position.copy(root.localToWorld(new THREE.Vector3(0.4, -0.3, 6.85)));
+  label.material.opacity = shear.material.opacity;
+}
+function draw(t) { pose(t); renderer.render(scene, camera); }
+
+// ---------- sound: events from the same pose ----------
+function events() {
+  const ev = [], step = 1 / 480; let prev = PINS.map(() => 0), dir = PINS.map(() => 0);
+  for (let t = T.insert[0]; t <= T.insert[1]; t += step) {
+    const tip = keyTipAt(t);
+    PINS.forEach((_, i) => { const y = pinBottom(i, tip), d = Math.sign(y - prev[i]);
+      if (dir[i] > 0 && d < 0) ev.push({ t, type: 'tick', i });       // a pin drops off a peak
+      if (d) dir[i] = d; prev[i] = y; });
+  }
+  ev.push({ t: T.insert[1] - 0.03, type: 'seat' }, { t: T.turn[0] + 0.05, type: 'clunk' }, { t: T.turn[1] - 0.05, type: 'thunk' });
+  return ev;
+}
+window.__events = events();
+async function renderAudio() {
+  const sr = 48000, oac = new OfflineAudioContext(2, Math.ceil(sr * DURATION), sr);
+  const master = oac.createGain(); master.gain.value = 0.9; master.connect(oac.destination);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const noise = (dur) => { const b = oac.createBuffer(1, Math.ceil(sr * dur), sr), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = rnd() * 2 - 1; return b; };
+  const hit = (t, f, q, gain, dur) => { const s = oac.createBufferSource(); s.buffer = noise(dur); const bp = oac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q;
+    const g = oac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0008, t + dur); s.connect(bp).connect(g).connect(master); s.start(t); };
+  const tone = (t, f, gain, dur) => { const o = oac.createOscillator(); o.frequency.value = f; const g = oac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0005, t + dur); o.connect(g).connect(master); o.start(t); o.stop(t + dur); };
+  // room tone + slide scrape while the key moves
+  const bed = oac.createBufferSource(); bed.buffer = noise(DURATION); const lp = oac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 400;
+  const bg = oac.createGain(); bg.gain.value = 0.02; bed.connect(lp).connect(bg).connect(master); bed.start(0);
+  const sc = oac.createBufferSource(); sc.buffer = noise(DURATION); const hp = oac.createBiquadFilter(); hp.type = 'bandpass'; hp.frequency.value = 3200; hp.Q.value = 0.7;
+  const sg = oac.createGain(); sg.gain.setValueAtTime(0, 0);
+  for (let t = T.insert[0]; t <= T.insert[1]; t += 1 / 60) { const v = Math.abs(keyTipAt(t + 1 / 60) - keyTipAt(t)) * 60; sg.gain.setValueAtTime(0.035 * Math.min(1, v / 4), t); }
+  sg.gain.setValueAtTime(0, T.insert[1] + 0.02); sc.connect(hp).connect(sg).connect(master); sc.start(0);
+  hit(1.25, 900, 1.2, 0.05, 0.9);                       // the section sweep: a soft air
+  for (const e of window.__events) {
+    if (e.type === 'tick') { hit(e.t, 4200 + 300 * e.i, 6, 0.32, 0.05); tone(e.t, 2400 + 140 * e.i, 0.05, 0.06); }
+    if (e.type === 'seat') hit(e.t, 2200, 3, 0.35, 0.12);
+    if (e.type === 'clunk') { hit(e.t, 700, 2, 0.55, 0.25); tone(e.t, 140, 0.25, 0.3); }
+    if (e.type === 'thunk') { hit(e.t, 450, 2, 0.6, 0.35); tone(e.t, 95, 0.35, 0.4); }
+  }
+  const ab = await oac.startRendering();
+  return encodeWavBase64(ab);
+}
+function encodeWavBase64(ab) {
+  const ch = ab.numberOfChannels, sr = ab.sampleRate, n = ab.length; const buf = new ArrayBuffer(44 + n * ch * 2), v = new DataView(buf);
+  const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  ws(0, 'RIFF'); v.setUint32(4, 36 + n * ch * 2, true); ws(8, 'WAVE'); ws(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, ch, true); v.setUint32(24, sr, true);
+  v.setUint32(28, sr * ch * 2, true); v.setUint16(32, ch * 2, true); v.setUint16(34, 16, true); ws(36, 'data'); v.setUint32(40, n * ch * 2, true);
+  const data = Array.from({ length: ch }, (_, c) => ab.getChannelData(c)); let o = 44;
+  for (let i = 0; i < n; i++) for (let c = 0; c < ch; c++) { const s = Math.max(-1, Math.min(1, data[c][i])); v.setInt16(o, s < 0 ? s * 0x8000 : s * 0x7FFF, true); o += 2; }
+  const bytes = new Uint8Array(buf); let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin);
+}
+
+window.__meta = { W, H, FPS, DURATION };
+window.__draw = draw;
+window.__renderAudio = renderAudio;
+const RENDER = Q.has('render');
+document.fonts.ready.then(() => {
+  window.__ready = true;
+  if (RENDER) return;
+  const t0 = performance.now(); const loop = (now) => { draw(((now - t0) / 1000) % DURATION); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+});
+</script></body></html>

@@ -6,6 +6,7 @@ Record every experiment here, successful or not. Experiments are evidence, not p
 |---|---|---|---|---|
 | 2026-12-14 | Pressure-cooker mechanism cutaway (2.5D procedural, synthesised audio) | ChatGPT | Draft only. See below. | `2026-12-14_pressure-cooker/` |
 | 2026-12-14 | Clone all 8 catalog repos at pinned commits | Claude | **Pass:** 8/8 VERIFIED. Nothing installed or run. | `../catalog/CATALOG.md` |
+| 2026-12-14 | Native rendering benchmark, one original sample per repo | Claude | **7 PASS, 1 PARTIAL** (motion-pack: needs a hardware GPU; ran only on its debug software path). All files decode cleanly; sound sync within one frame. | `2026-12-14_native-benchmark/REPORT.md` |
 
 ## 2026-12-14: pressure-cooker (ChatGPT)
 Files:
