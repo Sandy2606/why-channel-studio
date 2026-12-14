@@ -1063,5 +1063,53 @@
   "dur": 12.04,
   "role": "Seafront at night: distant traffic, sea (loop)",
   "source": "ElevenLabs SFX v2, Dec 12 2026 (Mumbai Short)"
+ },
+ "hampi_gems_tray": {
+  "file": "amb/hampi_gems_tray_a.mp3",
+  "dur": 5.0,
+  "role": "Gems and pearls poured into a brass tray, glassy clinks",
+  "alt": "amb/hampi_gems_tray_b.mp3",
+  "source": "ElevenLabs SFX v3 (generated for WHY? Hampi, Dec 14 2026, flow vh9U1xDpxsb4jHxVchrc), owned output",
+  "use": "Gems and pearls poured into a brass tray, glassy clinks"
+ },
+ "hampi_ox_carts": {
+  "file": "amb/hampi_ox_carts_a.mp3",
+  "dur": 10.0,
+  "role": "Ox bells and bullock carts on a stone market street",
+  "alt": "amb/hampi_ox_carts_b.mp3",
+  "source": "ElevenLabs SFX v3 (generated for WHY? Hampi, Dec 14 2026, flow vh9U1xDpxsb4jHxVchrc), owned output",
+  "use": "Ox bells and bullock carts on a stone market street"
+ },
+ "hampi_chariot_ropes": {
+  "file": "amb/hampi_chariot_ropes_a.mp3",
+  "dur": 10.0,
+  "role": "Temple chariot: big wooden wheels, ropes straining, crowd pulling",
+  "alt": "amb/hampi_chariot_ropes_b.mp3",
+  "source": "ElevenLabs SFX v3 (generated for WHY? Hampi, Dec 14 2026, flow vh9U1xDpxsb4jHxVchrc), owned output",
+  "use": "Temple chariot: big wooden wheels, ropes straining, crowd pulling"
+ },
+ "hampi_elephants_night": {
+  "file": "amb/hampi_elephants_night_a.mp3",
+  "dur": 10.0,
+  "role": "Line of loaded elephants on stone at night, torches, murmur",
+  "alt": "amb/hampi_elephants_night_b.mp3",
+  "source": "ElevenLabs SFX v3 (generated for WHY? Hampi, Dec 14 2026, flow vh9U1xDpxsb4jHxVchrc), owned output",
+  "use": "Line of loaded elephants on stone at night, torches, murmur"
+ },
+ "hampi_stone_collapse": {
+  "file": "amb/hampi_stone_collapse_a.mp3",
+  "dur": 8.0,
+  "role": "Distant granite slabs and pillars falling, rubble, dust",
+  "alt": "amb/hampi_stone_collapse_b.mp3",
+  "source": "ElevenLabs SFX v3 (generated for WHY? Hampi, Dec 14 2026, flow vh9U1xDpxsb4jHxVchrc), owned output",
+  "use": "Distant granite slabs and pillars falling, rubble, dust"
+ },
+ "hampi_grass_bigcat": {
+  "file": "amb/hampi_grass_bigcat_a.mp3",
+  "dur": 8.0,
+  "role": "Dry grass in wind, one low big-cat breath, faint crickets",
+  "alt": "amb/hampi_grass_bigcat_b.mp3",
+  "source": "ElevenLabs SFX v3 (generated for WHY? Hampi, Dec 14 2026, flow vh9U1xDpxsb4jHxVchrc), owned output",
+  "use": "Dry grass in wind, one low big-cat breath, faint crickets"
  }
 }
