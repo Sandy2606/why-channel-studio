@@ -18,6 +18,7 @@ Upstream: [petergpt/cpp-3d-styles](https://github.com/petergpt/cpp-3d-styles) at
 | `claude/frames/` | Representative 1080 × 1920 frames (JPEG q95) |
 | `claude/comparison/` | Side-by-side with the original styles |
 | `claude/*.mp4` | The three proof clips (8 s, 1080 × 1920, 24 fps, silent) |
+| `OWNER_REVIEW.md` | Owner's scores and decision (approved as EXPERIMENTAL; Clip B not a production reference). Closed: no re-renders. |
 | `REPORT.md` | Full findings: style picks, timings, optimisation, quality, limits, production assessment |
 
 ## Verification of ChatGPT's package (Claude, this session)

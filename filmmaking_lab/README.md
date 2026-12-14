@@ -17,6 +17,7 @@ It was set up on 2026-12-14 at the owner's request, from `WHY_Filmmaking_Lab.zip
 | `tests/` | Every experiment, successful or not, with the result and why |
 | `templates/` | `scene_evaluation.md` (per-scene technique check) and `clip_handoff.md` (Claude ↔ ChatGPT) |
 | `handoffs/` | One folder per project and scene exchanged between Claude and ChatGPT |
+| `compute/` | Where renders can run (cloud workspace, laptop, Google Colab Pro), connection options, guardrails and the queued benchmarks |
 
 ## Get the external repositories (Claude or ChatGPT, any session)
 ```bash
@@ -44,6 +45,8 @@ After the owner approves a final script, while the scene sheet is being written 
    - ElevenLabs credit use
 
    **Don't use a technique just because it is available.**
+
+   Optional: where three or more shots share a place, consider one reusable world for them (`animation_library/cpp-3d-styles/reusable_worlds.md`). Guidance, not a rule.
 3. For each selected technique, record in the scene sheet: the technique, who produces it (Claude or ChatGPT), the expected gain, cost and time. The existing approval gates apply unchanged.
 4. Producers:
    - **Claude** produces a scene directly when it can do it well here, after approval.

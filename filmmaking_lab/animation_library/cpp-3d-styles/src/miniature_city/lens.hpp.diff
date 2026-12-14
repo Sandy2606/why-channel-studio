@@ -1,0 +1,21 @@
+--- /tmp/ex/612/src/153/lens.hpp	2026-12-14 12:18:51.954975067 -0600
++++ clipC/lens.hpp	2026-12-14 12:52:36.220621365 -0600
+@@ -44,6 +44,7 @@
+  vector<Film> hit;
+  Frame image;
+  bool cast=true;
++ V focusP=V(0,1.76f,.624f),focusN=unit(V(0,.126f,1.f)); // WHY? lab addition
+  Stage(int W,int H,int scale=2):w(W*scale),h(H*scale),ss(scale),w0(W),h0(H),z(w*h,9999),hit(w*h),image(w,h){}
+  void aim(V from,V at,float width,V up=Y){eye.aim(w,h,from,at,width,up);}
+  void light(V dir,V at,float width,int res=1280){
+@@ -206,8 +207,8 @@
+    // Lens tilted about its horizontal axis. Intersect each view ray
+    // with the focal plane and compare its inverse range with the hit.
+    V ray=eye.ray(i*ss+.5f*ss,j*ss+.5f*ss);
+-   V plane=unit(V(0,.126f,1.f));
+-   float range=dot(eye.p-V(0,1.76f,.624f),plane)/max(.001f,-dot(ray,plane));
++   V plane=focusN;   // WHY? lab: focal plane is now a parameter (was fixed at (0,1.76,.624), normal (0,.126,1))
++   float range=dot(eye.p-focusP,plane)/max(.001f,-dot(ray,plane));
+    float coc=aperture*(range*d/max(1,samples)-1);
+    coc=copysignf(max(0.f,abs(coc)-1.51f),coc);
+    rad[k]=clip(coc,-maxblur,maxblur)*(w0/1024.f);

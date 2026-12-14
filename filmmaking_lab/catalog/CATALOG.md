@@ -26,7 +26,7 @@ Pinned list: `repos.tsv` (name, GitHub repo, commit, code licence). Fetch with `
 | hyperframes | heygen-com/hyperframes | e7dd4e6c11a1b2fbc02d2946840625f55c036794 | 2026-12-14 | Apache-2.0 | 394 MB / 11,841 | HTML-based motion and compositing renderer |
 | motion-canvas | motion-canvas/motion-canvas | 7b91435c301d530351dcf5ebb91dd139c002e405 | 2026-07-02 | MIT | 9 MB / 1,059 | Continuous diagrams and technical process animation (TypeScript) |
 | manim | ManimCommunity/manim | 637c86fd63af247eee6adde55fb9280a8e2ac422 | 2026-11-30 | MIT (2 MIT files: 3Blue1Brown + Community) | 29 MB / 1,460 | Maths and science visualisation (Python) |
-| cpp-3d-styles | petergpt/cpp-3d-styles | 839fc738a85513fc7bd14fb36076029e3d6ac89f | — | MIT (code, recipes, original films; third-party footage excluded) | 134 MB / 6,584 | 630 code-made cinematic styles (CPU software rasteriser, C++20). **Built and run** by Claude on 2026-12-14: see `tests/2026-12-14_cpp-native-benchmark/` |
+| cpp-3d-styles | petergpt/cpp-3d-styles | 839fc738a85513fc7bd14fb36076029e3d6ac89f | — | MIT (code, recipes, original films; third-party footage excluded) | 134 MB / 6,584 | 630 code-made cinematic styles (CPU software rasteriser, C++20). **Built and run** by Claude on 2026-12-14; owner approved as EXPERIMENTAL (scores A 7.5, B 5.5, C 8). Library: `animation_library/cpp-3d-styles/`. Tests: `tests/2026-12-14_cpp-native-benchmark/` |
 | givemotion | givemotion/givemotion | 5d7080a6b2c2481bccdf261f182a59bff424e1b9 | 2026-12-12 | MIT | 269 MB / 619 | HTML-to-video with preview and frame checks |
 
 ## Commercial-use status
@@ -44,3 +44,7 @@ Pinned list: `repos.tsv` (name, GitHub repo, commit, code licence). Fetch with `
 - **motion-pack Blender recipes:** need Blender, which is not in the workspace.
 - **Compute:** the workspace has 2 CPU cores and no GPU. Heavy ray-marching or fur from make-the-film will render slowly and must be timed before we commit to them.
 - **ChatGPT's environment** may differ (network, runtime). ChatGPT should record what it actually ran in each handoff.
+
+
+## Candidates to evaluate (not pinned)
+Named by the owner on 2026-12-14 for future benchmarks: CodeFilm Skill, Three.js Cinematic Skill, Lemo-Opuscar, Higgsfield Video Engineer. Repositories, commits and licences are not identified yet. See `../compute/benchmark_plan.md`.
