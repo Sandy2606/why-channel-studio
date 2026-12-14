@@ -1,0 +1,15 @@
+# Clip handoff
+- Project / scene ID:
+- Approved script version and line:
+- Visual purpose / method / tool and version:
+- Exact timeline in/out and narration word timestamps:
+- EN/TE shared or separate:
+- Continuity reference / subject marker:
+- Expected vs actual duration, resolution and fps:
+- Clean MP4 path or accessible URL:
+- Separate SFX WAV (if applicable):
+- Source and asset license records:
+- Cost and credits:
+- QC (decode, frames, mute test, audio synchronization, phone readability, accessible delivery):
+- Known limitations / approval status:
+- Integration notes for Claude (crop, handles, transition, audio levels):

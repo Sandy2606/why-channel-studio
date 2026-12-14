@@ -1,0 +1,4 @@
+external/
+.*.tmp*/
+handoffs/**/media/
+__pycache__/
