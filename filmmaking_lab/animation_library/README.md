@@ -25,6 +25,6 @@ Related production tools already in the main repository are separate and unchang
 | [threejs-section-cutaway](threejs-section-cutaway/) | every-frame-is-code + three r160 | Claude | same | ~160 s |
 | [remotion-gsap-explainer](remotion-gsap-explainer/) | motion-skills method, Remotion 4.0.523 | Claude (licence check first) | same | ~45 s |
 | [sdf-macro-transformation](sdf-macro-transformation/) | make-the-film method, own C renderer | Claude | same | ~25 min |
-| [cpp-3d-styles](cpp-3d-styles/) | C++ 3D Styles @839fc73 (own CPU rasteriser) | Claude | 2026-12-14 cpp-native benchmark | ~14–22 s per second of film (≈2.3–3.7 min per 10 s) |
+| [cpp-3d-styles](cpp-3d-styles/) | C++ 3D Styles @839fc73 (own CPU rasteriser) | Claude | 2026-12-14 cpp-native benchmark | ~5.5–9 min (1.4–2.2 s per frame, 24 fps, 2 workers) |
 
 Not added: the motion-pack paper-cut style scene. It was PARTIAL: it needs a hardware GPU in its documented path and uses a fixed template story. See `../tests/2026-12-14_native-benchmark/REPORT.md`.
