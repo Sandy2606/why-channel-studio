@@ -1186,3 +1186,12 @@ User, Dec 9: "Add those rules to the playbook and make sure for making every vid
 - Licences: coastline geometry from DataMeet BMC wards (CC BY-SA 2.5 IN) is credited in the description; footage Pexels (free, credited anyway); 1843 map and Natural Earth public domain.
 - Render: ≈1 fps full-res, TE 4,612 frames ≈ 75 min; draft mode (?draft=1, half-res canvas) ≈ 2.4 fps for rough cuts.
 - Credits: voices 2,361 + TE tail 262 + new openings 157 + SFX 121 + dropped score 930 = 3,831.
+
+## 2026-12-14 · Hampi ("Why is Hampi in ruins?") — C++ world, same-street then/now, full films delivered (awaiting owner score)
+- EVIDENCE: Scene sheet v1 approved 9/10; opening previews liked for format and look, with two major defects: (1) the then/now comparison did not show the same street; (2) rocks and static objects moved.
+- DEFECT → fix: the same-street match needs a present-day photo of the actual street. Used Commons "Virupaksha Temple and Bazar, Hampi" (Balajiworld, CC BY-SA 3.0) and calibrated the reconstruction camera to it (position, telephoto width, the foreground pavilion placed where the photo has one); checked with overlays.
+- DEFECT → fix: "shaking rocks" were camera-dependent generation (boulders and terrain sampled around the camera's focus/span, and a shadow-map region that followed the camera). All permanent geometry now comes from fixed world bounds and fixed seeds, with a fixed shadow region; a locked-camera frame diff shows only people and the flag changing.
+- TEST: QC of the whole film by per-frame difference scan: every spike above 3× the local median fell on a planned cut; consecutive-frame strips were inspected for the opening, aerial, news, night, sack time-lapse, empty city and payoff.
+- DEFECT: Telugu two-line quote chip in an opaque-box ASS style overlapped itself (tall glyphs); split into one event per line.
+- Render: CPU only, 2 cores, ≈2.2 s per full-res frame per process; 45-frame resumable chunks survived an environment restart. Workspace renders are never pushed (public repo).
+- Credits: voices 1,868 + SFX ≈100. Visuals 0.
