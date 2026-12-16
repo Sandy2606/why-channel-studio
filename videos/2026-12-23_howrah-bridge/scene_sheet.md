@@ -1,95 +1,128 @@
-# Scene sheet v1 · Howrah Bridge (WF-01 step 7, awaiting approval)
+# Scene sheet v2 · Howrah Bridge (WF-01 step 7, awaiting approval)
 
-Rules: main (Dec 16). Script v2 approved Dec 16; voices edited (step 6).
-- **Measured durations:** EN voice 126.6 s, plus a 5.0 s closing ≈ **2:14 total**. TE voice 153.3 s, plus a 6.7 s closing ≈ **2:42 total**. Both are under 3:00 and nothing is rushed (FMT-01).
-- Each language is cut to its own voice (beat times below). Both languages share the same world and cameras.
+Rules: main (Dec 16). Script v2 approved; voices edited and kept (step 6).
+- **Measured durations:** EN voice 126.6 s + 5.0 s closing ≈ **2:14**. TE 153.3 s + 6.7 s closing ≈ **2:42**. The exact final runtime is checked on the exports (QC).
+- **Howrah-specific decisions (owner, Dec 16)**, which apply to this video only and are not new rules:
+  - No Colab, no Blender, no external or paid compute, no new engines.
+  - Use the existing engines, each where it is strongest.
+  - Make the construction sequence the visual highlight.
+  - Choose clarity over complexity.
+  - Render shared assets once and reuse them for EN and TE.
+  - Record measured render speed.
 
-## Look (one world, three eras)
-- **Main style: the C++ 3D world** (the Hampi engine, deterministic geometry, no moving rocks).
-  - **The river:** the Hooghly at Howrah, about 450–500 m wide at the crossing, flowing south.
-  - **Howrah bank (west):** the railway terminus, platforms and ghats.
-  - **Calcutta bank (east):** Burrabazar ghats and the Strand.
-  - Muted earth palette with an amber accent; no neon.
-- **Eras on the same banks and the same camera positions:**
-  - **1900:** the pontoon bridge, low on the water, with a centre section that opens.
-  - **1936–43:** the cantilever bridge is built.
-  - **Today:** the finished bridge.
-- **Bridge geometry from the real dimensions:**
-  - towers 85 m high;
-  - anchor arms 99 m and cantilever arms 142 m each;
-  - suspended span about 172 m (two 86 m halves);
-  - main span 457 m between the towers; total length 705 m;
-  - K-truss lattice, deck hung below the trusses, footpaths outside;
-  - silhouette matched to photos you send (asset list).
-- **Engineering x-ray (Style B, inside the same world):** the camera stays in the scene. Parts we're explaining glow amber; the rest fades to 30%. No separate diagram screens.
-- **Real photographs:**
-  - the 1905 pontoon postcard at the start of the 1900 section, dissolving into the matched reconstruction;
-  - a present-day photo of the bridge at the payoff, matched to our last 3D frame (same method as Hampi).
-- Every historical shot carries a RECONSTRUCTION label. Telugu versions get Telugu labels, glyph-checked (BR-10).
-- **Lessons from Mumbai applied:**
-  - real Howrah geography, not a generic river;
-  - human-scale shots only where the figures read well, with crowds kept mid-distance;
-  - no long holds or extra effects; each shot changes because the story moves.
+## Engines (all existing, no new pipeline)
+| Code | Engine | Used for |
+|---|---|---|
+| **W** | C++ world, `lens.hpp` family (the Hampi engine; the Miniature City kit for the town, people and carts; River Valley's mirror-camera water) | The one Howrah world: river, banks, station, ghats, pontoon bridge, construction, finished bridge, ships, tram |
+| **X** | The same C++ world in x-ray mode: the parts being explained glow amber, the rest fades to 30% | Load paths, foundations, the caisson drop, hood corrosion. No separate diagram screens, so the viewer never leaves the world |
+| **P** | Python compositor (the Hampi `film.py`): archival photos, matched dissolves, push-ins, chips through ASS (libass, Telugu-safe) | The 1905 postcard, today's photos, labels, the seismograph trace, the CTA overlays |
+| **F** | Existing `finalize.py` + `cta_card.py` + `mix.py` | Captions, the closing CTA card and WHY? logo, mix at −14 LUFS, four exports |
 
-## Shots (EN time · TE time)
-| # | Line (short) | EN | TE | On screen | Sound |
-|---|---|---|---|---|---|
-| 1 | "This is Howrah Bridge… 26,500 t" | 0.0–4.9 | 0.0–4.6 | The real bridge today from the river (photo), slow push. Chip: 26,500 T STEEL | City and river air |
-| 2 | "Look underneath… not a single pillar" | 5.0–8.0 | 4.8–8.7 | Matched cut into 3D; the camera drops under the deck to water level; a sweep along open water from bank to bank. Chip: 0 PILLARS IN THE RIVER | Traffic fades overhead; water |
-| 3 | "How do you build this without them?" | 8.1–10.6 | 9.0–11.9 | Low angle up at the span, the two towers framing the empty river | A short hold, one deep knock |
-| 4 | "Back to 1900" | 10.9–13.6 | 12.4–15.3 | The 1905 postcard fills the frame (credit), then dissolves into the matched 3D view of the pontoon bridge. Chip: 1900 | Ship bell far off |
-| 5 | Off the train at Howrah | 13.6–19.2 | 15.4–22.1 | Platform: a steam train hisses in, porters, the crowd moves toward the river. You (a POV, no face) walk out onto the ghat | Steam hiss, station crowd |
-| 6 | "This bridge is floating!" | 19.4–21.1 | 22.3–25.4 | Feet-level POV onto the planks: the boats under the deck rise and fall with the tide | Pontoon creak, water slap |
-| 7 | Ship comes, bridge opens, you wait | 21.7–26.1 | 25.9–30.8 | Wide: the centre section unfastens and swings aside; a steamer slides through; the crowd waits at the gap | Steamer horn, chains |
-| 8 | "Why not pillars?" | 26.1–28.4 | 31.3–35.1 | The camera rises above the waiting crowd; ghost pillars flicker into the river | — |
-| 9 | Ships needed the river; pillars block, mud builds | 28.8–36.3 | 35.3–45.3 | Aerial down the river: a line of ships to the port. A ghost pier; the current slows behind it and silt (amber) builds into a bank; a ship has to swerve | Harbour, a low warning tone |
-| 10 | "Imagine you're the engineer… 457 m. What would you do?" | 36.5–43.2 | 45.6–54.2 | Clean modern bank-to-bank view, the river empty. A dimension line draws across: 457 m. The ghost pillars are crossed out (amber stroke, no red) | Pencil scribble |
-| 11 | Two towers, one on each bank | 43.8–46.8 | 54.8–57.8 | The towers rise from their foundations on each bank | Metal sound, deep |
-| 12 | Push arms out; tie the back down | 47.1–53.5 | 57.9–65.9 | X-ray: from each tower the cantilever arm grows over the water (142 m). The deck tips forward slightly, then the anchor arm (99 m) locks to the ground and it levels. Arrows show the load going down the tower | Creaking load, then a lock clunk |
-| 13 | Gap in the middle; hang a span | 53.5–57.2 | 66.1–69.6 | The two halves of the suspended span (86 m each) lower into the gap and meet | Rising tone, clunk |
-| 14 | "There we go… balanced cantilever" | 57.4–62.3 | 69.9–75.4 | Satisfying wide: the whole bridge, the river untouched below; a ship passes under. Title chip: BALANCED CANTILEVER | Resolve note |
-| 15 | **LIKE** "We just built a bridge together… like" | 63.1–66.1 | 75.9–79.3 | The bridge holds; an amber hand taps a thumbs-up (YT) or heart (IG) placed over the platform's real like button (right side, mid). It doesn't cover the story; the camera keeps moving | Soft real click |
-| 16 | "How do the towers hold the weight?" | 66.4–71.4 | 79.8–86.8 | X-ray down through a tower into the ground: the foundation block reaching about 30 m down, with a depth scale | Low earth tone |
-| 17 | One night the ground gave way; it dropped two feet | 71.6–77.1 | 87.0–93.7 | Night, the construction site, work lamps. The ground gives, the block lurches two feet; dust | Deep rumble |
-| 18 | Seismograph: "an earthquake" | 77.1–81.7 | 93.9–99.8 | A seismograph needle (Kidderpore) scribbles a big spike on paper. Chip: RECORDED AS AN EARTHQUAKE | Needle scratch, a single thud |
-| 19 | **SHARE** "Know someone from Kolkata? Send them this" | 82.4–84.3 | 100.5–103.3 | The spike line curls into a share arrow at the platform's share button position (right side) and fades | Paper swish |
-| 20 | WW2; Tata Steel | 84.7–90.8 | 103.9–111.2 | A ship convoy fades out on a dim sea route; then plates stamped TISCROM arrive by rail at the site | Distant engines |
-| 21 | Rivets, not nuts and bolts | 90.9–93.3 | 111.5–115.5 | Macro: a red-hot rivet is tossed, caught, hammered and cools to grey; rivet rows fill the lattice | Real rivet hammering |
-| 22 | 3 Feb 1943, no ceremony; first vehicle a tram | 93.7–100.3 | 115.7–123.3 | Wartime night, a blacked-out city; one lit tram crosses the empty bridge alone. Chip: 3 FEB 1943 | Silence, one tram bell, wheels |
-| 23 | Cross again; a ship; we don't stop; it passes under | 100.7–106.5 | 123.8–130.6 | The same POV as shot 6, now on the steel deck with people crossing. The same steamer (the callback) passes under us | The ship horn returns, from below |
-| 24 | Ordinary problem: paan and gutkha spit | 107.3–111.8 | 131.3–136.1 | The bridge today at dusk, then the camera moves to the base of a hanger on the footpath | Traffic |
-| 25 | Covers less than half; fibreglass covers | 112.1–120.2 | 136.3–145.9 | Macro section of the steel cover: the thickness gauge shrinks (6 mm → under 3 mm); a fibreglass hood slides over it | A soft scrape, then a fitted click |
-| 26 | **COMMENT** "If protecting it were your job…?" | 120.4–125.9 | 146.3–152.7 | A wide of the bridge at dusk, matched to the real photo today. The question appears on screen (EN or TE) in the top third | River air |
-| C | **Closing** YT Subscribe / IG Follow | 126.6–131.6 | 153.3–160.0 | The CTA animation (BR-09) and WHY? logo over the slow final move; a ship passes under | Click, bell |
+Three.js and Remotion are not needed: everything above is clearer inside the 3D world (one camera language). If a shot fails clarity at preview, its fallback is **X**, not a new engine.
 
-## Sound and music
-- **Music:** "where_the_river_bends" from shot 4 to shot 14, ducked under the voice. Silence for the earthquake (17–18), then "before_the_world_wakes" under the war and tram (20–22). "where_the_river_bends" returns from shot 23 to the end (callback).
-- **From the library:**
-  - ship_creak and harbour_waves (pontoon);
+## World: one Howrah, three states
+- **Geography:**
+  - the Hooghly flows N→S, about 500 m wide at the crossing;
+  - **Howrah bank (west):** the terminus with its red-brick buildings and towers (the station building dates from 1905; the 1900 shots show the platforms and sheds, with no clock-tower close-ups), plus ghats;
+  - **Calcutta bank (east):** the Strand, ghats, and the river frontage with colonnaded buildings and a chimney, as seen across the river in the 1905 postcard (reference 1).
+- **1900:** the pontoon bridge, modelled from the 1905 postcard:
+  - a long timber deck on boat-shaped pontoons;
+  - lattice side girders;
+  - a raised arched steel section over the openable part;
+  - lamp posts; people, carriages, handcarts.
+- **1936–1943:** construction. The towers rise, the anchor arms and cantilever arms grow, the two halves of the suspended span meet, rivet rows fill in.
+- **Today:** the finished bridge, from the 1945 postcard (ref 6), the side view (ref 3) and the 2025 photo (ref 4).
+- **Fixed geometry (same values in every shot):**
+  - towers 85 m;
+  - anchor arms 99 m, cantilever arms 142 m;
+  - suspended span 172 m (2 × 86 m);
+  - 457 m between towers, 705 m total;
+  - deck hung below the trusses, K-pattern lattice.
+- **Steel detail (by distance):**
+  - procedural truss members with bevelled box sections;
+  - gusset plates at nodes;
+  - instanced rivet heads only within about 40 m of the camera;
+  - painted silver-grey steel, weathered.
+- **River:**
+  - mirror-camera reflections;
+  - ripples flowing south with the current, faster mid-river;
+  - foam lines at the banks;
+  - V-wakes behind every moving ship (wake code from the upstream #612);
+  - pontoons and ships that bob with the water;
+  - the deck stays rigid.
+- **Recurring objects:**
+  - **THE STEAMER** (one model: black hull, single funnel, white upper deck), which stops us in 1900 and passes under us at the end;
+  - **one tram** (Calcutta tram livery of the 1940s);
+  - the ghat steps.
+- **People:** crowds only at mid or long distance and from behind (POV and backs); no toy close-ups. "You" is a first-person camera at 1.6 m.
+- **Stability:** all permanent geometry comes from fixed seeds and world bounds, with a fixed shadow region, as in the Hampi fix.
+
+## Shots (sync words decide each change; each language is cut to its own words)
+| # | Line | EN | TE | Engine | On screen | Sync word (EN / TE) |
+|---|---|---|---|---|---|---|
+| 1 | "This is Howrah Bridge…" | 0.0–4.9 | 0.0–4.6 | P → W | **Hook, first 3 s:** the real bridge today (ref 3, dusk, cropped 9:16 on the tower), then a matched dissolve into the same frame in 3D at about 2 s. Chip 26,500 T STEEL | "Howrah" / హౌరా: cut in; the steel number lands on the number |
+| 2 | "Look underneath… not a single pillar" | 5.0–8.0 | 4.8–8.7 | W | The camera drops under the deck to water level and sweeps along open water, bank to bank. Chip **0 PILLARS IN THE RIVER** | "underneath" / కింద: the drop starts; "single" / స్తంభం: the chip |
+| 3 | "How do you build this without them?" | 8.1–10.6 | 9.0–11.9 | W | Low angle up at the span between the two towers, ending on the empty river | — |
+| 4 | "Back to 1900" | 10.9–13.6 | 12.4–15.3 | P → W | **The 1905 postcard** (ref 1, credit), then a matched dissolve into the 3D pontoon bridge from the postcard's viewpoint. Chip 1900 · RECONSTRUCTION | "nineteen" / పంతొమ్మిది |
+| 5 | Off the train | 13.6–19.2 | 15.4–22.1 | W | POV on the Howrah platform: a steam train hisses in, porters, the crowd heading out to the ghat; the bridge ahead | "stepped" / ట్రైన్ |
+| 6 | "This bridge is floating!" | 19.4–21.1 | 22.3–25.4 | W | POV looks down at the planks: the pontoons rise and fall with the tide | "floating" / తేలుతోంది |
+| 7 | Ship comes; bridge opens; wait | 21.7–26.1 | 25.9–30.8 | W | Wide: **THE STEAMER** approaches, the opening section is drawn aside, the steamer passes, the crowd waits | "ship" / ఓడ; "opens" / తెరిచారు |
+| 8 | "Why not pillars?" | 26.1–28.4 | 31.3–35.1 | W | Crane up from the waiting crowd; ghost pillars appear in the water | "pillars" |
+| 9 | Ships need the river; mud builds up | 28.8–36.3 | 35.3–45.3 | X | Aerial down-river: ships in a line to the port. One ghost pier: the water slows behind it, amber silt builds, and a ship has to swerve | "mud" / మట్టి: the silt grows |
+| 10 | "You're the engineer… 457 m. What would you do?" | 36.5–43.2 | 45.6–54.2 | W + P | Modern empty banks; a dimension line draws across, **457 m**; the ghost pillars are crossed out (amber stroke) | "fifty-seven" / యాభై |
+| 11 | Two towers | 43.8–46.8 | 54.8–57.8 | W | **Construction begins.** The two towers rise on their bank foundations (85 m) | "towers" / టవర్లు |
+| 12 | Push arms out; tie the back down | 47.1–53.5 | 57.9–65.9 | W + X | Each **cantilever arm grows member by member** over the water. At "heavy" the tip dips slightly, with an amber load arrow down the tower; at "balance" the **anchor arm** locks to the anchorage on land and the arm levels | "push" / arm; "heavy" / బరువు; "balance" / balance |
+| 13 | Gap; hang a span | 53.5–57.2 | 66.1–69.6 | W | The two **86 m halves of the suspended span** are carried out from the arm tips and meet in the middle; the deck hangers drop in | "gap" / ఖాళీ; "span" |
+| 14 | "There we go… balanced cantilever" | 57.4–62.3 | 69.9–75.4 | W | Hero wide: the finished bridge, the river untouched; a ship passes under. Chip BALANCED CANTILEVER | "There we go" / అదిగో; the chip on "cantilever" |
+| 15 | **LIKE** | 63.1–66.1 | 75.9–79.3 | P | The story keeps moving (slow orbit). An amber hand taps a 👍 (YT) or ♥ (IG) sitting **just left of the platform's real like button** (right edge, about 55–62% height). It never covers the bridge or captions. 1.6 s, soft click | "like" |
+| 16 | How do the towers hold the weight? | 66.4–71.4 | 79.8–86.8 | X | Down through the tower into the ground: the **caisson** (a hollow concrete block sunk by digging out the ground inside it) reaches about 30 m (scale: 26.5 m Howrah, 31.4 m Calcutta) | "thirty" / ముప్పై |
+| 17 | The ground gave way; it dropped two feet | 71.6–77.1 | 87.0–93.7 | W | Night 1930s construction site, work lamps. Under the caisson the ground gives way; it drops **two feet** (0.6 m); dust; the cranes sway | "gave" / కుంగిపోయింది; "dropped" / జారింది: the drop |
+| 18 | Seismograph: "earthquake" | 77.1–81.7 | 93.9–99.8 | P | A seismograph drum: the needle draws a quiet line, then a big spike. Chip **KIDDERPORE SEISMOGRAPH · RECORDED AS AN EARTHQUAKE** | "earthquake" / భూకంపంగా: the spike |
+| 19 | **SHARE** "Know someone from Kolkata?" | 82.4–84.3 | 100.5–103.3 | P | The spike line curls into a ➦ share arrow placed just left of the platform's real share button (right edge, about 75–80% height), then fades. No card | "Kolkata" / కోల్‌కతాలో |
+| 20 | WW2; Tata Steel | 84.7–90.8 | 103.9–111.2 | W + P | Wartime dusk: a cargo ship turns away. A train brings steel plates stamped **TISCROM** to the Howrah yard. Chip: MOST STEEL FROM TATA STEEL | "war" / యుద్ధం; "Tata" / టాటా |
+| 21 | Rivets, not nuts and bolts | 90.9–93.3 | 111.5–115.5 | W | Close on a truss node: a red-hot rivet is driven and cools to grey; instanced rivet rows appear along the members | "rivets" |
+| 22 | 3 Feb 1943; no ceremony; a tram | 93.7–100.3 | 115.7–123.3 | W | Wartime night with a blacked-out city; **one lit tram** crosses the empty bridge alone. Chip **3 FEB 1943** | "February" / ఫిబ్రవరి; "tram" / ట్రామ్ |
+| 23 | Cross again; the ship passes under | 100.7–106.5 | 123.8–130.6 | W | **Matched to shot 6:** the same POV, now on the steel deck. **THE STEAMER** (callback) slides under us | "again" / మళ్లీ; "underneath" |
+| 24 | Ordinary problem: spit | 107.3–111.8 | 131.3–136.1 | W | Today, dusk; the camera moves along the footpath to a hanger base | "paan" / ఉమ్ము |
+| 25 | Covers under half; fibreglass | 112.1–120.2 | 136.3–145.9 | X | Section of the **steel protective hood at the hanger base**: a gauge shrinks from 6 mm to under 3 mm (in 2007–2011); a fibreglass cover slides over it. Only the hood is affected; the rest of the bridge stays normal | "half" / సగం; "fibreglass" |
+| 26 | **COMMENT** question | 120.4–125.9 | 146.3–152.7 | W → P | A wide at dusk matched to **ref 4 (2025 photo)**, dissolving to the real photo; the question appears in the top third (EN/TE) | "job" / బాధ్యత |
+| C | **Closing** YT Subscribe / IG Follow | 126.6–131.6 | 153.3–160.0 | P + F | The CTA card and WHY? logo over the photo's slow push; the steamer horn (callback) | — |
+
+**Platform-safe zones:** all text sits between 12% and 72% height and inside 84% width. The like and share prompts are the only items near the right edge, beside (not over) the real buttons, and appear for 1.6 s or less.
+
+## Sound (library first)
+- **Already in the library:**
+  - ship_creak and harbour_waves (pontoon, water);
   - amb/ship_bell;
   - city_bridge_air and amb/oldcity_traffic (today);
-  - boom_distant and sub_knock (earthquake);
-  - scribble (pencil, seismograph);
+  - boom_distant and sub_knock (the caisson drop);
+  - scribble (seismograph needle);
   - metal_transform (towers);
-  - ui_click (like).
-- **New SFX, generated with ElevenLabs** (6 sounds, 2 takes each, about 100 credits; inside the approved voice budget unless you'd rather send recordings):
-  - steamship horn;
-  - steam train arriving with platform crowd;
-  - rivet gun hammering;
-  - tram bell with wheels;
-  - pontoon planks creaking with water slap;
-  - seismograph needle scratch.
+  - ui_click (like);
+  - amb_crowd (crowds).
+- **New, ElevenLabs (4 sounds, 2 takes each, about 65 credits, within the 100 you approved):**
+  - steamship horn (shots 7 and 23, plus the closing callback);
+  - steam train arriving with platform crowd (shot 5);
+  - rivet hammering (shot 21);
+  - tram bell with wheels on steel (shot 22).
+- **Music:**
+  - "where_the_river_bends" from shots 4–14, ducked;
+  - silence for shots 16–18;
+  - "before_the_world_wakes" for shots 20–22;
+  - "where_the_river_bends" again from shot 23 to the end.
 
-## CTA test (decided Dec 16)
-Like (15), share (19), comment (26) and subscribe (C) are each under 3 s, at least 20 s apart, and tied to a story moment. Afterwards, compare retention dips at those seconds, plus likes, shares, comments and subscribers per 1,000 views, against Mumbai and Hampi (AN-02).
+## Photos (licence checked against Commons, file SHA-1 checked by the owner)
+| Ref | File | Licence · credit on screen | Use |
+|---|---|---|---|
+| 1 | Pontoon_Bridge_-_Calcutta.jpg (1905, F. Hartmann) | Public domain | Shot 4 + pontoon model reference |
+| 3 | Howrah_Bridge_side_view.jpg | CC BY-SA 3.0 · Jim Cartar | Shot 1 |
+| 4 | HowrahBridgeApril2025.jpg | CC BY 4.0 · Tunir66 | Shot 26 + closing |
+| 6 | Howrah_Bridge_-_Calcutta.jpg (1945, Bombay Photo Stores) | CC BY 4.0 per Commons | Model reference only (not shown) |
+| 2, 5 | by boat / Floating Howrah | CC BY-SA 4.0 | Close truss detail reference only |
 
-## Assets I need from you (WF-01 step 9)
-The Wikimedia servers are refusing my downloads today, so please download these and send them. Check: open each one full size.
-1. **1905 pontoon postcard** (PD-India), "Pontoon Bridge – Calcutta": https://commons.wikimedia.org/wiki/File:Pontoon_Bridge_-_Calcutta.jpg
-2. **Present-day bridge from the river** (CC BY-SA 4.0, Sanjukta19), "A view of howrah bridge by boat": https://commons.wikimedia.org/wiki/File:A_view_of_howrah_bridge_by_boat.jpg
-3. **Side view for the truss silhouette** (CC BY-SA 3.0, Jim Cartar): https://commons.wikimedia.org/wiki/File:Howrah_Bridge_side_view.jpg
-4. **Bridge 2025** (CC BY 4.0, Tunir66): https://commons.wikimedia.org/wiki/File:HowrahBridgeApril2025.jpg
-5. *(Optional)* **Floating Howrah** (CC BY-SA 4.0): https://commons.wikimedia.org/wiki/File:Floating_Howrah.jpg
-6. *(Optional)* **1945 postcard of the new bridge** (CC BY 4.0): https://commons.wikimedia.org/wiki/File:Howrah_Bridge_-_Calcutta.jpg
+## Previews after approval (WF-02)
+1. EN opening, about 18 s (shots 1–5).
+2. TE opening, about 18 s (shots 1–5).
+3. The construction sequence (shots 11–14, EN), with edited narration, captions and sound.
 
-No India map is needed; the story never leaves the river.
+These are production sequences, not demos. Render speed is measured and reported.
