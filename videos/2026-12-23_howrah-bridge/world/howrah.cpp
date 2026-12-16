@@ -15,14 +15,16 @@
 #include "town.hpp"
 #include <map>
 enum{WATER=40,EARTH,STEEL,ST_T,ST_A,ST_C,ST_S,GLOW,SMOKE,WOOD,LEAF,BRICK,BLDG,DECK,HULL,CONC,GHOST,MUD,CLOTH2};
-const V steelC=col(0x9aa2a2),steelDk=col(0x6f7878),brickC=col(0xa4452f),stuccoW=col(0xe8dfcc),stuccoY=col(0xd9c49a),
+const V steelC=col(0x7e898d),steelDk=col(0x56606a),brickC=col(0xa4452f),stuccoW=col(0xe8dfcc),stuccoY=col(0xd9c49a),
  teakW=col(0x5a3a22),concC=col(0xb7b0a2),earthC=col(0x8c7a5e),grassC=col(0x6f7c45),hullC=col(0x1c1d1f),funnelC=col(0xc9a25a),
  amber=col(0xffb224),sack=col(0x9b7a52),oxW=col(0xd8d0c2),brassC=col(0xc99a45),cream2=col(0xf1e6cf);
 const float BANK=215.f,OLDZ=-70.f,TOWX=228.5f,ANCX=327.5f,TIPX=86.5f,ENDX=352.f,PLANE=11.6f;
 struct Look{V sun,key,fill,skyHor,skyZen,hazeC;float haze,night;};
 static Look LK;
 static float A_NEAR=9.f;
-static V skyC(V d){V s=mix(LK.skyHor,LK.skyZen,ss(-.02f,.55f,d.y));return s+LK.key*.22f*powf(sat(dot(d,LK.sun)),20.f)*(1-LK.night);}
+static V skyC(V d){V s=mix(LK.skyHor,LK.skyZen,ss(-.02f,.55f,d.y));
+ if(d.y>.02f){float px=d.x/(d.y+.15f),pz=d.z/(d.y+.15f);float cl=ss(.15f,.75f,fbm(px*1.4f+3.f,pz*1.4f,4));s=mix(s,mix(LK.skyHor,V(1.f),.35f),.28f*cl*ss(.02f,.25f,d.y));}
+ return s+LK.key*.22f*powf(sat(dot(d,LK.sun)),20.f)*(1-LK.night);}
 static float H(unsigned a){return randf(a*2654435761u+97);}
 struct ShipS{V p;float yaw,speed,len;};
 std::vector<ShipS> ships;
@@ -35,6 +37,8 @@ struct Scene{
  float t=0,tCrowd=0;
  V cam=V(0,100,0);
  float trainX=-9999;
+ bool noPontoon=false;
+ float loadArrows=0,tipArrow=0,joint=0;
  bool mirror=false;
 };
 static float yb(float x){return 10.6f+1.4f*(1-sq(x/ENDX));}
@@ -153,21 +157,33 @@ struct World:Kit{
   for(int c=0;c<6;c++){float cx=x-24-c*15.5f;box(V(cx,7.f,z),V(7.3f,2.f,1.45f),c%2?col(0x5a2a20):col(0x63301f),WOOD);
    box(V(cx,9.1f,z),V(7.4f,.25f,1.55f),col(0x3a3a38),ENAMEL);
    for(int k=0;k<8;k++)for(float s:{-1.f,1.f})rect(V(cx-6+k*1.7f,7.5f,z+s*1.46f),X*.5f,Y*.55f,col(0x2a2218),WOOD);
+   for(float dx:{-6.9f,6.9f})for(float s:{-1.f,1.f}){rect(V(cx+dx,6.9f,z+s*1.47f),X*.35f,Y*1.25f,col(0x3a1a12),WOOD);rod(V(cx+dx+.25f,6.4f,z+s*1.5f),V(cx+dx+.25f,7.6f,z+s*1.5f),.03f,brassC,ENAMEL,4);}
    for(float s:{-1.f,1.f})for(float dx:{-5.f,5.f})hoop(V(cx+dx,4.9f,z+s*1.3f),X*.45f,Y*.45f,.08f,coal,ENAMEL);}
-  if(!sc.mirror)for(int k=0;k<18;k++){float q=frac(k/18.f+sc.t*.35f+H(seed*30+k)*.04f);V sp=V(x-3-6*q,10+7*q,1.8f*sin(k*1.9f+sc.t));
-   float r=(.6f+2.4f*q)*(1-q*.4f);at(V(0));ball(sp,V(r,r*.85f,r),mix(V(.85f),V(.6f),q),SMOKE,8);}
+  if(!sc.mirror)for(int k=0;k<12;k++){float q=frac(k/12.f+sc.t*.3f+H(seed*30+k)*.04f);V sp=V(x-3-5*q,10+5*q,1.4f*sin(k*1.9f+sc.t));
+   float r=(.5f+1.8f*q)*(1-q*.5f);at(V(0));ball(sp,V(r,r*.85f,r),mix(V(.85f),V(.6f),q),SMOKE,8);}
  }
  void station(){
   // Howrah terminus: tracks run east-west and end facing the river; platforms under iron train sheds
   float xb=-268;
   for(int k=0;k<8;k++){float z=-100-k*18;
-   id();box(V(-480,4.45f,z+4.5f),V(212,.45f,2.6f),col(0x9a8e7a),DECK);   // platform
+   id();box(V(-480,4.45f,z+4.5f),V(212,.45f,2.6f),col(0x9a8e7a),PAVE);   // platform, stone-slab paving
+   for(float e:{-1.f,1.f})box(V(-480,4.92f,z+4.5f+e*2.45f),V(212,.05f,.18f),col(0xc9bc9c),CONC);   // edge coping
+   if(abs(z+118)<20&&sc.era==0)for(int q=0;q<9;q++){float bx=-290-q*19+H(q*7+int(-z))*4;
+    box(V(bx,5.35f,z+4.5f+1.75f),V(1.1f,.06f,.32f),teakW,WOOD);box(V(bx,5.75f,z+4.5f+2.05f),V(1.1f,.3f,.04f),teakW,WOOD);   // bench
+    for(float lx:{-.9f,.9f})box(V(bx+lx,5.1f,z+4.5f+1.75f),V(.05f,.22f,.28f),iron,IRON);
+    rod(V(bx+8,4.9f,z+4.5f+2.1f),V(bx+8,9.2f,z+4.5f+2.1f),.07f,iron,IRON,6);at(V(bx+8,9.4f,z+4.5f+2.1f));ball(V(0),V(.22f,.3f,.22f),col(0xf3e2b0),GLOW,6);id();   // lamp
+    for(int b=0;b<3;b++)box(V(bx+3.5f+b*.8f,5.1f,z+4.5f+1.6f+H(q*11+b)*.4f),V(.4f,.22f+.1f*H(q*5+b),.3f),b%2?col(0x6a3f24):col(0x3d4a5a),WOOD);}   // trunks
+
    for(float dz:{-1.f,1.f})box(V(-480,4.05f,z+dz*.75f-3.5f),V(212,.06f,.06f),iron,IRON);
    box(V(xb-1,4.6f,z-3.5f),V(.5f,.6f,1.2f),col(0x7a2a20),CONC);   // buffer stop
   }
   for(int b=0;b<4;b++){float z=-113-b*36;   // shed roofs: pitched iron on columns, a ridge skylight
    for(int k=0;k<22;k++){float x=xb-8-k*18;id();for(float dz:{-17.f,17.f}){rod(V(x,4.9f,z+dz),V(x,13,z+dz),.22f,iron,IRON,6);}
-    rod(V(x,13,z-17),V(x,16.2f,z),.16f,iron,IRON,4);rod(V(x,13,z+17),V(x,16.2f,z),.16f,iron,IRON,4);rod(V(x,13,z-17),V(x,13,z+17),.12f,iron,IRON,4);}
+    rod(V(x,13,z-17),V(x,16.2f,z),.16f,iron,IRON,4);rod(V(x,13,z+17),V(x,16.2f,z),.16f,iron,IRON,4);rod(V(x,13,z-17),V(x,13,z+17),.12f,iron,IRON,4);
+    for(float q:{.33f,.66f}){rod(V(x,13,z-17*(1-q)),V(x,13+3.2f*q,z-17*(1-q)),.06f,iron,IRON,4);rod(V(x,13,z+17*(1-q)),V(x,13+3.2f*q,z+17*(1-q)),.06f,iron,IRON,4);}
+    for(float dx:{6.f,12.f}){rod(V(x-dx,13,z-17),V(x-dx,16.2f,z),.1f,iron,IRON,4);rod(V(x-dx,13,z+17),V(x-dx,16.2f,z),.1f,iron,IRON,4);}
+    if(k%4==0){box(V(x,11.6f,z-17),V(.04f,.5f,1.4f),col(0x1d2e4a),ENAMEL);}}   // signboards
+   for(float q:{.2f,.5f,.8f})for(float sd:{-1.f,1.f}){id();rod(V(xb-8,13+3.2f*q,z+sd*17*(1-q)),V(xb-8-21*18,13+3.2f*q,z+sd*17*(1-q)),.07f,iron,IRON,4);}   // purlins
    id();rect(V(-468,14.6f,z-8.6f),X*200,unit(V(0,3.2f,8.6f))*9.2f,col(0x6a6d69),IRON);
    rect(V(-468,14.6f,z+8.6f),X*200,unit(V(0,3.2f,-8.6f))*9.2f,col(0x737672),IRON);
    rect(V(-468,16.25f,z),X*200,Z*1.6f,col(0x9da19c),IRON);   // ridge skylight (glazed, not glowing)
@@ -180,7 +196,7 @@ struct World:Kit{
   }
  }
  // ---------- 1874 pontoon bridge
- void pontoon(V p){id();box(p+Y*(-.4f),V(1.5f,1.3f,24.4f),col(0x2b2f31),HULL);box(p+Y*1.f,V(1.55f,.12f,24.4f),col(0x4a4f50),HULL);}
+ void pontoon(V p){id();box(p+Y*(-.4f),V(1.5f,1.3f,24.4f),col(0x2b2f31),HULL);box(p+Y*1.f,V(1.55f,.12f,24.4f),col(0x6e5034),WOOD);}
  void bowstring(float x0,float x1,float y0,float y1,float z){
   int n=14;
   for(int k=0;k<n;k++){float u0=k/float(n),u1=(k+1)/float(n);
@@ -298,13 +314,23 @@ struct World:Kit{
     for(int i=0;i<10;i++){float a=sx*(TOWX-i*14.2f),b=sx*(TOWX-(i+1)*14.2f);
      rod(rot(V(a,yb(a),z)),rot(V(b,yb(b),z)),.45f,amber,GHOST,6);rod(rot(V(a,yt(a),z)),rot(V(b,yt(b),z)),.45f,amber,GHOST,6);}
     float b=sx*TIPX;rod(rot(V(b,yb(b),z)),rot(V(b,yt(b),z)),.45f,amber,GHOST,6);}}
+  // large load-path arrows (amber, readable): weight at the tip, carried down the tower, held by the anchor arm
+  auto arrow=[&](V a,V b,float r){id();V d=unit(b-a);V hb=b-d*(r*4.f);rod(a,hb,r,amber,GLOW,8);V u=unit(cross(d,Z));if(norm2(cross(d,Z))<.01f)u=X;
+   for(float sg:{-1.f,1.f})rod(b,hb+u*(sg*r*2.6f),r*.8f,amber,GLOW,6);};
+  if(sc.tipArrow>0&&sc.era==1){for(int s:{-1,1}){float sx=s;float x=sx*(TOWX-sc.can*142.f);float L=16*sc.tipArrow;arrow(V(x,yt(x)+6+L,-PLANE-3),V(x,yt(x)+6,-PLANE-3),1.1f);}}
+  if(sc.loadArrows>0&&sc.era==1){for(int s:{-1,1}){float sx=s;float k=sc.loadArrows;
+    arrow(V(sx*(TOWX+6),yt(TOWX)-6,-PLANE-3),mix(V(sx*(TOWX+6),yt(TOWX)-6,-PLANE-3),V(sx*(ANCX-6),yt(ANCX)+3,-PLANE-3),k),1.1f);
+    if(k>.6f)arrow(V(sx*ANCX,yb(ANCX)+12,-PLANE-3),V(sx*ANCX,yb(ANCX)+12-12*ss(.6f,1.f,k),-PLANE-3),1.2f);
+    arrow(V(sx*(TOWX-4),yt(TOWX)-10,-PLANE-3),V(sx*(TOWX-4),mix(yt(TOWX)-10,10.f,k),-PLANE-3),1.1f);}}
+  if(sc.joint>0&&sc.era==1){for(float z:{-PLANE,PLANE}){id();at(V(0,yb(0),z));ball(V(0),V(1.6f*sc.joint),amber,GLOW,8);at(V(0,yt(0),z));ball(V(0),V(1.6f*sc.joint),amber,GLOW,8);}}
   if(sc.anchorGlow>0){for(int s:{-1,1}){float sx=s;for(float z:{-PLANE,PLANE})for(int k=0;k<3;k++){float y=yb(ANCX)+16-k*5-4*frac(sc.t*.8f);
      id();V c(sx*ANCX,y,z);rod(c+V(-2.5f,2.5f,0),c,.35f,amber,GLOW,6);rod(c+V(2.5f,2.5f,0),c,.35f,amber,GLOW,6);}}}
  }
  // ---------- people, animals and vehicles (from the Hampi world)
  static float gait(float dist){return dist/1.1f*TAU;}
  void person(V p,float yaw,float phase,int i,float stride,float scale=1){
-  if(!sc.mirror&&length(p-sc.cam)<A_NEAR)return;
+  if(getenv("TRACK")&&!sc.mirror){V q=S.eye.scan(p+Y*1.f);fprintf(stderr,"T %d %.1f %.1f %.2f\n",i,q.x,q.y,q.z);}
+
   at(p,yaw);
   float hs=scale*mix(.92f,1.06f,H(i*977+31));R.x*=hs;R.y*=hs;R.z*=hs;
   bool woman=H(i*977+32)<.3f;
@@ -375,9 +401,14 @@ struct World:Kit{
     if(i%3==0)palm(V(x,4,z),i);else tree(V(x,4,z),i+side*50,mix(.9f,1.4f,H(k+2)));}
   }
   calcutta();howrahSide();station();
+  if(sc.era==3)for(int i=0;i<40;i++){float z=(i%2?1:-1)*(30+(i/2)*7.5f+H(i+7000)*4);float x=-bankX(z)-mix(6.f,22.f,H(i+7001));tree(V(x,4,z),i+7100,mix(1.4f,2.1f,H(i+7002)));}
   if(sc.trainX>-9000)train(sc.trainX,-121.5f,7);
   if(sc.era==0){id();V a(-262,4.05f,-112),b(-244,4.05f,-70);V d=b-a;float L=length(d);at((a+b)*.5f,-atan2f(d.z,d.x));box(V(0),V(L*.5f+6,.06f,7.f),col(0x8a7c66),DECK);}
-  if(sc.era<=1){oldBridge();
+  if(sc.era==1){   // construction yard: steel stacks, sheds and stores near the anchorages
+   for(int s:{-1,1})for(int q=0;q<10;q++){float x=s*(ANCX+14+H(q*3+s+40)*50),z=-60+H(q*5+s+41)*120;if(abs(z)<20)continue;id();
+    if(q%3==0){box(V(x,6,z),V(6,2,4),col(0x8a7a62),WOOD);box(V(x,8.3f,z),V(6.4f,.3f,4.4f),col(0x6a5a48),WOOD);}
+    else for(int l=0;l<3;l++)box(V(x,4.5f+l*.7f,z+(l%2)*.3f),V(7,.3f,1.2f+.3f*l),steelC*(.8f+.1f*l),STEEL);}}
+  if(sc.era<=1&&!sc.noPontoon){oldBridge();
    for(int i=0;i<16;i++){float x=-bankX(OLDZ)+8+i*5.2f;float z=OLDZ+22+H(i+900)*6;id();box(V(x,.3f,z),V(1.8f,.7f,16.f+4*H(i+901)),teakW*(.8f+.3f*H(i+902)),WOOD);
     box(V(x,1.05f,z),V(1.9f,.08f,16.5f),col(0x8a6a44),WOOD);}
    for(int i=0;i<10;i++){float z=mix(-300.f,250.f,H(i+950));if(abs(z-OLDZ)<40)continue;if(length(V(-bankX(z)+14+H(i+951)*30,0,z)-sc.cam)<120)continue;countryBoat(V(-bankX(z)+14+H(i+951)*30,0,z),H(i+952)*PI,i);}}
@@ -392,9 +423,9 @@ struct World:Kit{
   }
  }
 };
-Look lookToday(){return {unit(V(-.45f,.32f,-.8f)),V(1.f,.78f,.55f)*1.35f,V(.32f,.33f,.40f),col(0xf0cfa8),col(0x88a2bd),col(0xe2cfb5),1.0f,0};}
-Look look1900(){return {unit(V(.6f,.45f,-.6f)),V(1.f,.88f,.7f)*1.3f,V(.33f,.35f,.42f),col(0xece0c8),col(0x9ab2c6),col(0xe6dccb),1.1f,0};}
-Look lookBuild(){return {unit(V(.35f,.62f,-.6f)),V(1.f,.9f,.75f)*1.3f,V(.33f,.35f,.42f),col(0xebe0cc),col(0x8fa9c0),col(0xe0d8ca),.75f,0};}
+Look lookToday(){return {unit(V(-.5f,.42f,-.75f)),V(1.f,.88f,.72f)*1.35f,V(.22f,.25f,.32f),col(0x8a99a9),col(0x4c6482),col(0x8794a1),.5f,0};}   // matched to the 2025 photo: blue-grey sky, olive water
+Look look1900(){return {unit(V(.6f,.5f,-.6f)),V(1.f,.88f,.7f)*1.5f,V(.25f,.27f,.33f),col(0xe2d6bf),col(0x7f9cba),col(0xd9cfbd),.85f,0};}
+Look lookBuild(){return {unit(V(.45f,.55f,.7f)),V(1.f,.9f,.75f)*1.5f,V(.24f,.27f,.33f),col(0xdcd6c8),col(0x7896b4),col(0xd3cdc2),.7f,0};}   // morning sun from the north-east (summer); construction cameras on the north side
 struct Cam{V from,at;float width,haze,ap;V fP,fN;};
 std::map<std::string,float> P;
 float A(const char*k,float d){auto it=P.find(k);return it==P.end()?d:it->second;}
@@ -413,72 +444,94 @@ int main(int argc,char**argv){
   LK=lookToday();Cam c=cam(V(-300,40,-300),V(0,30,0),300);
   ships.clear();lamps.clear();
   float shipX=A("SHIPX",-9999);
-  if(shot=="o1"){         // hook: today, from the Howrah bank south of the bridge (matched to the side-view photo), dropping to show open water
-   sc.era=3;float e=soft(u);
-   c=lerpC(cam(V(-150,7,-235),V(60,42,0),255),cam(V(-108,3.2f,-165),V(80,24,0),235),e);
+  V lightAt(0,0,0);float lightW=900;std::vector<V> camPath;
+  auto platCam=[&](float uu){V p0(-306,4.9f+1.6f,-114.3f),p1(-266,4.9f+1.6f,-111.5f);float wk=ss(0.f,1.f,uu);V pos=mix(p0,p1,wk);pos.y+=.03f*sinf(World::gait(length(p1-p0)*wk));
+   V look=mix(mix(V(-282,6.5f,-122),V(-240,6.f,-114),ss(0.f,.4f,uu)),V(-236,4.6f,-74),ss(.55f,1.f,uu));return cam(pos,look+V(0,1.f,0),length(look-pos)*.95f,.001f,0);};
+  auto p1900Cam=[&](float uu){Cam c0=cam(V(A("CX",-222),A("CY",14.f),OLDZ+A("CZ",-12.f)),V(A("AX",-120),A("AY",-6.f),OLDZ+A("AZ",14.f)),A("CW",110));
+   return lerpC(c0,cam(c0.from+V(A("MX",10),-1.f,0),c0.at+V(A("MX",10),0,0),c0.width),soft(uu));};
+  if(shot=="o1"){         // hook: opens matched to the 2025 photo (telephoto from the river), then pushes in on the Howrah tower and the open river
+   sc.era=3;float e=ss(A("E0",.12f),1.f,u);
+   Cam m=cam(V(A("PX",-150),A("PY",4.3f),A("PZ",1150)),V(-228,A("AY",37.f),0),A("PW",269));
+   c=lerpC(m,cam(V(-150,5,250),V(-185,36,0),150),e*e*(3-2*e));lightAt=V(-150,0,0);lightW=700;
   }else if(shot=="o2"){   // under the deck, along open water from bank to bank
    sc.era=3;float e=soft(u);
-   c=lerpC(cam(V(-150,16,-48),V(230,12,0),330),cam(V(-110,2.4f,-3),V(230,9,0),360),e);
+   c=lerpC(cam(V(-120,12,-40),V(230,12,0),300),cam(V(-100,2.6f,-4),V(230,9,0),330),e);lightAt=V(0,0,0);lightW=800;
   }else if(shot=="dbg"){sc.era=3;c=cam(V(A("X",-110),A("Y0",2.4f),A("Z",-3)),V(A("X",-110)+A("DX",1),A("UY",30),A("Z",-3)+A("DZ",0)),A("W",40));
-  }else if(shot=="o3"){   // low, up at the span between the towers
+  }else if(shot=="o3"){   // low from the water, up at the Howrah tower and its arm over the empty river
    sc.era=3;float e=soft(u);
-   c=lerpC(cam(V(-40,2.2f,-120),V(120,46,10),260),cam(V(-30,2.f,-110),V(125,50,10),250),e);
-  }else if(shot=="p1900"){   // matched to the 1905 postcard: on the Howrah shore span, looking east along the deck
-   sc.era=0;LK=look1900();float e=soft(u);
-   Cam c0=cam(V(A("CX",-232),A("CY",20.f),OLDZ+A("CZ",-13.f)),V(A("AX",-90),A("AY",-6.f),OLDZ+A("AZ",8.f)),A("CW",118));
-   c=lerpC(c0,cam(c0.from+V(14,-1.5f,1),c0.at+V(14,0,0),c0.width),e);
+   c=lerpC(cam(V(-150,3,-58),V(-215,55,2),95),cam(V(-142,3,-52),V(-212,58,2),92),e);lightAt=V(-200,0,0);lightW=300;
+  }else if(shot=="p1900"){   // matched to the 1905 postcard (card band in the middle of the frame)
+   sc.era=0;LK=look1900();c=p1900Cam(u);lightAt=V(-150,0,OLDZ);lightW=300;
+   for(int q=0;q<=12;q++)camPath.push_back(p1900Cam(q/12.f).from);
   }else if(shot=="plat"){
-   A_NEAR=15.f;  // 1900: off the train at Howrah, POV walking out toward the ghat and the bridge
-   sc.era=0;LK=look1900();float e=soft(u);
-   float wk=ss(0.f,1.f,u);V p0(-372,4.9f+1.6f,-114),p1(-258,4.9f+1.6f,-112);V pos=mix(p0,p1,wk);pos.y+=.04f*sinf(World::gait(length(p1-p0)*wk));
-   V look=mix(V(-250,6.4f,-116),V(-232,4.8f,-76),ss(.55f,1.f,u));
-   c=cam(pos,look+V(0,1.2f,0),length(look-pos)*.92f,.0012f,0);
-   sc.trainX=mix(-335.f,-272.f,1-sq(1-ss(0.f,.8f,u)));
-  }else if(shot=="c11"){   // construction: the towers rise on their foundations
+   // 1900: off the train at Howrah, POV gliding along the platform and out toward the bridge
+   sc.era=0;LK=look1900();c=platCam(u);lightAt=V(-290,0,-100);lightW=260;
+   for(int q=0;q<=24;q++)camPath.push_back(platCam(q/24.f).from);
+   sc.trainX=mix(-279.f,-268.f,1-sq(1-ss(0.f,.5f,u)));   // easing to a halt beside the platform
+  }else if(shot=="c11"){   // construction: from behind the Howrah anchorage, along the bridge axis: foundations, the tower rising, the far tower across the river
    sc.era=1;LK=lookBuild();
    sc.tow=ss(A("TW0",1.f),A("TW1",2.6f),t);sc.anc=ss(A("AN0",2.4f),A("AN1",3.f),t);sc.can=0;sc.sus=0;
-   c=lerpC(cam(V(-470,72,-46),V(80,30,0),240),cam(V(-458,70,-43),V(80,30,0),235),soft(u));
-  }else if(shot=="c12"){   // cantilever arms advance panel by panel; simplified balance demo; anchor arms tie down
+   c=lerpC(cam(V(-150,10,92),V(-226,38,0),125),cam(V(-128,14,118),V(-236,40,0),165),soft(u));lightAt=V(-150,0,0);lightW=700;
+  }else if(shot=="c12"){   // cantilever arms advance panel by panel; load path; simplified balance demo; anchor arms hold the back
    sc.era=1;LK=lookBuild();sc.tow=1;sc.anc=1;
    sc.can=ss(A("CA0",.9f),A("CA1",6.3f),t)*.999f+(t>A("CA1",6.3f)?.001f:0);
-   sc.demo=ss(A("DM0",3.4f),A("DM0",3.4f)+.7f,t)*(1-ss(A("BL",5.8f),A("BL",5.8f)+.8f,t));
-   sc.anchorGlow=ss(A("BL",5.8f)-.2f,A("BL",5.8f)+.3f,t);
-   float e=soft(u);
-   e=ss(.25f,.55f,u);
-   c=lerpC(cam(V(-120,38,-95),V(-185,38,0),85),cam(V(-120,52,-275),V(-205,36,0),300),e);
-  }else if(shot=="c13"){   // the two halves of the suspended span advance from the tips and are joined
-   sc.era=1;LK=lookBuild();sc.tow=1;sc.anc=1;sc.can=1;sc.sus=ss(A("SU0",.6f),A("SU1",3.5f),t);
-   c=lerpC(cam(V(-8,9,-200),V(0,27,0),250),cam(V(-4,11,-185),V(0,28,0),240),soft(u));
-  }else if(shot=="c14"){   // hero: finished, river untouched, a ship passes under
-   sc.era=1;LK=lookBuild();sc.tow=sc.anc=sc.can=sc.sus=1;
-   c=lerpC(cam(V(-230,24,-300),V(30,34,0),340),cam(V(-195,18,-270),V(40,32,0),325),soft(u));
+   sc.demo=ss(A("DM0",3.4f),A("DM0",3.4f)+.6f,t)*(1-ss(A("BL",5.8f),A("BL",5.8f)+.8f,t));
+   sc.tipArrow=ss(A("DM0",3.4f)-.2f,A("DM0",3.4f)+.4f,t);
+   sc.anchorGlow=ss(A("BL",5.8f)-.2f,A("BL",5.8f)+.3f,t);sc.loadArrows=ss(A("BL",5.8f)-.1f,A("BL",5.8f)+.9f,t);
+   sc.xr=.55f*ss(.2f,1.f,t);sc.hlC=ss(A("CA0",.9f),A("CA0",.9f)+.5f,t)*(1-.6f*sc.anchorGlow);sc.hlT=0;
+   float e=ss(.05f,.6f,u);
+   c=lerpC(cam(V(-140,36,62),V(-205,44,0),75),cam(V(-80,44,200),V(-220,40,0),205),e);lightAt=V(-200,0,0);lightW=500;
+  }else if(shot=="c13"){   // close on the two halves of the suspended span as they meet, then the joint
+   sc.era=1;LK=lookBuild();sc.tow=1;sc.anc=1;sc.can=1;sc.sus=ss(A("SU0",.6f),A("SU1",3.5f),t);sc.noPontoon=false;
+   sc.joint=ss(A("SU1",3.5f)-.05f,A("SU1",3.5f)+.2f,t)*(1-ss(A("SU1",3.5f)+.4f,A("SU1",3.5f)+1.f,t));
+   sc.xr=.45f;sc.hlS=1;
+   c=lerpC(cam(V(-20,34,120),V(0,27,0),210),cam(V(-9,31,62),V(0,27,0),95),soft(ss(0.f,.85f,u)));lightAt=V(0,0,0);lightW=260;
+  }else if(shot=="c14"){   // the reveal: completed bridge from upstream, river untouched, a ship passes under (pontoon gone, 1943)
+   sc.era=1;LK=lookBuild();sc.tow=sc.anc=sc.can=sc.sus=1;sc.noPontoon=true;
+   c=lerpC(cam(V(-9,31,62),V(0,27,0),95),cam(V(170,18,190),V(-110,42,0),210),soft(ss(0.f,.85f,u)));lightAt=V(0,0,0);lightW=900;
    shipX=0;
   }
   if(sc.era<=1){   // pontoon era: crowd and traffic on the old bridge
   }
-  if(shot=="o1"||shot=="o2"||shot=="o3"||shot=="c14"){float zs=-260.f+11.f*(t+A("SH0",21));ships.push_back({V(A("SHIPXX",60),0,zs),-PI/2,0,46});}
+  if(shot=="o1"||shot=="o2"||shot=="o3"){float zs=-260.f+11.f*(t+A("SH0",21));ships.push_back({V(A("SHIPXX",60),0,zs),-PI/2,0,46});}
+  if(shot=="c14"){float zs=-150.f+11.f*(t+A("SH0",0));ships.push_back({V(40,0,zs),-PI/2,0,46});}
+  bool photoBoat=shot=="o1";
   sc.cam=c.from;
   auto setup=[&](Stage&S,bool mir){Cam q=c;if(mir){q.from.y=-q.from.y;q.at.y=-q.at.y;S.clipOn=true;S.clipY=0;}
-   S.aim(q.from,q.at,q.width);V ls=LK.sun;if(ls.y<.1f)ls=unit(V(ls.x,.1f,ls.z));S.light(ls,V(c.at.x,0,c.at.z),mir?900.f:900.f,mir?2048:6144);S.focusP=c.fP;S.focusN=c.fN;};
+   S.aim(q.from,q.at,q.width);V ls=LK.sun;if(ls.y<.1f)ls=unit(V(ls.x,.1f,ls.z));S.light(ls,lightAt,lightW,mir?2048:6144);S.focusP=c.fP;S.focusN=c.fN;};
+  // camera path of this shot (sampled) so that no character's path ever comes closer than ~3 m to the lens:
+  // characters are kept or excluded for the WHOLE shot (persistent), never culled per frame
   auto populate=[&](World&wd){
-   Scene&s=wd.sc;float tc=s.tCrowd;
-   if(s.era<=1){float z=OLDZ;
-    for(int i=0;i<420;i++){unsigned k=40000+i*13;float dir=H(k)<.5f?-1:1,sp=mix(.9f,1.4f,H(k+1));float L=430;float d=H(k+2)*L+dir*sp*tc;float x=-215+frac(d/L)*L;
-     if(abs(x)<31&&s.open>.02f)continue;float zz=z+mix(-8.6f,8.6f,H(k+3));float yd=abs(x)>87?mix(2.6f,5.f,ss(87.f,233.f,abs(x))):2.6f;
-     wd.person(V(x,yd+.25f,zz),dir<0?PI:0.f,World::gait(sp*tc)+i,i,.7f,H(k+4)<.1f?.75f:1);}
-    for(int i=0;i<22;i++){unsigned k=50000+i*7;float dir=i%2?1:-1;float L=430,d=H(k)*L+dir*2.2f*tc;float x=-215+frac(d/L)*L;if(abs(x)<31&&s.open>.02f)continue;
-     float yd=abs(x)>87?mix(2.6f,5.f,ss(87.f,233.f,abs(x))):2.6f;float zz=z+dir*2.6f;
-     if(i%3==0)wd.handcart(V(x,yd+.25f,zz),dir<0?PI:0.f,2.f*tc,i);else wd.carriage(V(x,yd+.25f,zz),dir<0?PI:0.f,2.2f*tc,i);}
+   Scene&s=wd.sc;float tc=s.tCrowd;if(getenv("TRACK"))fprintf(stderr,"F %.4f\n",t);
+   auto nearCam=[&](auto posAt){for(V cp:camPath){for(float q=0;q<=1.001f;q+=.1f){(void)q;}}return false;};(void)nearCam;
+   auto clearOfCam=[&](auto posAt){for(size_t i=0;i<camPath.size();i++){float tt=D*i/max(1.f,float(camPath.size()-1));V p=posAt(tt+A("T0",0));if(length(V(p.x-camPath[i].x,0,p.z-camPath[i].z))<1.6f)return false;}return true;};
+   auto deckY=[&](float x){float ax=abs(x);return ax>238?4.1f:ax>87?mix(2.6f,5.f,ss(87.f,233.f,ax)):2.6f;};
+   if(s.era<=1&&!s.noPontoon){float z=OLDZ;
+    for(int i=0;i<420;i++){unsigned k=40000+i*13;float dir=H(k)<.5f?-1:1,sp=mix(.9f,1.4f,H(k+1));float x0=mix(-262.f,262.f,H(k+2));float zz=z+mix(-8.4f,8.4f,H(k+3));
+     auto posAt=[&](float tt){float x=x0+dir*sp*tt;return V(x,deckY(x)+.25f,zz);};
+     if(!clearOfCam(posAt))continue;V p=posAt(tc);if(abs(p.x)<31&&s.open>.02f)continue;
+     wd.person(p,dir<0?PI:0.f,World::gait(sp*tc)+i,i,.7f,H(k+4)<.1f?.75f:1);}
+    for(int i=0;i<22;i++){unsigned k=50000+i*7;float dir=i%2?1:-1;float x0=mix(-250.f,250.f,H(k));float zz=z+dir*2.6f;
+     auto posAt=[&](float tt){float x=x0+dir*2.2f*tt;return V(x,deckY(x)+.25f,zz);};if(!clearOfCam(posAt))continue;V p=posAt(tc);if(abs(p.x)<31&&s.open>.02f)continue;
+     if(i%3==0)wd.handcart(p,dir<0?PI:0.f,2.f*tc,i);else wd.carriage(p,dir<0?PI:0.f,2.2f*tc,i);}
    }
-   if(s.era==0){   // the road from the station to the bridge
-    for(int i=0;i<120;i++){unsigned k=65000+i*9;float q=frac(H(k)+.018f*tc*mix(.8f,1.2f,H(k+1)));V a(-262,4.1f,-112),b(-238,4.1f,-72);V p=mix(a,b,q)+V(mix(-5.f,5.f,H(k+2)),0,mix(-3.f,3.f,H(k+3)));
-     V d=b-a;wd.person(p,-atan2f(d.z,d.x),World::gait(1.2f*tc)+i,i+1500,.7f);}
-    for(int i=0;i<4;i++){float q=frac(H(i+66000)+.012f*tc);V p=mix(V(-262,4.1f,-112),V(-238,4.1f,-72),q)+V(0,0,(i%2?2.5f:-2.5f));V d=V(24,0,40);wd.carriage(p,-atan2f(d.z,d.x),2.f*tc,i+30);}
-   }
-   if(s.era==0){   // platform crowd and the arriving train
-    for(int i=0;i<160;i++){unsigned k=60000+i*11;float x=mix(-420.f,-262.f,H(k)),zp=-100-int(H(k+1)*4)*18+mix(1.f,6.5f,H(k+2));
-     float sp=mix(.9f,1.3f,H(k+3));float xx=x+sp*tc*(H(k+4)<.8f?1:0);if(xx>-262)xx=-262-frac(xx)*3;
-     wd.person(V(xx,4.9f,zp),0.f,World::gait(sp*tc)+i,i+900,H(k+4)<.8f?.7f:0);}
+   if(s.era==0){
+    // one route network: platform -> platform end -> road -> bridge deck; every walker has a fixed id, look and start offset
+    auto route=[&](float zp,float sdist,float side)->V{
+     V pts[6]={V(-470,4.9f,zp),V(-268,4.9f,zp),V(-260,4.1f,-108+side),V(-242,4.1f,-76+side*.6f),V(-232,5.f,OLDZ-2+side*.5f),V(120,2.85f,OLDZ-2+side*.5f)};
+     float d=sdist;for(int q=0;q<5;q++){float L=length(pts[q+1]-pts[q]);if(d<=L||q==4){V p=mix(pts[q],pts[q+1],min(1.f,d/L));if(q>=4)p.y=deckY(p.x)+.25f;return p;}d-=L;}return pts[5];};
+    for(int i=0;i<260;i++){unsigned k=60000+i*11;int kp=int(H(k+1)*3);float zp=-95.5f-18*kp+mix(-1.8f,1.8f,H(k+2));float side=mix(-3.5f,3.5f,H(k+5));
+     float sp=mix(.95f,1.35f,H(k+3));float s0=mix(0.f,330.f,H(k));bool standing=H(k+4)<.18f&&s0<200;
+     auto posAt=[&](float tt){return route(zp,s0+(standing?0:sp*tt),side);};
+     if(!clearOfCam(posAt))continue;
+     V p=posAt(tc),pn=posAt(tc+.2f);V d=pn-p;float yaw=standing?(H(k+6)*2-1)*1.2f:-atan2f(d.z,d.x);
+     wd.person(p,yaw,World::gait(sp*tc)+i,i+900,standing?0:.7f,H(k+7)<.1f?.75f:1);
+     if(H(k+8)<.25f&&!standing){wd.at(p,yaw);wd.box(V(0,1.92f,0),V(.35f,.18f,.25f),H(k+9)<.5f?col(0x6a3f24):col(0x3d4a5a),WOOD);}}   // porters' head loads
+    for(int i=0;i<70;i++){unsigned k=67000+i*5;int kp=int(H(k)*3);float zc=-95.5f-18*kp;float x=mix(-330.f,-268.f,H(k+1));float side=(H(k+2)<.5f?-1:1)*mix(1.5f,2.3f,H(k+3));
+     V p(x,4.9f,zc+side);bool ok=true;for(V cp:camPath)if(length(V(p.x-cp.x,0,p.z-cp.z))<1.6f)ok=false;if(!ok)continue;
+     wd.person(p,(H(k+4)*2-1)*2.5f+.4f*sinf(tc*.5f+i),0,i+1900,0,H(k+5)<.12f?.75f:1);}
+    for(int i=0;i<5;i++){float s0=mix(200.f,320.f,H(i+66000));auto posAt=[&](float tt){return route(-110,s0+2.f*tt,i%2?2.5f:-2.5f);};if(!clearOfCam(posAt))continue;
+     V p=posAt(tc),pn=posAt(tc+.2f);V d=pn-p;wd.carriage(p,-atan2f(d.z,d.x),2.f*tc,i+30);}
    }
   };
   // mirror pass for the river (half resolution)
@@ -489,7 +542,16 @@ int main(int argc,char**argv){
     if(a.tag==GLOW||a.tag==GHOST)o=cc*1.8f;float d=M.z[k];return mix(o,LK.hazeC,(1-expf(-d*c.haze*LK.haze))*.9f);},[&](V d){return skyC(d);});}
   Frame refl=M.image;refl.blur(1,1);
   Stage S(w,h,2);setup(S,false);
+  if(getenv("LABELS")){   // label anchors for leader lines (screen px at this stage's resolution)
+   auto P=[&](const char*n,V q){V e=S.eye.scan(q);fprintf(stderr,"L %s %.1f %.1f %.2f %d %d\n",n,e.x,e.y,e.z,S.eye.w,S.eye.h);};
+   fprintf(stderr,"F %.4f\n",t);
+   P("tower",V(-TOWX,yt(TOWX)*sc.tow,-PLANE));
+   P("arm",V(-(TOWX-max(sc.can,.05f)*71.f),yt(TOWX-max(sc.can,.05f)*71.f)*.8f,-PLANE));
+   P("anchor",V(-(TOWX+50),yt(TOWX+50)*.75f,-PLANE));
+   P("span",V(-43,yt(43)*.9f,-PLANE));
+  }
   World wd{S,V(0),Axes{},sc};wd.build();populate(wd);
+  if(photoBoat){wd.countryBoat(V(A("BX",-149),0,A("BZ",1064)),A("BY",.15f),1);wd.at(V(A("BX",-149),0,A("BZ",1064)),A("BY",.15f));wd.person(wd.world(V(-2.6f,.45f,0)),PI*.5f,0,4243,0);}
   for(auto&sh:ships)wd.steamer(sh.p,sh.yaw,3,t);
   S.resolve([&](int k,V p,V N,V E,Film a){
    V cc=a.c;float d=S.z[k];
@@ -504,12 +566,14 @@ int main(int argc,char**argv){
       wake+=arm*(.6f+.4f*sin(bh*.7f))+mid*.6f;foam+=mid*.8f+arm*.35f;}
      if(abs(al)<sh.len*.5f+2&&abs(cr)<6.5f)foam+=.5f*ss(6.5f,4.f,abs(cr));}
     float bankF=ss(8.f,0.f,World::bankX(p.z)-abs(p.x))*(.5f+.5f*fbm(p.z*.2f+t*.3f,p.x*.2f,2));
-    V Nw=unit(V(.07f*r1+.04f*r2+.05f*wake*sin(p.z*.5f),1.f,.1f*r1-.05f*r2+.05f*wake*cos(p.x*.5f)));
+    float r3=fbm(p.x*1.6f+9.f,(p.z+t*flow*1.6f)*.9f,2);
+    V Nw=unit(V(.09f*r1+.05f*r2+.03f*r3+.07f*wake*sin(p.z*.5f),1.f,.13f*r1-.06f*r2+.04f*r3+.07f*wake*cos(p.x*.5f)));
     V sp=M.eye.scan(V(p.x,0,p.z));float k2=1.f/max(1.f,dd*.03f);float scl=M.w/540.f;
     V mir=sp.z>.01f?refl.sample(clip(sp.x+Nw.x*110.f*k2*scl,0,M.w-2),clip(sp.y+Nw.z*200.f*k2*scl,0,M.h-2)):skyC(reflect(-E,Nw));
     float F=.05f+.95f*powf(1-sat(dot(E,Nw)),5.f);
-    V body=col(0x5a5238)*.55f;   // the Hooghly is silty
-    V out=mix(body,mir,clip(.35f+F,0,.85f));
+    V body=sc.era==3?col(0x6a7556)*.8f:col(0x5d5a44)*.62f;   // the Hooghly is silty: more body colour, less mirror
+    float refl_=clip(.08f+.5f*F,0,.3f)*(1-.8f*ss(120.f,500.f,dd));
+    V out=mix(body,mir,refl_);
     out=mix(out,V(.85f,.83f,.78f),sat(foam*.6f+bankF*.12f));
     float gl=powf(sat(dot(reflect(-E,Nw),LK.sun)),260.f);out+=V(4.f,3.f,1.8f)*gl*S.shade(p,.12f,1.f)*(1-LK.night);
     return mix(out,LK.hazeC*.95f,(1-expf(-max(0.f,dd-40.f)*c.haze*LK.haze))*.9f);
@@ -520,19 +584,21 @@ int main(int argc,char**argv){
    if(a.tag==GHOST)return cc*1.9f;
    if(a.tag==EARTH){cc=mix(earthC,col(0x6d6448),sat(.5f+.6f*fbm(p.x*.05f,p.z*.05f,3)));
     if(p.y<2.f)cc=mix(col(0x5c5038),cc,ss(-1.f,2.f,p.y));   // wet mud bank
-    else cc=mix(cc,grassC,.35f*ss(.1f,.6f,fbm(p.x*.03f,p.z*.03f,3)));}
+    else{cc=mix(cc,grassC,.45f*ss(.1f,.6f,fbm(p.x*.03f,p.z*.03f,3)));cc=mix(cc,col(0x5a6a38),.35f*ss(.55f,.8f,fbm(p.x*.12f,p.z*.12f,3)));
+     cc*=.85f+.25f*fbm(p.x*.6f,p.z*.6f,2);}}
    if(a.tag==STEEL||a.tag==ST_T||a.tag==ST_A||a.tag==ST_C||a.tag==ST_S){cc*=.9f+.12f*fbm3(p*.6f,3);cc=mix(cc,col(0x7a6a58),.12f*ss(.5f,.9f,fbm3(p*.15f,3)));}
    if(a.tag==BLDG){cc*=.9f+.1f*fbm3(p*.3f,3);
     float wx=frac(p.x*.33f+p.z*.33f),wy=frac(p.y*.3f);if(abs(N.y)<.5f&&p.y>6&&wy>.35f&&wy<.75f&&wx>.25f&&wx<.6f)cc*=.45f;}
    if(a.tag==BRICK)cc*=.88f+.14f*fbm3(p*1.3f,3);
+   if(a.tag==PAVE){float gx=frac(p.x*.5f),gz=frac(p.z*.5f+.5f*floorf(p.x*.5f));cc*=.9f+.12f*fbm(p.x*.4f,p.z*.4f,2);if(gx<.04f||gz<.04f)cc*=.72f;}
    if(a.tag==DECK){cc*=.9f+.15f*fbm(p.x*.5f,p.z*2.f,2);if(sc.era>=1&&abs(abs(p.z)-2.5f)<.08f)cc*=.6f;}
    if(a.tag==LEAF)cc*=.8f+.35f*fbm3(p*1.6f,3);
-   float ao=1-.75f*S.occlusion(k,N,1.4f);
+   float ao=1-.85f*S.occlusion(k,N,1.6f);
    float n=sat(dot(N,LK.sun));
    V key=LK.key*(n*shade),fill=LK.fill*(.65f+.35f*sat(N.y))+V(.12f,.09f,.06f)*sat(-N.y+.2f);
    V out=cc*(key+fill);
    if(a.tag==SMOKE)out=mix(cc*(.6f+.5f*(key.x+fill.x)),LK.hazeC,.25f);
-   float shiny=(a.tag==STEEL||(a.tag>=ST_T&&a.tag<=ST_S))?.08f:a.tag==ENAMEL?.25f:a.tag==HULL?.15f:.01f;
+   float shiny=(a.tag==STEEL||(a.tag>=ST_T&&a.tag<=ST_S))?.22f:a.tag==ENAMEL?.25f:a.tag==HULL?.15f:.01f;
    out+=V(1.f,.9f,.75f)*(shiny*shade*powf(sat(dot(Rf,LK.sun)),40.f));
    // x-ray: highlighted groups glow amber, the rest fades back
    float hl=a.tag==ST_A?sc.anchorGlow:a.tag==ST_C?sc.hlC:a.tag==ST_S?sc.hlS:a.tag==ST_T?sc.hlT:0;
