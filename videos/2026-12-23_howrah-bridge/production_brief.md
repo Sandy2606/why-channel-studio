@@ -1,6 +1,9 @@
 # Production brief · "Why is there no pillar under Howrah Bridge?" (standalone Short, EN + TE)
 
-Rules: main `82d7f50` (Dec 16, 2026). Playbook loaded per WF-08. **WF-01 step 3: script v1, awaiting the owner's review.**
+Rules: main `82d7f50` (Dec 16, 2026). Playbook loaded per WF-08. **WF-01 step 4: script v2 (the owner's EN/TE script, Dec 16, with one revision: `script_en_v2.txt`, `script_te_v2.txt`), awaiting approval. The v1 below is superseded.**
+- **v2 CTA plan (owner Dec 16):** a spoken like line where the viewer finishes building the cantilever (with the like tap on screen); a spoken share nudge after the earthquake; a comment question on stopping spitting; a closing reason to subscribe/follow. Each is under 3 s and at least 20 s apart.
+- **v2 facts:** checked against BBJ (caissons 26.53/31.41 m, two-foot plunge, Kidderpore seismograph, riveted, solitary tram), the Tata Steel 2018 press release (26,500 t, 23,500 t Tata) and The Constructor (suspended span 171 m, cantilevers 142 m, anchors 99 m). Traffic-volume and "biggest threat" claims are removed.
+- **v2 length:** TE 376 → 324 words (estimated 2:30–2:50 with closing, from Hampi's measured 1.95–2.2 words/s); EN 416 words (≈ 2:20–2:35). Measured exactly after voicing; trimmed further if TE exceeds 2:45.
 - **Topic agreed:** Dec 16, 2026. The owner chose Howrah Bridge from three options.
 - **Slot:** Wednesday Dec 23, 2026 (FMT-02). Hampi is Mon Dec 21.
 - **Format:** Connected Curiosity (ST-12).
