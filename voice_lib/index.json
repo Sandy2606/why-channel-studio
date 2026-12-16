@@ -13554,5 +13554,101 @@
   "line": "15",
   "dur": 10.27,
   "note": "Pickup for beat 15 (full beat), 65 credits."
+ },
+ {
+  "lang": "en",
+  "text": "This is India's Howrah Bridge. About twenty-six and a half thousand tonnes of steel.\n\nBut look underneath it. Not a single pillar in the river!\n\nSo how do you build something this big without them?\n\nTo see why, let's go back to 1900.\n\nYou've just stepped off a train at Howrah station. Calcutta is on the other side of the river. There's the bridge. Let's cross.\n\nBut wait. This bridge is floating!\n\nThen a ship comes. Part of the bridge opens, and you wait until the ship passes.\n\nWhy not just build a normal bridge with pillars?\n\nEngineers thought about that too. But ships needed this river to reach Calcutta's port. Pillars could get in their way, and change how mud builds up in the river.\n\nSo imagine you're the engineer. No pillars in the river, but you need to cross about 457 metres. What would you do?\n\nFirst, two huge towers, one on each bank.\n\nFrom each tower, push a steel arm out over the river. The front gets heavy, so tie the back end down to the land to balance it.\n\nThere's still a gap in the middle. Hang one more steel span between the two arms.\n\nThere we go. Both banks joined, without touching the river. That's a balanced cantilever bridge.\n\nWe just built a bridge together. If that clicked, give it a like.",
+  "file": "voice_lib/en/0d1b52d930fc.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Howrah Bridge Short, Dec 16 2026 (one take; script v2 in videos/2026-12-23_howrah-bridge)",
+  "tag": "howrah_short",
+  "speaker": "NARRATOR",
+  "line": "1-15",
+  "dur": 72.75
+ },
+ {
+  "lang": "en",
+  "text": "But how do the towers hold all that weight? Their foundations go roughly thirty metres underground.\n\nWhile they were being built, one night the ground gave way, and a massive foundation dropped two feet.\n\nThe shaking was so strong that a seismograph in the city recorded it as an earthquake!\n\nKnow someone from Kolkata? Send them this.\n\nThen World War Two began. Getting steel from Britain became hard, so India's Tata Steel supplied most of it.\n\nAnd it was joined with rivets, not nuts and bolts.\n\nOn February 3, 1943, it opened with no ceremony, because of the war. The first vehicle across was a tram.\n\nNow let's cross again from Howrah station. Here comes a ship. This time, we don't stop. It passes right underneath us.\n\nYears later, this bridge met a surprisingly ordinary problem: paan and gutkha spit.\n\nIn four years, some steel covers near the bases of its hangers wore down to less than half their thickness. Engineers fitted fibreglass covers to protect them.\n\nIf protecting this bridge were your job, how would you stop people spitting on it? Tell us your idea in the comments.",
+  "file": "voice_lib/en/d8a9c69cbd28.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Howrah Bridge Short, Dec 16 2026 (one take; script v2 in videos/2026-12-23_howrah-bridge)",
+  "tag": "howrah_short",
+  "speaker": "NARRATOR",
+  "line": "16-26",
+  "dur": 64.03
+ },
+ {
+  "lang": "te",
+  "text": "ఇది హౌరా బ్రిడ్జ్. దాదాపు ఇరవై ఆరున్నర వేల టన్నుల ఉక్కుతో కట్టారు.\n\nకానీ ఒక్కసారి కింద చూడండి. నదిలో ఒక్క స్తంభం కూడా లేదు!\n\nఇంత పెద్ద వంతెనను స్తంభాలు లేకుండా ఎలా కట్టారు?\n\nఅది అర్థం కావాలంటే 1900 కి వెళ్దాం.\n\nమీరు ఇప్పుడే హౌరా స్టేషన్‌లో ట్రైన్ దిగారు. వెళ్లాల్సింది నది అవతల ఉన్న కలకత్తాకి. అదిగో వంతెన. పదండి, దాటుదాం.\n\nకానీ ఒక్క నిమిషం... ఈ వంతెన నీళ్ల మీద తేలుతోంది!\n\nఅంతలో ఒక ఓడ వచ్చింది. వంతెన మధ్య భాగాన్ని తెరిచారు. ఓడ వెళ్లేదాకా మనం ఆగాల్సిందే.\n\nఇదేం వంతెన రా బాబు! స్తంభాలు పెట్టి మామూలు వంతెన కట్టొచ్చు కదా?\n\nఅప్పటి ఇంజనీర్లూ అలా ఆలోచించారు. కానీ ఈ నదిలోంచే పెద్ద ఓడలు కలకత్తా పోర్ట్‌కి వచ్చేవి. స్తంభాలు వాటికి అడ్డం రావచ్చు, మట్టి పేరుకుపోయి నది లోతూ మారొచ్చు.\n\nసరే, వంతెన కట్టే బాధ్యత మీదే అనుకోండి. నదిలో స్తంభం పెట్టకూడదు, కానీ దాదాపు 457 మీటర్లు కలపాలి. ఏం చేద్దాం?\n\nముందు రెండు ఒడ్డుల మీద రెండు పెద్ద టవర్లు కడదాం.\n\nఒక్కో టవర్ నుంచి నది మీదికి ఒక steel arm ముందుకు తెద్దాం. ముందు బరువు పెరుగుతుంది కదా? అందుకే వెనకవైపు నేలకి బిగించి balance చేద్దాం.\n\nమధ్యలో ఇంకా ఖాళీ ఉంది. దాన్ని ఇంకో steel span తో కలుపుదాం.\n\nఅదిగో! నదిని తాకకుండానే రెండు ఒడ్డులూ కలిశాయి. దీన్నే balanced cantilever bridge అంటారు.\n\nమనం కలిసి ఒక వంతెన కట్టేశాం. నచ్చితే ఒక like కొట్టండి.",
+  "file": "voice_lib/te/85dc9fdf0445.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Howrah Bridge Short, Dec 16 2026 (one take; script v2 in videos/2026-12-23_howrah-bridge)",
+  "tag": "howrah_short",
+  "speaker": "NARRATOR",
+  "line": "1-15",
+  "dur": 87.17
+ },
+ {
+  "lang": "te",
+  "text": "మరి ఇంత బరువుని ఆ టవర్లు ఎలా మోస్తాయి? వాటి పునాదులు భూమిలో దాదాపు ముప్పై మీటర్ల లోతు వరకు ఉన్నాయి.\n\nకడుతున్నప్పుడు ఒక రాత్రి కింద నేల ఒక్కసారిగా కుంగిపోయింది. ఆ భారీ పునాది రెండు అడుగులు కిందికి జారింది.\n\nఆ ప్రకంపనలు ఎంత బలంగా ఉన్నాయంటే, నగరంలోని సీస్మోగ్రాఫ్ దాన్ని భూకంపంగా నమోదు చేసింది!\n\nమీకు కోల్‌కతాలో ఎవరైనా తెలిస్తే, ఇది వాళ్లకి పంపండి.\n\nఅప్పుడే రెండో ప్రపంచ యుద్ధం మొదలైంది. ఇంగ్లాండ్ నుంచి ఉక్కు రావడం కష్టమైంది. అందుకే ఎక్కువ ఉక్కును మన టాటా స్టీల్ అందించింది.\n\nఇంకో విశేషం: దీన్ని nuts, bolts తో కాదు, rivets తో కలిపారు.\n\n1943 ఫిబ్రవరి 3న, యుద్ధం వల్ల ఏ వేడుకా లేకుండా వంతెన తెరిచారు. మొదట దాటిన వాహనం ఒక ట్రామ్.\n\nఇప్పుడు మళ్లీ హౌరా స్టేషన్ నుంచి దాటుదాం. అదిగో ఓడ వస్తోంది. కానీ ఈసారి ఆగక్కర్లేదు. ఓడ మన కింద నుంచే వెళ్లిపోతుంది.\n\nఇంత గొప్ప వంతెనకి తర్వాత ఒక విచిత్రమైన సమస్య వచ్చింది: పాన్, గుట్కా ఉమ్ము.\n\nదాని వల్ల hangers కింద ఉన్న కొన్ని ఉక్కు రక్షణ కవర్ల మందం నాలుగేళ్లలో సగం కంటే తక్కువైంది. వాటిని కాపాడటానికి ఇంజనీర్లు ఫైబర్‌గ్లాస్ కవర్లు పెట్టారు.\n\nఈ వంతెనను కాపాడే బాధ్యత మీదైతే, ఇక్కడ ఉమ్మకుండా జనాలను ఎలా ఆపుతారు? మీ ఐడియా కామెంట్‌లో చెప్పండి.",
+  "file": "voice_lib/te/4a8684733939.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Howrah Bridge Short, Dec 16 2026 (one take; script v2 in videos/2026-12-23_howrah-bridge)",
+  "tag": "howrah_short",
+  "speaker": "NARRATOR",
+  "line": "16-26",
+  "dur": 78.92
+ },
+ {
+  "lang": "en",
+  "text": "For more extraordinary stories hidden in the world around you, subscribe to WHY?",
+  "file": "voice_lib/en/83529e344d7b.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Howrah Bridge Short, Dec 16 2026 (one take; script v2 in videos/2026-12-23_howrah-bridge)",
+  "tag": "howrah_short",
+  "speaker": "NARRATOR",
+  "line": "CLOSE-YT",
+  "dur": 4.99
+ },
+ {
+  "lang": "en",
+  "text": "For more extraordinary stories hidden in the world around you, follow WHY?",
+  "file": "voice_lib/en/695ceec85a07.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Howrah Bridge Short, Dec 16 2026 (one take; script v2 in videos/2026-12-23_howrah-bridge)",
+  "tag": "howrah_short",
+  "speaker": "NARRATOR",
+  "line": "CLOSE-IG",
+  "dur": 4.6
+ },
+ {
+  "lang": "te",
+  "text": "ఇలా మన చుట్టూ ఉన్న ప్రపంచం వెనక దాగున్న కథలు తెలుసుకోవాలంటే మన WHY? ఛానల్‌ని సబ్‌స్క్రైబ్ చేసుకోండి.",
+  "file": "voice_lib/te/c1e7ad29f4c0.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Howrah Bridge Short, Dec 16 2026 (one take; script v2 in videos/2026-12-23_howrah-bridge)",
+  "tag": "howrah_short",
+  "speaker": "NARRATOR",
+  "line": "CLOSE-YT",
+  "dur": 6.69
+ },
+ {
+  "lang": "te",
+  "text": "ఇలా మన చుట్టూ ఉన్న ప్రపంచం వెనక దాగున్న కథలు తెలుసుకోవాలంటే మన WHY? పేజీని ఫాలో అవ్వండి.",
+  "file": "voice_lib/te/5cfe65e3a440.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Howrah Bridge Short, Dec 16 2026 (one take; script v2 in videos/2026-12-23_howrah-bridge)",
+  "tag": "howrah_short",
+  "speaker": "NARRATOR",
+  "line": "CLOSE-IG",
+  "dur": 6.19
  }
 ]
