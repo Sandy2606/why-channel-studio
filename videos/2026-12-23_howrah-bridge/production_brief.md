@@ -137,6 +137,6 @@ On screen, each historical shot is labelled RECONSTRUCTION.
 - Screen: the CTA animation (BR-09) and WHY? logo over the final moving scene (FMT-04). If the next topic is fixed before voicing, the line names it: "Next: why …".
 
 ## Duration and credits
-- EN ≈ 330 words ≈ 2 min 10 s including the closing; TE measured after voicing. Under 3:00 (FMT-01), nothing rushed.
+- EN ≈ 360 words ≈ 2 min 25 s including the closing; TE measured after voicing. Under 3:00 (FMT-01), nothing rushed.
 - Voice library (CR-03): no reusable sentences except the old closing lines, which this test replaces. All 4 closing lines are new.
 - Estimated ElevenLabs credits: voice EN ≈ 1,000, TE ≈ 1,050, closings ≈ 250, plus about 5 SFX takes ≈ 40, **≈ 2,350 in total**. Visuals: built in code, 0 credits. Real photos: Wikimedia Commons or Unsplash, licence checked.
