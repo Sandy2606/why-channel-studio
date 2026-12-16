@@ -13,6 +13,14 @@ Rules: main `82d7f50` (Dec 16, 2026). Playbook loaded per WF-08. **WF-01 step 4:
 - **Experiential plan (ST-15):** the viewer feels the crossing change. Station noise and creaking pontoons, then waiting while a ship's horn sounds and the bridge opens. Next, the deep rumble of a caisson dropping, then rivet hammers. Then one tram bell in a silent wartime night, today's traffic roar and the payoff ship horn.
 - **Visual plan (decided at the scene sheet):** the C++ world from Hampi (deterministic geometry), rebuilt as the Hooghly. It has Howrah station, the 1874 pontoon bridge and the 1943 cantilever on the same banks. A then/now match uses a real present-day photo, as Hampi did.
 
+## Howrah-specific production decisions (owner, Dec 16; this video only, not rules)
+- Tools: the Hampi C++ world (+ its x-ray mode) and the existing Python compositing/finalization only. No Blender, Colab, Three.js, Remotion, new engines or external compute.
+- SFX: 4 new ElevenLabs sounds (steamship horn, steam train, rivet hammering, tram bell), 2 takes each = 66.7 credits (ceiling 100). Library reused for the rest.
+- Pillar-free river visible in the first 3 s; the 1900 world has no 1905 station building; pontoon crossing per Leslie's 1874 design (1528 ft, 48 ft roadway + 2 x 7 ft footways, 160 ft pontoons, 3 x 160 ft bowstring shore spans per end, 200 ft centre section floated out), matched to the 1905 postcard.
+- K-trusses in anchor and cantilever arms, N-truss in the suspended span; real erection order (anchor arms first, cantilever arms panel by panel from the towers, suspended halves from the arm tips, joined). The tipping outline is labelled SIMPLIFIED DEMONSTRATION.
+- Labels on the silt animation, seismograph trace and reconstructions; the steamer is a period-type callback, not a specific vessel.
+- Previews (WF-02): EN opening, TE opening, EN construction (shots 11-14). Full film only after preview approval.
+
 ## Decisions (the owner's words, dated)
 | Date | Decision | Scope |
 |---|---|---|
