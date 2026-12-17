@@ -1,6 +1,6 @@
 # Howrah Bridge · "Why is there no pillar under Howrah Bridge?" · post copy (standalone Short; one 3D world of the Hooghly crossing, 1900 → 1936–43 → today)
 
-Rules: main `d035176` (Mode A, Dec 16, 2026). Sources checked Dec 16, 2026 (source register C1–C12 in `production_brief.md`); the fibreglass casing (grey and maroon, 86 hoods, steel hoods halved in four years) re-checked Dec 16, 2026 against the PTI report in Deccan Herald. Platform limits: see Counts at the end.
+Rules: main `d035176` (Mode A, Dec 16, 2026). Sources checked Dec 16, 2026 (source register C1–C12 in `production_brief.md`); the fibreglass casing (grey and maroon, 86 hoods, steel hoods halved in four years) re-checked Dec 16, 2026 against the PTI report in Deccan Herald. Platform limits re-checked 2026-12-16: YouTube Help 15424877 (Shorts: square or vertical, up to three minutes; the TE film is 2:42); other limits as recorded in `platform_rules.md`.
 
 ## Before publishing
 1. **Files:**
@@ -131,4 +131,10 @@ Sources: Wikipedia, BBJ, Tata Steel, The Constructor, PTI (పూర్తి li
 ---
 
 ## Counts (PUB-02)
-(filled in by script after the exports)
+Counted by pipeline/qc/check_copy.py on Dec 16, 2026:
+- ENGLISH · YouTube Short: title 53/100 chars; tags 184/500 chars
+- ENGLISH · Instagram Reel: caption 652/2200 chars, 5/5 hashtags
+- TELUGU · YouTube Short: title 72/100 chars; tags 151/500 chars
+- TELUGU · Instagram Reel: caption 600/2200 chars, 5/5 hashtags
+
+check_copy.py: every limit PASS. REVIEW: the central limits in platform_rules.md were last re-verified over 30 days ago, and the IG caption, YT title and YT tag limits have only secondary sources; this copy is far below each. PUB-07 (claims, tone, Telugu naturalness) is a human review: NOT PERFORMED by the script.

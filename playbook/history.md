@@ -1195,3 +1195,14 @@ User, Dec 9: "Add those rules to the playbook and make sure for making every vid
 - DEFECT: Telugu two-line quote chip in an opaque-box ASS style overlapped itself (tall glyphs); split into one event per line.
 - Render: CPU only, 2 cores, ≈2.2 s per full-res frame per process; 45-frame resumable chunks survived an environment restart. Workspace renders are never pushed (public repo).
 - Credits: voices 1,868 + SFX ≈100. Visuals 0.
+
+## 2026-12-16 · Howrah Bridge ("Why is there no pillar under Howrah Bridge?") — C++ world, CTA test, full films delivered (awaiting owner score)
+- EVIDENCE: Previews scored 6.7/10 (ChatGPT review) → corrected excerpts 8.2/10 and approved as the visual baseline (commit d035176); full film target 8.5–9.
+- DEFECT → fix (P0): people vanished on the station platform. Root causes in code: a per-frame distance cull near the camera, crowd paths that wrapped with frac(), and a 20 m/s camera walk. Fix: persistent agents on continuous world-space paths; anyone whose path passes within ~2 m of the camera path is excluded for the whole shot. Verified by renderer logging (TRACK=1): every person's screen position every frame; 0 disappearances in frame across 16 crowd shots (EN+TE).
+- TEST: matched cameras by overlay (the 2025 photo and the 1905 postcard): the world's handedness meant the matching camera was on the opposite side of the axis from first guess; overlay before rendering.
+- TEST: leader lines from labels to parts, from anchor points the renderer projects (LABELS=1).
+- DEFECT: a light attached to a short-lived object (hot rivet) switched the whole plate's lighting off in one frame; caught by the frame-difference scan, fixed by removing the light.
+- DEFECT: lambdas capturing shot-local variables by reference ran after the scope ended (missing rivet, hood, night site); capture by value.
+- CTA test (this video only): spoken like ask + 1.6 s tap prompt, spoken share nudge + 1.6 s share prompt, a specific comment question, closing with a reason to subscribe/follow. Compare per-1,000-view likes/shares/comments/subs with Mumbai and Hampi after 7 days.
+- Render: CPU only, 2 workers, ≈1.0–1.4 s wall per 1080×1920 frame (EN 2,716 new frames in 2,807 s; TE 3,992 in 4,810 s). Approved preview chunks reused by key.
+- Credits: voices 2,513 + SFX 66.7 ≈ 2,580. Visuals 0.

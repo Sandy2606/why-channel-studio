@@ -644,7 +644,7 @@ int main(int argc,char**argv){
    c=lerpC(cam(node+V(1.6f,.4f,-5.2f),node+V(-.2f,-.1f,0),4.4f),cam(node+V(1.1f,.3f,-3.9f),node+V(-.1f,-.1f,0),3.3f),soft(u));lightAt=node;lightW=40;
    special=[=](World&w){float h=ss(rv-.9f,rv-.6f,t);float cool=ss(rv-.2f,rv+1.4f,t);if(h>0){V hc=mix(col(0xfff2b0)*1.3f,col(0xff5a1a),ss(0.f,.5f,cool));hc=mix(hc,steelC*.6f,ss(.45f,1.f,cool));
      w.id();w.at(node+V(.0f,.15f,-.04f));w.ball(V(0),V(.11f,.11f,.06f),hc,cool<.6f?GLOW:STEEL,10);
-     if(cool<.6f)lamps.push_back(node+V(0,.15f,-.5f));}
+     }
     float hm=sinf(t*38.f)*.035f*ss(rv-.7f,rv-.5f,t)*(1-ss(rv+.2f,rv+.5f,t));V gp=node+V(.0f,.15f,-.55f-hm);w.id();w.rod(gp,gp+V(-.4f,.35f,-1.1f),.12f,col(0x2a2a28),IRON,10);
     for(int g=0;g<5;g++)for(int r=0;r<4;r++){if(g*4+r>=int(20*sc.rivetFill))continue;w.at(node+V(-.6f+g*.3f,-.45f+r*.3f,-.02f));w.ball(V(0),V(.07f,.07f,.045f),steelC*.72f,STEEL,8);}};
   }else if(shot=="tr22"){ // 3 Feb 1943, at night: one lit tram crosses the dark bridge alone
