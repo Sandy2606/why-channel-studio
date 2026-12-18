@@ -275,7 +275,7 @@ Read from `script_en_v4.txt` and `script_te_v4.txt`. Three changes after the dir
 
 ## Production direction (Dec 18, 2026)
 - Look: light-traced museum miniature (`world/`, Embree + OIDN) for every accurate shot; the owner's three Flow clips for the big paper changes; licensed footage for today. 24 fps master, Flow clips at native speed, Gemini mark left visible.
-- Flow cut points: A 3.0-10.0 s, B 0-6.2 s (sheds start rising at 6.4 s, ship visible by 6.7 s), C 0-7.0 s.
+- Flow cut points: A 3.0-10.0 s, B 0-5.9 s (a shed starts rising at 6.1 s, ship visible by 6.7 s), C 0-7.0 s.
 - Claude Motion is not offered on this account, so the sand test was made in C++.
 - Scene sheet: `scene_sheet.md`. Previews: `edit/previews.py`.
-- Voices: not generated, waiting for approval (about 2,494 credits for both).
+- Voices: generated Dec 18, 2026, both languages, one take each, eleven_v4, 2,395 credits. Telugu edited length 2:38. Saved in `voice_lib/` (tag `vizag_harbour`).

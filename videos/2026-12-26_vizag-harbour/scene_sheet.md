@@ -1,12 +1,12 @@
 # Scene sheet: Vizag Harbour Short
 
-Times are planned from the script length. They get locked to the real voices, and shots stretch with them.
+Telugu times are from the real voice. English times are still planned; that voice is recorded but not edited yet.
 
 **Look:** one museum model. Same warm low sun, same clear resin water, same wooden table, amber only for moving sand and key labels. 1080 × 1920 at 24 fps, the native speed of the Flow clips.
 
 **Three sources:** miniature C++ for anything that must be accurate, your three Flow clips for the big paper changes, licensed footage for today's Vizag.
 
-## 1. EN 0:00.2–0:05.2 · TE 0:00.2–0:05.3
+## 1. EN 0:00.2–0:05.2 · TE 0:00.2–0:06.6
 
 *January 1933. Vizag. A passenger ship is going down. Not by accident... on purpose.*
 
@@ -20,7 +20,7 @@ Times are planned from the script length. They get locked to the real voices, an
 - **Keep true:** Scuttled 7 Jan 1933. Sits upright on the shallow bed, decks stay above water
 - **Render:** about 22 min
 
-## 2. EN 0:05.2–0:09.9 · TE 0:05.3–0:09.9
+## 2. EN 0:05.2–0:09.9 · TE 0:06.8–0:11.2
 
 *One wasn't enough. They sank two. All to save the harbour they were building.*
 
@@ -34,7 +34,7 @@ Times are planned from the script length. They get locked to the real voices, an
 - **Keep true:** Two ships end to end; Nose on the south (left)
 - **Render:** counted in the shot before, or already made
 
-## 3. EN 0:09.9–0:16.1 · TE 0:09.9–0:17.5
+## 3. EN 0:09.9–0:16.1 · TE 0:11.7–0:18.7
 
 *Ravindranatha Reddy asked us for Vizag's history. That's too big for one video, so today: its harbour.*
 
@@ -48,7 +48,7 @@ Times are planned from the script length. They get locked to the real voices, an
 - **Keep true:** Called a viewer, never a subscriber
 - **Render:** about 10 min
 
-## 4. EN 0:16.1–0:24.3 · TE 0:17.5–0:26.9
+## 4. EN 0:16.1–0:24.3 · TE 0:18.9–0:27.2
 
 *Go back a few years. Vizag is already a busy port town. But your ship stops out at sea. So climb into this little boat... and hold on!*
 
@@ -62,7 +62,7 @@ Times are planned from the script length. They get locked to the real voices, an
 - **Keep true:** Ships anchored off the beach; masula boats. No distance claimed
 - **Render:** about 24 min
 
-## 5. EN 0:24.3–0:32.5 · TE 0:26.9–0:36.1
+## 5. EN 0:24.3–0:32.5 · TE 0:27.7–0:36.5
 
 *People and cargo all came ashore like this. But now the British want to ship out manganese ore from central India. Small boats won't do.*
 
@@ -76,7 +76,7 @@ Times are planned from the script length. They get locked to the real voices, an
 - **Keep true:** The ore came from central India, not from Vizag's hills
 - **Render:** counted in the shot before, or already made
 
-## 6. EN 0:32.5–0:37.5 · TE 0:36.1–0:42.1
+## 6. EN 0:32.5–0:37.5 · TE 0:36.7–0:42.1
 
 *So the Bengal Nagpur Railway sets out to build a harbour. Where would you put it?*
 
@@ -90,7 +90,7 @@ Times are planned from the script length. They get locked to the real voices, an
 - **Keep true:** Railway 1927–33; no invented rival plans
 - **Render:** about 14 min
 
-## 7. EN 0:37.5–0:45.9 · TE 0:42.1–0:53.1
+## 7. EN 0:37.5–0:45.9 · TE 0:42.6–0:53.5
 
 *Look behind this hill, Dolphin's Nose. A huge swamp, sheltered from the sea. Perfect! Except the way in can be just two or three feet deep.*
 
@@ -104,34 +104,34 @@ Times are planned from the script length. They get locked to the real voices, an
 - **Keep true:** 2–3 ft in certain seasons, at low tide
 - **Render:** about 20 min
 
-## 8. EN 0:45.9–0:49.7 · TE 0:53.1–0:58.1
+## 8. EN 0:45.9–0:49.7 · TE 0:53.7–0:57.9
 
 *So we dig. Year after year, until the swamp becomes a harbour.*
 
 *అయితే తవ్వేద్దాం! ఏళ్ల తరబడి తవ్వితే... ఆ చిత్తడి నేలే హార్బర్‌గా మారింది.*
 
 - **Picture:** The swamp folds away and the harbour folds up.
-- **Made with:** **Flow clip B, 0–5.0 s**
+- **Made with:** **Flow clip B, 0–4.4 s**
 - **Into the next shot:** Same clip continues
 - **Sound:** Clip's own paper sounds
 - **On screen:** SWAMP TO HARBOUR · ILLUSTRATION
 - **Keep true:** Built 1927–33, so never shown as days
 - **Render:** counted in the shot before, or already made
 
-## 9. EN 0:49.7–0:53.0 · TE 0:58.1–1:02.1
+## 9. EN 0:49.7–0:53.0 · TE 0:58.2–1:01.8
 
 *Now cut a deep channel out to the sea. And there we go!*
 
 *ఇప్పుడు సముద్రం దాకా లోతైన దారి తవ్వుదాం. అదిగో, మన హార్బర్!*
 
 - **Picture:** The channel opens to the sea, then the camera pushes down into it.
-- **Made with:** **Flow clip B, 5.0–6.2 s** + paper C++ `push`
+- **Made with:** **Flow clip B, 4.4–5.9 s** + paper C++ `push`
 - **Into the next shot:** Camera goes through the water surface
 - **Sound:** Paper slide, surf swell
 - **Keep true:** Cut before the ship appears in the clip
 - **Render:** about 6 min
 
-## 10. EN 0:53.0–0:56.3 · TE 1:02.1–1:05.7
+## 10. EN 0:53.0–0:56.3 · TE 1:02.2–1:05.6
 
 *But look under the water. Our channel is disappearing.*
 
@@ -145,7 +145,7 @@ Times are planned from the script length. They get locked to the real voices, an
 - **Keep true:** Sand moves mainly north, so left to right
 - **Render:** about 20 min
 
-## 11. EN 0:56.3–1:04.2 · TE 1:05.7–1:15.0
+## 11. EN 0:56.3–1:04.2 · TE 1:06.0–1:15.5
 
 *Waves keep pushing sand up this coast. One old estimate: about a million tons a year. And our channel lies right across its path.*
 
@@ -159,7 +159,7 @@ Times are planned from the script length. They get locked to the real voices, an
 - **Keep true:** Always called one old estimate
 - **Render:** counted in the shot before, or already made
 
-## 12. EN 1:04.2–1:09.7 · TE 1:15.0–1:21.5
+## 12. EN 1:04.2–1:09.7 · TE 1:15.7–1:21.7
 
 *So let's catch it first. Dig a deep pit beside the channel, and let the sand fall in there.*
 
@@ -173,7 +173,7 @@ Times are planned from the script length. They get locked to the real voices, an
 - **Keep true:** The pit is beside the channel, on the south
 - **Render:** about 16 min
 
-## 13. EN 1:09.7–1:15.3 · TE 1:21.5–1:28.3
+## 13. EN 1:09.7–1:15.3 · TE 1:21.9–1:29.1
 
 *But rough water keeps sand moving. We need a wall to calm it. How do you build one out here?*
 
@@ -187,7 +187,7 @@ Times are planned from the script length. They get locked to the real voices, an
 - **Keep true:** Wave action keeps sand in suspension
 - **Render:** about 16 min
 
-## 14. EN 1:15.3–1:23.2 · TE 1:28.3–1:38.1
+## 14. EN 1:15.3–1:23.2 · TE 1:29.7–1:39.5
 
 *You float it in. This is the Janus. She once cost seventy-two thousand pounds. After a fire, the port got her for three thousand.*
 
@@ -201,7 +201,7 @@ Times are planned from the script length. They get locked to the real voices, an
 - **Keep true:** Sold to the port trust after the 1932 fire. Never say she was bought only to be sunk
 - **Render:** about 20 min
 
-## 15. EN 1:23.2–1:28.9 · TE 1:38.1–1:44.2
+## 15. EN 1:23.2–1:28.9 · TE 1:39.7–1:45.3
 
 *Two ships, end to end. Sink them. Fill them with sand and concrete, and pile rocks all around.*
 
@@ -215,7 +215,7 @@ Times are planned from the script length. They get locked to the real voices, an
 - **Keep true:** Filled with sand, boulders, concrete; about 1,000 ft long
 - **Render:** about 13 min
 
-## 16. EN 1:28.9–1:38.3 · TE 1:44.2–1:55.0
+## 16. EN 1:28.9–1:38.3 · TE 1:45.6–1:55.0
 
 *Now watch. Behind the wall the water is calmer, so the sand drops into the pit. Dredgers lift it out, again and again, because the sea keeps bringing more.*
 
@@ -229,7 +229,7 @@ Times are planned from the script length. They get locked to the real voices, an
 - **Keep true:** Water is calmer, not still; dredging never ends
 - **Render:** about 23 min
 
-## 17. EN 1:38.3–1:46.3 · TE 1:55.0–2:03.6
+## 17. EN 1:38.3–1:46.3 · TE 1:55.5–2:04.9
 
 *October 7, 1933. The SS Jaladurga comes in from the sea. And you're on board. No little boat this time. Just calm, sheltered water.*
 
@@ -243,7 +243,7 @@ Times are planned from the script length. They get locked to the real voices, an
 - **Keep true:** A passenger ship opened the port; the formal opening was 19 Dec
 - **Render:** about 18 min
 
-## 18. EN 1:46.3–1:53.3 · TE 2:03.6–2:12.7
+## 18. EN 1:46.3–1:53.3 · TE 2:05.2–2:13.6
 
 *A shipyard came next. Then an oil refinery. The harbour wasn't the only reason Vizag grew, but it played a big part.*
 
@@ -257,7 +257,7 @@ Times are planned from the script length. They get locked to the real voices, an
 - **Keep true:** Harbour was one cause among several
 - **Render:** about 2 min
 
-## 19. EN 1:53.3–2:01.5 · TE 2:12.7–2:20.3
+## 19. EN 1:53.3–2:01.5 · TE 2:14.0–2:20.7
 
 *But that sand used to feed the beaches to the north. With the harbour in the way, less of it got there. And the shore began to shrink.*
 
@@ -271,7 +271,7 @@ Times are planned from the script length. They get locked to the real voices, an
 - **Keep true:** Never say RK Beach itself lost 100 m; cyclones and the outer harbour also matter
 - **Render:** about 14 min
 
-## 20. EN 2:01.5–2:07.2 · TE 2:20.3–2:27.9
+## 20. EN 2:01.5–2:07.2 · TE 2:21.0–2:27.5
 
 *Back then, they trapped sand to save the harbour. Today, they pump sand back to save RK Beach.*
 
@@ -285,7 +285,7 @@ Times are planned from the script length. They get locked to the real voices, an
 - **Keep true:** Real footage only. Recheck the pumping status before posting
 - **Render:** about 4 min
 
-## 21. EN 2:07.2–2:13.9 · TE 2:27.9–2:35.3
+## 21. EN 2:07.2–2:13.9 · TE 2:28.0–2:34.5
 
 *This video began with one comment. Does your town have a story like this? Tell us. The next one could be yours.*
 
@@ -298,7 +298,7 @@ Times are planned from the script length. They get locked to the real voices, an
 - **On screen:** TELL US YOUR TOWN
 - **Render:** about 3 min
 
-## 22. EN 2:13.9–2:16.0 · TE 2:35.3–2:37.1
+## 22. EN 2:13.9–2:16.0 · TE 2:34.8–2:37.1
 
 *And this one... started like this.*
 
@@ -315,4 +315,4 @@ Times are planned from the script length. They get locked to the real voices, an
 
 About 246 minutes of rendering for one language, 4.1 hours. Shots shared by both languages are rendered once at the longer length, so the second language adds roughly a third.
 
-Seven shots are still to build: `site`, `nose`, `pit`, `rough`, `arrive`, `shore`, and the Vizag and RK Beach footage edit.
+Still to build, six model shots and one edit: `site`, `nose`, `pit`, `rough`, `arrive`, `shore`, and the Vizag and RK Beach footage edit.

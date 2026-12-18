@@ -62,28 +62,47 @@ foamtex2=np.abs(sum(cv2.resize(rs.rand(H//q+2,W//q+2).astype(np.float32),(W,H),i
 # ---------- timeline
 EV=[];SND=[];ts=lambda x:f"{int(x//3600)}:{int(x%3600//60):02d}:{x%60:05.2f}"; AMB='{\\c&H0024B2FF&}'
 def ev(a,b,s,x=60,y=230,st='Chip'): EV.append(f"Dialogue: 1,{ts(a)},{ts(b)},{st},,0,0,0,,{{\\an7\\pos({x},{y})\\fad(160,160)}}{s}")
-def cap(line,a,b,y=1640):
-    """Telugu narration caption, split into short phrases in proportion to length."""
+WT=json.load(open('/tmp/vo/timeline_words_te.json')); VO=[]
+def say(g,at,y=1640,until=None):
+    """Place narration line g (1-based) so its first word lands at `at`; captions follow the real word times."""
+    w=[x for x in WT if x['g']==g-1]; s0,e0=w[0]['s'],w[-1]['e']; nx=[x['s'] for x in WT if x['g']==g]; tail=min(.30,(nx[0]-e0-.02) if nx else .3)
+    VO.append((at-.06,s0-.06,e0+max(.05,tail)))
+    import difflib,re
+    nm=lambda q:re.sub(r'[^\w]','',q).replace('\u200c','')
+    line=L[g-1]; dw=line.split(); a=[nm(q) for q in dw]; b=[nm(x['w']) for x in w]; st=[None]*len(dw)
+    for bl in difflib.SequenceMatcher(None,a,b,autojunk=False).get_matching_blocks():
+        for j in range(bl.size): st[bl.a+j]=w[bl.b+j]['s']
+    if st[0] is None: st[0]=s0
+    for i in range(len(dw)):
+        if st[i] is None:
+            j=next((k for k in range(i,len(dw)) if st[k] is not None),None); st[i]=(st[i-1]+(st[j] if j else e0))/2
+    ph=phrases(line); k=0; T0=[]
+    for p in ph: T0.append(st[k]-s0+at); k+=len(p.split())
+    for i,p in enumerate(ph):
+        end=T0[i+1]-.02 if i+1<len(ph) else (until or e0-s0+at+.25)
+        EV.append(f"Dialogue: 2,{ts(max(0,T0[i]-.05))},{ts(end)},Cap,,0,0,0,,{{\\an5\\pos(540,{y})\\fad(50,30)}}{p}")
+    return lambda word,n=0:[x['s'] for x in w if nm(x['w']).startswith(nm(word))][n]-s0+at
+def phrases(line):
     import re
     ph=[];
     for s in re.split(r'(?<=[.?!])\s+',line):
-        w=s.split(); cur=''
-        for q in w:
-            if len((cur+' '+q).strip())>27 and cur: ph.append(cur);cur=q
-            else: cur=(cur+' '+q).strip()
-        if cur: 
-            if len(cur)<9 and ph and not ph[-1].endswith(('.','?','!')): ph[-1]+=' '+cur
-            else: ph.append(cur)
-    tot=sum(len(p)+4 for p in ph);t=a
-    for p in ph:
-        d=(b-a-.12)*(len(p)+4)/tot; EV.append(f"Dialogue: 2,{ts(t)},{ts(t+d)},Cap,,0,0,0,,{{\\an5\\pos(540,{y})\\fad(60,40)}}{p}"); t+=d
+        w=s.split(); k=max(1,-(-len(s)//28)); best=None   # balanced lines, so numbers and verbs stay with their phrase
+        import itertools
+        for c in itertools.combinations(range(1,len(w)),k-1):
+            q=[' '.join(w[a:b]) for a,b in zip((0,)+c,c+(len(w),))]
+            cost=max(map(len,q))**2+sum((len(x)-len(s)/k)**2 for x in q)-sum(60 for x in q[:-1] if x.endswith(','))+sum(900 for x in q[:-1] if x.split()[-1] in('డెబ్బై','మూడు','రెండు','పది','ఒక','ఈ','ఏడాదికి','దాదాపు'))
+            if best is None or cost<best[0]: best=(cost,q)
+        ph+=best[1]
+    return ph
 def label(shot,name,text,t0shot,a,b,dx=0,dy=-210,amber=False):
     """label pinned to a point of the 3D world with a leader line; returns a draw function"""
     lb=labels(shot); ev_pts=[]
     def f(im,t):
         if not(a<=t<b): return im
-        k=int((t-t0shot)*24); p=lb.get((k,name)) 
-        if p is None or not(0<p[0]<W): return im
+        k=int((t-t0shot)*24); p=lb.get((k,name)) if name!='well' else ((.148+.0187*(t-9.5))*W,.515*H,0)
+        if p is None: return im
+        if shot=='hook': p=(min(.93*W,max(.07*W,p[0])),p[1]-(0.012*H if name=='janus' else 0))
+        elif not(0<p[0]<W): return im
         g=ease((t-a)/.3)*ease((b-t)/.2); x,y=p[0],p[1]; col=(255*1,)*3 if not amber else (36,178,255)
         X,Y=lab_xy[(shot,name)]; ov=im.copy(); cv2.line(ov,(int(X),int(Y)),(int(x),int(y)),(20,18,16),9,cv2.LINE_AA);cv2.line(ov,(int(X),int(Y)),(int(x),int(y)),col,4,cv2.LINE_AA);cv2.circle(ov,(int(x),int(y)),13,(20,18,16),-1,cv2.LINE_AA);cv2.circle(ov,(int(x),int(y)),9,col,-1,cv2.LINE_AA)
         return cv2.addWeighted(ov,g,im,1-g,0)
@@ -94,7 +113,7 @@ def pin(shot,name,text,t0,a,b,x,y,amber=False,w=None):
 def snd(f,t,vol=0,ss=0,d=None,fi=.02,fo=.15,lp=None,hp=None): SND.append((f,t,vol,ss,d,fi,fo,lp,hp))
 which=sys.argv[1]
 if which=='1':
-    h=9.3; r=7.7; b=11.7; a=7.0; t1=h; t2=h+r; t3=h+r+b; END=t3+a; X1=.5
+    h=11.5; r=7.2; b=11.7; a=7.0; t1=h; t2=h+r; t3=h+r+b; END=t3+a; X1=.5
     hook,rew,boat,ca=Clip(D+'hook.mp4'),Clip(D+'rewind.mp4'),Clip(D+'boat.mp4'),Clip(CA,3.0)
     def frame(t):
         if t<t1: 
@@ -109,38 +128,37 @@ if which=='1':
         u=t-t3; im=ca.at(u)
         if u<.30: im=cv2.addWeighted(boat.at(b),1-u/.30,im,u/.30,0)   # the swell that hid the town dissolves into the paper hills
         return im
-    cap(L[0],.15,5.05);cap(L[1],5.1,9.2);cap(L[2],t1+.15,t2-.1);cap(L[3],t2+.1,t2+9.3);cap(L[4].split('. ')[0]+'.',t2+9.35,t3+.6);
-    cap('. '.join(L[4].split('. ')[1:]),t3+.65,END-.1)
-    ev(.15,4.2,AMB+'1933 జనవరి · వైజాగ్',60,150); ev(4.3,9.0,'పునర్నిర్మాణ దృశ్యం',60,150,'Small')
-    pin('hook','janus','ఎస్ఎస్ జానస్',0,5.6,7.4,120,470,w=330); pin('hook','well','వెల్లెస్‌డన్',0,7.0,9.0,560,470,w=330)
+    say(1,.12); w2=say(2,6.72); w3=say(3,t1+.15); say(4,t2+.05); w5=say(5,t2+8.85)
+    ev(.15,11.2,'పునర్నిర్మాణ దృశ్యం',60,150,'Small')
+    pin('hook','janus','ఎస్ఎస్ జానస్',0,7.2,11.2,640,420,w=330); pin('hook','well','వెల్లెస్‌డన్',0,8.6,11.2,70,560,w=330)
     ev(t2+.2,t3-.1,'పునర్నిర్మాణ దృశ్యం',60,150,'Small'); ev(t2+.3,t2+3.4,AMB+'హార్బర్ కట్టకముందు',60,230)
-    ev(t3+.1,END,'ఉదాహరణ దృశ్యం',60,150,'Small'); ev(t3+1.2,END,AMB+'మాంగనీస్ ఖనిజం',60,230)
+    ev(t3+.1,END,'ఉదాహరణ దృశ్యం',60,150,'Small'); ev(w5('మాంగనీస్')-.1,END,AMB+'మాంగనీస్ ఖనిజం',60,230)
     S=R+'sfx/'
-    snd(S+'harbour_waves.wav',0,-9,5,t3+.4,.2,.6);snd(S+'amb/waves_wall.mp3',0,-13,0,9.6,.3,.5);snd(S+'ship_creak.mp3',.1,-8,1,7.5,.1,1.5);snd(S+'water_bubbles.wav',.3,-12,0,5,.3,1.5);snd(S+'boom_distant.wav',0.0,-10,.2,4,.02,1,400);snd(S+'sub_knock.wav',4.35,-8)
+    snd(S+'harbour_waves.wav',0,-9,5,t3+.4,.2,.6);snd(S+'amb/waves_wall.mp3',0,-13,0,10,.3,.5);snd(S+'ship_creak.mp3',.1,-8,1,9.5,.1,1.5);snd(S+'water_bubbles.wav',.3,-12,0,5,.3,1.5);snd(S+'boom_distant.wav',0.0,-10,.2,4,.02,1,400);snd(S+'sub_knock.wav',6.05,-8)
     snd(S+'amb/surf_gap.mp3',t1-.35,-9,0,1.9,.15,.9);snd(S+'paper_drop.wav',t1+.35,-9);snd(S+'marker.wav',t1+3.1,-12);snd(S+'amb/surf_gap.mp3',t2-.5,-14,2,1.6,.2,.8)
     snd(S+'amb/ship_bell.mp3',t2+.2,-15);snd(S+'ship_creak.mp3',t2+.5,-10,9,10,.3,.6);snd(S+'amb/waves_wall.mp3',t2+3.5,-11,0,8.4,2,.4);snd(S+'amb/boat_capsize.mp3',t2+7.4,-9,.3,2.6,.2,1)
     snd(CA,t3,+7,3.0,7.0,.3,.4)
     MUS=(R+'music/beneath_the_rising_current.mp3',float(os.environ.get('M1','0')),-15)
 elif which=='2':
-    b=6.2; p=2.8; c=12.8; t1=b; t2=b+p; END=b+p+c
+    b=5.9; p=2.8; c=12.8; t1=b; t2=b+p; END=b+p+c
     cb,pu,chn=Clip(CB),Clip(D+'push.mp4'),Clip(D+'channel.mp4')
     def frame(t):
         if t<t1: return cb.at(t)
         if t<t2:
             u=t-t1; im=pu.at(u)
-            if u<.21: im=cv2.addWeighted(cb.at(b+min(u,.08)),1-u/.21,im,u/.21,0)
+            if u<.21: im=cv2.addWeighted(cb.at(b),1-u/.21,im,u/.21,0)
             if u>p-.42: im=wave_wipe(im,chn.at(0),(u-(p-.42))/.84,2)
             return im
         u=t-t2; im=chn.at(u)
         if u<.42: im=wave_wipe(pu.at(p),im,.5+u/.84,2)
         return im
-    cap(L[7],.15,4.9);cap(L[8],5.0,t2-.05);cap(L[9],t2+.1,t2+3.6);cap(L[10],t2+3.7,END-.1)
+    say(8,.10); say(9,4.50); say(10,8.40); w11=say(11,12.15)
     ev(.1,t2-.3,'ఉదాహరణ దృశ్యం',60,150,'Small');ev(1.0,4.6,AMB+'చిత్తడి నేల నుంచి హార్బర్',60,230);ev(t2+.5,END,'సులభంగా చూపిన నమూనా',60,150,'Small')
-    ev(t2+.7,t2+3.5,'ఓడల దారి',60,230);ev(t2+7.2,END-.1,AMB+'ఏడాదికి దాదాపు 10 లక్షల టన్నుల ఇసుక',60,230);ev(t2+7.2,END-.1,'పాత అంచనా',60,330,'Small')
+    ev(t2+.7,w11('అలలు')+.6,'ఓడల దారి',60,230);ev(w11('ఏడాదికి')-.1,END-.1,AMB+'ఏడాదికి దాదాపు 10 లక్షల టన్నుల ఇసుక',60,230);ev(w11('ఒక')-.1,END-.1,'పాత అంచనా',60,330,'Small')
     S=R+'sfx/'
-    snd(CB,0,+6,0,6.2,.1,.3);snd(S+'paper_slide.wav',b+.1,-10);snd(S+'harbour_waves.wav',0,-18,9,t2+.4,.4,.6)
+    snd(CB,0,+6,0,5.9,.1,.3);snd(S+'paper_slide.wav',b+.1,-10);snd(S+'harbour_waves.wav',0,-18,9,t2+.4,.4,.6)
     snd(S+'amb/surf_gap.mp3',t2-.45,-8,0,1.8,.15,.9);snd(S+'sub_knock.wav',t2,-6);snd(S+'water_bubbles.wav',t2+.1,-13,0,5,.1,1.5);snd(S+'harbour_waves.wav',t2,-12,20,c,.5,.4,900);snd(S+'amb/water_drain.mp3',t2+1.4,-12,0,6,1,1);snd(S+'amb/water_drain.mp3',t2+6.6,-12,0,6,1,1)
-    MUS=(R+'music/beneath_the_rising_current.mp3',float(os.environ.get('M2','0')),-15)
+    MUS=(R+'music/beneath_the_rising_current.mp3',float(os.environ.get('M2','40')),-15)
 elif which=='4':   # loop test: last comment line -> wave -> opening frame. Ending A speaks line 22, ending B cuts straight to the wave
     END=12.2; rew,hook=Clip(D+'rewind.mp4'),Clip(D+'hook.mp4')
     def part(t,c): # c = moment the crest reaches mid-screen
@@ -148,7 +166,7 @@ elif which=='4':   # loop test: last comment line -> wave -> opening frame. Endi
         if t<c+.35: return wave_wipe(draw_card(blur(rew.at(min(7.6,t+.8)),3.2),t+.7,99),hook.at(max(0,t-c-.35)),(t-c+.35)/.7,1)
         return hook.at(t-c-.35)
     def frame(t): return part(t,4.6) if t<7.4 else part(t-7.4,2.4)
-    cap('తర్వాతి వీడియో మీ ఊరిదే కావచ్చు.',.1,2.4);cap(L[21],2.6,4.4);cap('తర్వాతి వీడియో మీ ఊరిదే కావచ్చు.',7.5,9.8)
+    say(22,2.3)
     ev(.1,7.3,'ENDING A',60,150,'Small');ev(7.45,END,'ENDING B',60,150,'Small');ev(5.0,7.3,AMB+'1933 జనవరి · వైజాగ్',60,230);ev(10.2,END,AMB+'1933 జనవరి · వైజాగ్',60,230)
     S=R+'sfx/'
     for o,c in((0,4.6),(7.4,2.4)): snd(S+'harbour_waves.wav',o,-15,3,c+.4,.2,.5);snd(S+'amb/surf_gap.mp3',o+c-.4,-8,0,1.9,.15,.9);snd(S+'ship_creak.mp3',o+c+.35,-8,1,2.2,.1,.3);snd(S+'boom_distant.wav',o+c+.35,-10,.2,2.2,.02,.5,400)
@@ -164,19 +182,23 @@ else:
         u=t-t3; im=D_.at(u)
         if u<.4: im=wave_wipe(C_.at(c),im,u/.4*.9+.1,3)
         return im
-    cap(L[13],.1,t1-.05);cap(L[14],t1+.05,t2-.05)
-    s=L[15].split('. ');cap('. '.join(s[:3])+'.',t2+.05,t3+.1);cap('. '.join(s[3:]),t3+.15,END-.1)
+    w14=say(14,.12); w15=say(15,t1+.25); w16=say(16,t2+.25)
     ev(.1,t2-.1,'పునర్నిర్మాణ దృశ్యం',60,150,'Small');ev(t2+.1,END,'సులభంగా చూపిన నమూనా',60,150,'Small')
-    ev(.3,3.3,'ఎస్ఎస్ జానస్ · 1910',60,230);ev(3.5,6.6,'£72,000',60,230);ev(6.7,t1-.1,AMB+'£72,000 నుంచి £3,000',60,230)
+    ev(w14('ఇదే')-.1,w14('డెబ్బై')-.25,'ఎస్ఎస్ జానస్ · 1910',60,230);ev(w14('డెబ్బై')-.1,w14('మూడు')-.12,'£72,000',60,230);ev(w14('మూడు')-.1,t1-.1,AMB+'£72,000 నుంచి £3,000',60,230)
     ev(t1+.2,t1+2.2,'జానస్ + వెల్లెస్‌డన్',60,230); 
-    pin('build','bw','అలలను ఆపే గోడ',t1,t1+3.6,t2-.1,300,470,w=420)
-    pin('system','trap','ఇసుక గొయ్యి',t2,t2+2.6,t3-.15,90,300,amber=True,w=330)
+    pin('build','bw','అలలను ఆపే గోడ',t1,w15('చుట్టూ')-.1,t2-.1,300,470,w=420)
+    pin('system','trap','ఇసుక గొయ్యి',t2,w16('అందుకే')-.1,t3-.15,90,300,amber=True,w=330)
     pin('section','trap','ఇసుక గొయ్యి',t3,t3+.6,t3+3.0,90,300,amber=True,w=330); pin('section','chan','ఓడల దారి',t3,t3+3.9,END-.1,640,470,w=300)
     S=R+'sfx/'
-    snd(S+'harbour_waves.wav',0,-10,12,END,.2,.6);snd(S+'machine_hum.wav',0,-22,2,t1,.5,1,300);snd(S+'ship_creak.mp3',.2,-10,3,9.4,.3,.8);snd(S+'sub_knock.wav',6.7,-7)
+    snd(S+'harbour_waves.wav',0,-10,12,END,.2,.6);snd(S+'machine_hum.wav',0,-22,2,t1,.5,1,300);snd(S+'ship_creak.mp3',.2,-10,3,9.4,.3,.8);snd(S+'sub_knock.wav',w14('మూడు')-.1,-7)
     snd(S+'amb/hampi_stone_collapse_a.mp3',t1+1.7,-10,0,4,.3,1);snd(S+'amb/earth_dump.mp3',t1+1.9,-11,0,3.6,.2,1);snd(S+'amb/waves_wall.mp3',t1,-12,0,9,.3,1.5)
     snd(S+'amb/surf_gap.mp3',t3-.1,-11,0,1.6,.1,.8);snd(S+'water_bubbles.wav',t3+.1,-14,0,5.5,.2,1);snd(S+'machine_hum.wav',t3+.3,-19,10,5.4,1,.5,500);snd(S+'amb/water_drain.mp3',t2+2.4,-13,0,6,.8,1)
-    MUS=(R+'music/beneath_the_rising_current.mp3',float(os.environ.get('M3','0')),-14)
+    MUS=(R+'music/beneath_the_rising_current.mp3',float(os.environ.get('M3','94')),-14)
+def _s(x): h,m,c=x.split(':'); return int(h)*3600+int(m)*60+float(c)
+_c=sorted([i for i,e in enumerate(EV) if ',Cap,' in e],key=lambda i:_s(EV[i].split(',')[1]))
+for i,j in zip(_c,_c[1:]):
+    a=EV[i].split(',',3); n=_s(EV[j].split(',')[1])
+    if _s(a[2])>n: EV[i]=','.join([a[0],a[1],ts(n),a[3]])
 ASS=f'/tmp/p{which}.ass'
 open(ASS,'w').write(f"""[Script Info]
 ScriptType: v4.00+
@@ -212,9 +234,14 @@ for f,t,vol,ss,d,fi,fo,lp,hp in SND:
     dd=d or float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f],capture_output=True,text=True).stdout)
     dd=min(dd,END-t)
     fl.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{dd:.3f}"+(f",lowpass=f={lp}" if lp else '')+f",volume={vol}dB,afade=t=in:d={fi},afade=t=out:st={max(0,dd-fo):.3f}:d={fo},adelay={int(t*1000)}:all=1[a{k}]");k+=1
-inp+=['-ss',str(MUS[1]),'-t',str(END),'-i',MUS[0]];fl.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume={MUS[2]}dB,afade=t=in:d=.4,afade=t=out:st={END-1.2:.2f}:d=1.2[a{k}]");k+=1
-fl.append(''.join(f'[a{i}]' for i in range(k))+f"amix=inputs={k}:normalize=0:duration=longest,loudnorm=I=-17:TP=-1.5:LRA=11,aresample=48000,apad,atrim=0:{N/FPS:.3f}[m]")
+inp+=['-ss',str(MUS[1]),'-t',str(END),'-i',MUS[0]];fl.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume={MUS[2]}dB,afade=t=in:d=0.4,afade=t=out:st={END-1.2:.2f}:d=1.2[a{k}]");k+=1
+vi=k
+for at,a,b in VO:
+    inp+=['-ss',f'{a:.3f}','-t',f'{b-a:.3f}','-i','/tmp/vo/voice_te.wav']; off=max(0,at); fl.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.02,afade=t=out:st={b-a-.06:.3f}:d=0.06,adelay={int(off*1000)}:all=1[a{k}]"); k+=1
+fl.append(''.join(f'[a{i}]' for i in range(vi))+f"amix=inputs={vi}:normalize=0:duration=longest,loudnorm=I=-25:TP=-6:LRA=9,aresample=48000[bed]")
+fl.append(''.join(f'[a{i}]' for i in range(vi,k))+f"amix=inputs={k-vi}:normalize=0:duration=longest,apad,atrim=0:{N/FPS:.3f},asplit[v][key]")
+fl.append(f"[bed][key]sidechaincompress=threshold=0.02:ratio=4:attack=25:release=350[bd];[bd][v]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000,alimiter=limit=0.84:level=disabled,apad,atrim=0:{N/FPS:.3f}[m]")
 subprocess.run(['ffmpeg','-v','error','-y']+inp+['-filter_complex',';'.join(fl),'-map','[m]',f'/tmp/P{which}.wav'],check=True)
-p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-i',f'/tmp/P{which}.wav','-vf',vf,'-c:v','libx264','-preset','medium','-crf','17','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',out],stdin=subprocess.PIPE)
-for i in range(N): p.stdin.write(full(i/FPS).tobytes())
-p.stdin.close();p.wait();print(out,N)
+PR=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-i',f'/tmp/P{which}.wav','-vf',vf,'-c:v','libx264','-preset','medium','-crf','20','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',out],stdin=subprocess.PIPE)
+for i in range(N): PR.stdin.write(full(i/FPS).tobytes())
+PR.stdin.close();PR.wait();print(out,N)
