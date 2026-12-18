@@ -6,7 +6,7 @@
 #undef main
 const float PX=6.4f,PB=-5.3f,PF=4.15f;
 struct Viz:Book{
- int deep,deep2,mud,mud2,pool,rock,rock2,ore,ore2,track,tile,grey,black,reed;
+ bool bare=false;int deep,deep2,mud,mud2,pool,rock,rock2,ore,ore2,track,tile,grey,black,reed;
  static Map up(V o,float ry=0,float s=1){float c=cos(ry),q=sin(ry);return [=](V p){p=p*s;return V(o.x+p.x*c+p.z*q,o.y+p.y,o.z-p.x*q+p.z*c);};}
  void mats2(){mats();deep=m.mat(col(0x0b4a63));deep2=m.mat(col(0x1b6f88));mud=m.mat(col(0x8d8a56));mud2=m.mat(col(0xa39a62));pool=m.mat(col(0x8fb7a2));rock=m.mat(col(0x9b7556));rock2=m.mat(col(0x7f5c45));
   ore=m.mat(col(0x3a3036));ore2=m.mat(col(0x57454a));track=m.mat(col(0x5a3a28));tile=m.mat(col(0xb8573a));grey=m.mat(col(0x8f9498));black=m.mat(col(0x25282c));reed=m.mat(col(0x6f7f3a));}
@@ -94,7 +94,7 @@ struct Viz:Book{
   for(int k=0;k<3;k++)m.rect([=](V p){return V(p.x,.10f+k*.075f+p.z,p.y);},2.25f+k*.02f,.9f,2.55f-k*.02f,1.85f-k*.03f,.07f,k%2?grey:stone);
   {crane(V(2.40f,.30f,1.70f),2.6f,.62f,track);crane(V(2.40f,.30f,1.35f),.4f,.62f,track);masula(V(1.55f,.36f,.98f),1.2f,.8f);masula(V(1.85f,.14f,1.78f),.5f,.95f);masula(V(3.05f,.14f,1.85f),-.6f,.95f);}
   waves(1.55f,3.95f,13,built);
-  if(built)harbour(modern);
+  if(built){if(bare)harbourBare();else harbour(modern);}
   if(bw)breakwater();
   if(modern)industry();
  }
@@ -107,6 +107,9 @@ struct Viz:Book{
   for(int i=0;i<34;i++){int c=i%9,rw=i/9;float x=1.72f+c*.40f+.10f*H(i)+.1f*(rw%2),z=.70f-rw*.40f+.05f*H(i+20);if(x>2.15f&&x<2.65f&&rw==0)continue;if(z<-.62f)continue;miniHouse(V(x,.37f,z),.26f+.07f*H(i+50),.13f+.07f*H(i+60),.22f,w[(i*7+rw)%4],r[(i*5)%3]);}
   for(int i=0;i<12;i++)treeAt(V(1.62f+i*.37f+.1f*H(i+90),.37f,.92f-.32f*(i%3)+.05f),.36f,i);
  }
+ void harbourBare(){   // matches second 6.2 of the owner's Flow clip B: quay wall up, sheds still folded flat, no ship
+  auto qz=[](float x){float p,q;basin(x,p,q);return q;};m.strip([&,qz](V p){return V(p.x,p.y,qz(p.x)+.015f+p.z);},40,1.0f,2.75f,[](float){return .03f;},[](float){return .41f;},.03f,cream);
+  for(int k=0;k<3;k++){float x=1.22f+k*.55f,z=qz(x)+.62f;m.rect([=](V p){return V(x+p.x,.385f+p.z,z+p.y);},-.20f,-.10f,.20f,.10f,.02f,white);}}
  void harbour(bool modern){
   // quay wall, sheds, cranes and rails on the town side of the basin
   auto qz=[](float x){float p,q;basin(x,p,q);return q;};
@@ -178,13 +181,15 @@ struct Viz:Book{
   waves(2.75f,3.98f,7,false);
  }
 };
+static float ezp(float a){a=sat(a);return a*a*a*(a*(6*a-15)+10);}
 int main(int argc,char**argv){
- if(argc<5){fprintf(stderr,"vizag_paper W H SPP FRAME(A0 A1 B0 B1 C0 C1) > rgb24\n");return 1;}
- initNoise();int W=atoi(argv[1]),Hh=atoi(argv[2]),spp=atoi(argv[3]);std::string f=argv[4];
+ if(argc<5){fprintf(stderr,"vizag_paper W H SPP FRAME(A0 A1 B0 B1 C0 C1 | push FIRST COUNT TOTAL) > rgb24\n");return 1;}
+ initNoise();int W=atoi(argv[1]),Hh=atoi(argv[2]),spp=atoi(argv[3]);std::string f=argv[4];bool push=f=="push";int f0=push?atoi(argv[5]):0,n=push?atoi(argv[6]):1,tot=push?atoi(argv[7]):1;
  Tracer T(W,Hh,spp);V ld=unit(V(-.52f,.86f,.55f));T.L.dir=ld;T.L.u=unit(cross(ld,Y));T.L.v=cross(T.L.u,ld);T.L.key=V(1.f,.85f,.66f)*3.3f;T.L.soft=.06f;T.L.at=V(0,1.2f,-.4f);T.L.pool=10.f;
  T.env=[](V d){float u=.5f+.5f*d.y;V e=mix(V(.10f,.075f,.06f),V(.42f,.44f,.50f),u*u);e+=V(.50f,.36f,.24f)*pow(sat(dot(d,unit(V(.75f,.35f,.55f)))),3.f);return e;};
- Mesh A;A.begin();Viz v{{A,50.f}};v.mats2();
- if(f=="A0")v.mine(0,0.0f);else if(f=="A1")v.mine(1,1);else if(f=="B0")v.world(false,false,false);else if(f=="B1")v.world(true,false,false);else if(f=="C0")v.world(true,true,false);else v.world(true,true,true);
- Mesh B=A;T.scene(A,B);V from(1.3f,9.6f,11.6f),at(.05f,1.15f,-.75f);Camera c;V n0=unit(at-from);c.aim(from,at,f[0]=='A'?6.7f:6.9f,.030f,dot(V(0,.4f,-.3f)-from,n0));T.cam=c;
- Frame o(W,Hh);T.render(o);grade(o,1.0f);o.write(.0039f,0);fprintf(stderr,"%s tris %zu\n",f.c_str(),A.t.size());
+ Frame o(W,Hh);
+ for(int i=0;i<n;i++){Mesh A;A.begin();Viz v{{A,50.f+(f0+i)/24.f}};v.mats2();v.bare=push;
+  if(f=="A0")v.mine(0,0.0f);else if(f=="A1")v.mine(1,1);else if(f=="B0")v.world(false,false,false);else if(f=="B1"||push)v.world(true,false,false);else if(f=="C0")v.world(true,true,false);else v.world(true,true,true);
+  Mesh B=A;T.scene(A,B);V from(1.3f,9.6f,11.6f),at(.05f,1.15f,-.75f);float w=f[0]=='A'?6.7f:6.9f,ap=.030f;if(push){float u=(f0+i)/float(tot-1);float e=ezp(u*.5f+.0f)*2;e=min(1.f,e);from=mix(from,V(.22f,3.1f,5.6f),e);at=mix(at,V(.04f,.35f,-.35f),e);w=mix(6.9f,3.0f,e);ap=mix(.030f,.02f,e);}
+  Camera c;V n0=unit(at-from);c.aim(from,at,w,ap,dot((push?at:V(0,.4f,-.3f))-from,n0));T.cam=c;T.render(o);grade(o,1.0f);o.write(.0039f,0);fflush(stdout);}
 }

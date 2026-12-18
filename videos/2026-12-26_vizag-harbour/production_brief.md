@@ -266,3 +266,16 @@ Their 80-second video uses the same facts: two ships sunk, Janus and Wellesdon, 
 - Andhra University research paper on the breakwater and beach erosion: https://repository.ias.ac.in/93075/1/3-p.pdf (would not open).
 - *Yojana*, January 1975, on the two ships, sand trap and sand bypassing: https://www.publicationsdivision.nic.in/journals/Journalarchives/Yojana/Yojana-English/1975/January/Yojana_1975_January_pdf.pdf (opened, but the Visakhapatnam article was not in the parts I could read).
 - Present Dolphin's Nose lighthouse commissioned in 1957 (no source given; left out of every historical scene either way).
+
+## Final narration v4 (Dec 18, 2026, replaces v3)
+Read from `script_en_v4.txt` and `script_te_v4.txt`. Three changes after the director's review:
+- Line 1 (TE): shorter, opens on the date and Vizag. Says the sinking was on purpose, never that Janus was bought only to be sunk.
+- Line 12 (TE): the pit is beside the channel ("మన దారి పక్కనే").
+- Line 18 (EN, TE): the harbour "played a big part", in plain spoken Telugu.
+
+## Production direction (Dec 18, 2026)
+- Look: light-traced museum miniature (`world/`, Embree + OIDN) for every accurate shot; the owner's three Flow clips for the big paper changes; licensed footage for today. 24 fps master, Flow clips at native speed, Gemini mark left visible.
+- Flow cut points: A 3.0-10.0 s, B 0-6.2 s (sheds start rising at 6.4 s, ship visible by 6.7 s), C 0-7.0 s.
+- Claude Motion is not offered on this account, so the sand test was made in C++.
+- Scene sheet: `scene_sheet.md`. Previews: `edit/previews.py`.
+- Voices: not generated, waiting for approval (about 2,494 credits for both).
