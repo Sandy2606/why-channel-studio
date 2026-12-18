@@ -95,15 +95,15 @@ struct Renderer{
   if(under){if(!h.ok){al=E.deep;nn=-d;return fog(V(0),400,o.y-8);}
    if(h.wat){V n=-unit(V(0)-h.n);V m=h.n;float c=-dot(d,m),k=1-1.33f*1.33f*(1-c*c);al=V(.8f);nn=m;V up;if(k>0){V r=unit(d*1.33f+m*(1.33f*c-sqrt(k)));up=sky(r)*1.5f+E.key*2.f*pow(sat(dot(r,E.sun)),18.f);float f=foam?foam(h.p.x,h.p.z):0;up=mix(up,V(.55f,.75f,.72f),sat(f)*.7f);}else up=E.lit*.9f;(void)n;return fog(up,h.d,(o.y+h.p.y)*.5f);}
    V c=shade(h,d,rn,&al,&nn);al=al*.8f;return fog(c,h.d,(o.y+h.p.y)*.5f);}
-  if(!h.ok){V s=sky(d);al=vmin(s,V(1));nn=-d;return s;}
-  if(!h.wat)return shade(h,d,rn,&al,&nn);
+  if(!h.ok){V s=E.haze>0&&d.y<.05f?sky(unit(V(d.x,.05f,d.z))):sky(d);al=vmin(s,V(1));nn=-d;return s;}
+  auto air=[&](V c){return E.haze>0?mix(sky(unit(V(d.x,.05f,d.z))),c,expf(-pow(E.haze*h.d,2.6f))):c;};if(!h.wat)return air(shade(h,d,rn,&al,&nn));
   // water seen from above
   V p=h.p,n=h.n;if(h.ng.y>.25f){float e=.25f;auto g=[&](float x,float z){return .075f*noise3(x*.55f,z*.55f,t*.9f)+.05f*noise3(x*1.35f+5,z*1.35f,t*1.5f)+.028f*noise3(x*3.1f,z*3.1f+9,t*2.2f);};float ca=calm?calm(p.x,p.z):1;float a=g(p.x,p.z);n=unit(n+V(a-g(p.x+e,p.z),0,a-g(p.x,p.z+e))*(1/e)*(.35f+.65f*ca)*expf(-h.d*.0012f));if(dot(n,-d)<.02f)n=h.ng;}
   float c=sat(-dot(d,n)),F=.02f+.98f*pow(1-c,5.f);V r=d-n*(2*dot(d,n));if(r.y<.02f)r.y=.02f;r=unit(r);
   V R_;Hit g=trace(p,r,1,700);if(g.ok){V ga,gn;float gg;surface(g,ga,gn,gg);R_=ga*(sunAt(g.p,g.ng,g.ng,rn(),rn())+V(.45f,.47f,.48f));}else R_=sky(r)+E.key*3.2f*pow(sat(dot(r,E.sun)),420.f);
   float et=1/1.33f,k=1-et*et*(1-c*c);V tr=unit(d*et+n*(et*c-sqrt(max(0.f,k))));Hit b=trace(p-n*.02f,tr,1,500);V T_,ta(.3f),tn;if(b.ok){T_=shade(b,tr,rn,&ta,&tn);T_=fog(T_,b.d,(p.y+b.p.y)*.5f-.5f);}else T_=fog(V(0),300,-20);
   V out=mix(T_,R_,F);float f=h.ng.y>.25f?sat(foam?foam(p.x,p.z):0):0;if(f>0){V fl_=V(.86f,.88f,.85f)*(sunAt(p+V(0,.05f,0),unit(n+Y),Y,rn(),rn())+amb(Y)*1.05f);out=mix(out,fl_,f);}
-  al=mix(mix(ta*V(.35f,.8f,.8f),V(1),F),V(.9f),f);nn=n;return out;}
+  al=mix(mix(ta*V(.35f,.8f,.8f),V(1),F),V(.9f),f);nn=n;return air(out);}
  void render(Frame&o){float*C=(float*)bc.getData(),*B=(float*)ba.getData(),*N=(float*)bn.getData(),*O=(float*)bo.getData();std::atomic<int> row{0};
   auto work=[&]{for(int j;(j=row++)<Hh;)for(int i=0;i<W;i++){int k=j*W+i;V c(0),a(0),n(0);unsigned sd=hash32(k+77);float px=randf(k*7+1),py=randf(k*7+2);
    for(int s=0;s<spp;s++){int dm=0;auto rn=[&]{static const float g[8]={.8191725f,.6710436f,.5497005f,.4503f,.36887f,.302169f,.6180340f,.7548777f};int q=dm++;return frac(randf(sd+q*131)+s*g[q&7]);};
