@@ -1,5 +1,5 @@
 # Production brief: Vizag Harbour · "Why did Vizag sink two ships to save its harbour?"
-Standalone Short, EN + TE. Rules: main `9e0779c`. **WF-01 step 3: script v3, waiting for the owner's review. Nothing voiced or rendered.**
+Standalone Short, EN + TE. Rules: main `9e0779c`. **Script v4 voiced; look approved Dec 18; full film rendered from the model in `world/` and cut in `edit/film.py`.**
 Slot: Saturday Dec 26, 2026 (next open slot after Howrah, FMT-02).
 
 ## Decisions
@@ -279,3 +279,21 @@ Read from `script_en_v4.txt` and `script_te_v4.txt`. Three changes after the dir
 - Claude Motion is not offered on this account, so the sand test was made in C++.
 - Scene sheet: `scene_sheet.md`. Previews: `edit/previews.py`.
 - Voices: generated Dec 18, 2026, both languages, one take each, eleven_v4, 2,395 credits. Telugu edited length 2:38. Saved in `voice_lib/` (tag `vizag_harbour`).
+
+## Final film (Dec 18, 2026)
+- **Ending:** the owner left the choice to us. Ending B is primary: the last words invite the viewer's own story, then the wave runs into frame one. Ending A (spoken line 22) is the alternate.
+- **Order for a Vizag viewer's recognition:** today's satellite coast, then the same place and heading in the 1920s; at the end the same coast is followed to RK Beach and real footage.
+
+| From real data | Approximate, labelled on screen |
+|---|---|
+| Dolphin's Nose shape, hills and coast line (AWS Terrain Tiles; Sentinel-2, 20 Feb 2026), with the modern outer harbour removed by hand | 1930s shoreline detail; heights drawn about 1.65 times real |
+| Entrance, old town side and breakwater position (Admiralty chart, 1885 corrected to 1952) | Exact breakwater angle, sand trap outline, swamp edge, order of works |
+| Janus: built 1910, fire, price (C1) | Appearance of both ships, town buildings, crew and passengers |
+
+| Asset | Source | Licence / credit |
+|---|---|---|
+| Satellite views | Sentinel-2, scene S2C_44QQE_20260220 | On screen: "Contains modified Copernicus Sentinel data 2026" |
+| Terrain | AWS Terrain Tiles (Mapzen) | Credit in the description |
+| RK Beach drone footage | Pexels 31156904, Lenskachakkar | Pexels licence; credited on screen. Location checked by INS Kursura and the TU-142 museum in frame |
+| Paper clips A, B, C | Owner's Google Flow clips | Owner's |
+| Viewer comment | Owner's screenshot | Wording untouched |
