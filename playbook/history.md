@@ -1206,3 +1206,8 @@ User, Dec 9: "Add those rules to the playbook and make sure for making every vid
 - CTA test (this video only): spoken like ask + 1.6 s tap prompt, spoken share nudge + 1.6 s share prompt, a specific comment question, closing with a reason to subscribe/follow. Compare per-1,000-view likes/shares/comments/subs with Mumbai and Hampi after 7 days.
 - Render: CPU only, 2 workers, ≈1.0–1.4 s wall per 1080×1920 frame (EN 2,716 new frames in 2,807 s; TE 3,992 in 4,810 s). Approved preview chunks reused by key.
 - Credits: voices 2,513 + SFX 66.7 ≈ 2,580. Visuals 0.
+
+## 2026-12-17 · Analytics review (owner's YouTube Studio figures): Mumbai, Hampi first hours, channel totals
+- EVIDENCE: full figures, windows, benchmarks and Howrah CTA timestamps are in `playbook/reports/2026-12-17_performance_review.md`. Mumbai TE ≈7,489 views in ≈51 h, 80.97% stayed, 66.37% viewed.
+- TEST: integrated CTAs and a 6/3/1 topic mix for the ten Shorts after Howrah (plan: `plans/2026-12_connected_curiosity.md`). No permanent rule changed.
+- DEFECT: Mumbai's India locator used a Natural Earth outline (`productions/mumbai/media/india.js`), against ART-05; 4 of 6 retrieved comments were about the map. Use `india_official.json` and check each map in the rendered video.

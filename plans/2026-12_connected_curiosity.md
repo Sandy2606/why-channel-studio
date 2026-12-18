@@ -40,6 +40,15 @@ Compare against the previous Shorts (→ AN-01): viewed vs swiped away, 3-second
 4. 2026-12-07_upi: What happens in the 2 seconds after you scan a UPI QR? (v4 delivered Dec 1; closed Dec 2)
 5. 2026-12-09_maps-traffic: How does Google Maps know there's a traffic jam? SCRAPPED by the owner Dec 10, 2026 (concept not interesting; no further time or credits).
 
+## Next ten Shorts after Howrah Bridge (owner, Dec 17, 2026; provisional)
+Evidence, benchmarks and CTA timestamps: `playbook/reports/2026-12-17_performance_review.md`. Guidance, not a template.
+- **Mix:** 6 Indian history, city or geographical transformation; 3 engineering and infrastructure; 1 everyday-science experiment. It replaces the weekly category idea above for these ten.
+- **Candidates:** Vizag history (a Mumbai viewer asked for it), Pamban Bridge, Hussain Sagar, historical engineering stories.
+- **Pace:** still three a week. No extra volume and no return to long documentaries because one video did well.
+- **Story:** the viewer meets a problem, considers a solution and sees the result. Answer the questions they would naturally have, without a repeating question-and-answer pattern. Open on the central curiosity.
+- **CTA test:** prompts sit inside the story: a silent like prompt at the first satisfying solution, one short spoken share line at the biggest revelation, a silent subscribe prompt during the payoff, one meaningful comment question at the end. No separate CTA scene, long hold or stacked spoken requests. Log each prompt's timestamp. This is a test exception to FMT-04 and FMT-06; confirm it in each video's brief.
+- **After ten videos:** review topics, storytelling and CTA placement before changing any permanent rule (→ AN-02, WF-05).
+
 ## Main character (user, Dec 1, 2026)
 From the next new main character on, build the character from the user's own face photo (upload it to the ElevenLabs flow as the image reference; keep the face, change clothes, setting and style per story) instead of generating a random person. The photo stays outside this public repository and is never committed. The UPI Short keeps Ravi (its clips were generated before this instruction).
 
