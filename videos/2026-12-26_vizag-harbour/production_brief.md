@@ -196,7 +196,7 @@ Measured against Howrah's finished narration, which includes its pauses.
 
 | | Words | At Howrah's pace | Plan for |
 |---|---|---|---|
-| Telugu | 320 | about 2:34 | 2:30–2:40 |
+| Telugu | 324 | about 2:35 | 2:30–2:40 |
 | English | 426 (v2 was 443) | about 2:00, too fast | 2:15–2:20, a calmer 190 words a minute |
 
 - The estimate is firm only once the voices exist. Both stay well under 3:00.
