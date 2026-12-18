@@ -1,17 +1,19 @@
 # Production brief: Vizag Harbour · "Why did Vizag sink two ships to save its harbour?"
-Standalone Short, EN + TE. Rules: main `9e0779c`. **WF-01 step 3: script v1, waiting for the owner's review. Nothing voiced or rendered.**
+Standalone Short, EN + TE. Rules: main `9e0779c`. **WF-01 step 3: script v2, waiting for the owner's review. Nothing voiced or rendered.**
 Slot: Saturday Dec 26, 2026 (next open slot after Howrah, FMT-02).
 
 ## Decisions
 | Date | Decision (owner) | Scope |
 |---|---|---|
 | Dec 17 | Vizag history is the next Short; include the audience as in Howrah | this video |
-| Dec 17 | CTA direction: silent like, one spoken share, silent subscribe during the payoff, one comment question at the end | test |
+| Dec 17 | CTA direction: silent like, one spoken share, silent subscribe during the payoff, one comment question at the end | superseded for this video, Dec 18 |
+| Dec 18 | Show the viewer's comment and say the video came from it; invite comments; add a loop into the opening. Take the best of ChatGPT's revision notes | this video |
+| Dec 18 | No spoken share or subscribe. No voices, credits or rendering until v2 is approved | this video |
 
 ## Exceptions to shared rules
 | Rule ID | What differs | Why | Approved | Scope |
 |---|---|---|---|---|
-| FMT-04 / FMT-06 | No spoken closing line and no CTA card at the end. Subscribe/follow and the WHY? logo appear silently at line 18. One spoken share at line 17 | Owner's Dec 17 CTA plan; tests what Howrah could not, the drop at the closing request | Direction Dec 17; **confirm with script approval** | this video |
+| FMT-04 / FMT-06 | No spoken closing line and no CTA card. Small silent follow prompt with the WHY? logo at line 17; one spoken comment invitation, then the loop line | Owner's Dec 17 and Dec 18 direction | **Confirm with script approval** | this video |
 
 ## Central question and payoff (→ ST-01)
 - **Question:** why would engineers sink two ships to save a harbour?
@@ -28,184 +30,220 @@ Slot: Saturday Dec 26, 2026 (next open slot after Howrah, FMT-02).
 | C4 | Before 1933 trade went by lighters between shore and anchored ships, dangerous in the monsoon; channel dredged through the sandbar | ICCE paper, as C2 | 2026-12-17 | |
 | C5 | Tidal swamp sheltered on the south by Dolphin's Nose; 2–3 ft over the bar at low tide in certain seasons | Vizagapatam District Gazetteer, taluk chapter, Wikisource: https://en.wikisource.org/wiki/Vizagapatam/Gazetteer/Vizagapatam_Taluk | 2026-12-17 | Read as a search extract; the page itself would not open. Script says "can be" |
 | C6 | Harbour built 1927–1933; 281.8 million cu ft dredged | Visakhapatnam Port, "Our History": https://vizagport.com/Template/navigateTemplate/gnt/T3VyIEhpc3Rvcnk= | 2026-12-17 | |
-| C7 | More than 3,000 Olympic pools | Calculated: 281.8 million cu ft ≈ 7.98 million m³ ÷ 2,500 m³ ≈ 3,190 | 2026-12-17 | Pool 50 × 25 × 2 m |
-| C8 | Sand moves north at about a million tons a year | ICCE paper, as C2 | 2026-12-17 | An average |
+| C8 | Sand moves mainly north, averaging about a million tons a year | ICCE paper, as C2 | 2026-12-18 | Spoken as "one old estimate". The same paper's 1941–65 dredging records average 725,000 cubic yards a year |
 | C9 | The two ships were placed end to end, each about 400 ft | Wikipedia, Wilfrid Cracroft Ash (cites Ash and Rattenbury, ICE, 1935): https://en.wikipedia.org/wiki/Wilfrid_Cracroft_Ash | 2026-12-17 | The 1935 paper is paywalled and was not read |
 | C10 | SS Jaladurga, a passenger vessel, opened the port on 7 Oct 1933; formal opening 19 Dec 1933 | Port history, as C6; Yo! Vizag, as C3 | 2026-12-17 | |
 | C11 | Shore north of the channel receded after 1933, in places by as much as 100 m; sand transfer was not continuous | ICCE paper, as C2 | 2026-12-17 | Never say RK Beach itself lost 100 m |
-| C12 | The port pumps sand ashore for RK Beach; current work 2025-26 to 2027-28, about 2.5 lakh m³ a year | DredgeWire, 16 Mar 2026: https://dredgewire.com/vpa-begins-rs-83-crore-annual-dredging-to-preserve-r-k-beach/ ; NITI Aayog, 2026 | 2026-12-17 | Time-sensitive; recheck before posting |
+| C12 | The port pumps sand ashore for RK Beach; current programme runs to 2027-28, about 2.5 lakh m³ a year | Hans India, Mar 2026: https://www.thehansindia.com/andhra-pradesh/beach-nourishment-work-commences-in-city-1056103 ; DredgeWire, 16 Mar 2026: https://dredgewire.com/vpa-begins-rs-83-crore-annual-dredging-to-preserve-r-k-beach/ | 2026-12-18 | Recheck before posting |
+| C13 | Viewer request: @ravindranathareddyvelagala7868 asked for a video on Vizag city from British rule to today | Owner's screenshot (`viewer_comment_original.jpg`) | 2026-12-18 | Called a viewer, never a subscriber. The name spoken is read from the handle |
+| C14 | The Bengal Nagpur Railway built the harbour 1927–33 to give central India's manganese ore a way to the sea | Visakhapatnam Port Authority, "Our History": https://vpt.shipping.gov.in/Template/navigateTemplate/gnt/T3VyIEhpc3Rvcnk= | 2026-12-18 | Official source. Says Central Provinces; the script says "central India" |
+| C15 | Scindia shipyard 1941; Caltex refinery 1957 | Hans India: https://www.thehansindia.com/business/visakhapatnam-aps-hope-for-industrialisation-670031 ; http://www.visitvizag.in/history.asp | 2026-12-18 | Other pages give 1940 or 1949 for the shipyard. Confirm with Hindustan Shipyard before the chip is made |
+| C16 | Later erosion is also tied to the 1970s outer harbour and to cyclones Hudhud, Jawad and Michaung; a ₹172–175 crore RK Beach–Bheemili project has in-principle approval | The Coastal Times, 12 Oct 2026: https://thecoastaltimes.in/cabinet-nods-for-%E2%82%B9175-crore-coastal-erosion-project-in-vizag/ | 2026-12-18 | Never blame the two ships alone; the chip names both harbour works and cyclones |
+| C17 | Dolphin's Nose is on the south side of the entrance | Gazetteer, as C5; pilot notes give it at bearing 232° (south-west), 1 nautical mile from the port: https://www.sea-seek.com/es/Visakhapatnam-port-Andhra-Pradesh-NE-India- | 2026-12-18 | The port's own page says north; not followed |
 
-**Map warning:** the port's website and Wikipedia say Dolphin's Nose is north of the channel. The gazetteer puts it on the **south**, and the ICCE paper puts the breakwater on the south with a gap to Dolphin's Nose. Build it on the south, and check against a current chart or satellite view before the world is built. If a national map is used, use `india_official.json` (→ ART-05).
+## Unresolved points
+- **Wellesdon:** no sinking date, price or history found. Spelled as the port spells it; another source writes "Welledsen". The script only shows the name.
+- **1935 engineers' paper (Ash and Rattenbury):** paywalled, not read. It would hold the original plan. The exact position, angle and size of the breakwater and trap are therefore approximate, and the film labels them RECREATION.
+- **Breakwater length:** one paper says about 1,000 ft, while two 400 ft ships make 800 ft. No length is spoken.
+- **Order of works:** the sources do not say whether the sand trap was dug before the ships were sunk. The script presents it as the viewer's reasoning, not a dated sequence.
+- **Shipyard year:** sources differ (1940, 1941, 1949). See C15.
+- **Gazetteer page:** read only as a search extract.
+- **Coastline:** check against a current satellite view or chart before the world is built (WF-01 step 7). The modern outer harbour must not appear in the 1933 scenes.
+- **GT Explains video:** it would not open here, so overlap with it has not been checked. Nothing in v2 was taken from it.
 
-## CTA plan
+## Prompts
 | Prompt | Line | Form |
 |---|---|---|
-| Like | 9 | Silent, 1.6 s |
-| Share | 17 | Spoken, under 2 s, with icon |
-| Subscribe / follow + WHY? logo | 18 | Silent, over the arrival |
-| Comment | 22 | Spoken question, then the film ends |
+| Like | 9 | Silent icon, 1.5 s |
+| Follow + WHY? logo | 17 | Small, silent |
+| Comment | 21 | The only spoken invitation |
+| Loop | 22 → 1 | Spoken half-sentence that line 1 completes; the last frame equals the first |
 
-## Duration and credits
-- EN 408 words ≈ 1:55. TE 310 words ≈ 2:27. Scaled from Howrah's finished narration; about 3–5 s of held moments to add. Both under 3:00 (FMT-01).
-- Voices ≈ 2,400 credits for both languages, one take each. No closing lines to voice. New sounds at most ≈ 150, owned sounds first. Visuals: code-built world, 0 credits.
+## Length and credits
+- Telugu 321 words, about 2:34. English about 445 words, about 2:04. Scaled from Howrah's finished narration.
+- Voices about 2,500 ElevenLabs credits for both languages, one take each. New sounds at most about 150, owned sounds first. Visuals in our C++ engine, 0 credits.
 
-# Script v1 (→ ST-07)
+## What changed from v1
+| v1 | v2 |
+|---|---|
+| No viewer request | Real comment shown at line 3 and again at the end |
+| No reason for the harbour | Manganese ore and the Bengal Nagpur Railway (lines 5–6) |
+| 3,000 Olympic pools | Cut; the floor drops away beneath a wading man |
+| Trap, wall and channel blurred together | Introduced one at a time, each solving a problem (lines 9, 12, 13) |
+| Sand removed once | Line 16 shows why dredging never stops |
+| Million tons stated as fact | "One old estimate" |
+| Only Janus named | Janus spoken, Wellesdon shown on the bow |
+| "First passenger ship" | SS Jaladurga; opening and inauguration dates on screen |
+| Ended at the harbour and beach | Adds the city's growth, without crediting the port alone |
+| "As much as a hundred metres" spoken | Cut; erosion now also credits the 1970s harbour and cyclones |
+| Spoken share and RK Beach question | Cut; one invitation to comment |
+| No loop | Last line runs into line 1 |
 
-Told by the narrator. No presenter.
+## Where this differs from the revision notes
+- **Loop added.** The notes said no forced loop; the owner asked for one on Dec 18. It is one short half-sentence after the invitation.
+- **"అడ్డుకట్ట వేశారు" (blocked the sand) not used.** The harbour did not block the sand; it trapped and dug it out. The line now says "పట్టుకున్నారు" (caught).
+- **"Interesting stories will be made into videos" softened** to "the next video could be about your town", so it isn't a promise.
+- **"Let's start with the port" changed** to "today, the harbour's story", because "start" suggests a series.
+- **Opening versus inauguration is on screen, not spoken**, so it doesn't break the arrival.
 
-**1.** [CURIOUS] In January 1933, engineers in **Vizag** took a ship four hundred feet long... and **sank** it. ⏸ On purpose. [C1]
-- *On screen:* First frame: the ship is already tilting, sea pouring over the deck. No logo, no build-up.
-- *Sound:* deep steel groan, water rushing in
-- *Why:* Action and paradox in the first two seconds.
+# Script v2 (→ ST-07)
 
-**2.** [CURIOUS] And it wasn't the only one. They sank **two**. To **save** their new harbour. [C1][C2]
-- *On screen:* Pull up: a second hull lies in line with the first, the green hill of Dolphin's Nose behind.
+## English
+
+**1.** [CURIOUS] In January 1933, engineers in **Vizag** took a huge ship... and **sank** it. On purpose. [C1]
+- *On screen:* First frame: the lens is half under water; the sea closes over a tilting deck. No logo. (This is also the film's last frame.)
+- *Sound:* steel groan, water rushing in
+- *Why:* Hook inside four seconds.
+
+**2.** [CURIOUS] And one ship wasn't enough. They used **two**. All to **save** the harbour they were building. [C1][C2]
+- *On screen:* Pull up: a second hull in line with the first, Dolphin's Nose on the left.
 - *Sound:* second, lower thud
-- *Why:* Central question: how can sinking ships save a harbour?
+- *Why:* Central question: how does sinking ships save a harbour?
 
-**3.** [WARM] To see why, let's arrive in Vizag **before** there was a harbour.
-- *On screen:* The hulls rise and vanish, the port dissolves into empty shore and swamp.
-- *Sound:* sea swell, gulls
-- *Why:* Starts the viewer's own journey.
+**3.** [WARM] Ravindranatha Reddy asked us for the history of **Vizag**. All of it won't fit in one video. So today, the part that came in from the **sea**. [C13]
+- *On screen:* The real comment rises on the water over the moving scene, wording and username untouched. Amber highlighter on VIZAG CITY, then FROM BRITISH RULE. 3–4 s, then a wave takes it.
+- *Sound:* soft paper tick, sea continues
+- *Why:* Shows viewers that comments become videos; honest about scope.
 
-**4.** [PLAYFUL] Your ship stops out at sea. No dock. So climb down into this little wooden **boat**... and hold on! ⏸ [C3]
-- *On screen:* Your eyes: ladder, masula boat, then a breaker lifts the bow. Hold 1.5 s on the wave.
-- *Sound:* oars, a big wave, shouts
-- *Why:* The viewer feels the problem before it is explained.
+**4.** [PLAYFUL] Let's go back, before the harbour. Your ship stops out at **sea**. So climb down into this little wooden boat... and hold on! ⏸ [C3]
+- *On screen:* Your eyes: ladder, masula boat, a breaker lifts the bow. Hold 1.5 s on the wave. Label: RECREATION.
+- *Sound:* oars, big wave, shouts
+- *Why:* The viewer feels the problem first.
 
-**5.** [STEADY] Every passenger, every sack of cargo, came in through these **waves**. And in the monsoon, it got dangerous. [C3][C4]
-- *On screen:* Boats with people and sacks; the sky darkens, the surf grows.
-- *Sound:* surf, distant thunder
-- *Why:* Why a harbour was needed.
+**5.** [STEADY] That's how people and cargo reached the shore. But the **British** wanted to ship out manganese ore from central India. Sacks in small boats wouldn't do. [C3][C14]
+- *On screen:* From the surf, the camera follows a rail line inland to an open mine; ore wagons roll back and stop dead at the beach. Chip: MANGANESE · USED IN MAKING STEEL.
+- *Sound:* surf into rail clatter, then a hard stop
+- *Why:* The historical purpose, seen as a blocked journey.
 
-**6.** [INVITING] So let's build a harbour. Where would **you** put it?
-- *On screen:* Rise above the coast; it holds still for a beat so the viewer can look.
+**6.** [INVITING] So the Bengal Nagpur Railway set out to build a harbour. Where would **you** put it? ⏸ [C14]
+- *On screen:* Rise above the coast: open beach, river mouth, hill. Nothing is marked. Hold one beat.
 - *Sound:* surf drops away
-- *Why:* Hands the decision to the viewer.
+- *Why:* First decision handed to the viewer.
 
-**7.** [DISCOVERY] Look behind this hill, **Dolphin's Nose**. There's a huge swamp, with hills sheltering it. Perfect... except the way in can be just two or three **feet** deep. [C5]
-- *On screen:* Glide over the hill to the swamp. A person wades across the mouth, knee to thigh deep. Chip: 2–3 FT AT LOW TIDE.
+**7.** [DISCOVERY] Look behind this hill, **Dolphin's Nose**. A huge swamp, sheltered from the sea. Perfect! Except at the mouth, the water can be just two or three **feet** deep. [C5][C17]
+- *On screen:* Glide over the hill to the swamp. A man wades across the mouth. Chip: 2–3 FT AT LOW TIDE, SOME SEASONS.
 - *Sound:* birds, mud, shallow splash
-- *Why:* A good site with one clear obstacle.
+- *Why:* A good answer with one obstacle.
 
-**8.** [MOMENTUM] So we **dig**. From 1927, dredgers scoop out enough mud and sand to fill more than three thousand **Olympic pools**. [C6][C7]
-- *On screen:* Time-lapse: buckets bite, the swamp turns into a basin, the quay wall rises.
-- *Sound:* dredger chain, steam engine, rhythm builds
-- *Why:* The viewer's decision becomes a visible result.
+**8.** [MOMENTUM] So we **dig**. Year after year, until a swamp becomes a harbour. [C6]
+- *On screen:* One unbroken time-lapse at the wading man's eye level: the floor drops away beneath him until a dredger floats where he stood. Year counter 1927 → 1933.
+- *Sound:* dredger chain, rhythm builds
+- *Why:* Scale is felt against a human body; no comparison needed.
 
-**9.** [SATISFIED] Now cut a channel out to the **sea**. ⏸ And there we go. A harbour, hidden behind a hill. [C4][C6]
-- *On screen:* The last bank breaks and the sea runs in. **Silent like prompt**, 1.6 s, no words.
-- *Sound:* water rushes in, then calm; soft click
+**9.** [SATISFIED] Now cut a deep channel out to the **sea**. ⏸ And there we go! [C4][C6]
+- *On screen:* The last bank goes and deep water runs through. The channel glows amber for a moment: SHIP CHANNEL. Silent like icon, 1.5 s.
+- *Sound:* water surges, then calm
 - *Why:* First satisfying solution.
 
-**10.** [UNEASY] But look under the water. Our channel is slowly **disappearing**.
-- *On screen:* Dive below: grains roll along the seabed and spill into the trench.
-- *Sound:* music drops, a soft hiss of sand
-- *Why:* Breaks the success; opens the real problem.
+**10.** [UNEASY] But look under the water. Our channel is **disappearing**.
+- *On screen:* Dive below: grains roll along the seabed and pour into the channel.
+- *Sound:* music drops, hiss of sand
+- *Why:* Breaks the success.
 
-**11.** [STEADY] Every year, waves carry about a **million tons** of sand up this coast. And we just dug a trench right across its path. [C8]
-- *On screen:* Amber sand stream runs south to north past the hill, into the trench. Chip: ABOUT 1 MILLION TONS A YEAR.
+**11.** [STEADY] Waves push sand up this coast all the time. One old estimate says about a **million tons** a year. And our channel lies right across its path. [C8]
+- *On screen:* The sand becomes one amber stream, south to north, past the hill and into the channel. Chip: HISTORICAL ESTIMATE.
 - *Sound:* sand hiss grows
-- *Why:* The enemy is named and seen.
+- *Why:* The opponent, named and seen.
 
-**12.** [CLEVER] What if we don't fight the sand? ⏸ Let's give it a calm place to **settle**, where we can scoop it out. For that, we need a wall out in the sea. [C2]
-- *On screen:* A ghost outline of a wall appears offshore, with a gap between it and the hill; calm water behind it glows.
-- *Sound:* one low note
-- *Why:* The viewer sees the idea before the solution.
+**12.** [CLEVER] So let's catch it first. Dig a deep **pit** before the channel, and let the sand fall in there. [C2]
+- *On screen:* Cutaway: the pit opens south of the channel. Labels in place: SAND TRAP, SHIP CHANNEL. The first grains fall in.
+- *Sound:* one dredger bite, low note
+- *Why:* Separates the trap from the channel.
 
-**13.** [QUESTION] But the waves are pounding. How do you build a wall **here**?
-- *On screen:* Rocks dropped from a barge tumble; waves break over the ghost outline. Hold.
-- *Sound:* wave impact
-- *Why:* Lets the viewer guess the answer from line 1.
+**13.** [QUESTION] But big waves keep the sand **moving**. We need a wall to calm the water. How do you build one out **here**? ⏸ [C2]
+- *On screen:* Waves lift the grains back out of the pit. Rocks tipped from a barge vanish in the surf. Hold.
+- *Sound:* wave impact, rocks tumbling
+- *Why:* Third decision; the viewer can now guess it.
 
-**14.** [REVEAL] You bring the wall in... **floating**. ⏸ This is the Janus, a passenger ship. She once cost seventy-two thousand pounds. After a fire, the harbour bought her for **three thousand**. [C1]
-- *On screen:* The same ship from the first frame is towed in, scorched. Price tag flips: £72,000 → £3,000.
-- *Sound:* tow rope creak, ship horn
+**14.** [REVEAL] You **float** it in. ⏸ This is the Janus, a passenger ship. She once cost seventy-two thousand pounds. After a fire, the port got her for **three thousand**. [C1]
+- *On screen:* The ship from frame one is towed in, scorched. Name on the bow: JANUS. The price flips £72,000 → £3,000. Behind her, a second bow: WELLESDON.
+- *Sound:* tow rope creak, horn
 - *Why:* Biggest reveal; answers the hook.
 
-**15.** [WEIGHT] Two ships, end to end. Sink them. Fill them with sand, boulders and concrete. Then pile **rocks** all around. [C2][C9]
-- *On screen:* The opening shot again, now understood. Cutaway: the hulls fill; boulders cover them until they are an island.
-- *Sound:* same groan as line 1, then boulders
-- *Why:* Callback to the first two seconds.
+**15.** [WEIGHT] Two ships, end to end. **Sink** them. Fill them with sand and concrete, and pile rocks all around. [C2][C9]
+- *On screen:* The opening moment again from outside, now understood. Hulls fill in cutaway; boulders close over them. Label: BREAKWATER.
+- *Sound:* same groan as line 1, boulders
+- *Why:* Callback to the first frame.
 
-**16.** [SATISFIED] Now watch the sand. It slips through the gap, reaches calm water... and **drops**. The dredger scoops it up. Our channel stays **open**. [C2]
-- *On screen:* Amber grains curl through the gap and fall; the dredger lifts them; ship channel clear.
-- *Sound:* hiss fades to quiet
-- *Why:* The system works, seen end to end.
+**16.** [SATISFIED] Now watch. Behind the wall the water goes calm, and the sand **drops** into the pit. Dredgers lift it out, again and again, because the sea never stops bringing **more**. [C2]
+- *On screen:* One continuous shot: grains pass the gap beside Dolphin's Nose, slow, fall; a dredger lifts them; more arrive. The channel beside it stays clear.
+- *Sound:* hiss fades to quiet; dredger pulse
+- *Why:* The whole system, and why it never ends.
 
-**17.** [LIGHT] Know someone from **Vizag**? Send them this.
-- *On screen:* The grains' path curls into the share icon, 1.6 s, while the dredger keeps working.
-- *Sound:* soft click
-- *Why:* The only spoken request before the end; under 2 s.
+**17.** [RELIEF] October 7, 1933. The **SS Jaladurga** comes in from the sea. And **you're** on board. ⏸ No little boat this time. No waves. [C10]
+- *On screen:* Your eyes, same framing as line 4: past the rock island and the hill into still water. Chip: OPENED TO SHIPS OCT 7 · FORMAL INAUGURATION DEC 19, 1933. Small silent follow prompt with WHY? logo.
+- *Sound:* horn, then the waves fall silent
+- *Why:* Payoff of the viewer's journey.
 
-**18.** [RELIEF] On October 7, 1933, the first passenger ship comes in. And **you're** on it. ⏸ No little boat. No waves. She carries you right in, behind the hill. [C10]
-- *On screen:* Your eyes again, same framing as line 4: past the rock island, past Dolphin's Nose, into still water. **Silent subscribe/follow prompt** with the WHY? logo, no words.
-- *Sound:* ship horn, waves fall silent
-- *Why:* Callback and payoff of the journey.
+**18.** [WARM] A shipyard came next. Then an oil refinery. The harbour didn't build Vizag **alone**, but it opened the door. [C15]
+- *On screen:* Same camera position; the decades build around the water: SHIPYARD 1941, REFINERY 1957, today's skyline. Dissolve to a real present-day photo, labelled.
+- *Sound:* main theme swells, city air
+- *Why:* Links the harbour to the city he asked about.
 
-**19.** [WARM] Two ships went down... so every ship after them could come **in**.
-- *On screen:* The 1933 harbour becomes today's port at the same camera position.
-- *Sound:* swell of the main theme
-- *Why:* One line that answers the opening.
-
-**20.** [TURN] But where was all that sand **going**? ⏸ To the beaches further north. And without enough of it, the shore began to shrink, by as much as a hundred metres in places. [C11]
-- *On screen:* Follow the amber stream north; it thins, and the shoreline steps back. Chip: SHORE RECEDED, SINCE 1933.
+**19.** [TURN] But that sand used to feed the **beaches** to the north. With the harbour in the way, less of it got there. And the shore began to **shrink**. [C11][C16]
+- *On screen:* Follow the amber stream north; it thins and the shoreline steps back. Chip: HARBOUR WORKS, 1933 AND 1970s · CYCLONES ADDED TO IT.
 - *Sound:* music thins, waves
-- *Why:* Twist: the solution had a cost.
+- *Why:* The solution had a cost.
 
-**21.** [TODAY] So now, the port pumps sand back onto Vizag's famous **RK Beach**. [C12]
-- *On screen:* Real RK Beach footage; sand and water jet from a pipe.
-- *Sound:* real beach sound, pump
-- *Why:* Brings the story to a place people know.
+**20.** [REFLECTIVE] Back then, they trapped sand to save the **harbour**. Today, they pump sand back to save **RK Beach**. [C2][C12]
+- *On screen:* Match cut: grains falling into the pit → sand and water jetting onto the real RK Beach.
+- *Sound:* pump, real beach sound
+- *Why:* The story closes on its own irony.
 
-**22.** [INVITING] If RK Beach were **yours** to save, what would you do? Tell us in the comments.
-- *On screen:* Wide real view of the beach with Dolphin's Nose behind. The question on screen. Ends within a second of the last word.
-- *Sound:* waves, ship horn far away
-- *Why:* One meaningful question, and nothing after it.
+**21.** [WARM] This video began with one **comment**. Does your town have a story like this? Tell us. The next one could be **yours**.
+- *On screen:* The comment returns small, wet, in the sand at the waterline. Beside it an empty comment box, cursor blinking.
+- *Sound:* gentle waves, one soft key tap
+- *Why:* The single invitation, with proof that it works.
+
+**22.** [LEANING IN] And this story... goes like **this**.
+- *On screen:* A wave slides up, takes the comment and covers the lens. Cut on the water into frame one.
+- *Sound:* wave rises straight into the line 1 groan
+- *Why:* Loop: the sentence is finished by line 1.
 
 ## Telugu
-Same pictures and sounds per line as the English.
+Same pictures and sounds as the English lines.
 
-**1.** [CURIOUS] 1933 జనవరి. **వైజాగ్‌లో** ఇంజనీర్లు నాలుగు వందల అడుగుల ఓడని... కావాలనే **ముంచేశారు**. [C1]
+**1.** [CURIOUS] 1933 జనవరి. **వైజాగ్‌లో** ఇంజనీర్లు ఒక పెద్ద ఓడని... కావాలనే **ముంచేశారు**. [C1]
 
-**2.** [CURIOUS] ఒకటి కాదు, **రెండు** ఓడలు. ఎందుకో తెలుసా? కొత్త హార్బర్‌ని **కాపాడటానికి**. [C1][C2]
+**2.** [CURIOUS] ఒకటి కాదు, **రెండు** ఓడలు వాడారు. అదీ, వాళ్లు కడుతున్న హార్బర్‌ని **కాపాడటానికే**! [C1][C2]
 
-**3.** [WARM] అది అర్థం కావాలంటే, అసలు హార్బర్ **లేనప్పటి** వైజాగ్‌కి వెళ్దాం.
+**3.** [WARM] రవీంద్రనాథ రెడ్డి గారు కామెంట్‌లో **వైజాగ్ చరిత్ర** అడిగారు. అంతా ఒక్క వీడియోలో చెప్పలేం. అందుకే ఈరోజు, ఈ **హార్బర్** కథ. [C13]
 
-**4.** [PLAYFUL] మీ ఓడ సముద్రంలోనే ఆగిపోయింది. దిగడానికి రేవు లేదు. పదండి, ఈ చిన్న చెక్క **పడవలోకి** దిగండి... గట్టిగా పట్టుకోండి! ⏸ [C3]
+**4.** [PLAYFUL] హార్బర్ లేని రోజులకి వెళ్దాం. మీ ఓడ **సముద్రంలోనే** ఆగిపోయింది. ఈ చిన్న చెక్క పడవలోకి దిగండి... గట్టిగా పట్టుకోండి! ⏸ [C3]
 
-**5.** [STEADY] మనుషులైనా, సరుకైనా, ఈ **అలల** మీదుగానే ఒడ్డుకి రావాలి. వర్షాకాలంలో అయితే ఇది చాలా ప్రమాదం. [C3][C4]
+**5.** [STEADY] మనుషులైనా, సరుకైనా ఇలాగే ఒడ్డుకి చేరాలి. కానీ **బ్రిటిష్ వాళ్లకి** మధ్య భారతం నుంచి మాంగనీస్ ఖనిజాన్ని ఓడల్లో పంపాలి. ఈ చిన్న పడవలు సరిపోవు. [C3][C14]
 
-**6.** [INVITING] సరే, మనమే ఒక హార్బర్ కడదాం. **మీరైతే** ఎక్కడ కడతారు?
+**6.** [INVITING] అందుకే బెంగాల్ నాగ్‌పూర్ రైల్వే ఇక్కడ హార్బర్ కట్టడం మొదలుపెట్టింది. **మీరైతే** ఎక్కడ కడతారు? ⏸ [C14]
 
-**7.** [DISCOVERY] ఈ కొండ వెనక చూడండి. ఇదే **డాల్ఫిన్స్ నోస్**. దీని వెనక కొండల మధ్య పెద్ద చిత్తడి నేల ఉంది. హార్బర్‌కి సరైన చోటు! కానీ లోపలికి వెళ్లే దారిలో ఒక్కోసారి రెండు, మూడు **అడుగుల** నీళ్లే ఉంటాయి. [C5]
+**7.** [DISCOVERY] ఈ కొండ వెనక చూడండి. ఇదే **డాల్ఫిన్స్ నోస్**. వెనకాల, సముద్రపు అలలు తగలని పెద్ద చిత్తడి నేల. సరైన చోటు! కానీ లోపలికి వెళ్లే దారిలో ఒక్కోసారి రెండు, మూడు **అడుగుల** నీళ్లే. [C5][C17]
 
-**8.** [MOMENTUM] అయితే **తవ్వేద్దాం**! 1927 నుంచి డ్రెడ్జర్లు ఇక్కడ తవ్వడం మొదలుపెట్టాయి. మూడు వేలకు పైగా **ఒలింపిక్ స్విమ్మింగ్ పూల్స్** నిండేంత మట్టి, ఇసుక తీశారు. [C6][C7]
+**8.** [MOMENTUM] అయితే **తవ్వేద్దాం**! ఏళ్ల తరబడి తవ్వితే... ఆ చిత్తడి నేలే హార్బర్‌గా మారింది. [C6]
 
-**9.** [SATISFIED] ఇప్పుడు **సముద్రం** దాకా ఒక దారి తవ్వుదాం. ⏸ అదిగో! కొండ వెనక దాక్కున్న మన హార్బర్. [C4][C6]
+**9.** [SATISFIED] ఇప్పుడు ఓడలు రావడానికి సముద్రం దాకా లోతైన **దారి** తవ్వుదాం. ⏸ అదిగో, మన హార్బర్! [C4][C6]
 
-**10.** [UNEASY] కానీ ఒక్కసారి నీళ్ల కింద చూడండి. మనం తవ్విన దారి మెల్లగా **మాయమవుతోంది**.
+**10.** [UNEASY] కానీ ఒక్కసారి నీళ్ల కింద చూడండి. మన దారి **మాయమవుతోంది**!
 
-**11.** [STEADY] ఏటా దాదాపు **పది లక్షల టన్నుల** ఇసుకని అలలు ఈ తీరం వెంట మోసుకెళ్తాయి. సరిగ్గా దాని దారికి అడ్డంగా మనం కందకం తవ్వాం! [C8]
+**11.** [STEADY] అలలు ఈ తీరం వెంట ఇసుకని తోసుకెళ్తూనే ఉంటాయి. ఒక పాత అంచనా ప్రకారం, ఏడాదికి దాదాపు **పది లక్షల టన్నులు**! మన దారి సరిగ్గా దానికి అడ్డంగా ఉంది. [C8]
 
-**12.** [CLEVER] ఇసుకతో పోరాడకుండా, అది ప్రశాంతంగా **కిందికి దిగే** చోటు మనమే చూపిస్తే? అక్కడి నుంచి తవ్వి తీసేయొచ్చు. దానికి సముద్రం మధ్యలో ఒక గోడ కావాలి. [C2]
+**12.** [CLEVER] అయితే దాన్ని ముందే పట్టేద్దాం. దారికి ముందు ఒక లోతైన **గొయ్యి** తవ్వి, ఇసుకని అందులో పడేలా చేద్దాం. [C2]
 
-**13.** [QUESTION] కానీ ఇంత పెద్ద అలల మధ్య గోడ **ఎలా** కడతాం?
+**13.** [QUESTION] కానీ పెద్ద అలలు ఇసుకని **కిందకి దిగనివ్వవు**. అలలని ఆపడానికి ఒక గోడ కావాలి. సముద్రం మధ్యలో గోడ **ఎలా** కడతాం? ⏸ [C2]
 
-**14.** [REVEAL] గోడనే **తేలుతూ** తెచ్చేస్తే! ⏸ ఇది జానస్, ఒక ప్యాసింజర్ ఓడ. ఒకప్పుడు దీని ధర డెబ్బై రెండు వేల పౌండ్లు. మంటల్లో దెబ్బతిన్నాక, హార్బర్ వాళ్లు దీన్ని కేవలం **మూడు వేల** పౌండ్లకి కొన్నారు. [C1]
+**14.** [REVEAL] గోడనే **తేలుతూ** తెచ్చేద్దాం! ⏸ ఇది జానస్, ఒక ప్యాసింజర్ ఓడ. ఒకప్పుడు దీని ధర డెబ్బై రెండు వేల పౌండ్లు. మంటల్లో దెబ్బతిన్నాక, పోర్ట్ వాళ్లకి **మూడు వేలకే** దొరికింది. [C1]
 
-**15.** [WEIGHT] రెండు ఓడలని వరుసగా నిలబెట్టి ముంచేద్దాం. లోపల ఇసుక, బండరాళ్లు, కాంక్రీట్ నింపి, చుట్టూ పెద్ద **రాళ్లు** పేరుద్దాం. [C2][C9]
+**15.** [WEIGHT] రెండు ఓడలని వరుసగా పెట్టి **ముంచేద్దాం**. లోపల ఇసుక, కాంక్రీట్ నింపి, చుట్టూ రాళ్లు పేరుద్దాం. [C2][C9]
 
-**16.** [SATISFIED] ఇప్పుడు ఇసుకని చూడండి. ఈ సందులోంచి వెళ్లి, ప్రశాంతమైన నీళ్లలోకి రాగానే... **కిందికి దిగిపోతోంది**. డ్రెడ్జర్ దాన్ని తీసేస్తుంది. మన దారి **తెరిచే** ఉంటుంది. [C2]
+**16.** [SATISFIED] ఇప్పుడు చూడండి. గోడ వెనక నీళ్లు ప్రశాంతంగా ఉన్నాయి. ఇసుక నేరుగా **గొయ్యిలో** పడుతోంది. డ్రెడ్జర్లు దాన్ని తీస్తూనే ఉండాలి, ఎందుకంటే సముద్రం ఇసుకని తెస్తూనే **ఉంటుంది**. [C2]
 
-**17.** [LIGHT] మీకు **వైజాగ్‌లో** ఎవరైనా తెలిస్తే, ఇది వాళ్లకి పంపండి.
+**17.** [RELIEF] 1933 అక్టోబర్ 7. **ఎస్‌ఎస్ జలదుర్గ** ఓడ లోపలికి వస్తోంది. అందులో **మీరూ** ఉన్నారు. ⏸ ఈసారి చిన్న పడవ లేదు. అలలు లేవు. [C10]
 
-**18.** [RELIEF] 1933 అక్టోబర్ 7. మొదటి ప్యాసింజర్ ఓడ లోపలికి వస్తోంది. అందులో **మీరూ** ఉన్నారు. ⏸ ఈసారి చిన్న పడవ లేదు, అలలు లేవు. ఓడే మిమ్మల్ని కొండ వెనక హార్బర్‌లోకి తీసుకెళ్తుంది. [C10]
+**18.** [WARM] తర్వాత షిప్‌యార్డ్ వచ్చింది, ఆయిల్ రిఫైనరీ వచ్చింది. వైజాగ్‌ని ఈ హార్బర్ **ఒక్కటే** కట్టలేదు. కానీ ఆ తలుపు తెరిచింది ఇదే. [C15]
 
-**19.** [WARM] రెండు ఓడలు మునిగాయి... వాటి తర్వాత వచ్చే ఓడలన్నీ **లోపలికి** రావడానికి.
+**19.** [TURN] కానీ ఆ ఇసుక ఉత్తరాన ఉన్న **బీచ్‌లకి** వెళ్లాల్సింది. హార్బర్ అడ్డు రావడంతో సరిపడా చేరలేదు. తీరం **తరిగిపోవడం** మొదలైంది. [C11][C16]
 
-**20.** [TURN] ఇంతకీ ఆ ఇసుక అసలు ఎక్కడికి **వెళ్లేది**? ⏸ ఉత్తరాన ఉన్న బీచ్‌లకి. అది సరిపడా అందకపోవడంతో, తీరం కొన్ని చోట్ల వంద మీటర్ల దాకా వెనక్కి వెళ్లింది. [C11]
+**20.** [REFLECTIVE] అప్పుడు **హార్బర్‌ని** కాపాడటానికి ఇసుకని పట్టుకున్నారు. ఇప్పుడు **RK బీచ్‌ని** కాపాడటానికి ఇసుకని తిరిగి పంపిస్తున్నారు. [C2][C12]
 
-**21.** [TODAY] అందుకే ఇప్పుడు పోర్ట్ వాళ్లే వైజాగ్ **RK బీచ్‌కి** ఇసుకని తిరిగి పంపిస్తున్నారు. [C12]
+**21.** [WARM] ఈ వీడియో ఒక్క **కామెంట్‌తో** మొదలైంది. మీ ఊరిలోనూ ఇలాంటి కథ ఉందా? కామెంట్ చేయండి. తర్వాతి వీడియో **మీ ఊరిదే** కావచ్చు.
 
-**22.** [INVITING] RK బీచ్‌ని కాపాడే బాధ్యత **మీదైతే**, మీరేం చేస్తారు? కామెంట్‌లో చెప్పండి.
+**22.** [LEANING IN] మరి ఈ కథ ఎలా మొదలైందంటే...
+
