@@ -32,7 +32,7 @@ int main(int argc,char**argv){
  float DUR=A("D",10);Renderer R(W,Hh,spp);R.wh=[](float x,float z){return G.sat?-1e9f:G.block&&z>G.zf-.02f?-1e9f:waveAt(x,z,G.t);};R.foam=foamF;R.calm=[](float x,float z){return .25f+.75f*calmF(x,z);};R.terrain=terrainC;Frame o(W,Hh);
  if(sh=="rewind"||sh=="boat")G.built=false;if(sh=="system"||sh=="section")G.trap=true;if(sh=="build"||sh=="system"){G.block=true;G.zf=292;}if(sh=="channel"){G.block=true;G.zf=150;G.deep=5;}if(sh=="section"){G.block=true;G.zf=91;}
  {std::string gd=getenv("GEO")?getenv("GEO"):"/tmp/geo";geo.load((gd+"/vizag_geo.bin").c_str());if(sh=="today"||sh=="today2"||sh=="port"){G.sat=true;geo.loadSat((gd+"/vizag_sat.bin").c_str());}}
- if(sh=="reveal")G.built=false;if(sh=="reveal"||sh=="shore")G.sea=1;if(sh=="pit"){G.trap=true;G.block=true;G.zf=91;}if(sh=="arrive"||sh=="shore")G.trap=true;
+ if(sh=="reveal")G.built=false;if(sh=="reveal"||sh=="shore")G.sea=1;if(sh=="pit"){G.trap=true;G.block=true;G.zf=91;}if(sh=="arrive"||sh=="shore"||sh=="caught")G.trap=true;
  float nX0=G.block?-550:-900,nX1=G.block?550:760,nZ0=-1150;if(sh=="shore"){nX0=-400;nX1=2300;nZ0=-500;}
  Mesh stat;auto buildStatic=[&]{stat.begin();unsigned tr=stat.mat(V(.5f),TERRAIN);bool b=G.block;float zf=b?G.zf:980;if(sh=="shore")zf=2300;float FX0=b?-1500:-2550,FX1=b?1500:4500,FZ1=b?G.zf:3300;
   if(G.sat)stat.grid(1150,1400,-2550,4500,-5100,3300,ground,tr);else{stat.grid(sh=="shore"?760:b?420:470,sh=="shore"?780:b?520:600,nX0,nX1,nZ0,zf,ground,tr);
@@ -45,7 +45,7 @@ int main(int argc,char**argv){
   town(stat,true);hillTrees(stat);cliffRocks(stat);if(!G.built)reeds(stat);
   if(G.built){unsigned q=stat.mat(col(0xb9ab92),ROCK);for(int i=0;i<30;i++)stat.box(V(175+i*9.5f,2.6f,-690-60*ss(100.f,500.f,175+i*9.5f)+55),V(5.2f,2.2f,1.4f),q);for(int i=0;i<4;i++)house(stat,V(210+i*56,4.2f,-690-60*ss(100.f,500.f,210+i*56.f)+78),38,8,15,0,i*2+1);}};
  float lastFill=-9,lastTrap=-9,lastPit=-9,lastEr=-9;
- for(int fi=0;fi<cnt;fi++){float t=(f0+fi)/fps,u=sat(t/DUR);G.t=t+A("T0",0);R.t=G.t;R.E=Env();if(G.block)R.E.zdry=G.zf-.08f;if(G.sat)R.E.zdry=-1e9f;ems.clear();lbl.clear();Mesh d;d.begin();vector<K3> k;float ap=.35f;V foc;bool hf=false;float x0=-620,x1=560,z0=-120,z1=980;int nx=440,nz=440;
+ for(int fi=0;fi<cnt;fi++){float t=(f0+fi)/fps,u=sat(t/DUR);G.t=t+A("T0",0);R.t=G.t;G.bz=-9999;R.E=Env();if(G.block)R.E.zdry=G.zf-.08f;if(G.sat)R.E.zdry=-1e9f;ems.clear();lbl.clear();Mesh d;d.begin();vector<K3> k;float ap=.35f;V foc;bool hf=false;float x0=-620,x1=560,z0=-120,z1=980;int nx=440,nz=440;
   if(sh=="channel")G.chanFill=.9f*ss(.4f,DUR-.5f,t);
   if(sh=="pit"){G.pit=ss(.2f,4.2f,t);G.chanFill=.55f*(1-ss(.2f,3.8f,t));G.trapFill=0;}if(sh=="shore")G.erode=ss(2.6f,DUR-.6f,t);
   if(sh=="system")G.trapFill=.45f*ss(0.f,DUR,t);if(sh=="section")G.trapFill=.40f+.35f*ss(0.f,2.0f,t)-.45f*ss(2.2f,DUR,t);
@@ -107,8 +107,8 @@ int main(int argc,char**argv){
    k={{0,V(-62,30,232),V(-64,-6,86),40,0},{3.4f,V(-104,20,206),V(-100,-8,88),36,0},{6.4f,V(-112,15,200),V(-106,-6,88),36,0},{DUR,V(-112,9.5f,206),V(-104,-3,88),38,.02f}};ap=.30f;foc=V(-95,-10,90);hf=true;x0=-550;x1=550;z0=-200;z1=G.zf;nx=480;nz=280;
    lbl.push_back({"trap",V(TR.x,-15,91)});lbl.push_back({"chan",V(-8,-12,91)});
   }else if(sh=="wall"){   // end of line 13: open water where a wall is needed
-   G.amp=1.75f;float bob=.9f*waveAt(-70,372,G.t);k={{0,V(-62,11+bob,398),V(-146,7,190),46,.03f*sin(t*1.2f)},{DUR,V(-92,27+bob*.4f,392),V(-172,3,196),46,.015f*sin(t*1.2f+1)}};ap=.35f;foc=V(-175,2,205);hf=true;x0=-480;x1=260;z0=-120;z1=420;nx=520;nz=440;
-   float g=ez(.8f,2.0f,t);if(g>0){unsigned a=d.mat(col(0xffb224),GLOWK);Xf T(V(BW.x,0,BW.z),BWY);float L=126*g,hh=10.f;auto dash=[&](V p,V q){int n=max(1,int(length(q-p)/9));for(int i=0;i<n;i++)d.tube(T(mix(p,q,(i+.1f)/n)),T(mix(p,q,(i+.68f)/n)),.42f,.42f,a,6);};for(int z:{-9,9}){dash(V(-L,hh,z),V(L,hh,z));dash(V(-L,1.2f,z),V(L,1.2f,z));}for(int x:{-1,1}){dash(V(x*L,hh,-9),V(x*L,hh,9));dash(V(x*L,0,9),V(x*L,hh,9));dash(V(x*L,0,-9),V(x*L,hh,-9));}}
+   G.amp=1.75f;float bob=.9f*waveAt(-70,372,G.t);k={{0,V(-62,11+bob,398),V(-146,7,190),46,.03f*sin(t*1.2f)},{DUR,V(-96,46+bob*.4f,424),V(-172,2,200),46,.012f*sin(t*1.2f+1)}};ap=.35f;foc=V(-175,2,205);hf=true;x0=-480;x1=260;z0=-120;z1=420;nx=520;nz=440;
+   float g=ez(.8f,2.0f,t);if(g>0){unsigned a=d.mat(col(0xffb224),GLOWK);Xf T(V(BW.x,0,BW.z),BWY);float L=126*g,hh=13.f;auto dash=[&](V p,V q){int n=max(1,int(length(q-p)/9));for(int i=0;i<n;i++)d.tube(T(mix(p,q,(i+.1f)/n)),T(mix(p,q,(i+.68f)/n)),.42f,.42f,a,6);};for(int z:{-9,9}){dash(V(-L,hh,z),V(L,hh,z));dash(V(-L,1.2f,z),V(L,1.2f,z));}for(int x:{-1,1}){dash(V(x*L,hh,-9),V(x*L,hh,9));dash(V(x*L,0,9),V(x*L,hh,9));dash(V(x*L,0,-9),V(x*L,hh,-9));}}
    lbl.push_back({"bw",V(BW.x+20,8,BW.z)});
   }else if(sh=="arrive"){   // line 17: on the deck of the Jaladurga, past the breakwater into quiet water
    G.lee=1;G.amp=.95f;for(int q=0;q<2;q++){V a=shipC(q,-10.9f);ShipO o1;o1.scorch=q==0;o1.fill=1;o1.strip=true;if(q)o1.hull=col(0x2b2f33);ship(d,Xf(a,BWY,(q?-.012f:.010f),q?-.035f:.03f),o1);}rocks(d,t+50,0,1,false);crestRocks();
@@ -119,6 +119,11 @@ int main(int argc,char**argv){
    tug(d,floatX(V(-48,-2.1f,go-150),PI*.5f,30,G.t));alongShip(V(-48,0,go-150),PI*.5f,30,6,.7f);smoke(d,V(-48,11.4f,go-149),V(.2f,0,.6f),t,14,.8f,4.5f,3,V(.36f,.34f,.33f));
    Cam c;V e=T(V(18.0f,D+8.05f,.5f)),l=T(V(60,D+6.0f,mix(-25.f,-1.f,ss(1.0f,DUR*.85f,t))));c.aim(e,l,52,.022f,24,0);R.cam=c;x0=-330;x1=300;z0=-140;z1=430;nx=440;nz=420;
    lbl.push_back({"bw",V(BW.x,5,BW.z)});lbl.push_back({"nose",V(-420,70,20)});
+  }else if(sh=="caught"){   // line 20, first half: breakwater, trap, channel, town and the coast running to RK Beach, all in one view
+   G.lee=1;G.amp=.8f;G.flow=.9f;for(int q=0;q<2;q++){V a=shipC(q,-10.9f);ShipO o1;o1.scorch=q==0;o1.fill=1;o1.strip=true;if(q)o1.hull=col(0x2b2f33);ship(d,Xf(a,BWY,(q?-.012f:.010f),q?-.035f:.03f),o1);}rocks(d,t+50,0,1,false);crestRocks();
+   V mouth(TR.x+6,ground(TR.x+6,TR.z+2)+1.8f,TR.z+2);Xf DX=floatX(V(-76,-1.0f,64),2.62f,40,G.t);dredger(d,DX.o,2.62f,mouth,t,.7f);smoke(d,DX(V(11.6f,15,0)),V(.5f,0,-.5f),t,14,.7f,4.f,9,V(.40f,.38f,.36f));trapSand(d,t,11000,.75f,mouth);
+   k={{0,V(-330,92,250),V(-60,-14,104),48,0},{DUR,V(-356,158,292),V(30,-12,140),50,0}};ap=0;x0=-520;x1=560;z0=-160;z1=560;nx=480;nz=380;R.E.haze=1/6500.f;
+   lbl.push_back({"trap",V(TR.x,0,TR.z)});lbl.push_back({"chan",V(-8,0,130)});lbl.push_back({"rk",V(1653,4,1880)});
   }else if(sh=="shore"){   // line 19: the sand stops at the harbour; the beach to the north gets less
    G.lee=1;G.amp=.8f;for(int q=0;q<2;q++){V a=shipC(q,-10.9f);ShipO o1;o1.fill=1;o1.strip=true;ship(d,Xf(a,BWY),o1);}rocks(d,t+50,0,1,false);crestRocks();unsigned am[5];for(int i=0;i<5;i++)am[i]=amberM(d,i);
    for(int i=0;i<5200;i++){float q=frac(H(i)+t*.075f);bool past=H(i+77)<.10f*(1-ss(2.f,5.f,t));V p;if(q<.5f||!past){float u=min(1.f,q*1.35f);p=trapPath(u,(H(i+30)*2-1)*1.2f,(H(i+40)*2-1)*1.2f);p.y=1.2f+1.2f*H(i+3);if(q*1.35f>1)p=p+V((H(i+5)-.5f)*30,0,(H(i+6)-.5f)*22);}else{float x=mix(-80.f,1500.f,(q-.5f)*2);p=V(x,1.6f,shoreZ(x)+(30+26*H(i+9))*1.41f);}bead(d,p,mix(1.5f,2.5f,H(i+8)),am[i%5],i);}
