@@ -13698,5 +13698,29 @@
   "speaker": "NARRATOR",
   "line": "12-22",
   "dur": 87.07
+ },
+ {
+  "lang": "te",
+  "text": "ఆర్కే బీచ్ నుంచి దూరంగా, లైట్‌హౌస్ ఉన్న కొండ కనిపిస్తుంది కదా? అదే డాల్ఫిన్స్ నోస్. ఓడలు దాని పక్కనుంచే పోర్ట్‌లోకి వెళ్తాయి. మీరు వైజాగ్ నుంచే చూస్తున్నారా? అయితే ఒక లైక్ కొట్టండి! ఇప్పుడు వందేళ్లు వెనక్కి వెళ్దాం. ఆ కొండ గుర్తుందా? మీకు వైజాగ్‌లో ఫ్రెండ్స్ ఉంటే, ఈ కథ వాళ్లకి కూడా పంపండి. ఇప్పుడు పోర్ట్ దగ్గర పేరుకున్న ఇసుకని తీసి, మన ఆర్కే బీచ్‌ని కాపాడటానికి తిరిగి పంపిస్తున్నారు.",
+  "file": "voice_lib/te/9bb1ffa46d4e.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Vizag Harbour Short, Dec 18 2026 (pickups for script v5; spoken order, words as transcribed)",
+  "tag": "vizag_harbour",
+  "speaker": "NARRATOR",
+  "line": "31, 32, 4a, 7a, 181, 20b",
+  "dur": 26.36
+ },
+ {
+  "lang": "en",
+  "text": "Look down the coast from R K Beach. See that hill with the lighthouse? That's Dolphin's nose. Ships enter Vizag port right beside it. Watching from Vizag? Give this video a like. Now go back a hundred years. Remember that hill? Look behind it. Got a friend from Vizag? Share this story with them. Today, sand that piles up at the port is sent back to save R K Beach.",
+  "file": "voice_lib/en/8e2beb4c567c.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Vizag Harbour Short, Dec 18 2026 (pickups for script v5; spoken order, words as transcribed)",
+  "tag": "vizag_harbour",
+  "speaker": "NARRATOR",
+  "line": "31, 32, 4a, 7a, 181, 20b",
+  "dur": 22.6
  }
 ]

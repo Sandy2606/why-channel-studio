@@ -150,6 +150,8 @@ int main(int argc,char**argv){
   }
   if(!k.empty())R.cam=camK(k,t,ap,hf?&foc:nullptr);
   gCam=R.cam.p;if(G.sat){R.water.begin();R.water.mat(V(.1f));}else waterMesh(R,x0,x1,z0,z1,nx,nz);R.scene(stat,d);R.render(o);grade(o,A("EX",1.0f));o.write(.0039f,0);fflush(stdout);
+  if(getenv("CAMS")){auto&c=R.cam;fprintf(stderr,"CAM %d %.4f %.4f %.4f %.6f %.6f %.6f %.6f %.6f %.6f %.6f %.6f %.6f %.6f\n",f0+fi,c.p.x,c.p.y,c.p.z,c.n.x,c.n.y,c.n.z,c.u.x,c.u.y,c.u.z,c.v.x,c.v.y,c.v.z,2*R.tanHalf());
+   if(fi==0){FILE*h=fopen(getenv("CAMS"),"wb");for(int j=0;j<=260;j++)for(int i=0;i<=300;i++){float y=ground(-2500+i*10.f,-2100+j*10.f);fwrite(&y,4,1,h);}fclose(h);}}   // camera and hill heights, for the amber outline of the hill
   for(auto&l:lbl){V q=l.p-R.cam.p;float z=dot(q,R.cam.n);if(z<=1)continue;float th=2*R.tanHalf();fprintf(stderr,"LBL %d %s %.4f %.4f %.1f\n",f0+fi,l.n,.5f+dot(q,R.cam.u)/z/th,.5f-dot(q,R.cam.v)/z/th*W/Hh,z);}
   if(fi==0)fprintf(stderr,"TRIS %zu %zu %zu\n",stat.t.size(),d.t.size(),R.water.t.size());}
 }

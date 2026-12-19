@@ -1233,3 +1233,13 @@ Reason: hook, participation, requests and loop were being corrected after approv
 ```text
 - **[FMT-06]** (P, v4 user Nov 27) **Standalone ending:** payoff → closing line with the CTA animation and WHY? logo over the final moving scene (→ FMT-04) → optional loop into the opening (if used, the last frame equals the first). Text stays readable on a phone. The series slide (YOU'RE HERE n/6, NEXT, full-film pointer) is used only in an approved season.
 ```
+
+## 2026-12-19 · Vizag Harbour Short revised (EN 2:30, TE 2:54), four platform films
+- EVIDENCE: the owner approved the v5 previews: the familiar hill, the port beside it and the return to RK Beach "are working well now".
+- DEFECT: captions were at y=1640 and under 80 px, against LAY-02 and LAY-03, in the Dec 18 delivery and in the previews. Found by rereading the rules at the final check, not at the first still. Now y=1446, 80/84 px, spoken word in amber.
+- DEFECT: the edge of the model's dredged channel showed as a dark band at the end of the hook and of the towing shot; reframed. Repeated frames in slowed shots; now blended. A 50 ms hole in the sound at the loop; fixed by mixing past the end.
+- DEFECT: five labels, lines and the like badge appeared together over the satellite view. Labels now arrive one at a time with the narration and leave before a request.
+- TEST: one amber outline carries Dolphin's Nose from the real photo to the satellite view to the 1920s model. Compare retention at 0:18–0:32 with Howrah.
+- TEST: the comment request shows a fillable example ("Your town + One question"). Compare comments with Howrah after 7 days.
+- Credits: voice pickups about 405; nothing else.
+

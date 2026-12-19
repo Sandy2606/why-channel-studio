@@ -297,3 +297,28 @@ Read from `script_en_v4.txt` and `script_te_v4.txt`. Three changes after the dir
 | RK Beach drone footage | Pexels 31156904, Lenskachakkar | Pexels licence; credited on screen. Location checked by INS Kursura and the TU-142 museum in frame |
 | Paper clips A, B, C | Owner's Google Flow clips | Owner's |
 | Viewer comment | Owner's screenshot | Wording untouched |
+
+## Revision v5 (Dec 18–19, 2026, replaces the Dec 18 film)
+Scripts `script_en_v5.txt`, `script_te_v5.txt`. Plan approved Dec 18, 23:02; previews approved Dec 19 with refinements. Voice pickups only: about 405 credits of the 800 allowed; no paid visuals.
+
+**Eight-point checklist (→ ST-16)**
+| # | This film |
+|---|---|
+| 1 Hook | A passenger ship going down beside the lens: "Not by accident... on purpose" |
+| 2 Question | Why would a city sink two ships to save its harbour? |
+| 3 Local connection | RK Beach, the lighthouse hill, the port entrance, then RK Beach again with the TU-142 and INS Kursura |
+| 4 Viewer's decisions | Where would you build it? How do you build a wall in the sea? You arrive twice, by surf boat and by ship |
+| 5 Visual discovery | Photo → satellite → 1920s model → paper world → underwater section → ship's deck → today |
+| 6 Requests | Like after "Watching from Vizag?"; silent subscribe (YouTube) or follow (Instagram) while the harbour is dug; share over the finished harbour; comment after RK Beach: "Your town + One question" |
+| 7 Payoff | Sand once trapped to save the harbour is now sent back to save the beach |
+| 8 Loop | "And this one... started like this." / "మరి ఈ కథ ఎలా మొదలైందంటే..." over a wave that uncovers frame one |
+
+**Dolphin's Nose outline:** one amber line in the photo (traced from its own skyline), over the satellite view and in the 1920s model (projected from the terrain data through each shot's camera, `world/cams/`). It marks the headland for recognition; it isn't a surveyed boundary.
+
+| New asset | Source | Licence | What was checked |
+|---|---|---|---|
+| Hill from beside RK Beach | Unsplash NXFq7AoH_jU, Vizag Explore | Unsplash licence | Photographer tags Coastal Battery Beach; skyline matches the terrain data |
+| Lighthouse | Unsplash telxqdRn52M, Yogi Ravi Teja Yedla | Unsplash licence | Name board "Dolphin's Nose Lighthouse" readable in the photo |
+| Port | Unsplash GwCKhyjOEtI, Vizag Explore | Unsplash licence | Photographer's description and tag name Vizag's port; exact viewpoint NOT independently confirmed, so the label says only "Visakhapatnam Port · Today". Cropped to leave out the crane. The dashed line follows the water in the picture and gives no sailing direction |
+
+**Sources for "sent back to RK Beach" (line 20):** NITI Aayog Annexure H, pp. 131–132 (about 0.2 million m³ a year from port maintenance dredging); Deccan Chronicle, 26 Jan 2024 (sand from the outer harbour's trap, floating pipeline); C12. Recheck before posting. The route on screen is an illustration and says so.
