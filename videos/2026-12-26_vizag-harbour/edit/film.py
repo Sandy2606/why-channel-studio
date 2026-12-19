@@ -65,7 +65,7 @@ def wave_wipe(a,b,u,seed=0):
 mixf=lambda a,b,k:cv2.addWeighted(a,1-k,b,k,0)
 # ---- real RK Beach, 4K, full-height crop following the shore; graded gently towards the film's warm light
 def rk(t):
-    im=C('rk',FT+'E4k.mp4',9.6).raw(t); x=int(min(im.shape[1]-1215,1250+t*150)); im=cv2.resize(im[:,x:x+1215],(W,H),interpolation=cv2.INTER_AREA)
+    L=END-rk0; im=C('rk',FT+'E4k.mp4',max(6,min(11.3,20.2-L))).raw(t); x=int(1850+775*(1-(1-min(1,t/5.5))**2)); im=cv2.resize(im[:,x:x+1215],(W,H),interpolation=cv2.INTER_AREA)
     return np.clip(im.astype(np.float32)*np.array([.97,1.05,1.13])*1.10-4,0,255).astype(np.uint8)
 # ---- cut list
 SH=[]; cut=lambda g,d=.12:S[g]-d
@@ -107,7 +107,7 @@ shot('caught',c20,now,lambda t:C('caught').at(t-c20))
 shot('today2',now,rk0,lambda t:C('today2').at(warp(t,[(now,0.4),(rk0,max(3.4,rk0-now+.4))])))
 def f_end(t):
     u=t-rk0; im=rk(u); v=t-(c21+.15)
-    if v>-.05: im=draw_card(im,v,99,hl=wd(21,T_('one','కామెంట్'))-c21-.1,cy0=.30,zoom=False,out=False)
+    if v>-.05: im=draw_card(im,v,99,hl=wd(21,T_('one','కామెంట్'))-c21-.1,cy0=.665,zoom=False,out=False)
     return im
 shot('rk',rk0,9999,f_end)
 WIPE={'rewind','channel','rk','section'}; DISS={'clipA':.30,'today2':.45,'caught':.35,'port':.35,'clipC':.30,'shore':.35}
@@ -222,7 +222,7 @@ pin('caught','trap',T_('SAND TRAP','ఇసుక గొయ్యి'),c20+.3,now
 t2=lambda t:warp(t,[(now,0.4),(rk0,max(3.4,rk0-now+.4))]); ev(now+.2,rk0,SAT,60,150,'Small'); ev(now+.2,rk0,SMC,60,1850,'Tiny')
 pin('today2','harbour',T_("HARBOUR",'హార్బర్'),now+.2,rk0-.05,60,260,t2,w=260,clampx=.97); pin('today2','rk',T_('RK BEACH','RK బీచ్'),wd(20,T_('pump','ఆర్కే'))-.1,rk0-.05,640,360,t2,amber=True,w=270,clampx=.93)
 ev(rk0+.3,END-.55,T_('RK BEACH, VIZAG · TODAY','RK బీచ్, వైజాగ్ · ఈరోజు'),60,150,'Small'); ev(rk0+.3,END-.55,'FOOTAGE: LENSKACHAKKAR / PEXELS',60,1850,'Tiny')
-ev(wd(21,T_('Does','మీ'))-.05,END-.55,AMB+T_('WHAT IS YOUR TOWN\'S STORY?','మీ ఊరి కథ ఏంటి?'),T_(150,300),1080); ev(wd(21,T_('Tell','కామెంట్'),0 if not TE else 1)-.05,END-.55,T_('TELL US IN THE COMMENTS','కామెంట్‌లో చెప్పండి'),T_(250,330),1190,'Small')
+ev(wd(21,T_('Does','మీ'))-.05,END-.55,AMB+T_('WHAT IS YOUR TOWN\'S STORY?','మీ ఊరి కథ ఏంటి?'),60,240); ev(wd(21,T_('Tell','కామెంట్'),0 if not TE else 1)-.05,END-.55,T_('TELL US IN THE COMMENTS','కామెంట్‌లో చెప్పండి'),60,345,'Small')
 _s=lambda x:(lambda q:int(q[0])*3600+int(q[1])*60+float(q[2]))(x.split(':')); _k=sorted([i for i,e in enumerate(EV) if ',Cap,' in e],key=lambda i:_s(EV[i].split(',')[1]))
 for i,j in zip(_k,_k[1:]):
     a=EV[i].split(',',3); n=_s(EV[j].split(',')[1])
@@ -289,7 +289,7 @@ vend=E[22]+.25 if END_A else E[21]+.2; inp+=['-t',f'{vend:.3f}','-i',VO+f'voice_
 fl.append(f"[bed][key]sidechaincompress=threshold=0.02:ratio=3.5:attack=25:release=350[bd];[bd][v]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000,alimiter=limit=0.84:level=disabled,apad,atrim=0:{N/FPS:.3f}[m]")
 subprocess.run(['ffmpeg','-v','error','-y']+inp+['-filter_complex',';'.join(fl),'-map','[m]',WAV],check=True)
 out=f'/tmp/film_{tag}.mp4'
-PR=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-i',WAV,'-vf',f"ass={ASS}:fontsdir={FD},format=yuv420p",'-c:v','libx264','-preset','medium','-crf','18','-maxrate','16M','-bufsize','32M','-c:a','aac','-b:a','256k','-movflags','+faststart','-shortest',out],stdin=subprocess.PIPE)
+PR=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-i',WAV,'-vf',f"ass={ASS}:fontsdir={FD},format=yuv420p",'-c:v','libx264','-preset','medium','-crf','20','-maxrate','12M','-bufsize','24M','-c:a','aac','-b:a','256k','-movflags','+faststart','-shortest',out],stdin=subprocess.PIPE)
 for i in range(N): PR.stdin.write(full(i/FPS).tobytes())
 PR.stdin.close();PR.wait();print(out,N,round(END,2))
 print(' '.join(f'{n}:{a:.1f}' for n,a,b,f in SH))

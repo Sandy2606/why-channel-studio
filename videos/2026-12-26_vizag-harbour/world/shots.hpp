@@ -117,7 +117,7 @@ int main(int argc,char**argv){
    for(float y:{.40f,.75f,1.10f}){d.tube(V(25.3f,D+6.05f+y,-7.2f),V(25.3f,D+6.05f+y,7.2f),y>1?.05f:.028f,y>1?.05f:.028f,rl,8,false);for(int s:{-1,1})d.tube(V(17,D+6.05f+y,s*7.25f),V(25.3f,D+6.05f+y,s*7.25f),y>1?.05f:.028f,y>1?.05f:.028f,rl,8,false);}for(int i=0;i<9;i++)d.tube(V(25.3f,D+6.05f,-7.2f+i*1.8f),V(25.3f,D+7.15f,-7.2f+i*1.8f),.035f,.035f,rl,6,false);
    float py[7]={-4.6f,-3.75f,-1.7f,-.9f,1.9f,2.75f,4.7f};for(int i=0;i<7;i++)person(d,V(24.75f-.12f*(i%2),D+6.08f,py[i]),.14f*sin(i*2.3f)-.10f,i*5+2,t);d.T=Xf();
    tug(d,floatX(V(-48,-2.1f,go-150),PI*.5f,30,G.t));alongShip(V(-48,0,go-150),PI*.5f,30,6,.7f);smoke(d,V(-48,11.4f,go-149),V(.2f,0,.6f),t,14,.8f,4.5f,3,V(.36f,.34f,.33f));
-   Cam c;V e=T(V(18.0f,D+8.05f,.5f)),l=T(V(60,D+6.0f,mix(-25.f,-1.f,ss(1.0f,DUR*.85f,t))));c.aim(e,l,52,.022f,24,0);R.cam=c;x0=-330;x1=300;z0=-140;z1=430;nx=440;nz=420;
+   Cam c;V e=T(V(20.0f,D+8.0f,.5f)),l=T(V(60,D+12.5f,mix(-25.f,-1.f,ss(1.0f,DUR*.85f,t))));c.aim(e,l,52,.022f,24,0);R.cam=c;x0=-330;x1=300;z0=-140;z1=430;nx=440;nz=420;
    lbl.push_back({"bw",V(BW.x,5,BW.z)});lbl.push_back({"nose",V(-420,70,20)});
   }else if(sh=="caught"){   // line 20, first half: breakwater, trap, channel, town and the coast running to RK Beach, all in one view
    G.lee=1;G.amp=.8f;G.flow=.9f;for(int q=0;q<2;q++){V a=shipC(q,-10.9f);ShipO o1;o1.scorch=q==0;o1.fill=1;o1.strip=true;if(q)o1.hull=col(0x2b2f33);ship(d,Xf(a,BWY,(q?-.012f:.010f),q?-.035f:.03f),o1);}rocks(d,t+50,0,1,false);crestRocks();
