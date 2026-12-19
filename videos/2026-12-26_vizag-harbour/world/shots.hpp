@@ -30,9 +30,9 @@ static Xf floatX(V o,float yaw,float L,float t,float extra=0){V f(cos(yaw),0,-si
 int main(int argc,char**argv){
  if(argc<8)return 1;initNoise();std::string sh=argv[1];int W=atoi(argv[2]),Hh=atoi(argv[3]),spp=atoi(argv[4]),f0=atoi(argv[5]),cnt=atoi(argv[6]);float fps=atof(argv[7]);for(int i=8;i<argc;i++){std::string s=argv[i];auto e=s.find('=');if(e!=std::string::npos)P[s.substr(0,e)]=atof(s.substr(e+1).c_str());}
  float DUR=A("D",10);Renderer R(W,Hh,spp);R.wh=[](float x,float z){return G.sat?-1e9f:G.block&&z>G.zf-.02f?-1e9f:waveAt(x,z,G.t);};R.foam=foamF;R.calm=[](float x,float z){return .25f+.75f*calmF(x,z);};R.terrain=terrainC;Frame o(W,Hh);
- if(sh=="rewind"||sh=="boat")G.built=false;if(sh=="system"||sh=="section")G.trap=true;if(sh=="build"||sh=="system"){G.block=true;G.zf=292;}if(sh=="channel"){G.block=true;G.zf=150;G.deep=5;}if(sh=="section"){G.block=true;G.zf=91;}
- {std::string gd=getenv("GEO")?getenv("GEO"):"/tmp/geo";geo.load((gd+"/vizag_geo.bin").c_str());if(sh=="today"||sh=="today2"||sh=="port"){G.sat=true;geo.loadSat((gd+"/vizag_sat.bin").c_str());}}
- if(sh=="reveal")G.built=false;if(sh=="reveal"||sh=="shore")G.sea=1;if(sh=="pit"){G.trap=true;G.block=true;G.zf=91;}if(sh=="arrive"||sh=="shore"||sh=="caught")G.trap=true;
+ if(sh=="rewind"||sh=="boat"||sh=="site")G.built=false;if(sh=="system"||sh=="section")G.trap=true;if(sh=="build"||sh=="system"){G.block=true;G.zf=292;}if(sh=="channel"){G.block=true;G.zf=150;G.deep=5;}if(sh=="section"){G.block=true;G.zf=91;}
+ {std::string gd=getenv("GEO")?getenv("GEO"):"/tmp/geo";geo.load((gd+"/vizag_geo.bin").c_str());if(sh=="today"||sh=="today2"||sh=="today3"||sh=="port"){G.sat=true;geo.loadSat((gd+"/vizag_sat.bin").c_str());}}
+ if(sh=="reveal")G.built=false;if(sh=="reveal"||sh=="shore"||sh=="site"||sh=="dive")G.sea=1;if(sh=="pit"){G.trap=true;G.block=true;G.zf=91;}if(sh=="arrive"||sh=="shore"||sh=="caught")G.trap=true;
  float nX0=G.block?-550:-900,nX1=G.block?550:760,nZ0=-1150;if(sh=="shore"){nX0=-400;nX1=2300;nZ0=-500;}
  Mesh stat;auto buildStatic=[&]{stat.begin();unsigned tr=stat.mat(V(.5f),TERRAIN);bool b=G.block;float zf=b?G.zf:980;if(sh=="shore")zf=2300;float FX0=b?-1500:-2550,FX1=b?1500:4500,FZ1=b?G.zf:3300;
   if(G.sat)stat.grid(1150,1400,-2550,4500,-5100,3300,ground,tr);else{stat.grid(sh=="shore"?760:b?420:470,sh=="shore"?780:b?520:600,nX0,nX1,nZ0,zf,ground,tr);
@@ -94,9 +94,26 @@ int main(int argc,char**argv){
    lbl.push_back({"trap",V(TR.x,-13,91)});lbl.push_back({"chan",V(-8,-12,91)});
   }else if(sh=="today"||sh=="reveal"){   // lines 6-7: the same camera over today's satellite Vizag and over the model of the 1920s
    k={{0,V(760,3100,3150),V(560,0,560),42,0},{3.0f,V(560,2400,2650),V(380,0,330),42,0},{6.0f,V(60,1000,1620),V(-60,0,60),42,0},{8.6f,V(-120,150,820),V(-520,66,-30),44,0},{11.6f,V(-250,330,560),V(-30,0,-620),46,0},{13.8f,V(10,92,330),V(-18,0,-60),42,0},{17.2f,V(-4,46,235),V(-12,0,-40),40,0}};ap=0;G.amp=.8f;if(G.sat)R.E.haze=1/8300.f;x0=-420;x1=520;z0=-120;z1=700;nx=420;nz=400;if(!G.sat)R.E.haze=1/7600.f;
-   lbl.push_back({"nose",V(-560,demH(-560,30)+3,30)});lbl.push_back({"mouth",V(-8,2,10)});lbl.push_back({"rk",V(1653,4,1890)});lbl.push_back({"town",V(300,10,shoreZ(300)-90)});lbl.push_back({"swamp",V(180,2,-900)});
+   lbl.push_back({"nose",V(-560,demH(-560,30)+3,30)});lbl.push_back({"mouth",V(-8,2,10)});lbl.push_back({"rk",V(1653,4,1890)});lbl.push_back({"inner",V(330,4,-700)});lbl.push_back({"outer",V(120,4,330)});lbl.push_back({"town",V(300,10,shoreZ(300)-90)});lbl.push_back({"swamp",V(180,2,-900)});
    if(sh=="reveal"){for(int i=0;i<4;i++)masula(d,floatX(V(160+i*60,-.42f,shoreZ(160+i*60)+70+25*H(i)-1.5f*t),-.9f+.4f*i,9,G.t),t+i,3,40+i*9);ShipO a1;a1.hull=col(0x22262a);ship(d,floatX(V(330,-5.2f,820),2.2f,100,G.t),a1);alongShip(V(330,0,820),2.2f,118,10,.4f);
     float pe=ez(12.4f,13.3f,t);if(pe>0){unsigned w1=d.mat(col(0xf2ead8)),w2=d.mat(col(0xb5482f));V b(-8,ground(-8,22)+mix(26.f,0.f,pe),22);for(int i=0;i<12;i++)d.tube(b+Y*(i*.9f),b+Y*((i+1)*.9f),.62f,.62f,i&1?w2:w1,14,true);ems.push_back({V(-8,0,22),3.2f,.6f*pe});lbl.push_back({"stick",b+Y*6});}}
+  }else if(sh=="site"){   // line 6: the old coast from the sea; the viewer picks a place
+   k={{0,V(150,640,1190),V(40,0,20),48,0},{DUR,V(110,560,1030),V(20,0,-20),48,0}};ap=0;G.amp=.8f;R.E.haze=1/7600.f;x0=-520;x1=980;z0=-120;z1=1100;nx=520;nz=440;
+   lbl.push_back({"a",V(430,4,shoreZ(430)-6)});lbl.push_back({"b",V(95,4,shoreZ(95)-40)});lbl.push_back({"c",V(40,3,-800)});lbl.push_back({"nose",V(-560,demH(-560,30)+3,30)});
+   for(int i=0;i<5;i++)masula(d,floatX(V(150+i*70,-.42f,shoreZ(150+i*70)+60+25*H(i)-1.5f*t),-.9f+.4f*i,9,G.t),t+i,3,40+i*9);
+  }else if(sh=="dive"){   // line 10: hill, new channel and the place for the wall from above, then down to the water where the channel is cut
+   k={{0,V(70,470,820),V(-70,0,40),44,0},{DUR*.50f,V(45,330,690),V(-60,0,40),44,0},{DUR,V(-6,12,262),V(-8,3,-40),46,0}};ap=0;G.amp=.8f;R.E.haze=1/7600.f;x0=-560;x1=560;z0=-120;z1=900;nx=480;nz=440;
+   lbl.push_back({"nose",V(-560,demH(-560,30)+3,30)});lbl.push_back({"chan",V(-8,1,90)});lbl.push_back({"bw",V(BW.x,1,BW.z)});
+  }else if(sh=="today3"){   // line 20: today's sand trap in the gap by the south breakwater, and the way its sand goes to RK Beach
+   k={{0,V(-60,1250,1750),V(-60,0,330),42,0},{DUR*.30f,V(60,1330,2000),V(60,0,440),42,0},{DUR*.78f,V(1120,1560,3250),V(1080,0,1130),42,0},{DUR,V(1210,1480,3150),V(1200,0,1200),41,0}};ap=0;
+   static const V q[]={V(-395,5,232),V(-300,5,330),V(-185,5,520),V(-92,5,800),V(120,5,1150),V(520,5,1480),V(980,5,1760),V(1330,5,1890),V(1560,5,shoreZ(1560)+46)};const int n=9;
+   auto at=[&](float u){float f=sat(u)*(n-1);int i=min(n-2,int(f));f-=i;V a=q[max(0,i-1)],b=q[i],c=q[i+1],e=q[min(n-1,i+2)];return (b*2+(c-a)*f+(a*2-b*5+c*4-e)*(f*f)+(b*3-a-c*3+e)*(f*f*f))*.5f;};
+   unsigned am[5];for(int i=0;i<5;i++)am[i]=amberM(d,i);float hd=ez(DUR*.14f,DUR*.68f,t);
+   for(int i=0;i<900;i++){float a=H(i)*6.283f,r=sqrt(H(i+7));float k2=1-.45f*hd;if(H(i+31)>k2)continue;bead(d,V(-395+62*r*cos(a),5+3*H(i+5),232+36*r*sin(a)),mix(5.f,7.5f,H(i+3)),am[i%5],i);}          // the trap
+   for(int i=0;i<1500;i++){float u=frac(H(i)+t*.055f);if(u>hd)continue;V p=at(u),w=at(min(1.f,u+.01f))-p;V s=unit(V(-w.z,0,w.x));p=p+s*((H(i+9)*2-1)*15);p.y=5+3*H(i+5);bead(d,p,mix(5.f,7.5f,H(i+3)),am[i%5],i);}
+   float la=ez(DUR*.62f,DUR*.97f,t);for(int i=0;i<1100;i++){float x=1560+(H(i)*2-1)*330*la;if(la<=.01f||H(i+21)>la)continue;bead(d,V(x,6+3*H(i+5),shoreZ(x)+8+H(i+9)*34),mix(5.f,8.f,H(i+3)),am[i%5],i);}       // the beach
+   if(hd>0&&hd<.985f){V p=at(hd),w=at(min(1.f,hd+.01f))-p;ShipO o1;o1.hull=col(0x2a3438);ship(d,Xf(V(p.x,0,p.z),atan2f(-w.z,w.x),0,0,1.7f),o1);}
+   lbl.push_back({"trap",V(-395,6,232)});lbl.push_back({"rk",V(1653,6,1860)});lbl.push_back({"harbour",V(250,4,330)});R.E.haze=1/8300.f;lbl.push_back({"nose",V(-560,demH(-560,30)+3,30)});
   }else if(sh=="today2"||sh=="port"){
    if(sh=="port")k={{0,V(260,1150,1250),V(60,0,-420),40,0},{DUR,V(160,900,900),V(40,0,-470),40,0}};else k={{0,V(700,1750,3300),V(720,0,760),40,0},{DUR,V(1180,1500,3350),V(1230,0,1250),39,0}};ap=0;
    if(sh=="today2"){unsigned am[5];for(int i=0;i<5;i++)am[i]=amberM(d,i);float gr=ez(.6f,3.2f,t);for(int i=0;i<2600;i++){float q=frac(H(i)+t*.10f);if(q>gr*1.02f)continue;float x=mix(-90.f,1600.f,q),off=mix(150.f,34.f,ss(0.f,.12f,q))*mix(1.f,.25f,ss(.90f,1.f,q))+(H(i+9)*2-1)*17;V p(x,5+3*H(i+5),shoreZ(x)+off*1.41f);bead(d,p,mix(6.5f,9.5f,H(i+3)),am[i%5],i);}}

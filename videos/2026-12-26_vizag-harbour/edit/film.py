@@ -1,13 +1,13 @@
-"""Vizag Harbour, full film. python3 film.py te|en [B|A] [still times ...]   (SRC = folder with the rendered shots)
-Picture is cut to the real voice. Ending B (default): last words are the invitation, then the wave. Ending A: the spoken loop line over the wave."""
+"""Vizag Harbour, full film (script v5). python3 film.py te|en YT|IG [still times ...]   env SRC = rendered shots, VO = voice folder, CUT=a,b = export only that part
+Picture is cut to the real voice. The spoken loop line runs over the last wave; the last frame is the frame before frame one."""
 import cv2,numpy as np,subprocess,sys,json,os,re,itertools,difflib
-LG=sys.argv[1]; TE=LG=='te'; END_A=len(sys.argv)>2 and sys.argv[2]=='A'; STILL=[float(x) for x in sys.argv[3:]]
+LG=sys.argv[1]; TE=LG=='te'; PL=(sys.argv[2] if len(sys.argv)>2 else 'YT').upper(); IG=PL=='IG'; STILL=[float(x) for x in sys.argv[3:]]
 HERE=os.path.dirname(os.path.abspath(__file__))+'/'; V=HERE+'../'; R=V+'../../'; W,H,FPS=1080,1920,24
-SRC=os.environ.get('SRC','/tmp/r2/'); OLD='/tmp/r/'; VO=os.environ.get('VO','/tmp/vo/'); FT='/tmp/ft/'; U='/mnt/user-data/uploads/'
+SRC=os.environ.get('SRC','/tmp/r2/'); OLD='/tmp/r/'; VO=os.environ.get('VO','/tmp/vo2/'); FT='/tmp/ft/'; U='/mnt/user-data/uploads/'
 CA,CB,CC=U+'c7a39c8f-45249.mp4',U+'a9b4ba39-45248.mp4',U+'9b74e31c-45250.mp4'
-L=[l.strip() for l in open(V+f'script_{LG}_v4.txt') if l.strip()]
+L={int(a):b for a,b in (l.rstrip('\n').split('\t') for l in open(V+f'script_{LG}_v5.txt') if l.strip())}; ORD=list(L)
 WT=json.load(open(VO+f'timeline_words_{LG}.json')); S={};E={}
-for g in range(22): q=[x for x in WT if x['g']==g]; S[g+1]=q[0]['s']; E[g+1]=q[-1]['e']
+for g in ORD: q=[x for x in WT if x['g']==g-1]; S[g]=q[0]['s']; E[g]=q[-1]['e']
 nm=lambda q:re.sub(r'[^\w]','',q).replace('\u200c','').lower()
 def wd(g,w,n=0):
     c=[x['s'] for x in WT if x['g']==g-1 and nm(x['w']).startswith(nm(w))]
@@ -16,16 +16,17 @@ def wd(g,w,n=0):
 T_=lambda en,te: te if TE else en
 ease=lambda a:(lambda x:x*x*(3-2*x))(min(1,max(0,a)))
 class Clip:
-    def __init__(s,f,ss=0): s.c=cv2.VideoCapture(f);s.f=s.c.get(5);s.i=-1;s.im=None;s.ss=ss;s.n=int(s.c.get(7));s.name=f; assert s.n>0,f
+    def __init__(s,f,ss=0): s.c=cv2.VideoCapture(f);s.f=s.c.get(5);s.i=-1;s.im=None;s.pv=None;s.ss=ss;s.n=int(s.c.get(7));s.name=f; assert s.n>0,f
     def fr(s,k):
         k=min(s.n-1,max(0,k))
-        if k<s.i or k>s.i+120: s.c.set(1,k);s.i=k-1
+        if k==s.i-1 and s.pv is not None: return s.pv
+        if k<s.i or k>s.i+120: s.c.set(1,k);s.i=k-1;s.im=None
         while s.i<k:
             ok,im=s.c.read()
             if not ok:
                 if s.im is None and k>0: s.c.set(1,0);s.i=-1;return s.fr(k-2)
                 break
-            s.im=im;s.i+=1
+            s.pv=s.im;s.im=im;s.i+=1
         return s.im
     def raw(s,t): return s.fr(int(round((t+s.ss)*s.f)))
     def at(s,t): return cv2.resize(s.raw(t),(W,H),interpolation=cv2.INTER_LANCZOS4)
@@ -64,35 +65,58 @@ def wave_wipe(a,b,u,seed=0):
     o=o*(1-k*m)+tq*k*m; o=o*(1-.94*f)+np.array([232,240,236])*.94*f; return np.clip(o,0,255).astype(np.uint8)
 mixf=lambda a,b,k:cv2.addWeighted(a,1-k,b,k,0)
 # ---- real RK Beach, 4K, full-height crop following the shore; graded gently towards the film's warm light
+grade=lambda im,m=(.97,1.05,1.13),k=1.10:np.clip(im.astype(np.float32)*np.array(m)*k-4,0,255).astype(np.uint8)
+TRK={k:sorted((int(a),b) for a,b in v.items()) for k,v in json.load(open(VO+'track.json')).items()}
+RATE=.55
+def rk_src(t): L_=END-rk0; return max(0,20.2-L_*RATE)+t*RATE, 2080+545*ease(t/2.4)
 def rk(t):
-    L=END-rk0; im=C('rk',FT+'E4k.mp4',max(6,min(11.3,20.2-L))).raw(t); x=int(1850+775*(1-(1-min(1,t/5.5))**2)); im=cv2.resize(im[:,x:x+1215],(W,H),interpolation=cv2.INTER_AREA)
-    return np.clip(im.astype(np.float32)*np.array([.97,1.05,1.13])*1.10-4,0,255).astype(np.uint8)
+    st,x=rk_src(t); q=st*C('rk',FT+'E4k.mp4').f; a=C('rk').fr(int(q)); b=C('rk').fr(int(q)+1); im=cv2.addWeighted(a,1-q%1,b,q%1,0); return grade(cv2.resize(cv2.warpAffine(im,np.float32([[1,0,-x],[0,1,0]]),(1215,2160),flags=cv2.INTER_LINEAR),(W,H),interpolation=cv2.INTER_AREA))
+def rk_pt(key,t):
+    st,x=rk_src(t); k=st*30000/1001; q=TRK[key]; X=np.interp(k,[a for a,_ in q],[b[0] for _,b in q]); Y=np.interp(k,[a for a,_ in q],[b[1] for _,b in q]); return (X-x)*W/1215,Y*H/2160
+def rkA(u): im=C('rkA',FT+'E4k.mp4').raw(.3+u); x=760+50*u; return grade(cv2.resize(cv2.warpAffine(im,np.float32([[1,0,-x],[0,1,0]]),(1215,2160),flags=cv2.INTER_LINEAR),(W,H),interpolation=cv2.INTER_AREA))
+# ---- real photos: a slow move inside the photo (position of the frame centre and its width in photo pixels)
+PHD=VO+'ph/'; _ph={}
+def photo(n,cx,cy,w):
+    if n not in _ph: im=cv2.imread(PHD+n+'.jpg'); _ph[n]=[im,cv2.resize(im,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA)]
+    z=W/w; im=_ph[n][0]; h=w*H/W; cx=min(im.shape[1]-w/2,max(w/2,cx)); cy=min(im.shape[0]-h/2,max(h/2,cy)); f=1
+    if z<.75: im=_ph[n][1]; f=.5
+    return cv2.warpAffine(im,np.float32([[z/f,0,W/2-cx*z],[0,z/f,H/2-cy*z]]),(W,H),flags=cv2.INTER_CUBIC if z>.75 else cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+NX=lambda u:(1250+800*ease(u/3.2),1224+250*ease((u-.6)/4.5),1377-420*ease((u-.6)/4.5))
+def f_nose(t): return grade(photo('nose',*NX(t-nose0)),(.93,1.02,1.09),1.06)
+def nose_pt(x,y,t): cx,cy,w=NX(t-nose0); h=w*H/W; cx=min(3264-w/2,max(w/2,cx)); cy=min(2448-h/2,max(h/2,cy)); return (x-cx)*W/w+W/2,(y-cy)*W/w+H/2
+def f_prt(t): u=t-prt0; return grade(photo('port',1500+260*ease(u/3.2),1536,1728-120*ease(u/3.2)),(.97,1.0,1.05),1.02)
 # ---- cut list
 SH=[]; cut=lambda g,d=.12:S[g]-d
 def shot(n,a,b,f): SH.append((n,a,b,f))
-mid5=wd(5,T_('But','కానీ'))-.10; wall0=wd(13,T_('We','అలలని'))-.12; dr=wd(16,T_('Dredgers','డ్రెడ్జర్లు'))-.10; port0=wd(18,T_('but','కానీ'))-.10; now=wd(20,T_('Today','ఇప్పుడు'))-.10; rk0=wd(20,T_('save','తిరిగి'),1 if not TE else 0)-.05
-c3,c4,c6,c7,c8,c10,c12,c14,c15,c16,c17,c18,c19,c20,c21=[cut(i) for i in(3,4,6,7,8,10,12,14,15,16,17,18,19,20,21)]
-TAIL=1.05 if not END_A else E[22]-S[22]+1.0
-t21=E[21]+.18; END=t21+(.50 if not END_A else E[22]-S[22]+.55)
+mid5=wd(5,T_('But','కానీ'))-.10; wall0=wd(13,T_('We','అలలని'))-.12; dr=wd(16,T_('Dredgers','డ్రెడ్జర్లు'))-.10; port0=wd(18,T_('but','కానీ'))-.10; now=wd(20,T_('Today','ఇప్పుడు'))-.10
+c3,c31,c6,c7,c8,c10,c12,c14,c15,c16,c17,c18,c19,c20,c21=[cut(i) for i in(3,31,6,7,8,10,12,14,15,16,17,18,19,20,21)]
+nose0=wd(31,T_('See','దూరంగా'))-.12; prt0=wd(31,T_('Ships','ఓడలు'))-.10; c32=S[32]-.14; yr=wd(4,T_('hundred','వందేళ్లు')); c4=wd(4,T_('Vizag','వైజాగ్'))-.12
+dv=wd(10,T_('Our','మన'))-.08; rk0=(wd(20,'తిరిగి')+.15 if TE else E[20]+.12)
+END=E[22]+.34; PRE=30/24
 shot('hook',0,c3,lambda t:C('hook').at(t))
 def f_rew(t):
-    u=t-c3; im=C('rewind').at(u); im=blur(im,3.2*ease((u-.1)/.5)*(1-ease((u-(c4-c3-.5))/.45))); return draw_card(im,u-.1,c4-c3-.15,hl=wd(3,T_("Vizag",'వైజాగ్'))-c3-.2)
-shot('rewind',c3,c4,f_rew)
-shot('boat',c4,mid5,lambda t:C('boat').at(warp(t,[(c4,0),(mid5,min(11.85,mid5-c4) if mid5-c4>10.2 else 11.7)])))
-shot('clipA',mid5,c6,lambda t:C('A',CA,3.0).at(t-mid5))
-stick=wd(7,T_('two','రెండు')); wrev=[(c6,0),(c7,5.8),(wd(7,T_('A','వెనకాల'))-.1,8.9),(wd(7,T_('Except','కానీ')),12.0),(stick,13.0),(c8,17.1)]
-def f_rev(t):
-    q=warp(t,wrev); k=ease((q-5.0)/1.3)
+    u=t-c3; im=C('rewind').at(u); im=blur(im,3.2*ease((u-.1)/.5)*(1-ease((u-(c31-c3-.5))/.45))); return draw_card(im,u-.1,c31-c3-.15,hl=wd(3,T_("Vizag",'వైజాగ్'))-c3-.2)
+shot('rewind',c3,c31,f_rew)
+shot('rkA',c31,nose0,lambda t:rkA(t-c31)); shot('nose',nose0,prt0,f_nose); shot('prt',prt0,c32,f_prt)
+# today's city from above, then the same view a hundred years earlier
+wtd=[(c32,0.),(yr-.1,5.0),(c4,6.75)]
+def f_td(t):
+    q=warp(t,wtd); k=ease((t-yr+.05)/.95)
     if k<=0: return C('today').at(q)
-    b=C('reveal').at(q-4.5); return b if k>=1 else mixf(C('today').at(min(q,6.85)),b,k)
-shot('reveal',c6,c8,f_rev)
+    b=C('reveal').at(max(0,q-4.5)); return b if k>=1 else mixf(C('today').at(min(q,6.9)),b,k)
+shot('td',c32,c4,f_td)
+wbt=[(c4,max(0,11.75-(mid5-c4)*1.22)),(mid5,11.75)]; shot('boat',c4,mid5,lambda t:C('boat').at(warp(t,wbt)))
+shot('clipA',mid5,c6,lambda t:C('A',CA,3.0).at(t-mid5))
+shot('site',c6,c7,lambda t:C('site').at(t-c6))
+stick=wd(7,T_('two','రెండు')); wrev=[(c7,6.6),(wd(7,T_('A','వెనకాల'))-.05,8.8),*([] if TE else [(wd(7,'swamp')+.45,11.2)]),(wd(7,T_('Except','కానీ')),12.0),(stick,13.0),(c8,17.1)]
+shot('reveal',c7,c8,lambda t:C('reveal').at(warp(t,wrev)-4.5))
 pushD=2.8; bl=c10-c8-pushD; b0=max(0,5.9-bl)
 def f_B(t):
     u=t-c8
     if u<bl: return C('B',CB).at(min(5.9,b0+u*(5.9-b0)/bl))
     q=u-bl; im=C('push',OLD+'push.mp4').at(q); return mixf(C('B',CB).at(5.9),im,q/.21) if q<.21 else im
 shot('clipB',c8,c10,f_B)
-shot('channel',c10,c12,lambda t:C('channel').at(warp(t,[(c10,0),(c12,min(13.3,max(12.6,c12-c10)))])))
+wch=[(dv,1.7),(c12,13.3)]; shot('dive',c10,dv,lambda t:C('dive').at(warp(t,[(c10,0),(dv,2.38)]))); shot('channel',dv,c12,lambda t:C('channel').at(warp(t,wch)))
 shot('pit',c12,wall0,lambda t:C('pit').at(warp(t,[(c12,0),(S[13],6.3),(wall0,6.3+min(3.2,max(2.6,wall0-S[13])))])))
 shot('wall',wall0,c14,lambda t:C('wall').at(t-wall0))
 shot('tow',c14,c15,lambda t:C('tow').at(warp(t,[(c14,0),(c15,min(9.8,max(9.0,c15-c14)))])))
@@ -101,16 +125,16 @@ shot('system',c16,dr,lambda t:C('system').at(warp(t,[(c16,0),(dr,4.95)])))
 shot('section',dr,c17,lambda t:C('section').at(warp(t,[(dr,.2),(c17,min(5.7,max(4.9,c17-dr+.2)))])))
 shot('arrive',c17,c18,lambda t:C('arrive').at(warp(t,[(c17,0),(c18,9.9)])))
 shot('clipC',c18,port0,lambda t:C('C',CC,.5 if TE else .7).at(t-c18))
-shot('port',port0,c19,lambda t:C('port').at(t-port0))
+shot('port',port0,c19,lambda t:C('port2').at(t-port0))
 shot('shore',c19,c20,lambda t:C('shore').at(warp(t,[(c19,0),(c20,7.05)])))
 shot('caught',c20,now,lambda t:C('caught').at(t-c20))
-shot('today2',now,rk0,lambda t:C('today2').at(warp(t,[(now,0.4),(rk0,max(3.4,rk0-now+.4))])))
+w3=[(now,.25),(rk0,5.95)]; shot('today3',now,rk0,lambda t:C('today3').at(warp(t,w3)))
 def f_end(t):
     u=t-rk0; im=rk(u); v=t-(c21+.15)
     if v>-.05: im=draw_card(im,v,99,hl=wd(21,T_('one','కామెంట్'))-c21-.1,cy0=.665,zoom=False,out=False)
     return im
 shot('rk',rk0,9999,f_end)
-WIPE={'rewind','channel','rk','section'}; DISS={'clipA':.30,'today2':.45,'caught':.35,'port':.35,'clipC':.30,'shore':.35}
+WIPE={'rewind','rkA','channel','rk','section'}; DISS={'clipA':.30,'today3':.45,'caught':.35,'port':.35,'clipC':.30,'shore':.35,'nose':.30,'prt':.30,'td':.35,'boat':.40,'site':.30,'reveal':.45}
 def base(t):
     for i,(n,a,b,f) in enumerate(SH):
         if a<=t<b:
@@ -120,9 +144,8 @@ def base(t):
             elif i+1<len(SH) and SH[i+1][0] in WIPE and b-t<.36: im=wave_wipe(im,SH[i+1][3](b+.001),.5-(b-t)/.72,i+1)
             return im
 def frame(t):
-    LP=.22   # the film opens on the last fifth of the same wave it ends on, so the loop has no seam
-    if t<LP: return wave_wipe(f_end(END-.001),C('hook').at(t),.74+.30*t/LP,7)
-    if t>END-.50: return wave_wipe(base(t),C('hook').at(0),.74*(t-(END-.50))/.50,7)
+    # the wave uncovers the last 1.25 s before frame one, and has left the picture before the end: the join is two neighbouring frames of one shot
+    if t>END-1.15: return wave_wipe(base(t),C('pre').at(t-(END-PRE)),1.06*(t-(END-1.15))/.85,7) if t<END-.30 else C('pre').at(t-(END-PRE))
     return base(t)
 # ---- words on screen
 EV=[]; PINS=[]; lab_xy={}; ts=lambda x:f"{int(x//3600)}:{int(x%3600//60):02d}:{x%60:05.2f}"; AMB='{\\c&H0024B2FF&}'
@@ -131,7 +154,7 @@ def ev(a,b,s,x=60,y=230,st='Chip'):
 def phrases(line):
     ph=[]; LIM=28 if TE else 27
     for s in re.split(r'(?<=[.?!])\s+',line):
-        w=s.split(); k=max(1,-(-len(s)//LIM)); best=None
+        w=s.split(); k=max(1,-(-len(s)//LIM)) if s!='The next one could be yours.' else 1; best=None
         for c in itertools.combinations(range(1,len(w)),k-1):
             q=[' '.join(w[a:b]) for a,b in zip((0,)+c,c+(len(w),))]
             bad=('డెబ్బై','మూడు','రెండు','పది','ఒక','ఈ','ఏడాదికి','దాదాపు','మీ','మన','ఆ','the','a','an','of','to','in','for','from','and','her','its','this','your','our','two','one','three','seventy-two','be','is','was','San','SS','Nagpur','Bengal')
@@ -140,7 +163,7 @@ def phrases(line):
         ph+=best[1]
     return ph
 def say(g,y=1640):
-    w=[x for x in WT if x['g']==g-1]; line=L[g-1]; dw=line.split(); st=[None]*len(dw)
+    w=[x for x in WT if x['g']==g-1]; line=L[g]; dw=line.split(); st=[None]*len(dw)
     for bl_ in difflib.SequenceMatcher(None,[nm(q) for q in dw],[nm(x['w']) for x in w],autojunk=False).get_matching_blocks():
         for j in range(bl_.size): st[bl_.a+j]=w[bl_.b+j]['s']
     if st[0] is None: st[0]=S[g]
@@ -148,9 +171,9 @@ def say(g,y=1640):
         if st[i] is None: j=next((k for k in range(i,len(dw)) if st[k] is not None),None); st[i]=(st[i-1]+(st[j] if j else E[g]))/2
     ph=phrases(line); k=0; T0=[]
     for p in ph: T0.append(st[k]); k+=len(p.split())
-    nxt=S.get(g+1,9999)-.06
+    nxt=S[ORD[ORD.index(g)+1]]-.06 if g!=ORD[-1] else END
     for i,p in enumerate(ph):
-        en=T0[i+1]-.05 if i+1<len(ph) else min(nxt,E[g]+.25); EV.append(f"Dialogue: 2,{ts(max(0,T0[i]-.05))},{ts(en)},Cap,,0,0,0,,{{\\an5\\pos(540,{y})\\fad(50,30)}}{p}")
+        en=T0[i+1]-.05 if i+1<len(ph) else (nxt if g==21 else min(nxt,E[g]+.25)); EV.append(f"Dialogue: 2,{ts(max(0,T0[i]-.05))},{ts(en)},Cap,,0,0,0,,{{\\an5\\pos(540,{y})\\fad(50,30)}}{p}")
 def labels(n):
     d={}; p=(SRC if os.path.exists(SRC+n+'.mp4') else OLD)+f'lbl_{n}.txt'
     if os.path.exists(p):
@@ -158,12 +181,12 @@ def labels(n):
             x=l.split()
             if x and x[0]=='LBL': d[(int(x[1]),x[2])]=(float(x[3])*W,float(x[4])*H)
     return d
-def pin(n,key,text,a,b,x,y,tm,amber=False,w=330,clampx=None,first=0):
+def pin(n,key,text,a,b,x,y,tm,amber=False,w=330,clampx=None,first=0,st='Chip',dy=84,fn=None):
     """text box with a line to a real point of the 3D world; tm(t) = time inside the rendered shot"""
-    lb=labels(n); ev(a,b,(AMB if amber else '')+text,x,y); X,Y=x+w/2,y+84
+    lb=labels(n) if fn is None else {}; ev(a,b,(AMB if amber else '')+text,x,y,st); X,Y=x+w/2,y+dy
     def f(im,t):
         if not a<=t<b: return im
-        k=int(round(tm(t)*24)); p=lb.get((k,key)) or lb.get((k-1,key)) or lb.get((k+1,key))
+        k=int(round(tm(t)*24)) if tm else 0; p=fn(t) if fn else (lb.get((k,key)) or lb.get((k-1,key)) or lb.get((k+1,key)))
         if p is None: return im
         px,py=p
         if clampx: px=min(clampx*W,max((1-clampx)*W,px))
@@ -173,11 +196,10 @@ def pin(n,key,text,a,b,x,y,tm,amber=False,w=330,clampx=None,first=0):
         for rd,cc in((13,(20,18,16)),(9,col)): cv2.circle(ov,B_,rd,cc,-1,cv2.LINE_AA)
         return cv2.addWeighted(ov,g,im,1-g,0)
     PINS.append(f)
-for g in range(1,22): say(g)
-if END_A: say(22)
+for g in ORD: say(g)
 REC=T_('RECONSTRUCTION','పునర్నిర్మాణ దృశ్యం'); ILL=T_('ILLUSTRATION','ఉదాహరణ దృశ్యం'); SIM=T_('SIMPLIFIED MODEL · NOT TO SCALE','సులభంగా చూపిన నమూనా'); SAT=T_('VIZAG TODAY · SATELLITE','ఈరోజు వైజాగ్ · శాటిలైట్')
 SMC='Contains modified Copernicus Sentinel data 2026'
-for a,b,s in((.3,c3,REC),(c4+.2,mid5,REC),(mid5+.1,c6,ILL),(c8+.1,c10-.3,ILL),(c10+.4,wall0,SIM),(wall0,c16,REC),(c16,c17,SIM),(c17,c18,REC),(c18+.1,port0,ILL),(c19+.2,now,SIM)): ev(a,b,s,60,150,'Small')
+for a,b,s in((.3,c3,REC),(c4+.2,mid5,REC),(mid5+.1,c6,ILL),(c8+.1,c10-.3,ILL),(c10+.1,wall0,SIM),(wall0,c16,REC),(c16,c17,SIM),(c17,c18,REC),(c18+.1,port0,ILL),(c19+.2,now,SIM)): ev(a,b,s,60,150,'Small')
 t0=wd(2,T_('They','రెండు'))-.1
 ev(t0,c3-.35,T_('SS JANUS','ఎస్ఎస్ జానస్'),640,420); ev(t0+.7,c3-.35,T_('WELLESDON','వెల్లెస్‌డన్'),70,560)
 def hookpins(im,t):
@@ -197,14 +219,35 @@ def hookpins(im,t):
 labels_h=labels('hook'); wellY=lambda t:.515*H
 PINS.append(hookpins)
 ev(c4+.3,c4+3.3,AMB+T_('BEFORE THE HARBOUR','హార్బర్ కట్టకముందు')); ev(wd(5,T_('manganese','మాంగనీస్'))-.1,c6,AMB+T_('MANGANESE ORE','మాంగనీస్ ఖనిజం'))
-xf=next(t for t in np.arange(c6,c8,.02) if warp(t,wrev)>5.5)
-ev(c6+.1,xf,SAT,60,150,'Small'); ev(c6+.1,xf,SMC,60,1850,'Tiny'); ev(xf,c8-.05,T_('THE SAME PLACE, 1920s · RECONSTRUCTION','అదే చోటు, 1920లలో · పునర్నిర్మాణ దృశ్యం'),60,150,'Small')
-tr=lambda t:warp(t,wrev); trv=lambda t:warp(t,wrev)
-pin('today','rk',T_('RK BEACH','RK బీచ్'),c6+.5,c6+(c7-c6)*.62,650,360,tr,w=260); pin('today','nose',T_("DOLPHIN'S NOSE",'డాల్ఫిన్స్ నోస్'),c6+.9,xf-.1,60,260,tr,w=400)
-nz=wd(7,T_("Dolphin's",'డాల్ఫిన్స్'))-.1; pin('reveal','nose',T_("DOLPHIN'S NOSE",'డాల్ఫిన్స్ నోస్'),max(nz,xf+.2),wd(7,T_('A','వెనకాల'))+.3,60,300,trv,w=400)
-pin('reveal','swamp',T_('SWAMP','చిత్తడి నేల'),wd(7,T_('swamp','చిత్తడి'))-.3,wd(7,T_('Except','కానీ'))-.1,640,300,trv,w=270); pin('reveal','stick',T_('2–3 FEET AT TIMES','కొన్నిసార్లు 2–3 అడుగులే'),stick-.1,c8-.05,300,420,trv,amber=True,w=480)
+BES=T_('SEEN FROM BESIDE RK BEACH · TODAY','RK బీచ్ పక్క నుంచి · ఈరోజు')
+ev(c31+.15,nose0,T_('RK BEACH · TODAY','RK బీచ్ · ఈరోజు'),60,150,'Small'); ev(c31+.15,nose0,'FOOTAGE: LENSKACHAKKAR / PEXELS',60,1850,'Tiny')
+ev(nose0,prt0,BES,60,150,'Small'); ev(nose0,prt0,'PHOTOS: VIZAG EXPLORE, YOGI RAVI TEJA YEDLA / UNSPLASH',60,1850,'Tiny')
+lit0=wd(31,T_('lighthouse','లైట్'))-.05; dn0=wd(31,T_("Dolphin's",'డాల్ఫిన్స్'))-.1
+pin('','',T_("DOLPHIN'S NOSE",'డాల్ఫిన్స్ నోస్'),dn0,prt0-.05,560,1330,None,w=430,dy=-18,fn=lambda t:nose_pt(2060,1560,t))
+LI=cv2.imread(PHD+'light.jpg')[40:1440,350:1750]; LI=cv2.resize(LI,(520,520),interpolation=cv2.INTER_AREA); LM=np.zeros((520,520),np.uint8); cv2.circle(LM,(260,260),250,255,-1,cv2.LINE_AA)
+def litpin(im,t):   # the lighthouse itself, opened out of its real place on the hill
+    a,b=lit0,prt0-.05
+    if not a<=t<b: return im
+    g=ease((t-a)/.35)*ease((b-t)/.2); px,py=nose_pt(1835,1497,t); cx,cy,r=360+(px-360)*(1-g),640+(py-640)*(1-g),max(4,int(250*g)); ov=im.copy()
+    for wdt,cc in((10,(20,18,16)),(4,(255,255,255))): cv2.line(ov,(int(cx),int(cy)),(int(px),int(py)),cc,wdt,cv2.LINE_AA)
+    cv2.circle(ov,(int(px),int(py)),9,(255,255,255),-1,cv2.LINE_AA); q=r*2; L_=cv2.resize(LI,(q,q),interpolation=cv2.INTER_AREA); M_=cv2.resize(LM,(q,q),interpolation=cv2.INTER_AREA)[...,None].astype(np.float32)/255; y0,x0=int(cy)-r,int(cx)-r
+    if y0>=0 and x0>=0: ov[y0:y0+q,x0:x0+q]=(ov[y0:y0+q,x0:x0+q]*(1-M_)+L_*M_).astype(np.uint8)
+    cv2.circle(ov,(int(cx),int(cy)),r,(255,255,255),6,cv2.LINE_AA); return cv2.addWeighted(ov,min(1,g*1.6),im,1-min(1,g*1.6),0)
+PINS.append(litpin)
+ev(prt0+.05,c32,T_('VIZAG PORT FROM ROSS HILL · TODAY','రాస్ హిల్ నుంచి వైజాగ్ పోర్ట్ · ఈరోజు'),60,150,'Small'); ev(prt0+.05,c32,'PHOTO: VIZAG EXPLORE / UNSPLASH',60,1850,'Tiny'); ev(prt0+.25,c32,AMB+T_('THE WAY INTO THE PORT','పోర్ట్‌లోకి వెళ్లే దారి'),60,240)
+td=lambda t:warp(t,wtd); tdx=yr+.1
+ev(c32+.1,tdx,SAT,60,150,'Small'); ev(c32+.1,tdx,SMC,60,1850,'Tiny'); ev(tdx+.1,c4,T_('THE SAME PLACE, 1920s · RECONSTRUCTION','అదే చోటు, 1920లలో · పునర్నిర్మాణ దృశ్యం'),60,150,'Small')
+for i_,(key,tx,x,y,w,am) in enumerate((('rk',T_('RK BEACH','RK బీచ్'),700,1180,170,True),('nose',T_("DOLPHIN'S NOSE",'డాల్ఫిన్స్ నోస్'),60,330,300,False),('mouth',T_('PORT ENTRANCE','పోర్ట్ ముఖద్వారం'),390,230,300,True),('inner',T_('INNER HARBOUR','ఇన్నర్ హార్బర్'),730,330,290,False),('outer',T_("TODAY'S OUTER HARBOUR",'ఈరోజు అవుటర్ హార్బర్'),90,1180,440,False))):
+    pin('today',key,tx,c32+.2+.24*i_,tdx-.05 if key!='rk' else next(t for t in np.arange(c32,c4,.02) if td(t)>2.25),x,y,td,amber=am,w=w,st='Small',dy=56 if y<900 else -14,clampx=.96 if key=='rk' else None)
+sx=S[6]+.2; q6=wd(6,T_('Where','మీరైతే'))-.15; sm=lambda t:t-c6
+ev(c6+.1,q6-.05,REC,60,150,'Small'); ev(q6,c7-.1,T_('YOUR PICK · AN ILLUSTRATION','మీరే ఎంచుకోండి · ఊహాత్మకం'),60,150,'Small')
+for i_,(key,tx,x,y,w) in enumerate((('a',T_('1 · OPEN BEACH','1 · తెరిచిన తీరం'),620,1330,400),('b',T_('2 · TOWN SHORE','2 · ఊరి ఒడ్డు'),330,1180,400),('c',T_('3 · BEHIND THE HILL','3 · కొండ వెనక'),420,330,500))):
+    pin('site',key,tx,q6+.28*i_,c7-.08,x,y,sm,amber=True,w=w,dy=84 if y<900 else -18,clampx=.95)
+tr=trv=lambda t:warp(t,wrev)
+ev(c7,c8-.05,T_('THE SAME PLACE, 1920s · RECONSTRUCTION','అదే చోటు, 1920లలో · పునర్నిర్మాణ దృశ్యం'),60,150,'Small')
+pin('reveal','swamp',T_('SWAMP','చిత్తడి నేల'),wd(7,T_('swamp','చిత్తడి'))+T_(.2,-.3),wd(7,T_('Except','కానీ'))-.1,640,300,trv,w=270); pin('reveal','stick',T_('2–3 FEET AT TIMES','కొన్నిసార్లు 2–3 అడుగులే'),stick-.1,c8-.05,300,420,trv,amber=True,w=480)
 ev(c8+.9,c10-pushD-.3,AMB+T_('SWAMP TO HARBOUR','చిత్తడి నేల నుంచి హార్బర్')); ev(c8+.9,c10-pushD-.3,'1927–1933',60,330,'Small')
-ev(c10+.7,S[11]+.5,T_('SHIP CHANNEL','ఓడల దారి')); ev(wd(11,T_('about','ఏడాదికి'))-.1,c12-.1,T_('ONE OLD ESTIMATE','పాత అంచనా'),60,330,'Small'); ev(wd(11,T_('about','ఏడాదికి'))-.1,c12-.1,AMB+T_('≈ 1 MILLION TONS OF SAND A YEAR'.replace('≈ ','ABOUT '),'ఏడాదికి దాదాపు 10 లక్షల టన్నుల ఇసుక'))
+wdv=lambda t:warp(t,[(c10,0),(dv,2.38)]); pin('dive','chan',T_('OUR NEW CHANNEL','మన కొత్త దారి'),c10+.2,dv-.35,480,300,wdv,w=500); ev(dv+.5,S[11]+.5,T_('SHIP CHANNEL','ఓడల దారి')); ev(wd(11,T_('about','ఏడాదికి'))-.1,c12-.1,T_('ONE OLD ESTIMATE','పాత అంచనా'),60,330,'Small'); ev(wd(11,T_('about','ఏడాదికి'))-.1,c12-.1,AMB+T_('≈ 1 MILLION TONS OF SAND A YEAR'.replace('≈ ','ABOUT '),'ఏడాదికి దాదాపు 10 లక్షల టన్నుల ఇసుక'))
 tp=lambda t:warp(t,[(c12,0),(S[13],6.3),(wall0,6.3+min(3.2,max(2.6,wall0-S[13])))])
 pin('pit','trap',T_('SAND TRAP','ఇసుక గొయ్యి'),wd(12,T_('deep','లోతైన')),S[13]-.1,90,300,tp,amber=True); pin('wall','bw',T_('A WALL HERE?','ఇక్కడ గోడ?'),wall0+1.0,c14-.1,330,420,lambda t:t-wall0,amber=True,w=360)
 j1=wd(14,T_('This','ఇదే'))-.1; j2=wd(14,T_('seventy-two','డెబ్బై'))-.1; j3=wd(14,T_('three','మూడు'))-.1
@@ -219,10 +262,39 @@ ev(port0+.1,c19-.1,SAT,60,150,'Small'); ev(port0+.1,c19-.1,SMC,60,1850,'Tiny'); 
 tsq=lambda t:warp(t,[(c19,0),(c20,7.05)])
 pin('shore','trap',T_('SAND STOPS HERE','ఇసుక ఇక్కడే ఆగింది'),wd(19,T_('With','హార్బర్'))-.1-1.2,wd(19,T_('With','హార్బర్'))+.9,60,300,tsq,amber=True,w=480); pin('shore','line',T_('THE OLD BEACH LINE','పాత తీరం గీత'),wd(19,T_('And','తీరం'))-.1,c20-.1,470,330,tsq,amber=True,w=430)
 pin('caught','trap',T_('SAND TRAP','ఇసుక గొయ్యి'),c20+.3,now-.1,420,330,lambda t:t-c20,amber=True)
-t2=lambda t:warp(t,[(now,0.4),(rk0,max(3.4,rk0-now+.4))]); ev(now+.2,rk0,SAT,60,150,'Small'); ev(now+.2,rk0,SMC,60,1850,'Tiny')
-pin('today2','harbour',T_("HARBOUR",'హార్బర్'),now+.2,rk0-.05,60,260,t2,w=260,clampx=.97); pin('today2','rk',T_('RK BEACH','RK బీచ్'),wd(20,T_('pump','ఆర్కే'))-.1,rk0-.05,640,360,t2,amber=True,w=270,clampx=.93)
-ev(rk0+.3,END-.55,T_('RK BEACH, VIZAG · TODAY','RK బీచ్, వైజాగ్ · ఈరోజు'),60,150,'Small'); ev(rk0+.3,END-.55,'FOOTAGE: LENSKACHAKKAR / PEXELS',60,1850,'Tiny')
-ev(wd(21,T_('Does','మీ'))-.05,END-.55,AMB+T_('WHAT IS YOUR TOWN\'S STORY?','మీ ఊరి కథ ఏంటి?'),60,240); ev(wd(21,T_('Tell','కామెంట్'),0 if not TE else 1)-.05,END-.55,T_('TELL US IN THE COMMENTS','కామెంట్‌లో చెప్పండి'),60,345,'Small')
+t3=lambda t:warp(t,w3); ev(now+.2,rk0,SAT,60,150,'Small'); ev(now+.2,rk0,SMC,60,1850,'Tiny')
+pin('today3','trap',T_("TODAY'S SAND TRAP",'ఈరోజు ఇసుక గొయ్యి'),now+.25,now+(rk0-now)*.52,60,1010,t3,amber=True,w=420,dy=-18); pin('today3','rk',T_('RK BEACH','RK బీచ్'),now+(rk0-now)*.60,rk0-.05,640,300,t3,w=270,clampx=.94)
+ev(now+(rk0-now)*.30,rk0-.05,T_('MOVED BY DREDGER AND PIPE','డ్రెడ్జర్, పైప్‌తో తరలిస్తారు'),60,1400,'Small')
+ev(rk0+.3,END-1.2,T_('RK BEACH, VIZAG · TODAY','RK బీచ్, వైజాగ్ · ఈరోజు'),60,150,'Small'); ev(rk0+.3,END-1.2,'FOOTAGE: LENSKACHAKKAR / PEXELS',60,1850,'Tiny')
+pin('','',T_('TU-142 AIRCRAFT MUSEUM','TU-142 విమాన మ్యూజియం'),rk0+.9,c21+.1,330,420,None,w=640,fn=lambda t:rk_pt('tu',t-rk0),st='Small',dy=56,clampx=.97); pin('','',T_('INS KURSURA SUBMARINE','INS కురుసుర జలాంతర్గామి'),rk0+1.2,c21+.1,330,1230,None,amber=True,w=640,fn=lambda t:rk_pt('sub',t-rk0),st='Small',dy=-14,clampx=.97)
+ev(wd(21,T_('Does','మీ'))-.05,END-1.2,AMB+T_('WHAT IS YOUR TOWN\'S STORY?','మీ ఊరి కథ ఏంటి?'),60,240); ev(wd(21,T_('Tell','కామెంట్'),0 if not TE else 1)-.05,END-1.2,T_('TELL US IN THE COMMENTS','కామెంట్‌లో చెప్పండి'),60,345,'Small')
+# ---- like, share, subscribe / follow: small badges, drawn for each platform
+import cairocffi as cairo,math
+def overlay(img,draw):
+    sf_=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H); c=cairo.Context(sf_); draw(c); sf_.flush(); a=np.frombuffer(bytes(sf_.get_data()),np.uint8).reshape(H,W,4); al=a[:,:,3:4].astype(np.float32)/255
+    return (img.astype(np.float32)*(1-al)+a[:,:,:3].astype(np.float32)).clip(0,255).astype(np.uint8)
+def thumb(c,x,y,s):
+    c.save();c.translate(x,y);c.scale(s,s);c.rectangle(-30,-6,14,38);c.fill();c.move_to(-12,-6);c.line_to(-2,-30);c.curve_to(2,-44,18,-42,14,-24);c.line_to(10,-8);c.line_to(30,-8);c.curve_to(40,-8,40,2,34,6);c.curve_to(40,10,38,18,32,20);c.curve_to(36,24,34,31,28,32);c.line_to(-12,32);c.close_path();c.fill();c.restore()
+def heart(c,x,y,s): c.save();c.translate(x,y);c.scale(s,s);c.move_to(0,30);c.curve_to(-46,0,-30,-36,0,-14);c.curve_to(30,-36,46,0,0,30);c.close_path();c.fill();c.restore()
+def yt_share(c,x,y,s): c.save();c.translate(x,y);c.scale(s,s);c.move_to(-30,24);c.curve_to(-26,-6,-6,-14,10,-14);c.line_to(10,-32);c.line_to(38,-2);c.line_to(10,26);c.line_to(10,8);c.curve_to(-8,8,-22,12,-30,24);c.close_path();c.fill();c.restore()
+def ig_share(c,x,y,s): c.save();c.translate(x,y);c.scale(s,s);c.move_to(-34,-4);c.line_to(34,-30);c.line_to(10,32);c.line_to(0,6);c.close_path();c.fill();c.set_source_rgba(.08,.07,.06,.9);c.set_line_width(3);c.move_to(0,6);c.line_to(34,-30);c.stroke();c.restore()
+def badge(t0,icon,x,y,tap=.55,D=1.9):
+    def f(im,t):
+        u=t-t0
+        if not 0<=u<D: return im
+        def d(c):
+            a=min(1,u/.15,(D-u)/.25); sc=1+.18*math.exp(-((u-tap)/.08)**2)-.08*(1-min(1,u/.15)); c.set_source_rgba(.07,.07,.06,.62*a); c.arc(x,y,78*sc,0,2*math.pi); c.fill(); c.set_source_rgba(1,.70,.14,a); icon(c,x,y,1.5*sc); r=(u-tap)/.45
+            if 0<r<1: c.set_source_rgba(1,.70,.14,.7*(1-r)*a); c.set_line_width(5); c.arc(x,y,78+80*r,0,2*math.pi); c.stroke()
+        return overlay(im,d)
+    PINS.append(f)
+tl=wd(32,T_('like','లైక్'))-.35; tsh=wd(181,T_('Share','పంపండి'))-.35; badge(tl,heart if IG else thumb,540,1480); badge(tsh,ig_share if IG else yt_share,540,1480)
+AVA=cv2.imread(R+'brand/avatars/'+('why_telugu_profile_2160.png' if TE else 'why_profile_2160.png')); AVA=cv2.resize(AVA,(120,120),interpolation=cv2.INTER_AREA); AVM=np.zeros((120,120),np.uint8); cv2.circle(AVM,(60,60),59,255,-1,cv2.LINE_AA)
+ts0=c8+1.0; ts1=min(c10-pushD-.15,ts0+3.0); SUBT=T_('FOLLOW FOR MORE CITY STORIES','మరిన్ని ఊరి కథలకి ఫాలో అవ్వండి') if IG else T_('SUBSCRIBE FOR MORE CITY STORIES','మరిన్ని ఊరి కథలకి సబ్‌స్క్రైబ్ చేయండి')
+ev(ts0+.1,ts1,'{\\fs40}'+SUBT,222,1458,'Small')
+def subpin(im,t):
+    if not ts0<=t<ts1: return im
+    g=ease((t-ts0)/.25)*ease((ts1-t)/.2); x,y=76,1420; r=im[y:y+120,x:x+120].astype(np.float32); m=AVM[...,None].astype(np.float32)/255*g; im=im.copy(); im[y:y+120,x:x+120]=(r*(1-m)+AVA*m).astype(np.uint8); cv2.circle(im,(x+60,y+60),60,(36,178,255),4,cv2.LINE_AA) if g>.5 else 0; return im
+PINS.append(subpin)
 _s=lambda x:(lambda q:int(q[0])*3600+int(q[1])*60+float(q[2]))(x.split(':')); _k=sorted([i for i,e in enumerate(EV) if ',Cap,' in e],key=lambda i:_s(EV[i].split(',')[1]))
 for i,j in zip(_k,_k[1:]):
     a=EV[i].split(',',3); n=_s(EV[j].split(',')[1])
@@ -247,7 +319,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 FD='/tmp/filmfonts'; os.makedirs(FD,exist_ok=True); subprocess.run(f"find {R}pipeline -name '*.ttf' -exec cp -n {{}} {FD}/ \\; 2>/dev/null",shell=True)
 def full(t):
     im=frame(t)
-    if .22<=t<END-.50:
+    if t<END-1.15:
         for p in PINS: im=p(im,t)
     return im
 if STILL:
@@ -260,36 +332,41 @@ sf=R+'sfx/'; am=sf+'amb/'; SN=[]
 def snd(f,t,vol=0,ss=0,d=None,fi=.05,fo=.3,lp=None):
     if t<0: ss-=t; d=(d+t) if d else d; t=0
     SN.append((f,t,vol,ss,d,fi,fo,lp))
-snd(am+'surf_gap.mp3',0,-9,.35,1.4,.01,.9); snd(sf+'harbour_waves.wav',0,-9,5,c3+.3,.05,.6); snd(am+'waves_wall.mp3',.2,-13,0,9.6,.3,.8); snd(sf+'ship_creak.mp3',.1,-7,1,min(10,c3),.05,1.5); snd(sf+'water_bubbles.wav',.3,-12,0,5,.3,1.5); snd(sf+'boom_distant.wav',0,-10,.2,4,.02,1,400); snd(sf+'sub_knock.wav',wd(1,T_('on','కావాలనే'))-.05,-7)
+snd(am+'surf_gap.mp3',0,-9,.35,1.4,.01,.9); snd(sf+'harbour_waves.wav',0,-9,5,c3+.3,.01,.6); snd(am+'waves_wall.mp3',.2,-13,0,9.6,.3,.8); snd(sf+'ship_creak.mp3',.1,-7,1,min(10,c3),.05,1.5); snd(sf+'water_bubbles.wav',.3,-12,0,5,.3,1.5); snd(sf+'boom_distant.wav',0,-10,.2,4,.02,1,400); snd(sf+'sub_knock.wav',wd(1,T_('on','కావాలనే'))-.05,-7)
 wv=lambda t,v=-9:snd(am+'surf_gap.mp3',t-.38,v,0,1.9,.15,.9)
 wv(c3); snd(sf+'paper_drop.wav',c3+.35,-9); snd(sf+'marker.wav',wd(3,T_('Vizag','వైజాగ్'))-.2,-11)
-snd(am+'ship_bell.mp3',c4+.1,-14); snd(sf+'ship_creak.mp3',c4+.4,-9,9,min(10,mid5-c4-.4),.3,.6); snd(am+'waves_wall.mp3',c4+2.6,-10,0,min(9.5,mid5-c4-2.6+.2),1.5,.4); snd(am+'boat_capsize.mp3',c4+(mid5-c4)*.63,-9,.3,2.6,.2,1)
+wv(c31,-8); snd(am+'night_seafront.mp3',c31,-9,0,min(10,c32-c31+.3),.2,.5); snd(sf+'harbour_waves.wav',nose0,-11,60,prt0-nose0+.3,.3,.4); snd(sf+'ui_pop.wav',lit0+.05,-12); snd(am+'ship_bell.mp3',prt0+.1,-12); snd(sf+'ui_pop.wav',tl+.5,-9); snd(sf+'city_bridge_air.mp3',c32,-13,0,yr-c32+.6,.3,.8); snd(sf+'sub_knock.wav',yr,-6); snd(sf+'wind_ambience.wav',yr,-12,20,c4-yr+.4,.5,.4)
+snd(am+'ship_bell.mp3',c4+.1,-14); snd(sf+'ship_creak.mp3',c4+.2,-9,9,min(10,mid5-c4-.2),.3,.6); snd(am+'waves_wall.mp3',c4+1.8,-10,0,min(9.5,mid5-c4-1.8+.2),1.2,.4); snd(am+'boat_capsize.mp3',c4+(mid5-c4)*.63,-9,.3,2.6,.2,1)
 snd(CA,mid5,+7,3.0,c6-mid5,.3,.4)
-snd(sf+'wind_ambience.wav',c6,-11,6,c8-c6,.5,.6); snd(sf+'city_bridge_air.mp3',c6,-15,0,xf-c6+.6,.3,.8); snd(sf+'sub_knock.wav',xf,-6); snd(am+'tide_flats.mp3',wd(7,T_('A','వెనకాల')),-11,0,min(9.5,c8-wd(7,T_('A','వెనకాల'))),.6,.5); snd(sf+'pin_push.wav',stick-.25,-5); snd(am+'boat_capsize.mp3',stick-.1,-17,.4,1.2,.02,.6)
+snd(sf+'wind_ambience.wav',c6,-11,6,c8-c6,.5,.6); snd(sf+'harbour_waves.wav',c6,-13,30,c8-c6,.4,.5); [snd(sf+'pin_push.wav',q6+.28*i_,-7) for i_ in range(3)]; snd(am+'tide_flats.mp3',wd(7,T_('A','వెనకాల')),-11,0,min(9.5,c8-wd(7,T_('A','వెనకాల'))),.6,.5); snd(sf+'pin_push.wav',stick-.25,-5); snd(am+'boat_capsize.mp3',stick-.1,-17,.4,1.2,.02,.6)
 snd(CB,c8,+6,b0,bl,.1,.3); snd(sf+'paper_slide.wav',c8+bl,-10); snd(sf+'harbour_waves.wav',c8,-18,9,c10-c8+.3,.4,.5)
-wv(c10,-8); snd(sf+'sub_knock.wav',c10,-6); snd(sf+'water_bubbles.wav',c10+.1,-13,0,5,.1,1.5); snd(sf+'harbour_waves.wav',c10,-11,20,wall0-c10,.4,.3,900)
-for k in np.arange(c10+1.4,c12-2,4.9): snd(am+'water_drain.mp3',k,-12,0,5.6,1,1)
+snd(sf+'wind_ambience.wav',c10,-11,3,dv-c10+.2,.2,.2); snd(sf+'harbour_waves.wav',c10,-12,12,dv-c10+.2,.3,.2); wv(dv,-7); snd(sf+'sub_knock.wav',dv,-6); snd(sf+'water_bubbles.wav',dv+.1,-12,0,5,.1,1.5); snd(sf+'harbour_waves.wav',dv,-11,20,wall0-dv,.4,.3,900)
+for k in np.arange(dv+.8,c12-2,4.9): snd(am+'water_drain.mp3',k,-12,0,5.6,1,1)
 snd(sf+'machine_hum.wav',c12,-17,4,S[13]-c12,.6,.8,600); snd(am+'earth_dump.mp3',c12+.6,-13,0,4.6,.4,1); snd(am+'waves_wall.mp3',S[13]-.3,-8,1,c14-S[13]+.4,.6,.4)
 snd(sf+'harbour_waves.wav',c14,-10,12,c16-c14,.2,.5); snd(sf+'machine_hum.wav',c14,-20,2,c15-c14,.5,.8,300); snd(sf+'ship_creak.mp3',c14+.1,-9,3,c15-c14,.3,.8); snd(am+'ship_bell.mp3',c14+.3,-17); snd(sf+'sub_knock.wav',j3,-6)
 snd(am+'hampi_stone_collapse_a.mp3',c15+1.5,-9,0,min(5,c16-c15-1.4),.3,1); snd(am+'earth_dump.mp3',c15+1.2,-11,0,4,.2,1); snd(am+'waves_wall.mp3',c16-.2,-12,0,dr-c16+.6,.3,1.2)
 wv(dr,-11); snd(sf+'water_bubbles.wav',dr+.1,-14,0,5,.2,1); snd(sf+'machine_hum.wav',dr+.1,-18,10,c17-dr,.5,.6,500); snd(am+'water_drain.mp3',dr+.5,-13,0,c17-dr-.4,.6,.8)
 snd(am+'ship_bell.mp3',c17+.15,-9); snd(sf+'harbour_waves.wav',c17,-8,30,c18-c17+.2,.4,.5); snd(sf+'ship_creak.mp3',c17+.8,-15,5,c18-c17-.8,.5,.8); snd(sf+'machine_hum.wav',c17,-25,20,c18-c17,.5,.8,250)
-snd(CC,c18,+6,.5 if TE else .7,port0-c18,.1,.4); snd(sf+'city_bridge_air.mp3',port0,-12,2,c19-port0+.2,.3,.4)
-snd(sf+'harbour_waves.wav',c19,-9,44,now-c19,.3,.5); snd(sf+'wind_ambience.wav',c19,-14,20,now-c19,.5,.5); snd(sf+'city_bridge_air.mp3',now,-13,0,rk0-now+.3,.3,.4); snd(sf+'sub_knock.wav',now+.1,-9)
-wv(rk0,-9); snd(am+'night_seafront.mp3',rk0,-9,0,min(10,END-rk0),.3,.6); snd(sf+'harbour_waves.wav',rk0,-11,60,END-rk0,.3,.3); snd(sf+'paper_drop.wav',c21+.35,-9); wv(END-.15,-9)
-MUS=R+'music/beneath_the_rising_current.mp3'; N=round(END*FPS); tag=LG.upper()+('_A' if END_A else '_B'); WAV=f'/tmp/film_{tag}.wav'
+snd(CC,c18,+6,.5 if TE else .7,port0-c18,.1,.4); snd(sf+'city_bridge_air.mp3',port0,-12,2,c19-port0+.2,.3,.4); snd(sf+'ui_pop.wav',tsh+.5,-9)
+snd(sf+'harbour_waves.wav',c19,-9,44,now-c19,.3,.5); snd(sf+'wind_ambience.wav',c19,-14,20,now-c19,.5,.5); snd(sf+'city_bridge_air.mp3',now,-13,0,rk0-now+.3,.3,.4); snd(sf+'sub_knock.wav',now+.1,-9); snd(am+'earth_dump.mp3',now+(rk0-now)*.66,-12,0,3,.2,1)
+wv(rk0,-9); snd(am+'night_seafront.mp3',rk0,-9,0,min(10,END-rk0),.3,.6); snd(sf+'harbour_waves.wav',rk0,-11,60,END-rk0,.3,.3); snd(sf+'paper_drop.wav',c21+.35,-9); wv(END-.72,-8)
+MUS=R+'music/beneath_the_rising_current.mp3'
+snd(MUS,END-.6,-13,2.4,1.6,.6,.005); snd(sf+'harbour_waves.wav',END-.6,-9,4.4,1.6,.5,.005)   # music and sea run into their own first second, so the sound has no seam either
+N=round(END*FPS); tag=LG.upper()+'_'+PL; CT=[float(x) for x in os.environ['CUT'].split(',')] if os.environ.get('CUT') else None; WAV=f'/tmp/film_{tag}.wav'
 inp=[];fl=[];k=0
 for f,t,vol,ss,d,fi,fo,lp in SN:
     dd=d or float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f],capture_output=True,text=True).stdout)-ss; dd=min(dd,END-t)
     if dd<.1: continue
     inp+=['-ss',f'{ss:.3f}','-t',f'{dd:.3f}','-i',f]; fl.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo"+(f",lowpass=f={lp}" if lp else '')+f",volume={vol}dB,afade=t=in:d={fi:.3f},afade=t=out:st={max(0,dd-fo):.3f}:d={fo:.3f},adelay={int(t*1000)}:all=1[a{k}]");k+=1
-inp+=['-t',f'{END:.3f}','-i',MUS]; fl.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume=-13dB,afade=t=in:d=0.3,afade=t=out:st={END-1.6:.2f}:d=1.6[a{k}]");k+=1
+inp+=['-ss','3','-t',f'{END:.3f}','-i',MUS]; fl.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume=-13dB,afade=t=out:st={END-.6:.2f}:d=0.6[a{k}]");k+=1
 fl.append(''.join(f'[a{i}]' for i in range(k))+f"amix=inputs={k}:normalize=0:duration=longest,loudnorm=I=-24:TP=-5:LRA=11,aresample=48000[bed]")
-vend=E[22]+.25 if END_A else E[21]+.2; inp+=['-t',f'{vend:.3f}','-i',VO+f'voice_{LG}.wav']; fl.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,afade=t=out:st={vend-.08:.3f}:d=0.08,apad,atrim=0:{N/FPS:.3f},asplit[v][key]")
-fl.append(f"[bed][key]sidechaincompress=threshold=0.02:ratio=3.5:attack=25:release=350[bd];[bd][v]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000,alimiter=limit=0.84:level=disabled,apad,atrim=0:{N/FPS:.3f}[m]")
+vend=END-.02; inp+=['-t',f'{vend:.3f}','-i',VO+f'voice_{LG}.wav']; fl.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,afade=t=out:st={vend-.08:.3f}:d=0.08,apad,atrim=0:{N/FPS+1:.3f},asplit[v][key]")
+fl.append(f"[bed][key]sidechaincompress=threshold=0.02:ratio=3.5:attack=25:release=350[bd];[bd][v]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000,alimiter=limit=0.84:level=disabled,asetpts=N/SR/TB,apad,atrim=0:{N/FPS:.3f}[m]")
 subprocess.run(['ffmpeg','-v','error','-y']+inp+['-filter_complex',';'.join(fl),'-map','[m]',WAV],check=True)
 out=f'/tmp/film_{tag}.mp4'
-PR=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-i',WAV,'-vf',f"ass={ASS}:fontsdir={FD},format=yuv420p",'-c:v','libx264','-preset','medium','-crf','20','-maxrate','12M','-bufsize','24M','-c:a','aac','-b:a','256k','-movflags','+faststart','-shortest',out],stdin=subprocess.PIPE)
-for i in range(N): PR.stdin.write(full(i/FPS).tobytes())
+F0,F1=(int(CT[0]*FPS),min(N,int(CT[1]*FPS))) if CT else (0,N); ASX=f"setpts=PTS+{F0/FPS}/TB,ass={ASS}:fontsdir={FD},setpts=PTS-{F0/FPS}/TB" if CT else f"ass={ASS}:fontsdir={FD}"
+if CT: out=out.replace('.mp4','_cut.mp4')
+PR=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-ss',f'{F0/FPS:.4f}','-i',WAV,'-vf',ASX+',format=yuv420p','-c:v','libx264','-preset','medium','-crf','20','-maxrate','12M','-bufsize','24M','-af','apad','-c:a','aac','-b:a','256k','-movflags','+faststart','-shortest',out],stdin=subprocess.PIPE)
+for i in range(F0,F1): PR.stdin.write(full(i/FPS).tobytes())
 PR.stdin.close();PR.wait();print(out,N,round(END,2))
 print(' '.join(f'{n}:{a:.1f}' for n,a,b,f in SH))
