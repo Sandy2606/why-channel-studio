@@ -1211,3 +1211,10 @@ User, Dec 9: "Add those rules to the playbook and make sure for making every vid
 - EVIDENCE: full figures, windows, benchmarks and Howrah CTA timestamps are in `playbook/reports/2026-12-17_performance_review.md`. Mumbai TE ≈7,489 views in ≈51 h, 80.97% stayed, 66.37% viewed.
 - TEST: integrated CTAs and a 6/3/1 topic mix for the ten Shorts after Howrah (plan: `plans/2026-12_connected_curiosity.md`). No permanent rule changed.
 - DEFECT: Mumbai's India locator used a Natural Earth outline (`productions/mumbai/media/india.js`), against ART-05; 4 of 6 retrieved comments were about the map. Use `india_official.json` and check each map in the rendered video.
+
+## 2026-12-18 · Vizag Harbour Short (EN 2:09, TE 2:35) delivered, Ending B
+- EVIDENCE: owner liked the model's look; his priority was that people from Vizag recognise the place. Done with real terrain and satellite coast in one model, the same camera heading for today and the 1920s, and real RK Beach footage with the TU-142 and INS Kursura in frame.
+- DEFECT: silent previews were sent although the script was approved. Voices come first, then previews are cut to them.
+- DEFECT: the ending comment card covered the RK Beach landmarks; plain deck filled 40% of the arrival shot; Ending A had no caption on line 22. All fixed before delivery or in `edit/film.py`.
+- TEST: the viewer's comment opens the story and returns over the real place at the end; the wave carries the last frame into the first. Compare comments and replays with Howrah after 7 days.
+- Render: `world/` C++ model, 2 cores, about 3,000 frames at 900×1600 in roughly 5 h. Credits: voices 2,395; vidIQ 2 (footage search); no ElevenLabs or Flow video.

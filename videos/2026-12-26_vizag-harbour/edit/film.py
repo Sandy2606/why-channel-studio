@@ -174,7 +174,7 @@ def pin(n,key,text,a,b,x,y,tm,amber=False,w=330,clampx=None,first=0):
         return cv2.addWeighted(ov,g,im,1-g,0)
     PINS.append(f)
 for g in range(1,22): say(g)
-if END_A: pass
+if END_A: say(22)
 REC=T_('RECONSTRUCTION','పునర్నిర్మాణ దృశ్యం'); ILL=T_('ILLUSTRATION','ఉదాహరణ దృశ్యం'); SIM=T_('SIMPLIFIED MODEL · NOT TO SCALE','సులభంగా చూపిన నమూనా'); SAT=T_('VIZAG TODAY · SATELLITE','ఈరోజు వైజాగ్ · శాటిలైట్')
 SMC='Contains modified Copernicus Sentinel data 2026'
 for a,b,s in((.3,c3,REC),(c4+.2,mid5,REC),(mid5+.1,c6,ILL),(c8+.1,c10-.3,ILL),(c10+.4,wall0,SIM),(wall0,c16,REC),(c16,c17,SIM),(c17,c18,REC),(c18+.1,port0,ILL),(c19+.2,now,SIM)): ev(a,b,s,60,150,'Small')
