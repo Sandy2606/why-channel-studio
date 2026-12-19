@@ -9,7 +9,7 @@ A creative relaunch, not a rebrand. Identity: **One question. One journey. One s
 ## What changes
 - Three standalone Shorts a week, each a different topic (→ FMT-02 v2). Long films paused (→ FMT-03 v2).
 - Story formula: Connected Curiosity (→ ST-12).
-- Every Short ends with a spoken follow hook line, the CTA card and the WHY? logo (→ FMT-04 v2, FMT-06 v3).
+- Requests and endings follow FMT-04 v4 and FMT-06 v5 (Dec 18): fitted to each story, with a designed loop. Every script carries the eight-point checklist (→ ST-16).
 - ElevenLabs is the production studio for voice, video, images and music (→ CR-02 v2, MU-01 v2); generated footage follows DIR-13.
 
 ## Budget (proposed limits, not yet measured)
@@ -46,7 +46,7 @@ Evidence, benchmarks and CTA timestamps: `playbook/reports/2026-12-17_performanc
 - **Candidates:** Vizag history (a Mumbai viewer asked for it), Pamban Bridge, Hussain Sagar, historical engineering stories.
 - **Pace:** still three a week. No extra volume and no return to long documentaries because one video did well.
 - **Story:** the viewer meets a problem, considers a solution and sees the result. Answer the questions they would naturally have, without a repeating question-and-answer pattern. Open on the central curiosity.
-- **CTA test:** prompts sit inside the story: a silent like prompt at the first satisfying solution, one short spoken share line at the biggest revelation, a silent subscribe prompt during the payoff, one meaningful comment question at the end. No separate CTA scene, long hold or stacked spoken requests. Log each prompt's timestamp. This is a test exception to FMT-04 and FMT-06; confirm it in each video's brief.
+- **Requests:** placed inside the story (→ FMT-04 v4). Log each prompt's timestamp so the ten videos can be compared.
 - **After ten videos:** review topics, storytelling and CTA placement before changing any permanent rule (→ AN-02, WF-05).
 
 ## Main character (user, Dec 1, 2026)

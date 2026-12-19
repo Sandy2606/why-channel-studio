@@ -8,6 +8,7 @@ Record only what a person actually did. A result counts only with a reviewer and
 | H2 | Frame-level inspection: contact sheet, first 3 s, corners and caption lane, phone size | QC-01 | NOT DONE | | | |
 | H3 | Unregistered elements (Remotion clips, text inside images), fonts and colours | QC-05 | NOT DONE | | | |
 | H4 | Story and composition | ST-01, DIR-02 | NOT DONE | | | |
+| H4b | The film delivers all eight points of its approved script checklist; the loop was watched twice on the export | ST-16, FMT-06 | NOT DONE | | | |
 | H5 | Facts, numbers and historical interpretation on screen and in the voice | RS-01, RS-03 | NOT DONE | | | |
 | H6 | Telugu naturalness (voice, captions, on-screen text) | BR-06 | NOT DONE | | | |
 | H7 | Music fit | MU-02 | NOT DONE | | | |

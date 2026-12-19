@@ -38,7 +38,7 @@
   - Open with one main question in the first seconds, with a visually strong first two seconds (→ DIR-08).
   - Each explanation leads naturally into the next, so the viewer's next question forms in their own mind; use natural spoken transitions, like a friend taking the viewer on a journey.
   - Connected Curiosity does not mean avoiding questions: use a question wherever it naturally creates curiosity and makes the viewer want the answer. No fixed number of questions across videos; the story decides.
-  - Build to a revelation worth remembering and sharing, then a payoff that answers the opening question and completes the journey (end to end, no missing stage); then the closing line (→ FMT-04).
+  - Build to a revelation worth remembering and sharing, then a payoff that answers the opening question and completes the journey (end to end, no missing stage); then the ending (→ FMT-06).
   - No compulsory host appearances, chapter cards or series introductions; everything serves the story.
   - Telugu is written as natural spoken Telugu, never translated sentence by sentence.
   - Wording stays accurate: no absolutes unless the source supports them; dates stated explicitly ("in 2025", not "last year").
@@ -53,6 +53,8 @@
   - Connect each explanation to the event before it, and follow one subject continuously (the payment request, the suitcase) instead of separate diagrams.
   - Never a template: invitations ("Come, let's follow…") and callbacks vary with the story and are never forced into every video.
 
+- **[ST-16]** (P, user Dec 18) **Eight-point script checklist.** Every script shows, filled in at the top (`templates/script_checklist.md`): a strong opening hook; one central question; a personal or local connection; audience participation; progressive visual discovery; requests for likes, shares, comments and subscriptions fitted to the story (→ FMT-04); a satisfying payoff; and a designed narrative and visual loop (→ FMT-06). These are requirements of script review, not corrections after production. Adapt them creatively to each story; never follow them as an identical formula. No voices or visual production until the filled checklist and the factual review are approved (→ WF-01 step 4).
+
 ## Checklist
 1. The central question is stated early, and the payoff answers it (→ ST-01).
 2. The beat map shows each beat asking or revealing something, with no orphan facts.
@@ -63,6 +65,7 @@
 7. The format and characters fit the series plan (→ ST-05, ST-06).
 8. Voice tags are light (→ ST-08).
 9. The script carries its sound and transition plan; each beat leads to the next, with a real-world sound or callback where one fits (→ ST-15, SD-06).
+10. The eight-point checklist is filled in, row by row, with this story's own answers (→ ST-16).
 
 **Failure conditions:** the payoff doesn't answer the question; beats don't connect; EN and TE differ in substance without a reason; the hook overpromises.
 **Handoff:** the approved script goes to voice generation (→ CR-02); the beat map goes to the director.

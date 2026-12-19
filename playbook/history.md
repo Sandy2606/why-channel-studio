@@ -1218,3 +1218,18 @@ User, Dec 9: "Add those rules to the playbook and make sure for making every vid
 - DEFECT: the ending comment card covered the RK Beach landmarks; plain deck filled 40% of the arrival shot; Ending A had no caption on line 22. All fixed before delivery or in `edit/film.py`.
 - TEST: the viewer's comment opens the story and returns over the real place at the end; the wave carries the last frame into the first. Compare comments and replays with Howrah after 7 days.
 - Render: `world/` C++ model, 2 cores, about 3,000 frames at 900×1600 in roughly 5 h. Credits: voices 2,395; vidIQ 2 (footage search); no ElevenLabs or Flow video.
+
+## 2026-12-18 · Rule revisions approved by the owner: script checklist, requests, loop
+His words: "Implement the proposed eight-point scripting checklist in the identified GitHub production rules. Resolve the two conflicting existing rules as proposed." and "These are mandatory script-review requirements, not corrections to be discovered after production."
+Reason: hook, participation, requests and loop were being corrected after approved scripts had been voiced and rendered (Vizag).
+- New rule: ST-16, with `templates/script_checklist.md`; WF-01 steps 3 and 4 now gate on it.
+
+### FMT-04 (v3) · SUPERSEDED by FMT-04 v4 (2026-12-18)
+```text
+- **[FMT-04]** (P, v3 user Nov 27) Shorts have no mid-video subscribe card. Every Short ends with one of **four reusable closing lines** (EN-YT, EN-IG, TE-YT, TE-IG), generated once and saved in the voice library (→ CR-03), spoken after the payoff. The realistic CTA animation (→ BR-09) and the WHY? logo play over the final moving scene, so viewers always know which channel they watched. Avoid a separate static ending wherever possible.
+```
+
+### FMT-06 (v4) · SUPERSEDED by FMT-06 v5 (2026-12-18)
+```text
+- **[FMT-06]** (P, v4 user Nov 27) **Standalone ending:** payoff → closing line with the CTA animation and WHY? logo over the final moving scene (→ FMT-04) → optional loop into the opening (if used, the last frame equals the first). Text stays readable on a phone. The series slide (YOU'RE HERE n/6, NEXT, full-film pointer) is used only in an approved season.
+```

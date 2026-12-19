@@ -15,6 +15,9 @@ Owner of this video's plan (precedence level 2). Cite rules by ID; never copy ru
 - What we know (the payoff):
 - What is disputed, and how the script says so:
 
+## Script checklist (→ ST-16)
+Copy the table from `templates/script_checklist.md` and fill in every row before the script goes to the user.
+
 ## Beat map
 | # | Beat | Asks or reveals | Why the next beat follows |
 |---|---|---|---|
