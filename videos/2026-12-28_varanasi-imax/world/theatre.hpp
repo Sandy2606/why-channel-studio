@@ -8,9 +8,10 @@ const float SW=26,SH=26/1.43f,SY=1.6f;
 inline float rowZ(int i){return -7.f-i*1.15f;}
 inline float rowY(int i){return i<2?0.f:(i-1)*.48f;}
 enum Crowd{SIT,LOOKUP,STAND};
+inline bool warm=false;   // warm palette: obsidian room, burgundy seats, antique gold, a faint deep-teal accent instead of electric blue
 inline void build(Mesh&m,Crowd crowd,float screenK,V skip=V(1e9f)){
- unsigned dk=m.mat(col(0x0e0d12)),wall=m.mat(col(0x17151b)),fin=m.mat(col(0x221e26)),carpet=m.mat(col(0x1d1820)),riser=m.mat(col(0x15131a)),
-  seat=m.mat(col(0x14204a),VELVET),seatD=m.mat(col(0x0c1230),VELVET),arm=m.mat(col(0x101014)),gold=m.mat(col(0xffb24a),GLOW,-1,5.f),blue=m.mat(col(0x2a66ff),GLOW,-1,11.f),
+ unsigned dk=m.mat(col(warm?0x0a0b0e:0x0e0d12)),wall=m.mat(col(warm?0x120f10:0x17151b)),fin=m.mat(col(warm?0x1a1516:0x221e26)),carpet=m.mat(col(warm?0x1e1214:0x1d1820)),riser=m.mat(col(warm?0x140e10:0x15131a)),
+  seat=m.mat(col(warm?0x401b24:0x14204a),VELVET),seatD=m.mat(col(warm?0x2c1219:0x0c1230),VELVET),arm=m.mat(col(warm?0x120c0c:0x101014)),gold=m.mat(col(warm?0xd9a441:0xffb24a),GLOW,-1,warm?3.5f:5.f),blue=m.mat(col(warm?0x17434a:0x2a66ff),GLOW,-1,warm?1.f:11.f),
   scr=m.mat(V(1),SCREEN,0,screenK),mask=m.mat(col(0x050506));
  // screen, masking and the room
  m.quadUV(V(-SW/2,SY,0),V(SW/2,SY,0),V(SW/2,SY+SH,0),V(-SW/2,SY+SH,0),scr);
@@ -39,6 +40,6 @@ inline void build(Mesh&m,Crowd crowd,float screenK,V skip=V(1e9f)){
     fig++;}}}
  fprintf(stderr,"audience: %d\n",fig);}
 inline void lights(Renderer&R,float screenK){R.rl.push_back(rectL(V(-SW/2,SY+SH,0),V(SW/2,SY+SH,0),V(-SW/2,SY,0),0,V(1),screenK));
- for(int s:{-1,1})for(float z=-4;z>-31;z-=6.5f)R.pl.push_back({V(s*16.4f,9.5f,z),col(0xffb24a)*.9f});
+ for(int s:{-1,1})for(float z=-4;z>-31;z-=6.5f)R.pl.push_back({V(s*16.4f,9.5f,z),col(0xffb24a)*(warm?.55f:.9f)});
  R.E.amb=V(.004f,.0042f,.0055f);}
 }

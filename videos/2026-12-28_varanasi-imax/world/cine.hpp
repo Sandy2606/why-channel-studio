@@ -44,6 +44,12 @@ struct Mesh{
   for(int j=0;j<nv;j++)for(int i=0;i<nu;i++){int a=j*nu+i,b=j*nu+(i+1)%nu,c2=a+nu,d2=b+nu;F(a,d2,b);F(a,c2,d2);}
   for(size_t i=0;i<P.size();i++){p.push_back(T(P[i]));n.push_back(unit(T.d(-N[i])));q.push_back(P[i]);}
   for(int j=0;j<nv;j++)for(int i=0;i<nu;i++){unsigned a=st+j*nu+i,b=st+j*nu+(i+1)%nu,c2=a+nu,d2=b+nu;tri(a,b,d2,mt);tri(a,d2,c2,mt);}}
+ template<class F>void sheet(int nu,int nv,F f,unsigned mt){unsigned st=p.size();for(int j=0;j<=nv;j++)for(int i=0;i<=nu;i++){float u=i/float(nu),w=j/float(nv),e=.5f/max(nu,nv);
+   V du=f(min(u+e,1.f),w)-f(max(u-e,0.f),w),dw=f(u,min(w+e,1.f))-f(u,max(w-e,0.f));v(f(u,w),cross(du,dw));}
+  for(int j=0;j<nv;j++)for(int i=0;i<nu;i++){unsigned a=st+j*(nu+1)+i;tri(a,a+1,a+nu+2,mt);tri(a,a+nu+2,a+nu+1,mt);}}
+ void blade(V base,V dir,V side,float len,float w,float th,unsigned mt,int n=8){V d=unit(dir),sd=unit(side-d*dot(side,d)),tt=cross(d,sd);unsigned st=p.size();
+  for(int i=0;i<=n;i++){float a=i/float(n);float ww=i==n?0:w*(1-.22f*a)*(a>.82f?(1-a)/.18f:1),th2=i==n?0:th;V c=base+d*(len*a);v(c+sd*ww);v(c+tt*th2);v(c-sd*ww);v(c-tt*th2);}
+  for(int i=0;i<n;i++)for(int k=0;k<4;k++){unsigned a=st+i*4+k,b=st+i*4+(k+1)%4;tri(a,b,b+4,mt);tri(a,b+4,a+4,mt);}}
  template<class F>void grid(int nx,int nz,float x0,float x1,float z0,float z1,F f,unsigned mt){unsigned st=p.size();
   for(int j=0;j<=nz;j++)for(int i=0;i<=nx;i++){float x=mix(x0,x1,i/float(nx)),z=mix(z0,z1,j/float(nz));float y=f(x,z);float e=.6f*(x1-x0)/nx;V nn(f(x-e,z)-f(x+e,z),2*e,f(x,z-e)-f(x,z+e));v(V(x,y,z),nn);}
   for(int j=0;j<nz;j++)for(int i=0;i<nx;i++){unsigned a=st+j*(nx+1)+i;tri(a,a+1,a+nx+2,mt);tri(a,a+nx+2,a+nx+1,mt);}}
@@ -57,13 +63,13 @@ inline Tex loadPPM(const char*fn){Tex t;FILE*f=fopen(fn,"rb");if(!f){fprintf(std
 struct RectL{V o,a,b,n;int tex;V c;float k,area;};      // point = o + a*u + b*v; o = top-left, a = to top-right, b = to bottom-left
 inline RectL rectL(V tl,V tr,V bl,int tex,V c,float k){RectL r;r.o=tl;r.a=tr-tl;r.b=bl-tl;r.n=unit(cross(r.a,r.b));r.tex=tex;r.c=c;r.k=k;r.area=length(cross(r.a,r.b));return r;}
 struct PL{V p,c;};
-struct Env{bool sky=false;V sun=V(0,1,0),sunC=V(0);float sunR=.012f,skyK=1;std::function<V(V)> skyF;float hazeK=0,hazeHs=1e9f,hazeY0=0;std::function<V(V)> hazeF;V amb=V(0);};
+struct Env{bool sky=false;V sun=V(0,1,0),sunC=V(0);float sunR=.012f,skyK=1;std::function<V(V)> skyF;float hazeK=0,hazeHs=1e9f,hazeY0=0;std::function<V(V)> hazeF;V amb=V(0);float dustK=0,dustHs=6,dustY0=0;V dustC=V(0);};
 struct Renderer{
  int W,Hh,spp;RTCDevice dev;RTCScene sc=nullptr;Mesh*M=nullptr;Env E;vector<RectL> rl;vector<PL> pl;vector<Tex> tx;
- V cp,cn,cu,cv;float tanH=.5f;float clampV=24;
+ V cp,cn,cu,cv;float tanH=.5f;float clampV=24;float cyOff=0;
  Renderer(int w,int h,int s):W(w),Hh(h),spp(s){dev=rtcNewDevice("threads=2");}
  void aim(V from,V at,float hfov,float roll=0){cp=from;cn=unit(at-from);cu=unit(cross(Y,cn));cv=cross(cn,cu);if(roll!=0){V a=cu*cos(roll)+cv*sin(roll);cv=cv*cos(roll)-cu*sin(roll);cu=a;}tanH=tan(hfov*.5f*PI/180);}
- bool project(V p,float&x,float&y)const{V d=p-cp;float z=dot(d,cn);if(z<=0)return false;x=(dot(d,cu)/z/(2*tanH)+.5f)*W;y=Hh*.5f-dot(d,cv)/z/(2*tanH)*W;return true;}
+ bool project(V p,float&x,float&y)const{V d=p-cp;float z=dot(d,cn);if(z<=0)return false;x=(dot(d,cu)/z/(2*tanH)+.5f)*W;y=Hh*.5f+cyOff-dot(d,cv)/z/(2*tanH)*W;return true;}
  void build(Mesh&m){M=&m;m.p.reserve(m.p.size()+4);sc=rtcNewScene(dev);RTCGeometry g=rtcNewGeometry(dev,RTC_GEOMETRY_TYPE_TRIANGLE);
   rtcSetSharedGeometryBuffer(g,RTC_BUFFER_TYPE_VERTEX,0,RTC_FORMAT_FLOAT3,m.p.data(),0,12,m.p.size());rtcSetSharedGeometryBuffer(g,RTC_BUFFER_TYPE_INDEX,0,RTC_FORMAT_UINT3,m.t.data(),0,sizeof(DT),m.t.size());
   rtcSetGeometryBuildQuality(g,RTC_BUILD_QUALITY_MEDIUM);rtcCommitGeometry(g);rtcAttachGeometry(sc,g);rtcReleaseGeometry(g);rtcCommitScene(sc);fprintf(stderr,"scene: %zu tris\n",m.t.size());}
@@ -75,7 +81,7 @@ struct Renderer{
  bool occ(V o,V d,float tf)const{RTCRay r;r.org_x=o.x;r.org_y=o.y;r.org_z=o.z;r.dir_x=d.x;r.dir_y=d.y;r.dir_z=d.z;r.tnear=2e-3f;r.tfar=tf;r.time=0;r.mask=1;r.flags=0;RTCOccludedArguments a;rtcInitOccludedArguments(&a);rtcOccluded1(sc,&r,&a);return r.tfar<0;}
  V bump(const Hit&h,float amp,float f)const{float e=.35f/f;auto g=[&](V p){return noise3(p*f)+.5f*noise3(p*(f*2.3f)+V(3,7,1));};float a=g(h.p);V G(g(h.p+X*e)-a,g(h.p+Y*e)-a,g(h.p+Z*e)-a);G=G*(amp/e);V n=unit(h.n-(G-h.n*dot(G,h.n)));return dot(n,h.ng)>.1f?n:h.n;}
  void surf(const Hit&h,V&a,V&n)const{V c=h.m->c;n=h.n;switch(h.m->k){
-  case ROCK:{float k=fbm3(h.p*.45f,4);a=c*(.78f+.36f*k)*(.9f+.18f*noise3(h.p*3.f));n=bump(h,.55f,.9f);break;}
+  case ROCK:{float k=fbm3(h.p*.45f,4),sr=.5f+.5f*sin(h.p.y*5.5f+2.5f*fbm3(h.p*.3f,3));a=c*(.66f+.3f*k)*(.78f+.36f*sr)*(.9f+.15f*noise3(h.p*3.f));a=mix(a,col(0x6e6e52),.55f*ss(.55f,.75f,noise3(h.p*1.3f+V(5,1,2)))*ss(.2f,.8f,h.n.y));n=bump(h,.55f,.9f);break;}
   case GROUND:{float k=fbm(h.p.x*.05f,h.p.z*.05f,4),g=noise(h.p.x*.7f,h.p.z*.7f);a=mix(c,c*V(.78f,.70f,.62f),sat(.5f+k))*(.86f+.22f*g);n=bump(h,.22f,.6f);break;}
   case CLOTH:a=c*(.9f+.15f*noise3(h.p*4.f));break;
   default:a=c*(1+.05f*noise3(h.p*2.f));}
@@ -88,7 +94,9 @@ struct Renderer{
    if(occ(p,d,dl-.03f))continue;V le=(r.tex>=0?tx[r.tex].at(u,v):V(1))*r.c*r.k;L+=le*(c*cl*r.area/(PI*max(d2,.05f)));}
   if(!pl.empty()){int i=min(int(rn()*pl.size()),int(pl.size())-1);const PL&l=pl[i];V d=l.p-p;float d2=norm2(d),dl=sqrt(d2);d=d/dl;float c=dot(n,d);if(two&&c<0)c=-c*.55f;if(c>0&&!occ(p,d,dl-.03f))L+=l.c*(c*pl.size()/max(d2,.3f));}
   return L;}
- V hz(V c,V d,float dist,float y)const{if(E.hazeK<=0)return c;float k=E.hazeK*expf(-max(0.f,y-E.hazeY0)/E.hazeHs);float T=expf(-k*dist);return c*T+E.hazeF(d)*(1-T);}
+ static float tau(float K,float Hs,float y0,float oy,float dy,float dist){if(K<=0)return 0;float a=K*expf(-clip((oy-y0)/Hs,-6.f,60.f));float g=dy/Hs;if(abs(g*dist)<1e-4f)return a*dist;return a*(1-expf(-clip(g*dist,-30.f,60.f)))/g;}
+ V hz(V c,V d,float dist,float oy)const{if(E.hazeK<=0&&E.dustK<=0)return c;float th=tau(E.hazeK,E.hazeHs,E.hazeY0,oy,d.y,dist),td=tau(E.dustK,E.dustHs,E.dustY0,oy,d.y,dist);float T=expf(-th-td);
+  V fc=E.hazeF?E.hazeF(d):V(0);if(td>0)fc=(fc*th+E.dustC*(E.hazeF?E.hazeF(d).x*.0f+1:1)*td)/max(th+td,1e-6f);return c*T+fc*(1-T);}
  template<class R>V shade(const Hit&h,V a,V n,V d,R&rn)const{bool two=h.m->k==CLOTH;V L=direct(h.p,n,h.ng,two,rn)+E.amb;
   V b=cosd(n,rn(),rn());if(dot(b,h.ng)<0)b=unit(b-h.ng*(2*dot(b,h.ng)));Hit g=trace(h.p,b,600);
   if(!g.ok){if(E.sky)L+=E.skyF(b)*E.skyK;}else if(g.m->k==GLOW)L+=emis(g);else if(g.m->k!=SCREEN){V ga,gn;surf(g,ga,gn);L+=vmin(ga*(direct(g.p,gn,g.ng,g.m->k==CLOTH,rn)+E.amb),V(6));}
@@ -100,12 +108,12 @@ struct Renderer{
   return c;}
  template<class R>V radiance(V o,V d,R&rn,V&al,V&nn,float&mk)const{Hit h=trace(o,d);mk=0;
   if(!h.ok){V s=E.sky?E.skyF(d):V(0);al=vmin(s,V(1));nn=-d;return s;}
-  if(h.m->k==SCREEN||h.m->k==GLOW){V e=emis(h);al=vmin(e,V(1));nn=h.ng;if(h.m->k==SCREEN)mk=1;return hz(e,d,h.d,.5f*(o.y+h.p.y));}
-  V a,n;surf(h,a,n);al=a;nn=n;return hz(shade(h,a,n,d,rn),d,h.d,.5f*(o.y+h.p.y));}
+  if(h.m->k==SCREEN||h.m->k==GLOW){V e=emis(h);al=vmin(e,V(1));nn=h.ng;if(h.m->k==SCREEN)mk=1;return hz(e,d,h.d,o.y);}
+  V a,n;surf(h,a,n);al=a;nn=n;return hz(shade(h,a,n,d,rn),d,h.d,o.y);}
  void render(const char*out,const char*mout=nullptr){size_t N=size_t(W)*Hh;vector<float> C(N*3),A(N*3),Nn(N*3),MK(N);std::atomic<int> row{0},done{0};
   auto work=[&]{for(int j;(j=row++)<Hh;){for(int i=0;i<W;i++){size_t k=size_t(j)*W+i;V c(0),a(0),n(0);float mk=0;unsigned sd=hash32(unsigned(k)+77);float px=randf(unsigned(k)*7+1),py=randf(unsigned(k)*7+2);
     for(int s=0;s<spp;s++){int dm=0;auto rn=[&]{static const float g[8]={.8191725f,.6710436f,.5497005f,.4503f,.36887f,.302169f,.6180340f,.7548777f};int q=dm++;return frac(randf(sd+q*131)+s*g[q&7]);};
-     float x=i+frac(px+s*.7548777f),y=j+frac(py+s*.5698403f);V dir=unit(cn+cu*((x/W-.5f)*2*tanH)-cv*((y-Hh*.5f)/W*2*tanH));V al,nn;float m;V q=radiance(cp,dir,rn,al,nn,m);q=vmin(vmax(q,V(0)),V(clampV));c+=q;a+=al;n+=nn;mk+=m;}
+     float x=i+frac(px+s*.7548777f),y=j+frac(py+s*.5698403f);V dir=unit(cn+cu*((x/W-.5f)*2*tanH)-cv*((y-Hh*.5f-cyOff)/W*2*tanH));V al,nn;float m;V q=radiance(cp,dir,rn,al,nn,m);q=vmin(vmax(q,V(0)),V(clampV));c+=q;a+=al;n+=nn;mk+=m;}
     float q=1.f/spp;c*=q;a*=q;n*=q;C[3*k]=c.x;C[3*k+1]=c.y;C[3*k+2]=c.z;A[3*k]=sat(a.x);A[3*k+1]=sat(a.y);A[3*k+2]=sat(a.z);Nn[3*k]=n.x;Nn[3*k+1]=n.y;Nn[3*k+2]=n.z;MK[k]=mk*q;}
    int dn=++done;if(dn%(Hh/10)==0)fprintf(stderr,"  %d%%\n",dn*100/Hh);}};
   std::thread t1(work);work();t1.join();

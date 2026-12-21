@@ -10,7 +10,7 @@ def filmic(x):
     a, b, c, d, e = 2.51, 0.03, 2.43, 0.59, 0.14
     return np.clip((x * (a * x + b)) / (x * (c * x + d) + e), 0, 1)
 
-def grade(img, exposure=1.0, bloom=0.12, vignette=0.35, warmth=0.0, seed=1):
+def grade(img, exposure=1.0, bloom=0.12, vignette=0.35, warmth=0.0, seed=1, split=0.0):
     x = img * exposure
     if bloom > 0:
         h, w = x.shape[:2]
@@ -23,6 +23,11 @@ def grade(img, exposure=1.0, bloom=0.12, vignette=0.35, warmth=0.0, seed=1):
     if warmth:
         x = x * np.array([1 + warmth, 1, 1 - warmth], np.float32)
     y = filmic(x) ** (1 / 2.2)
+    if split:
+        # split-tone: cool, slightly teal shadows and warm highlights, weighted by luminance
+        lum = (y @ np.array([.2126, .7152, .0722], np.float32))[..., None]
+        sh = np.clip(1 - lum * 2.2, 0, 1)
+        y = y + split * (sh * np.array([-.05, .0, .06], np.float32) + (1 - sh) * lum * np.array([.02, .0, -.03], np.float32))
     if vignette:
         h, w = y.shape[:2]
         yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
