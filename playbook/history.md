@@ -1251,3 +1251,10 @@ Reason: hook, participation, requests and loop were being corrected after approv
 - DEFECT: ffmpeg alimiter's default auto-level pushed the test mix to 0 dBFS. Use level=0.
 - TEST: Test B reveal (10 s) is waiting for review.
 - Credits: voices 2,537 (EN + TE, one take per half); visuals 0.
+
+## Varanasi IMAX Short (Dec 21 2026): Step 2B hybrid feasibility test
+- TEST: B1_v3/B2_v3 at true ratios (1080×452 / 1080×755) from one master camera, in `videos/2026-12-28_varanasi-imax/experiments/step2b/`. Production assets untouched. Waiting for review against the Gemini art-direction target.
+- EVIDENCE: the hidden-army test now checks every vertex of every soldier, weapon and standard through the camera, rather than one height formula. The formula missed forward-tilted spears, whose tips sit farther from the camera and project higher.
+- EVIDENCE: with and without the army, the B1 band differs only by indirect light on the king and rock. Primary visibility is 0 px and no shadow enters the band.
+- EVIDENCE: a hybrid test (Gemini sky and far distance behind our 3D) gave the biggest realism gain per hour of work. A clean plate has been requested.
+- Credits: 0.

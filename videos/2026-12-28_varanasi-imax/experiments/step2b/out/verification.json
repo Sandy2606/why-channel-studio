@@ -1,0 +1,78 @@
+{
+ "geometry": {
+  "camera": "CAM pos 0.000 0.840 0.000 dir 0.00000 -0.03542 0.99937 hfov 57.00 W 1080 H 755 band_bottom_row 603.37 limit_row 618.47",
+  "king_feet_px_B1": [
+   808.88,
+   499.19
+  ],
+  "king_feet_px_B2": [
+   808.88,
+   499.19
+  ],
+  "king_head_top_px_B1": [
+   812.14,
+   160.71
+  ],
+  "king_head_top_px_B2": [
+   812.14,
+   160.71
+  ],
+  "sun_px": [
+   9.87,
+   211.06
+  ],
+  "frame_1.43": [
+   1080,
+   755
+  ],
+  "band_2.39_rows": [
+   152,
+   603,
+   452
+  ],
+  "band_1.90_rows": [
+   94,
+   661,
+   568
+  ],
+  "ratios": {
+   "1.43": 1.4305,
+   "1.90": 1.9014,
+   "2.39": 2.3894
+  },
+  "B1_vs_B2_static_band_pixels": 419282,
+  "B1_vs_B2_static_mean_abs": 7.367697253357619e-05,
+  "B1_vs_B2_static_p99": 0.0010443597566336393,
+  "B1_vs_B2_static_max": 0.013404261320829391
+ },
+ "hidden": {
+  "band_max_abs": 0.20959222316741943,
+  "band_mean_abs": 0.0001758726721163839,
+  "band_px_over_2pct_rel": 16257,
+  "band_px_over_10pct_rel": 314,
+  "army_primary_coverage_in_band_max": 0.0,
+  "army_primary_coverage_in_band_px": 0,
+  "first_row_with_army_pixel": 625,
+  "region_king": {
+   "pixels": 43246,
+   "max_abs": 0.20959222316741943,
+   "mean_abs": 0.0009681961382739246,
+   "px_over_2pct_rel": 11083,
+   "px_over_10pct_rel": 310
+  },
+  "region_near_rock_under_20m": {
+   "pixels": 85676,
+   "max_abs": 0.01786472462117672,
+   "mean_abs": 0.00024635836598463356,
+   "px_over_2pct_rel": 4916,
+   "px_over_10pct_rel": 4
+  },
+  "region_terrain_enemy_sky_beyond_20m": {
+   "pixels": 359238,
+   "max_abs": 0.012941996566951275,
+   "mean_abs": 6.368034519255161e-05,
+   "px_over_2pct_rel": 258,
+   "px_over_10pct_rel": 0
+  }
+ }
+}
