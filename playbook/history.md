@@ -1243,3 +1243,11 @@ Reason: hook, participation, requests and loop were being corrected after approv
 - TEST: the comment request shows a fillable example ("Your town + One question"). Compare comments with Howrah after 7 days.
 - Credits: voice pickups about 405; nothing else.
 
+
+## Varanasi IMAX Short (Dec 21 2026): B1/B2 rebuild and Test B
+- EVIDENCE: ChatGPT review of the first key stills scored 5.8/10 overall (B1 5, B2 6, C1 3). Main defects: toy-like king, enemy reading as hedges, a flat orange wash and overscan crops shown as if they were true ratios.
+- EVIDENCE: B1/B2 pass 2 in the same C++ engine. Detailed king, three levels of detail for soldiers, standards and pennants facing the camera, a steeper hidden slope so the standards clear the spears, split-tone grade and a dark theatre surround in the empty phone areas. Concealment was verified at equal samples, including the push-in start.
+- DEFECT: banners were first built edge-on to the camera (cloth in the y-z plane), so they read as thin strips. Check a banner's facing in a test render before placing hundreds.
+- DEFECT: ffmpeg alimiter's default auto-level pushed the test mix to 0 dBFS. Use level=0.
+- TEST: Test B reveal (10 s) is waiting for review.
+- Credits: voices 2,537 (EN + TE, one take per half); visuals 0.

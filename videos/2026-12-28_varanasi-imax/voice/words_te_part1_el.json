@@ -1,0 +1,812 @@
+[
+  {
+    "text": "[curious]",
+    "type": "word",
+    "start": 0.0,
+    "end": 0.128
+  },
+  {
+    "text": "మహేష్",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.533
+  },
+  {
+    "text": "బాబు",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.88
+  },
+  {
+    "text": "వారణాసి",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.733
+  },
+  {
+    "text": "సినిమా",
+    "type": "word",
+    "start": 1.76,
+    "end": 2.0
+  },
+  {
+    "text": "కోసం",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.64
+  },
+  {
+    "text": "రాజమౌళి",
+    "type": "word",
+    "start": 2.72,
+    "end": 3.28
+  },
+  {
+    "text": "ఐమ్యాక్స్",
+    "type": "word",
+    "start": 3.44,
+    "end": 3.744
+  },
+  {
+    "text": "వాళ్లని",
+    "type": "word",
+    "start": 3.76,
+    "end": 4.08
+  },
+  {
+    "text": "ఏం",
+    "type": "word",
+    "start": 4.16,
+    "end": 4.293
+  },
+  {
+    "text": "అడిగాడో",
+    "type": "word",
+    "start": 4.32,
+    "end": 4.613
+  },
+  {
+    "text": "తెలుసా?",
+    "type": "word",
+    "start": 4.64,
+    "end": 5.52
+  },
+  {
+    "text": "ద",
+    "type": "word",
+    "start": 5.6,
+    "end": 5.68
+  },
+  {
+    "text": "ర్యాప్‌కి",
+    "type": "word",
+    "start": 5.7,
+    "end": 6.04
+  },
+  {
+    "text": "ఇచ్చిన",
+    "type": "word",
+    "start": 6.053,
+    "end": 6.28
+  },
+  {
+    "text": "ఇంటర్వ్యూలో",
+    "type": "word",
+    "start": 6.32,
+    "end": 7.04
+  },
+  {
+    "text": "రాజమౌళే",
+    "type": "word",
+    "start": 7.12,
+    "end": 7.6
+  },
+  {
+    "text": "స్వయంగా",
+    "type": "word",
+    "start": 7.68,
+    "end": 8.08
+  },
+  {
+    "text": "చెప్పాడు.",
+    "type": "word",
+    "start": 8.107,
+    "end": 8.96
+  },
+  {
+    "text": "ఫ్రేమ్",
+    "type": "word",
+    "start": 9.04,
+    "end": 9.36
+  },
+  {
+    "text": "మారినా...",
+    "type": "word",
+    "start": 9.44,
+    "end": 10.253
+  },
+  {
+    "text": "ప్రేక్షకులు",
+    "type": "word",
+    "start": 10.267,
+    "end": 10.8
+  },
+  {
+    "text": "గమనించకుండా",
+    "type": "word",
+    "start": 10.88,
+    "end": 11.52
+  },
+  {
+    "text": "కలిపేయొచ్చని",
+    "type": "word",
+    "start": 11.6,
+    "end": 12.32
+  },
+  {
+    "text": "ఐమ్యాక్స్",
+    "type": "word",
+    "start": 12.48,
+    "end": 12.76
+  },
+  {
+    "text": "వాళ్లు",
+    "type": "word",
+    "start": 12.78,
+    "end": 12.94
+  },
+  {
+    "text": "చెప్పారట.",
+    "type": "word",
+    "start": 12.96,
+    "end": 13.84
+  },
+  {
+    "text": "దానికి",
+    "type": "word",
+    "start": 13.92,
+    "end": 14.16
+  },
+  {
+    "text": "రాజమౌళి...",
+    "type": "word",
+    "start": 14.2,
+    "end": 15.16
+  },
+  {
+    "text": "గమనించకుండా",
+    "type": "word",
+    "start": 15.2,
+    "end": 15.813
+  },
+  {
+    "text": "ఎందుకు?",
+    "type": "word",
+    "start": 15.84,
+    "end": 16.52
+  },
+  {
+    "text": "గమనించేలా",
+    "type": "word",
+    "start": 16.56,
+    "end": 17.04
+  },
+  {
+    "text": "చేద్దాం!",
+    "type": "word",
+    "start": 17.12,
+    "end": 17.8
+  },
+  {
+    "text": "అన్నాడట.",
+    "type": "word",
+    "start": 17.84,
+    "end": 18.72
+  },
+  {
+    "text": "[conversational]",
+    "type": "word",
+    "start": 18.731,
+    "end": 18.789
+  },
+  {
+    "text": "ఫ్రేమ్",
+    "type": "word",
+    "start": 18.8,
+    "end": 19.104
+  },
+  {
+    "text": "మారితే",
+    "type": "word",
+    "start": 19.12,
+    "end": 19.44
+  },
+  {
+    "text": "ఏమవుతుందో...",
+    "type": "word",
+    "start": 19.52,
+    "end": 20.427
+  },
+  {
+    "text": "నీ",
+    "type": "word",
+    "start": 20.453,
+    "end": 20.56
+  },
+  {
+    "text": "ఫోన్‌లోనే",
+    "type": "word",
+    "start": 20.64,
+    "end": 20.96
+  },
+  {
+    "text": "చూడు!",
+    "type": "word",
+    "start": 21.04,
+    "end": 21.68
+  },
+  {
+    "text": "ఎదురుగా",
+    "type": "word",
+    "start": 21.76,
+    "end": 22.16
+  },
+  {
+    "text": "వేలమంది",
+    "type": "word",
+    "start": 22.24,
+    "end": 22.72
+  },
+  {
+    "text": "సైనికులు.",
+    "type": "word",
+    "start": 22.747,
+    "end": 23.56
+  },
+  {
+    "text": "ఇటువైపు...",
+    "type": "word",
+    "start": 23.6,
+    "end": 24.347
+  },
+  {
+    "text": "వీడొక్కడే.",
+    "type": "word",
+    "start": 24.373,
+    "end": 25.24
+  },
+  {
+    "text": "అంతమందితో",
+    "type": "word",
+    "start": 25.28,
+    "end": 25.973
+  },
+  {
+    "text": "వీడొక్కడు",
+    "type": "word",
+    "start": 26.0,
+    "end": 26.507
+  },
+  {
+    "text": "ఎట్లా",
+    "type": "word",
+    "start": 26.56,
+    "end": 26.773
+  },
+  {
+    "text": "కొట్లాడతాడు?",
+    "type": "word",
+    "start": 26.8,
+    "end": 27.8
+  },
+  {
+    "text": "మరి",
+    "type": "word",
+    "start": 27.84,
+    "end": 28.0
+  },
+  {
+    "text": "వీడు",
+    "type": "word",
+    "start": 28.04,
+    "end": 28.24
+  },
+  {
+    "text": "కత్తి",
+    "type": "word",
+    "start": 28.32,
+    "end": 28.56
+  },
+  {
+    "text": "పైకెత్తి...",
+    "type": "word",
+    "start": 28.64,
+    "end": 29.4
+  },
+  {
+    "text": "సిగ్నల్",
+    "type": "word",
+    "start": 29.44,
+    "end": 29.74
+  },
+  {
+    "text": "ఎవరికి",
+    "type": "word",
+    "start": 29.76,
+    "end": 29.96
+  },
+  {
+    "text": "ఇస్తున్నాడు?",
+    "type": "word",
+    "start": 29.973,
+    "end": 30.84
+  },
+  {
+    "text": "ఇందాక",
+    "type": "word",
+    "start": 30.88,
+    "end": 31.52
+  },
+  {
+    "text": "అయ్యో",
+    "type": "word",
+    "start": 31.6,
+    "end": 31.92
+  },
+  {
+    "text": "పాపం",
+    "type": "word",
+    "start": 32.0,
+    "end": 32.272
+  },
+  {
+    "text": "అనిపించింది",
+    "type": "word",
+    "start": 32.288,
+    "end": 32.7
+  },
+  {
+    "text": "కదా.",
+    "type": "word",
+    "start": 32.72,
+    "end": 33.32
+  },
+  {
+    "text": "ఇప్పుడు?",
+    "type": "word",
+    "start": 33.36,
+    "end": 34.089
+  },
+  {
+    "text": "[slightly",
+    "type": "word",
+    "start": 34.098,
+    "end": 34.124
+  },
+  {
+    "text": "serious]",
+    "type": "word",
+    "start": 34.133,
+    "end": 34.151
+  },
+  {
+    "text": "కెమెరా",
+    "type": "word",
+    "start": 34.16,
+    "end": 34.48
+  },
+  {
+    "text": "కదలలేదు.",
+    "type": "word",
+    "start": 34.56,
+    "end": 35.44
+  },
+  {
+    "text": "జూమ్",
+    "type": "word",
+    "start": 35.52,
+    "end": 35.744
+  },
+  {
+    "text": "లేదు.",
+    "type": "word",
+    "start": 35.76,
+    "end": 36.4
+  },
+  {
+    "text": "సైన్యం",
+    "type": "word",
+    "start": 36.48,
+    "end": 36.853
+  },
+  {
+    "text": "ఇందాకే",
+    "type": "word",
+    "start": 36.88,
+    "end": 37.28
+  },
+  {
+    "text": "అక్కడుంది...",
+    "type": "word",
+    "start": 37.36,
+    "end": 38.093
+  },
+  {
+    "text": "ఫ్రేమ్",
+    "type": "word",
+    "start": 38.107,
+    "end": 38.384
+  },
+  {
+    "text": "బయట.",
+    "type": "word",
+    "start": 38.4,
+    "end": 39.08
+  },
+  {
+    "text": "సెట్",
+    "type": "word",
+    "start": 39.12,
+    "end": 39.28
+  },
+  {
+    "text": "మీదకి",
+    "type": "word",
+    "start": 39.307,
+    "end": 39.5
+  },
+  {
+    "text": "వెళ్దాం.",
+    "type": "word",
+    "start": 39.52,
+    "end": 40.12
+  },
+  {
+    "text": "ఇప్పుడు",
+    "type": "word",
+    "start": 40.16,
+    "end": 40.4
+  },
+  {
+    "text": "డైరెక్టర్",
+    "type": "word",
+    "start": 40.48,
+    "end": 40.933
+  },
+  {
+    "text": "నువ్వే.",
+    "type": "word",
+    "start": 40.96,
+    "end": 41.64
+  },
+  {
+    "text": "ఒకదాంట్లో",
+    "type": "word",
+    "start": 41.68,
+    "end": 42.24
+  },
+  {
+    "text": "సైన్యం",
+    "type": "word",
+    "start": 42.293,
+    "end": 42.693
+  },
+  {
+    "text": "మొదట్నుంచే",
+    "type": "word",
+    "start": 42.72,
+    "end": 43.253
+  },
+  {
+    "text": "కనిపిస్తుంది.",
+    "type": "word",
+    "start": 43.28,
+    "end": 44.2
+  },
+  {
+    "text": "ఇంకోదాంట్లో...",
+    "type": "word",
+    "start": 44.24,
+    "end": 45.28
+  },
+  {
+    "text": "కత్తి",
+    "type": "word",
+    "start": 45.36,
+    "end": 45.52
+  },
+  {
+    "text": "లేచే",
+    "type": "word",
+    "start": 45.6,
+    "end": 45.92
+  },
+  {
+    "text": "వరకు",
+    "type": "word",
+    "start": 45.96,
+    "end": 46.24
+  },
+  {
+    "text": "దాగుంటుంది.",
+    "type": "word",
+    "start": 46.28,
+    "end": 47.2
+  },
+  {
+    "text": "రెండూ",
+    "type": "word",
+    "start": 47.28,
+    "end": 47.6
+  },
+  {
+    "text": "ఒకే",
+    "type": "word",
+    "start": 47.68,
+    "end": 47.893
+  },
+  {
+    "text": "సీన్.",
+    "type": "word",
+    "start": 47.92,
+    "end": 48.52
+  },
+  {
+    "text": "ఎలివేషన్",
+    "type": "word",
+    "start": 48.56,
+    "end": 49.04
+  },
+  {
+    "text": "ఎక్కడ",
+    "type": "word",
+    "start": 49.12,
+    "end": 49.32
+  },
+  {
+    "text": "ఎక్కువ",
+    "type": "word",
+    "start": 49.36,
+    "end": 49.54
+  },
+  {
+    "text": "అనిపించింది?",
+    "type": "word",
+    "start": 49.56,
+    "end": 50.667
+  },
+  {
+    "text": "బొమ్మ",
+    "type": "word",
+    "start": 50.693,
+    "end": 50.96
+  },
+  {
+    "text": "వెడల్పుకీ",
+    "type": "word",
+    "start": 51.04,
+    "end": 51.68
+  },
+  {
+    "text": "ఎత్తుకీ",
+    "type": "word",
+    "start": 51.76,
+    "end": 52.133
+  },
+  {
+    "text": "ఉన్న",
+    "type": "word",
+    "start": 52.16,
+    "end": 52.32
+  },
+  {
+    "text": "నిష్పత్తినే",
+    "type": "word",
+    "start": 52.4,
+    "end": 53.2
+  },
+  {
+    "text": "ఆస్పెక్ట్",
+    "type": "word",
+    "start": 53.28,
+    "end": 53.664
+  },
+  {
+    "text": "రేషియో",
+    "type": "word",
+    "start": 53.68,
+    "end": 53.973
+  },
+  {
+    "text": "అంటారు.",
+    "type": "word",
+    "start": 54.0,
+    "end": 54.76
+  },
+  {
+    "text": "చాలా",
+    "type": "word",
+    "start": 54.8,
+    "end": 55.093
+  },
+  {
+    "text": "సినిమాల్లో",
+    "type": "word",
+    "start": 55.12,
+    "end": 55.68
+  },
+  {
+    "text": "ఇది",
+    "type": "word",
+    "start": 55.76,
+    "end": 56.0
+  },
+  {
+    "text": "టూ",
+    "type": "word",
+    "start": 56.027,
+    "end": 56.187
+  },
+  {
+    "text": "పాయింట్",
+    "type": "word",
+    "start": 56.24,
+    "end": 56.56
+  },
+  {
+    "text": "త్రీ",
+    "type": "word",
+    "start": 56.58,
+    "end": 56.72
+  },
+  {
+    "text": "నైన్.",
+    "type": "word",
+    "start": 56.8,
+    "end": 57.4
+  },
+  {
+    "text": "పైకీ",
+    "type": "word",
+    "start": 57.44,
+    "end": 57.84
+  },
+  {
+    "text": "కిందకీ",
+    "type": "word",
+    "start": 57.88,
+    "end": 58.24
+  },
+  {
+    "text": "తెరిస్తే",
+    "type": "word",
+    "start": 58.28,
+    "end": 58.88
+  },
+  {
+    "text": "వన్",
+    "type": "word",
+    "start": 58.96,
+    "end": 59.088
+  },
+  {
+    "text": "పాయింట్",
+    "type": "word",
+    "start": 59.12,
+    "end": 59.413
+  },
+  {
+    "text": "నైన్టీ.",
+    "type": "word",
+    "start": 59.44,
+    "end": 60.2
+  },
+  {
+    "text": "ఇంకా",
+    "type": "word",
+    "start": 60.24,
+    "end": 60.48
+  },
+  {
+    "text": "తెరిస్తే...",
+    "type": "word",
+    "start": 60.52,
+    "end": 61.16
+  },
+  {
+    "text": "వన్",
+    "type": "word",
+    "start": 61.2,
+    "end": 61.387
+  },
+  {
+    "text": "పాయింట్",
+    "type": "word",
+    "start": 61.44,
+    "end": 61.68
+  },
+  {
+    "text": "ఫోర్",
+    "type": "word",
+    "start": 61.707,
+    "end": 61.92
+  },
+  {
+    "text": "త్రీ.",
+    "type": "word",
+    "start": 62.0,
+    "end": 62.56
+  },
+  {
+    "text": "రాజు",
+    "type": "word",
+    "start": 62.64,
+    "end": 63.04
+  },
+  {
+    "text": "సైజు",
+    "type": "word",
+    "start": 63.12,
+    "end": 63.36
+  },
+  {
+    "text": "మారలేదు.",
+    "type": "word",
+    "start": 63.44,
+    "end": 64.12
+  },
+  {
+    "text": "కానీ",
+    "type": "word",
+    "start": 64.16,
+    "end": 64.48
+  },
+  {
+    "text": "ఇదే",
+    "type": "word",
+    "start": 64.56,
+    "end": 64.773
+  },
+  {
+    "text": "వెడల్పులో",
+    "type": "word",
+    "start": 64.8,
+    "end": 65.52
+  },
+  {
+    "text": "దాదాపు",
+    "type": "word",
+    "start": 65.56,
+    "end": 66.08
+  },
+  {
+    "text": "అరవై",
+    "type": "word",
+    "start": 66.16,
+    "end": 66.48
+  },
+  {
+    "text": "ఏడు",
+    "type": "word",
+    "start": 66.56,
+    "end": 66.747
+  },
+  {
+    "text": "శాతం",
+    "type": "word",
+    "start": 66.8,
+    "end": 67.12
+  },
+  {
+    "text": "ఎక్కువ",
+    "type": "word",
+    "start": 67.28,
+    "end": 67.52
+  },
+  {
+    "text": "బొమ్మ.",
+    "type": "word",
+    "start": 67.6,
+    "end": 68.16
+  }
+]

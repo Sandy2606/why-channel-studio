@@ -10,7 +10,7 @@ int main(int argc,char**argv){initNoise();if(argc<6){fprintf(stderr,"usage: vara
  Renderer R(W,Hh,spp);for(int i=7;i<argc;i++)R.tx.push_back(loadPPM(argv[i]));Mesh m;
  if(shot=="b1"||shot=="b2"||shot=="b1noarmy"||shot=="bt"){bf::Anim a;auto ev=[](const char*k,float d){const char*v=getenv(k);return v?float(atof(v)):d;};
   a.up=shot=="b2"?1.f:ev("VARA_UP",0);a.army=shot=="b2"?1.f:ev("VARA_ARMY",0);a.t=ev("VARA_T",0);a.push=ev("VARA_PUSH",0);a.armyOn=shot!="b1noarmy"&&ev("VARA_NOARMY",0)==0;
-  bf::build(m,a);bf::setup(R);bf::aim(R,a.push);}
+  bf::build(m,a);bf::setup(R);bf::aim(R,a.push);if(getenv("VARA_CROP"))R.aim(V(0,0,-a.push),V(0,0,-a.push)+V(0,100*tan(bf::PITCH),100),2*atan(540.f/1299.04f)*180/PI);}
  else if(shot=="a1"||shot=="a2"||shot=="d2"||shot=="c1"){float k=shot=="d2"?6.5f:shot=="a2"?6.5f:3.3f;V cam,at;float fov;th::Crowd cr=th::SIT;
   if(shot=="a1"){cam=V(0,th::rowY(14)+1.4f,th::rowZ(14)-.55f);at=V(0,3.2f,0);fov=57;}
   else if(shot=="a2"){cam=V(-6.2f,th::rowY(5)+1.3f,th::rowZ(5)-.6f);at=V(2,13.5f,0);fov=78;cr=th::LOOKUP;}
