@@ -19,3 +19,4 @@ Rules: main `e9922f4` and later. Scripts locked at v3 (`script_en_v3.txt`, `scri
 - Visible sizes. Cinematic (enlarged illustration, 72% of the frame width): B1 1080×628 (1.72:1), B2 1080×1049 (1.03:1). True ratios at 1080 width: 2.39 → 1080×452, 1.90 → 1080×568, 1.43 → 1080×755.
 - Concealment: in the 2.39 band, renders with and without the army differ by at most 0.039 (bounce light), both at the locked camera and at the start of the push-in.
 - Test B (`tests/test_B_reveal.mp4`, 10 s): push-in stops at 2.0 s; sword 3.0–4.0 s; pause 5.5–6.0 s; frame opens 6.0–6.9 s with the camera locked; army raises weapons 6.7–8.5 s; hold. Temporary library sounds; still needed from the user: war cry of thousands, sword ring.
+- Review package (Dec 21, 11:04 request): doc https://claude.ai/artifact/7fGK95GykDC2H5pja5d1Qc ; sheet `stills/review_sheet_first_vs_latest.png`; line times `voice/line_times.csv` (edit/line_times.py).
