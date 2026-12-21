@@ -1258,3 +1258,11 @@ Reason: hook, participation, requests and loop were being corrected after approv
 - EVIDENCE: with and without the army, the B1 band differs only by indirect light on the king and rock. Primary visibility is 0 px and no shadow enters the band.
 - EVIDENCE: a hybrid test (Gemini sky and far distance behind our 3D) gave the biggest realism gain per hour of work. A clean plate has been requested.
 - Credits: 0.
+
+## Varanasi IMAX Short (Dec 21 2026): Step 3 hybrid motion test
+- TEST: a 6 s playable reveal (540×960, 72 frames) in `videos/2026-12-28_varanasi-imax/experiments/step3_hybrid/`. One locked Gemini plate (B) plus a real 3D king, friendly army and standards, with a holdout card, shadow catcher and premultiplied grade. Waiting for review.
+- EVIDENCE: 77.8 s for 72 frames at 540×378 spp 16 (1.08 s per frame). Trace+denoise is about 74% of the time and the per-frame BVH about 22%. 1080×755 takes 3.8 s per frame at spp 16 and 7–9 s at spp 48.
+- EVIDENCE: the vertex-level concealment check holds in motion. 0 army pixels before the opening; the first appears during the opening (frame 47). King projection identical on every frame.
+- DEFECT: the army reads as a spear forest with weak helmet and shield readability compared with the Gemini reference. The sword-movement cue is unfilled (no library sound) and the army roar is a temporary crowd bed.
+- DEFECT: `-shortest` with a 5.79 s mix cut the video to 69 frames. Pad the audio to the video length (apad whole_dur) instead.
+- Credits: 0.
