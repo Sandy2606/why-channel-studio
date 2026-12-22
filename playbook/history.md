@@ -1266,3 +1266,10 @@ Reason: hook, participation, requests and loop were being corrected after approv
 - DEFECT: the army reads as a spear forest with weak helmet and shield readability compared with the Gemini reference. The sword-movement cue is unfilled (no library sound) and the army roar is a temporary crowd bed.
 - DEFECT: `-shortest` with a 5.79 s mix cut the video to 69 frames. Pad the audio to the video length (apad whole_dur) instead.
 - Credits: 0.
+
+## Varanasi IMAX Short (Dec 21 2026): v4 real-footage edit, Telugu preview
+- EVIDENCE: the owner rejected the generated 3D/hybrid visuals ("bullshit") and asked for real trailers, posters and event footage. Scene sheet v4 uses the IMAX 1.43 trailer, the Hyderabad event, Baahubali, RRR, Sinners, Dune, Magadheera, a real TheWrap capture and repo effects.
+- EVIDENCE: no real 16:9 or letterboxed clip could carry the original "hidden army" demo; films protect their framing for 2.39. The demo was rewritten around Rudhra's entry in the IMAX trailer (spire tops and ground outside the 2.39 band). Lines 6–10, 12, 16, 19, 28 changed and a like line was added (script v4, 32 lines).
+- DEFECT: the first v4 draft called Mahesh Babu "వాడు/వీడు". The owner flagged that fans would object; the hero is now named by his character, Rudhra, with elevation wording.
+- TEST: the TE track was spliced from the old takes plus 10 new single-line takes and played at tempo 1.042 to stay under 3:00 (177.3 s). Check whether the speed-up is noticeable.
+- Credits: ElevenLabs 852 (TE 406, EN 446); visuals 0.

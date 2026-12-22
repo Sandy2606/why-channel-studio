@@ -23,25 +23,30 @@ The owner rejected the generated 3D/hybrid visuals on Dec 21. This version uses 
 | 3 | 9.04–13.84 | Quote card: "You can seamlessly blend between the shots" | TheWrap, Feb 6 2026 | quote card, source line |
 | 4 | 13.92–18.72 | Quote card: "Why should we make it unnoticeable? Let's make it noticeable" | same article | highlight on "noticeable", `type-slam` feel |
 
-**Demo (lines 5–13)**
+**Demo (lines 5–13, script v4: Rudhra's entry, approved Dec 21)**
 
-| Line | TE time (s) | Picture | Source and in-point | Effect |
-|---|---|---|---|---|
-| 5 | 18.80–21.68 | Phone frame: the 2.39 band draws in | — | band lines, ratio tag |
-| 6–10 | 21.76–39.08 | **DEMO SHOT (pending)**: lone king with sword raised; army outside the 2.39 band; opens on "ఇప్పుడు?" | owner to supply | matte 2.39 → 1.43, `impact_trailer` once |
-| 11–13 | 39.12–50.67 | The same shot, two versions (open from the start vs hidden until the sword) | demo shot | `before-after`, question card |
+| Line | Picture | Source and in-point | Effect |
+|---|---|---|---|
+| 5 | Phone frame: the 2.39 band draws in | — | band outline, `tick` |
+| 6 | Rudhra close-up in a 2.39 crop | 01 trailer 2:45 | ratio tag, demo kicker |
+| 7 | Rudhra charging on the bull, still in 2.39 | 01 trailer 2:51.6 | `woosh_air` |
+| 8–9 | The same entry replayed; the frame opens to 1.43 on "IMAX" | 01 trailer 2:51.6 | matte 2.39 → 1.43, `impact_trailer` (once) |
+| 10 | Frozen 1.43 frame: the strips outside 2.39 light up (spire tops, ground) | same shot | amber outlines, dashed 2.39 lines, `marker` |
+| 11 | Director: versions A and B side by side | same shot | `mouse_click` |
+| 12 | Version A (open from the start), then version B (2.39, opens as Rudhra charges) | same shot | `sub_knock` on the opening |
+| 13 | A and B side by side: which felt bigger? | same shot | participation question |
 
 **Explain (lines 14–20)**
 
 | Line | TE time (s) | Picture | Source and in-point | Effect |
 |---|---|---|---|---|
-| 14 | 50.69–54.76 | Width/height arrows on a real 1.43 frame | 01 trailer 1:06 (Africa) | drawn arrows |
-| 15 | 54.80–62.56 | Same frame: 2.39 → 1.90 → 1.43 | 01 trailer 1:06 | `split-flap` numbers, `tick` |
-| 16 | 62.64–68.16 | King the same size; "+67%" | demo shot | counter, `sub_knock` |
+| 14 | v4 times | Width/height arrows on Rudhra's entry (real 1.43 frame) | 01 trailer 2:54.5 | drawn arrows |
+| 15 | v4 times | Same frame: 2.39 → 1.90 → 1.43 | 01 trailer 2:54.5 | numbers, `tick` |
+| 16 | v4 times | Rudhra the same size; "+67%" | 01 trailer 2:54.5 | `sub_knock` |
 | 17 | 68.25–72.75 | IMAX channel trailer | 01 trailer 0:21 + channel label (or the owner's phone screenshot of the YouTube page) | label |
 | 18 | 73.45–81.39 | Remaster: picture and sound improved | 01 trailer 2:15 | simple overlay |
-| 19 | 81.99–89.34 | Not filmed → can't come back | demo shot with top/bottom hatched as "షూట్ చేయలేదు" | `blueprint-draw` |
-| 20 | 89.92–94.36 | "FILMED FOR IMAX" card, real | 01 trailer 3:30 | — |
+| 19 | v4 times | Not filmed → can't come back | Rudhra frame, top/bottom hatched "షూట్ చేయలేదు" | `stamp` |
+| 20 | v4 times | "FILMED FOR IMAX" card, real | 01 trailer 3:29–3:32 (slowed 0.6×) | — |
 
 **Proof (lines 21–26)**
 
@@ -54,15 +59,20 @@ The owner rejected the generated 3D/hybrid visuals on Dec 21. This version uses 
 | 25 | 125.50–126.26 | Crowd roars | 02a 3:12–3:30 | real crowd audio |
 | 26 | 126.78–130.14 | Rajamouli on stage | 02a 0:48–1:00 | — |
 
-**Peak and end (lines 27–31)**
+**Peak and end (lines 27–32, script v4)**
 
-| Line | TE time (s) | Picture | Source and in-point | Effect |
-|---|---|---|---|---|
-| 27 | 130.67–142.00 | Shivudu lifts the Shivalinga, then RRR animals burst from the truck, then people rise | 03 scene 3:05–3:20; 04 scene 0:32–0:38; 02a crowd 3:30 | music rises |
-| 28 | 142.54–149.90 | Mahesh with trishul: 2.39 band opens to 1.43 at the music peak | 01 trailer 2:36–2:48 | matte, `impact_big` |
-| 29 | 150.47–152.93 | VARANASI title | 01 trailer 3:03 | — |
-| 30 | 153.48–159.45 | Comment ask: Baahubali, RRR, Magadheera frames | 03 / 04 stills | comment card |
-| 31 | 160.07–163.73 | Loop to the opening shot | line 1 frame | — |
+| Line | Picture | Source and in-point | Effect |
+|---|---|---|---|
+| 27 | Shivudu lifts the Shivalinga, RRR animals, Shivudu again | 03 scene 3:03 / 3:16; 04 scene 0:31 | music surge on "we rose from our seats" |
+| 28 | Event glimpse (LED full screen), then Mahesh trishul close-up: 2.39 opens to 1.43 on "ఒక్కసారిగా" and holds | 02a 2:11; 01 trailer 2:36 | `impact_big` |
+| 29 | VARANASI title | 01 trailer 3:02 | — |
+| 30 | Like ask: asteroid poster + like button tap | 07d poster | `mouse_click` |
+| 31 | Comment ask: Baahubali, RRR, Magadheera tiles | 03, 04, Magadheera 100-soldiers scene 13:36 | — |
+| 32 | Loop to the Rudhra poster | 07a | — |
+
+Event lines 23–26 use the 1080p Rajamouli Globetrotter speech video (aerial 0:52, stage-wide crowd 3:10 with its real crowd audio under line 25, stage 2:30); the LED band → full moment stays on 02a (480p).
+
+Music: `before_the_world_wakes.mp3`, its surge (143 s) placed on line 27's last word. Voice: `voice/vo_<lg>_v4.wav` (assembled by `voice/v4/assemble.py`; TE at tempo 1.042 to stay under 3:00).
 
 ## Assets (received Dec 21, `varanasi-imax-assets.zip`)
 All are studio promotional material used for commentary in short, muted excerpts. Kept outside git, in `/home/claude/assets_in/raw/`.

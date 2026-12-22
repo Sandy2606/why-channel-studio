@@ -1,0 +1,1794 @@
+{
+ "te_06.mp3": {
+  "line": 6,
+  "lang": "te",
+  "prompt": "ఇది వారణాసి ఐమ్యాక్స్ ట్రైలర్‌లోని షాట్. ముందు... మామూలు సినిమా పట్టీలో చూడు.",
+  "gen": "0iqktM2YJdD2kxKLA9Vb",
+  "dur": 5.52,
+  "words": [
+   {
+    "text": "ఇది",
+    "type": "word",
+    "start": 0.0,
+    "end": 0.4
+   },
+   {
+    "text": "వారణాసి",
+    "type": "word",
+    "start": 0.56,
+    "end": 1.28
+   },
+   {
+    "text": "ఐమ్యాక్స్",
+    "type": "word",
+    "start": 1.333,
+    "end": 1.744
+   },
+   {
+    "text": "ట్రైలర్‌లోని",
+    "type": "word",
+    "start": 1.76,
+    "end": 2.32
+   },
+   {
+    "text": "షాట్.",
+    "type": "word",
+    "start": 2.4,
+    "end": 2.72
+   },
+   {
+    "text": "ముందు...",
+    "type": "word",
+    "start": 3.2,
+    "end": 4.0
+   },
+   {
+    "text": "మామూలు",
+    "type": "word",
+    "start": 4.027,
+    "end": 4.373
+   },
+   {
+    "text": "సినిమా",
+    "type": "word",
+    "start": 4.4,
+    "end": 4.64
+   },
+   {
+    "text": "పట్టీలో",
+    "type": "word",
+    "start": 4.72,
+    "end": 5.04
+   },
+   {
+    "text": "చూడు.",
+    "type": "word",
+    "start": 5.067,
+    "end": 5.6
+   }
+  ],
+  "ok": true,
+  "err": ""
+ },
+ "te_07.mp3": {
+  "line": 7,
+  "lang": "te",
+  "prompt": "దుమ్ము రేపుకుంటూ... ఎద్దు మీద... రుద్ర వస్తున్నాడు!",
+  "gen": "VSbKv8F8xh31nlFOHLO9",
+  "dur": 4.16,
+  "words": [
+   {
+    "text": "దుమ్ము",
+    "type": "word",
+    "start": 0.0,
+    "end": 0.453
+   },
+   {
+    "text": "రేపుకుంటూ...",
+    "type": "word",
+    "start": 0.48,
+    "end": 1.68
+   },
+   {
+    "text": "ఎద్దు",
+    "type": "word",
+    "start": 1.76,
+    "end": 2.08
+   },
+   {
+    "text": "మీద...",
+    "type": "word",
+    "start": 2.16,
+    "end": 2.96
+   },
+   {
+    "text": "రుద్ర",
+    "type": "word",
+    "start": 3.0,
+    "end": 3.28
+   },
+   {
+    "text": "వస్తున్నాడు!",
+    "type": "word",
+    "start": 3.36,
+    "end": 4.24
+   }
+  ],
+  "ok": true,
+  "err": ""
+ },
+ "te_08.mp3": {
+  "line": 8,
+  "lang": "te",
+  "prompt": "[excited] ఇప్పుడు... అదే ఎంట్రీ... ఐమ్యాక్స్ ఫ్రేమ్‌లో!",
+  "gen": "sPipQ438VcU0JnPiIUtX",
+  "dur": 3.28,
+  "words": [
+   {
+    "text": "[excited]",
+    "type": "word",
+    "start": 0.0,
+    "end": 0.1
+   },
+   {
+    "text": "ఇప్పుడు...",
+    "type": "word",
+    "start": 0.12,
+    "end": 0.72
+   },
+   {
+    "text": "అదే",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.12
+   },
+   {
+    "text": "ఎంట్రీ...",
+    "type": "word",
+    "start": 1.147,
+    "end": 1.8
+   },
+   {
+    "text": "ఐమ్యాక్స్",
+    "type": "word",
+    "start": 2.0,
+    "end": 2.4
+   },
+   {
+    "text": "ఫ్రేమ్‌లో!",
+    "type": "word",
+    "start": 2.416,
+    "end": 3.28
+   }
+  ],
+  "ok": true,
+  "err": ""
+ },
+ "te_09.mp3": {
+  "line": 9,
+  "lang": "te",
+  "prompt": "ఇందాక బాగుంది అనిపించింది కదా. ఇప్పుడు?",
+  "gen": "mlmNtjbuyLuBMYEMloXO",
+  "dur": 2.96,
+  "words": [
+   {
+    "text": "ఇందాక",
+    "type": "word",
+    "start": 0.0,
+    "end": 0.56
+   },
+   {
+    "text": "బాగుంది",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.232
+   },
+   {
+    "text": "అనిపించింది",
+    "type": "word",
+    "start": 1.248,
+    "end": 1.68
+   },
+   {
+    "text": "కదా.",
+    "type": "word",
+    "start": 1.72,
+    "end": 2.16
+   },
+   {
+    "text": "ఇప్పుడు?",
+    "type": "word",
+    "start": 2.4,
+    "end": 3.04
+   }
+  ],
+  "ok": true,
+  "err": ""
+ },
+ "te_10.mp3": {
+  "line": 10,
+  "lang": "te",
+  "prompt": "[slightly serious] కెమెరా కదలలేదు. జూమ్ లేదు. ఆ గుడి శిఖరాలు ఇందాకే అక్కడున్నాయి... ఫ్రేమ్ బయట.",
+  "gen": "kb2ZkI3UL8pzIVGeRJgV",
+  "dur": 6.08,
+  "words": [
+   {
+    "text": "[slightly",
+    "type": "word",
+    "start": 0.0,
+    "end": 0.08
+   },
+   {
+    "text": "serious]",
+    "type": "word",
+    "start": 0.1,
+    "end": 0.14
+   },
+   {
+    "text": "కెమెరా",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.56
+   },
+   {
+    "text": "కదలలేదు.",
+    "type": "word",
+    "start": 0.64,
+    "end": 1.48
+   },
+   {
+    "text": "జూమ్",
+    "type": "word",
+    "start": 1.76,
+    "end": 2.053
+   },
+   {
+    "text": "లేదు.",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.6
+   },
+   {
+    "text": "ఆ",
+    "type": "word",
+    "start": 2.88,
+    "end": 3.04
+   },
+   {
+    "text": "గుడి",
+    "type": "word",
+    "start": 3.12,
+    "end": 3.28
+   },
+   {
+    "text": "శిఖరాలు",
+    "type": "word",
+    "start": 3.36,
+    "end": 3.92
+   },
+   {
+    "text": "ఇందాకే",
+    "type": "word",
+    "start": 4.0,
+    "end": 4.453
+   },
+   {
+    "text": "అక్కడున్నాయి...",
+    "type": "word",
+    "start": 4.48,
+    "end": 5.24
+   },
+   {
+    "text": "ఫ్రేమ్",
+    "type": "word",
+    "start": 5.36,
+    "end": 5.6
+   },
+   {
+    "text": "బయట.",
+    "type": "word",
+    "start": 5.64,
+    "end": 6.16
+   }
+  ],
+  "ok": true,
+  "err": ""
+ },
+ "te_12.mp3": {
+  "line": 12,
+  "lang": "te",
+  "prompt": "ఒకదాంట్లో ఫ్రేమ్ మొదట్నుంచే పెద్దగా ఉంటుంది. ఇంకోదాంట్లో... సరిగ్గా రుద్ర దూసుకొచ్చే క్షణంలో తెరుచుకుంటుంది.",
+  "gen": "kdDXUeJ0u3La4aa2K8K4",
+  "dur": 7.84,
+  "words": [
+   {
+    "text": "ఒకదాంట్లో",
+    "type": "word",
+    "start": 0.0,
+    "end": 0.64
+   },
+   {
+    "text": "ఫ్రేమ్",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.333
+   },
+   {
+    "text": "మొదట్నుంచే",
+    "type": "word",
+    "start": 1.36,
+    "end": 2.08
+   },
+   {
+    "text": "పెద్దగా",
+    "type": "word",
+    "start": 2.107,
+    "end": 2.56
+   },
+   {
+    "text": "ఉంటుంది.",
+    "type": "word",
+    "start": 2.587,
+    "end": 3.36
+   },
+   {
+    "text": "ఇంకోదాంట్లో...",
+    "type": "word",
+    "start": 3.44,
+    "end": 4.72
+   },
+   {
+    "text": "సరిగ్గా",
+    "type": "word",
+    "start": 4.773,
+    "end": 5.253
+   },
+   {
+    "text": "రుద్ర",
+    "type": "word",
+    "start": 5.28,
+    "end": 5.68
+   },
+   {
+    "text": "దూసుకొచ్చే",
+    "type": "word",
+    "start": 5.76,
+    "end": 6.427
+   },
+   {
+    "text": "క్షణంలో",
+    "type": "word",
+    "start": 6.48,
+    "end": 6.933
+   },
+   {
+    "text": "తెరుచుకుంటుంది.",
+    "type": "word",
+    "start": 6.96,
+    "end": 7.84
+   }
+  ],
+  "ok": true,
+  "err": ""
+ },
+ "te_16.mp3": {
+  "line": 16,
+  "lang": "te",
+  "prompt": "రుద్ర సైజు మారలేదు. కానీ ఇదే వెడల్పులో దాదాపు అరవై ఏడు శాతం ఎక్కువ బొమ్మ.",
+  "gen": "0feHMYhJWOQJRsQZKvM2",
+  "dur": 6.08,
+  "words": [
+   {
+    "text": "రుద్ర",
+    "type": "word",
+    "start": 0.0,
+    "end": 0.4
+   },
+   {
+    "text": "సైజు",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.773
+   },
+   {
+    "text": "మారలేదు.",
+    "type": "word",
+    "start": 0.8,
+    "end": 1.68
+   },
+   {
+    "text": "కానీ",
+    "type": "word",
+    "start": 1.72,
+    "end": 2.16
+   },
+   {
+    "text": "ఇదే",
+    "type": "word",
+    "start": 2.32,
+    "end": 2.64
+   },
+   {
+    "text": "వెడల్పులో",
+    "type": "word",
+    "start": 2.68,
+    "end": 3.2
+   },
+   {
+    "text": "దాదాపు",
+    "type": "word",
+    "start": 3.36,
+    "end": 4.0
+   },
+   {
+    "text": "అరవై",
+    "type": "word",
+    "start": 4.027,
+    "end": 4.427
+   },
+   {
+    "text": "ఏడు",
+    "type": "word",
+    "start": 4.48,
+    "end": 4.667
+   },
+   {
+    "text": "శాతం",
+    "type": "word",
+    "start": 4.72,
+    "end": 5.12
+   },
+   {
+    "text": "ఎక్కువ",
+    "type": "word",
+    "start": 5.147,
+    "end": 5.52
+   },
+   {
+    "text": "బొమ్మ.",
+    "type": "word",
+    "start": 5.6,
+    "end": 6.16
+   }
+  ],
+  "ok": true,
+  "err": ""
+ },
+ "te_19.mp3": {
+  "line": 19,
+  "lang": "te",
+  "prompt": "కానీ షూటింగ్‌లో ఆ శిఖరాలని రికార్డే చేయకపోతే, రీమాస్టర్‌తో అవి రావు. మళ్లీ తీయాలి, లేదా వీఎఫ్ఎక్స్ లో చేయాలి.",
+  "gen": "aJwwFyQKifXmjos4eaTB",
+  "dur": 8.4,
+  "words": [
+   {
+    "text": "కానీ",
+    "type": "word",
+    "start": 0.0,
+    "end": 0.4
+   },
+   {
+    "text": "షూటింగ్‌లో",
+    "type": "word",
+    "start": 0.72,
+    "end": 1.36
+   },
+   {
+    "text": "ఆ",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.52
+   },
+   {
+    "text": "శిఖరాలని",
+    "type": "word",
+    "start": 1.6,
+    "end": 2.16
+   },
+   {
+    "text": "రికార్డే",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.64
+   },
+   {
+    "text": "చేయకపోతే,",
+    "type": "word",
+    "start": 2.72,
+    "end": 3.76
+   },
+   {
+    "text": "రీమాస్టర్‌తో",
+    "type": "word",
+    "start": 3.84,
+    "end": 4.512
+   },
+   {
+    "text": "అవి",
+    "type": "word",
+    "start": 4.528,
+    "end": 4.693
+   },
+   {
+    "text": "రావు.",
+    "type": "word",
+    "start": 4.72,
+    "end": 5.44
+   },
+   {
+    "text": "మళ్లీ",
+    "type": "word",
+    "start": 5.52,
+    "end": 5.76
+   },
+   {
+    "text": "తీయాలి,",
+    "type": "word",
+    "start": 5.84,
+    "end": 6.56
+   },
+   {
+    "text": "లేదా",
+    "type": "word",
+    "start": 6.64,
+    "end": 6.88
+   },
+   {
+    "text": "వీఎఫ్ఎక్స్",
+    "type": "word",
+    "start": 7.28,
+    "end": 7.733
+   },
+   {
+    "text": "లో",
+    "type": "word",
+    "start": 7.76,
+    "end": 7.82
+   },
+   {
+    "text": "చేయాలి.",
+    "type": "word",
+    "start": 7.84,
+    "end": 8.48
+   }
+  ],
+  "ok": true,
+  "err": ""
+ },
+ "te_28.mp3": {
+  "line": 28,
+  "lang": "te",
+  "prompt": "ఇప్పుడు ఊహించు... ఈవెంట్‌లో ఆ చిన్న గ్లింప్స్‌కే గూస్‌బంప్స్ వచ్చాయి. మరి థియేటర్‌లో... మ్యూజిక్ పీక్‌లో... బాబు ఎంట్రీకి ఫ్రేమ్ ఒక్కసారిగా ఇలా తెరుచుకుంటే?",
+  "gen": "AexOP0k3C4qmzhSETblU",
+  "dur": 11.12,
+  "words": [
+   {
+    "text": "ఇప్పుడు",
+    "type": "word",
+    "start": 0.0,
+    "end": 0.293
+   },
+   {
+    "text": "ఊహించు...",
+    "type": "word",
+    "start": 0.32,
+    "end": 1.28
+   },
+   {
+    "text": "ఈవెంట్‌లో",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.92
+   },
+   {
+    "text": "ఆ",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.24
+   },
+   {
+    "text": "చిన్న",
+    "type": "word",
+    "start": 2.32,
+    "end": 2.64
+   },
+   {
+    "text": "గ్లింప్స్‌కే",
+    "type": "word",
+    "start": 2.72,
+    "end": 3.28
+   },
+   {
+    "text": "గూస్‌బంప్స్",
+    "type": "word",
+    "start": 3.32,
+    "end": 3.744
+   },
+   {
+    "text": "వచ్చాయి.",
+    "type": "word",
+    "start": 3.76,
+    "end": 4.56
+   },
+   {
+    "text": "మరి",
+    "type": "word",
+    "start": 4.587,
+    "end": 4.96
+   },
+   {
+    "text": "థియేటర్‌లో...",
+    "type": "word",
+    "start": 5.2,
+    "end": 6.32
+   },
+   {
+    "text": "మ్యూజిక్",
+    "type": "word",
+    "start": 6.347,
+    "end": 6.827
+   },
+   {
+    "text": "పీక్‌లో...",
+    "type": "word",
+    "start": 6.88,
+    "end": 7.84
+   },
+   {
+    "text": "బాబు",
+    "type": "word",
+    "start": 7.92,
+    "end": 8.213
+   },
+   {
+    "text": "ఎంట్రీకి",
+    "type": "word",
+    "start": 8.24,
+    "end": 8.8
+   },
+   {
+    "text": "ఫ్రేమ్",
+    "type": "word",
+    "start": 8.96,
+    "end": 9.307
+   },
+   {
+    "text": "ఒక్కసారిగా",
+    "type": "word",
+    "start": 9.36,
+    "end": 10.16
+   },
+   {
+    "text": "ఇలా",
+    "type": "word",
+    "start": 10.187,
+    "end": 10.373
+   },
+   {
+    "text": "తెరుచుకుంటే?",
+    "type": "word",
+    "start": 10.4,
+    "end": 11.2
+   }
+  ],
+  "ok": true,
+  "err": ""
+ },
+ "te_30.mp3": {
+  "line": 30,
+  "lang": "te",
+  "prompt": "వారణాసి కోసం వెయిట్ చేస్తుంటే... ఒక లైక్ వేసేయ్!",
+  "gen": "EuFsAiMWV9EwpJVHYdHl",
+  "dur": 3.36,
+  "words": [
+   {
+    "text": "వారణాసి",
+    "type": "word",
+    "start": 0.0,
+    "end": 0.613
+   },
+   {
+    "text": "కోసం",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.96
+   },
+   {
+    "text": "వెయిట్",
+    "type": "word",
+    "start": 1.0,
+    "end": 1.2
+   },
+   {
+    "text": "చేస్తుంటే...",
+    "type": "word",
+    "start": 1.227,
+    "end": 2.24
+   },
+   {
+    "text": "ఒక",
+    "type": "word",
+    "start": 2.267,
+    "end": 2.48
+   },
+   {
+    "text": "లైక్",
+    "type": "word",
+    "start": 2.52,
+    "end": 2.76
+   },
+   {
+    "text": "వేసేయ్!",
+    "type": "word",
+    "start": 2.78,
+    "end": 3.36
+   }
+  ],
+  "ok": true,
+  "err": ""
+ },
+ "en_06.mp3": {
+  "line": 6,
+  "lang": "en",
+  "prompt": "This shot is from the Varanasi IMAX trailer itself. First... in a regular cinema frame.",
+  "gen": "RIxuzYyDTRRddGDFBp70",
+  "dur": 5.84,
+  "words": [
+   {
+    "text": "This",
+    "type": "word",
+    "start": 0.0,
+    "end": 0.24
+   },
+   {
+    "text": "shot",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.56
+   },
+   {
+    "text": "is",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.72
+   },
+   {
+    "text": "from",
+    "type": "word",
+    "start": 0.8,
+    "end": 0.96
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 1.0,
+    "end": 1.04
+   },
+   {
+    "text": "Varanasi",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.68
+   },
+   {
+    "text": "IMAX",
+    "type": "word",
+    "start": 1.76,
+    "end": 2.08
+   },
+   {
+    "text": "trailer",
+    "type": "word",
+    "start": 2.16,
+    "end": 2.4
+   },
+   {
+    "text": "itself.",
+    "type": "word",
+    "start": 2.48,
+    "end": 3.52
+   },
+   {
+    "text": "First...",
+    "type": "word",
+    "start": 3.72,
+    "end": 4.4
+   },
+   {
+    "text": "in",
+    "type": "word",
+    "start": 4.44,
+    "end": 4.48
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 4.56,
+    "end": 4.6
+   },
+   {
+    "text": "regular",
+    "type": "word",
+    "start": 4.64,
+    "end": 4.96
+   },
+   {
+    "text": "cinema",
+    "type": "word",
+    "start": 5.04,
+    "end": 5.28
+   },
+   {
+    "text": "frame.",
+    "type": "word",
+    "start": 5.36,
+    "end": 5.92
+   }
+  ],
+  "ok": true,
+  "err": ""
+ },
+ "en_07.mp3": {
+  "line": 7,
+  "lang": "en",
+  "prompt": "Kicking up dust, riding a bull... here comes Rudhra!",
+  "gen": "Y5XqSt9sC2dhmU6gI57H",
+  "dur": 4.16,
+  "words": [
+   {
+    "text": "Kicking",
+    "type": "word",
+    "start": 0.0,
+    "end": 0.32
+   },
+   {
+    "text": "up",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.48
+   },
+   {
+    "text": "dust,",
+    "type": "word",
+    "start": 0.56,
+    "end": 1.28
+   },
+   {
+    "text": "riding",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.68
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 1.72,
+    "end": 1.76
+   },
+   {
+    "text": "bull...",
+    "type": "word",
+    "start": 1.84,
+    "end": 2.56
+   },
+   {
+    "text": "here",
+    "type": "word",
+    "start": 2.68,
+    "end": 2.8
+   },
+   {
+    "text": "comes",
+    "type": "word",
+    "start": 2.88,
+    "end": 3.12
+   },
+   {
+    "text": "Rudhra!",
+    "type": "word",
+    "start": 3.28,
+    "end": 4.16
+   }
+  ],
+  "ok": true,
+  "err": ""
+ },
+ "en_08.mp3": {
+  "line": 8,
+  "lang": "en",
+  "prompt": "[excited] Now... the same entry... in the IMAX frame!",
+  "gen": "lQNJgLl4hxUEQf3pj0yP",
+  "dur": 3.52,
+  "words": [
+   {
+    "text": "[excited]",
+    "type": "word",
+    "start": 0.0,
+    "end": 0.133
+   },
+   {
+    "text": "Now...",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.88
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 1.0,
+    "end": 1.12
+   },
+   {
+    "text": "same",
+    "type": "word",
+    "start": 1.24,
+    "end": 1.36
+   },
+   {
+    "text": "entry...",
+    "type": "word",
+    "start": 1.44,
+    "end": 2.08
+   },
+   {
+    "text": "in",
+    "type": "word",
+    "start": 2.12,
+    "end": 2.16
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.32
+   },
+   {
+    "text": "IMAX",
+    "type": "word",
+    "start": 2.4,
+    "end": 2.88
+   },
+   {
+    "text": "frame!",
+    "type": "word",
+    "start": 3.08,
+    "end": 3.6
+   }
+  ],
+  "ok": true,
+  "err": ""
+ },
+ "en_09.mp3": {
+  "line": 9,
+  "lang": "en",
+  "prompt": "A second ago it looked good. Now?",
+  "gen": "cKMPDwzrBkgnaVNoZVER",
+  "dur": 2.72,
+  "words": [
+   {
+    "text": "A",
+    "type": "word",
+    "start": 0.0,
+    "end": 0.16
+   },
+   {
+    "text": "second",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.48
+   },
+   {
+    "text": "ago",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.8
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.04
+   },
+   {
+    "text": "looked",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.28
+   },
+   {
+    "text": "good.",
+    "type": "word",
+    "start": 1.36,
+    "end": 2.08
+   },
+   {
+    "text": "Now?",
+    "type": "word",
+    "start": 2.16,
+    "end": 2.8
+   }
+  ],
+  "ok": true,
+  "err": ""
+ },
+ "en_10.mp3": {
+  "line": 10,
+  "lang": "en",
+  "prompt": "[slightly serious] The camera didn't move. No zoom. Those temple spires were there all along... just outside the frame.",
+  "gen": "kIORrRm4GnPWrf7TUVKT",
+  "dur": 6.88,
+  "words": [
+   {
+    "text": "[slightly",
+    "type": "word",
+    "start": 0.0,
+    "end": 0.04
+   },
+   {
+    "text": "serious]",
+    "type": "word",
+    "start": 0.05,
+    "end": 0.07
+   },
+   {
+    "text": "The",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.24
+   },
+   {
+    "text": "camera",
+    "type": "word",
+    "start": 0.44,
+    "end": 0.64
+   },
+   {
+    "text": "didn't",
+    "type": "word",
+    "start": 0.72,
+    "end": 0.96
+   },
+   {
+    "text": "move.",
+    "type": "word",
+    "start": 1.16,
+    "end": 1.6
+   },
+   {
+    "text": "No",
+    "type": "word",
+    "start": 1.84,
+    "end": 2.0
+   },
+   {
+    "text": "zoom.",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.72
+   },
+   {
+    "text": "Those",
+    "type": "word",
+    "start": 3.04,
+    "end": 3.2
+   },
+   {
+    "text": "temple",
+    "type": "word",
+    "start": 3.28,
+    "end": 3.52
+   },
+   {
+    "text": "spires",
+    "type": "word",
+    "start": 3.6,
+    "end": 3.92
+   },
+   {
+    "text": "were",
+    "type": "word",
+    "start": 4.0,
+    "end": 4.08
+   },
+   {
+    "text": "there",
+    "type": "word",
+    "start": 4.24,
+    "end": 4.4
+   },
+   {
+    "text": "all",
+    "type": "word",
+    "start": 4.48,
+    "end": 4.56
+   },
+   {
+    "text": "along...",
+    "type": "word",
+    "start": 4.64,
+    "end": 5.52
+   },
+   {
+    "text": "just",
+    "type": "word",
+    "start": 5.6,
+    "end": 5.84
+   },
+   {
+    "text": "outside",
+    "type": "word",
+    "start": 6.04,
+    "end": 6.24
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 6.28,
+    "end": 6.32
+   },
+   {
+    "text": "frame.",
+    "type": "word",
+    "start": 6.4,
+    "end": 6.96
+   }
+  ],
+  "ok": true,
+  "err": ""
+ },
+ "en_12.mp3": {
+  "line": 12,
+  "lang": "en",
+  "prompt": "In one version, the frame is big from the start. In the other... it opens right as Rudhra charges in.",
+  "gen": "dG75ydjIyQtrQ3UnIRFr",
+  "dur": 6.48,
+  "words": [
+   {
+    "text": "In",
+    "type": "word",
+    "start": 0.0,
+    "end": 0.16
+   },
+   {
+    "text": "one",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.4
+   },
+   {
+    "text": "version,",
+    "type": "word",
+    "start": 0.6,
+    "end": 1.12
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.24
+   },
+   {
+    "text": "frame",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.52
+   },
+   {
+    "text": "is",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.76
+   },
+   {
+    "text": "big",
+    "type": "word",
+    "start": 1.88,
+    "end": 2.0
+   },
+   {
+    "text": "from",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.16
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 2.2,
+    "end": 2.24
+   },
+   {
+    "text": "start.",
+    "type": "word",
+    "start": 2.32,
+    "end": 2.92
+   },
+   {
+    "text": "In",
+    "type": "word",
+    "start": 3.12,
+    "end": 3.2
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 3.24,
+    "end": 3.28
+   },
+   {
+    "text": "other...",
+    "type": "word",
+    "start": 3.36,
+    "end": 4.08
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 4.16,
+    "end": 4.24
+   },
+   {
+    "text": "opens",
+    "type": "word",
+    "start": 4.32,
+    "end": 4.64
+   },
+   {
+    "text": "right",
+    "type": "word",
+    "start": 4.8,
+    "end": 5.04
+   },
+   {
+    "text": "as",
+    "type": "word",
+    "start": 5.12,
+    "end": 5.28
+   },
+   {
+    "text": "Rudhra",
+    "type": "word",
+    "start": 5.32,
+    "end": 5.6
+   },
+   {
+    "text": "charges",
+    "type": "word",
+    "start": 5.68,
+    "end": 6.0
+   },
+   {
+    "text": "in.",
+    "type": "word",
+    "start": 6.08,
+    "end": 6.56
+   }
+  ],
+  "ok": true,
+  "err": ""
+ },
+ "en_16.mp3": {
+  "line": 16,
+  "lang": "en",
+  "prompt": "Rudhra stays the same size. But at the same width, there's about sixty-seven percent more picture.",
+  "gen": "vEoPQluNID9XylktjJJk",
+  "dur": 5.92,
+  "words": [
+   {
+    "text": "Rudhra",
+    "type": "word",
+    "start": 0.0,
+    "end": 0.4
+   },
+   {
+    "text": "stays",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.72
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 0.8,
+    "end": 0.88
+   },
+   {
+    "text": "same",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.12
+   },
+   {
+    "text": "size.",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.8
+   },
+   {
+    "text": "But",
+    "type": "word",
+    "start": 2.0,
+    "end": 2.08
+   },
+   {
+    "text": "at",
+    "type": "word",
+    "start": 2.12,
+    "end": 2.16
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.32
+   },
+   {
+    "text": "same",
+    "type": "word",
+    "start": 2.4,
+    "end": 2.64
+   },
+   {
+    "text": "width,",
+    "type": "word",
+    "start": 2.72,
+    "end": 3.2
+   },
+   {
+    "text": "there's",
+    "type": "word",
+    "start": 3.28,
+    "end": 3.4
+   },
+   {
+    "text": "about",
+    "type": "word",
+    "start": 3.44,
+    "end": 3.68
+   },
+   {
+    "text": "sixty-seven",
+    "type": "word",
+    "start": 3.84,
+    "end": 4.4
+   },
+   {
+    "text": "percent",
+    "type": "word",
+    "start": 4.56,
+    "end": 4.88
+   },
+   {
+    "text": "more",
+    "type": "word",
+    "start": 5.04,
+    "end": 5.2
+   },
+   {
+    "text": "picture.",
+    "type": "word",
+    "start": 5.28,
+    "end": 6.0
+   }
+  ],
+  "ok": true,
+  "err": ""
+ },
+ "en_19.mp3": {
+  "line": 19,
+  "lang": "en",
+  "prompt": "But if those spires were never filmed... remastering won't bring them back. You'd have to shoot it, or build it in V F X.",
+  "gen": "VSizSrIHPRLweqfztP8z",
+  "dur": 7.68,
+  "words": [
+   {
+    "text": "But",
+    "type": "word",
+    "start": 0.0,
+    "end": 0.24
+   },
+   {
+    "text": "if",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.48
+   },
+   {
+    "text": "those",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.72
+   },
+   {
+    "text": "spires",
+    "type": "word",
+    "start": 0.8,
+    "end": 1.12
+   },
+   {
+    "text": "were",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.28
+   },
+   {
+    "text": "never",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.52
+   },
+   {
+    "text": "filmed...",
+    "type": "word",
+    "start": 1.68,
+    "end": 2.56
+   },
+   {
+    "text": "remastering",
+    "type": "word",
+    "start": 2.64,
+    "end": 3.28
+   },
+   {
+    "text": "won't",
+    "type": "word",
+    "start": 3.36,
+    "end": 3.52
+   },
+   {
+    "text": "bring",
+    "type": "word",
+    "start": 3.6,
+    "end": 3.68
+   },
+   {
+    "text": "them",
+    "type": "word",
+    "start": 3.76,
+    "end": 3.92
+   },
+   {
+    "text": "back.",
+    "type": "word",
+    "start": 4.08,
+    "end": 4.48
+   },
+   {
+    "text": "You'd",
+    "type": "word",
+    "start": 4.72,
+    "end": 4.88
+   },
+   {
+    "text": "have",
+    "type": "word",
+    "start": 4.96,
+    "end": 5.04
+   },
+   {
+    "text": "to",
+    "type": "word",
+    "start": 5.08,
+    "end": 5.12
+   },
+   {
+    "text": "shoot",
+    "type": "word",
+    "start": 5.2,
+    "end": 5.44
+   },
+   {
+    "text": "it,",
+    "type": "word",
+    "start": 5.52,
+    "end": 5.92
+   },
+   {
+    "text": "or",
+    "type": "word",
+    "start": 6.04,
+    "end": 6.16
+   },
+   {
+    "text": "build",
+    "type": "word",
+    "start": 6.4,
+    "end": 6.56
+   },
+   {
+    "text": "it",
+    "type": "word",
+    "start": 6.64,
+    "end": 6.68
+   },
+   {
+    "text": "in",
+    "type": "word",
+    "start": 6.72,
+    "end": 6.8
+   },
+   {
+    "text": "V",
+    "type": "word",
+    "start": 6.88,
+    "end": 6.96
+   },
+   {
+    "text": "F",
+    "type": "word",
+    "start": 7.04,
+    "end": 7.12
+   },
+   {
+    "text": "X.",
+    "type": "word",
+    "start": 7.2,
+    "end": 7.76
+   }
+  ],
+  "ok": true,
+  "err": ""
+ },
+ "en_28.mp3": {
+  "line": 28,
+  "lang": "en",
+  "prompt": "Now imagine... a tiny glimpse at the launch already gave us goosebumps. So in a theatre... right at the musical peak... what if the frame burst open like this for Mahesh Babu's entry?",
+  "gen": "qSnYaLXrs5C2fJzQOZxM",
+  "dur": 11.6,
+  "words": [
+   {
+    "text": "Now",
+    "type": "word",
+    "start": 0.0,
+    "end": 0.24
+   },
+   {
+    "text": "imagine...",
+    "type": "word",
+    "start": 0.32,
+    "end": 1.28
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.44
+   },
+   {
+    "text": "tiny",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.84
+   },
+   {
+    "text": "glimpse",
+    "type": "word",
+    "start": 1.92,
+    "end": 2.16
+   },
+   {
+    "text": "at",
+    "type": "word",
+    "start": 2.2,
+    "end": 2.24
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 2.32,
+    "end": 2.4
+   },
+   {
+    "text": "launch",
+    "type": "word",
+    "start": 2.6,
+    "end": 2.8
+   },
+   {
+    "text": "already",
+    "type": "word",
+    "start": 2.96,
+    "end": 3.44
+   },
+   {
+    "text": "gave",
+    "type": "word",
+    "start": 3.48,
+    "end": 3.6
+   },
+   {
+    "text": "us",
+    "type": "word",
+    "start": 3.68,
+    "end": 3.76
+   },
+   {
+    "text": "goosebumps.",
+    "type": "word",
+    "start": 3.84,
+    "end": 4.96
+   },
+   {
+    "text": "So",
+    "type": "word",
+    "start": 5.04,
+    "end": 5.12
+   },
+   {
+    "text": "in",
+    "type": "word",
+    "start": 5.16,
+    "end": 5.2
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 5.28,
+    "end": 5.36
+   },
+   {
+    "text": "theatre...",
+    "type": "word",
+    "start": 5.44,
+    "end": 6.32
+   },
+   {
+    "text": "right",
+    "type": "word",
+    "start": 6.44,
+    "end": 6.56
+   },
+   {
+    "text": "at",
+    "type": "word",
+    "start": 6.64,
+    "end": 6.72
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 6.76,
+    "end": 6.8
+   },
+   {
+    "text": "musical",
+    "type": "word",
+    "start": 6.88,
+    "end": 7.28
+   },
+   {
+    "text": "peak...",
+    "type": "word",
+    "start": 7.36,
+    "end": 8.16
+   },
+   {
+    "text": "what",
+    "type": "word",
+    "start": 8.24,
+    "end": 8.32
+   },
+   {
+    "text": "if",
+    "type": "word",
+    "start": 8.36,
+    "end": 8.4
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 8.48,
+    "end": 8.56
+   },
+   {
+    "text": "frame",
+    "type": "word",
+    "start": 8.64,
+    "end": 8.88
+   },
+   {
+    "text": "burst",
+    "type": "word",
+    "start": 9.04,
+    "end": 9.36
+   },
+   {
+    "text": "open",
+    "type": "word",
+    "start": 9.48,
+    "end": 9.6
+   },
+   {
+    "text": "like",
+    "type": "word",
+    "start": 9.72,
+    "end": 9.84
+   },
+   {
+    "text": "this",
+    "type": "word",
+    "start": 9.92,
+    "end": 10.16
+   },
+   {
+    "text": "for",
+    "type": "word",
+    "start": 10.32,
+    "end": 10.4
+   },
+   {
+    "text": "Mahesh",
+    "type": "word",
+    "start": 10.48,
+    "end": 10.72
+   },
+   {
+    "text": "Babu's",
+    "type": "word",
+    "start": 10.773,
+    "end": 11.04
+   },
+   {
+    "text": "entry?",
+    "type": "word",
+    "start": 11.2,
+    "end": 11.68
+   }
+  ],
+  "ok": true,
+  "err": ""
+ },
+ "en_30.mp3": {
+  "line": 30,
+  "lang": "en",
+  "prompt": "If you're waiting for Varanasi... hit like!",
+  "gen": "RWiKOjZjJHCxBJZQzLG8",
+  "dur": 2.88,
+  "words": [
+   {
+    "text": "If",
+    "type": "word",
+    "start": 0.0,
+    "end": 0.16
+   },
+   {
+    "text": "you're",
+    "type": "word",
+    "start": 0.2,
+    "end": 0.32
+   },
+   {
+    "text": "waiting",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.64
+   },
+   {
+    "text": "for",
+    "type": "word",
+    "start": 0.72,
+    "end": 0.8
+   },
+   {
+    "text": "Varanasi...",
+    "type": "word",
+    "start": 0.88,
+    "end": 2.08
+   },
+   {
+    "text": "hit",
+    "type": "word",
+    "start": 2.16,
+    "end": 2.32
+   },
+   {
+    "text": "like!",
+    "type": "word",
+    "start": 2.4,
+    "end": 2.96
+   }
+  ],
+  "ok": true,
+  "err": ""
+ }
+}
