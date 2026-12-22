@@ -168,7 +168,7 @@ Sources: TheWrap (6 Feb 2026), IMAX, American Cinematographer, The Hollywood Rep
 ---
 
 ## Counts (PUB-02)
-Counted by pipeline/qc/check_copy.py on Dec 21, 2026 (`qc/check_copy.txt`):
+Counted by pipeline/qc/check_copy.py on Dec 21, 2026 (`qc/check_copy.md`):
 - ENGLISH · YouTube Short: title 51/100 chars; tags 174/500 chars
 - ENGLISH · Instagram Reel: caption 811/2200 chars, 5/5 hashtags
 - TELUGU · YouTube Short: title 64/100 chars; tags 139/500 chars
