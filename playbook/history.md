@@ -1273,3 +1273,14 @@ Reason: hook, participation, requests and loop were being corrected after approv
 - DEFECT: the first v4 draft called Mahesh Babu "వాడు/వీడు". The owner flagged that fans would object; the hero is now named by his character, Rudhra, with elevation wording.
 - TEST: the TE track was spliced from the old takes plus 10 new single-line takes and played at tempo 1.042 to stay under 3:00 (177.3 s). Check whether the speed-up is noticeable.
 - Credits: ElevenLabs 852 (TE 406, EN 446); visuals 0.
+
+## Varanasi IMAX Short (Dec 21 2026): v5 premium editorial revision, Telugu review
+- EVIDENCE: the owner and a ChatGPT review (6.5/10) rejected v4 for four reasons: the loop ending ("ఇదంతా మొదలైంది…"), a score that dominated the narration, cheap-looking text, and RRR barely shown. The v5 brief was applied in `edit_v5/`; v4 is untouched.
+- EVIDENCE: the event videos carry speech in every loud window (periodicity ≥ 0.24), so no clean crowd reaction exists. Line 25 uses no crowd sound.
+- EVIDENCE: single-pass loudnorm acted as an AGC and flattened the payoff peak (LRA 3.4). v5 measures integrated loudness, applies one linear gain, then a limiter.
+- DEFECT: the music bed was first set 30 LU under the voice, which is inaudible. Measuring short-term loudness per stem gave 23.5 LU under narration; v4 is estimated at about 16. Measure the stems before rendering.
+- DEFECT: "→" has no glyph in Noto Sans Telugu and showed as a box. Use words or "vs" in Telugu labels.
+- DEFECT: Baahubali 182.9–185.4 is the villagers watching, not the lift; the complete wide lift is 185.4–187.8. The Magadheera upload carries a channel logo inside the picture's top-left (crop x≥90, y≥80). Check sources on a 1 s contact sheet before placing shots.
+- TEST: the music's surge lands on the exact frame where the Mahesh frame opens, after a 0.4 s drop. Check whether the payoff now lands.
+- TEST: phrase captions (SemiBold 84, gold key word) instead of amber word-by-word, used for this video only under the brief (exception to LAY-02, not a rule change).
+- Credits: 0.
