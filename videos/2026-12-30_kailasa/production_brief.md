@@ -19,3 +19,10 @@ Photo A: "Top view of the Cave no 16 alias Kaliash Temple ... 01.jpg", Amitabha 
 ## Facts
 Dhavalikar 1983 read directly on Dec 22, 2026 (archive.org full text): trenches, planning as one whole, spire first, no scaffolding, 1.5-2 million cubic feet, 10-12 years (his "hypothetical" estimate), Parthenon comparison, Rang Mahal, Cave 30 unfinished, Baroda plate.
 Left out: Aurangzeb's 1,000 men (no period record found), 2 or 4 lakh tonnes, 18 years, lasers.
+
+
+## Status, Dec 22 2026 (v3 final script; supersedes the v2 status above)
+- Owner: "take just which you think important and think will work, just give me the best output". Script v3 = `edit/lines.py`; film = `edit/film.py`; voice edit = `edit/prep.py`; covers and `Kailasa_Post_Copy.md` ready.
+- BLOCKED: ElevenLabs refuses every generation on its side ("Query rejected by admin query settings", code 411). Usage still 852 credits, nothing charged. Flow `NBTMgTa8qPbde0Jzl4CT`, run ONE take each: TE `G13VTns1IDnMtq8BNmM5`, `Q6lmDDY641RTijFamXvO`; EN `PygfW0qwPkwdOa5orPUP`, `sJkZheuOImoPgmFyZdY4` (about 2,100 credits). Save as `voice/raw_te_1.mp3`, `raw_te_2.mp3`, `raw_en_1.mp3`, `raw_en_2.mp3`, then `prep.py`, then `film.py` for TE/EN x YT/IG.
+- Owner's second photo set (12 pictures): not used. Several are agency stock or carry another owner's logo (iStock, Adobe Stock, Maharashtra Tourism), the rest have no source or look AI-made. Same views taken from Unsplash instead (Zoshua Colah): real bridge (line 13), victory pillar (14, 25), plaster on the wall (18).
+- Commons `Cave 30` second photo is mislabelled (shows Cave 16); only the correct one is used.
