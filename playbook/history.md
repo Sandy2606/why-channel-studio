@@ -1284,3 +1284,13 @@ Reason: hook, participation, requests and loop were being corrected after approv
 - TEST: the music's surge lands on the exact frame where the Mahesh frame opens, after a 0.4 s drop. Check whether the payoff now lands.
 - TEST: phrase captions (SemiBold 84, gold key word) instead of amber word-by-word, used for this video only under the brief (exception to LAY-02, not a rule change).
 - Credits: 0.
+
+## Varanasi IMAX Short (Dec 21 2026): v6 final, four masters
+- EVIDENCE: the owner and the ChatGPT director review approved v5 creatively. The owner wanted the films' own music on Instagram ("ఎద్దుది మ్యూజిక్", the RRR jump, the crowd moment), not a generated bed that doesn't sync. v6 delivers IG masters on original film audio and YT masters on the own track. Each language also gets a clean backup.
+- EVIDENCE: aligning each film's audio to its key frame works because the cuts are known: the trailer hit at 2:58.65 on the IMAX opening (the charge plays in sync), the Baahubali wide lift, the RRR cage leap, and the trailer's loudest cue at 3:13.95 on the Mahesh opening.
+- DEFECT: amb/horses.mp3 had an audible whinny at 0:29 in both v5 exports. Never use a library clip without checking its contents; v6 uses synced source audio (IG) or synthesized hoof impacts (YT).
+- DEFECT: the old English transcript put some words in the wrong line (for example "…ratio. Many | films"), so line starts ran late and "1.43" was missing from the timings. English is now aligned script-to-transcript as a whole, and line ends come from the voice audio.
+- DEFECT: libx264 4:2:0 rejects odd heights (1080×755); intermediates use yuv444p.
+- TEST: a seamless loop. The last montage shot dissolves into the opening poster with a small logo, a whoosh leads into the opening boom, and the IG tail plays the second of trailer audio just before the hook's. In the play-twice test, last frame = first frame and there is no silence at the seam. Compare replays per viewer with the Vizag Short.
+- TEST: the film-audio bed sits 16 LU under the voice (TE; 15.4 LU EN), with a +6 dB lift in gaps and peaks on the key moments. The owner should check the balance by ear.
+- Credits: vidIQ transcript lookup 5 (the trailer has no captions); otherwise 0.
