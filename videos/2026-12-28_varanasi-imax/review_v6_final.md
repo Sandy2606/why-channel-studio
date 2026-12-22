@@ -67,3 +67,23 @@ Levels, measured on the stems:
 - I can't listen. All levels are set by measurement, so the balance needs one listen on a phone.
 - The Varanasi trailer has no YouTube captions. I found no dialogue, but can't rule out vocals.
 - The Hyderabad event clips are 480p and play at native size. The LED moment and both excited crowd shots come from them.
+
+## v6.1: film-audio masters remixed (owner's note, Dec 21 21:37)
+
+The owner wanted every clip to carry its own sound, low in the background, not one trailer track cut into sections. v6.1 remixes only the film-audio masters (`Varanasi_IMAX_TE_film-audio_v6.1.mp4`, `…EN_film-audio_v6.1.mp4`). The picture and the YT masters are unchanged.
+
+- **Rajamouli on screen:** his own event audio, synced, about 25 LU under the narration (just audible). It carries on under the TheWrap article.
+- **Each film clip uses its own synced sound:**
+  - Varanasi trailer shots: the trailer's audio at that moment.
+  - Sinners: Sinners' own music. Dune: Dune's own sound.
+  - Baahubali: the lift scene. RRR: the interval scene.
+  - Under narration this sits about 21 LU below the voice.
+- **Elevation moments build slowly, and the hit lands on the frame:**
+  - the bull entry into the IMAX opening (no dip, a crescendo)
+  - B opening in the A/B test
+  - the Sinners frame opening
+  - the Dune action shot
+  - the LED full screen (the LED played the trailer's opening)
+  - the Baahubali lift and the RRR leap
+  - the Mahesh opening, which is the loudest moment (−9.6 LUFS momentary)
+- **Loop:** the outro plays the second of trailer sound just before the opening's. In the play-twice test the sound is continuous across the seam.

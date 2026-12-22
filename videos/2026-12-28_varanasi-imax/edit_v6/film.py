@@ -483,20 +483,68 @@ MOM = [(0, 0), (k_open - .9, 0), (k_open - .5, -12), (k_open - .03, -12), (k_ope
        (k28 - .2, 0), (k28o - .6, 0), (k28o - .45, -14), (k28o - .03, -14), (k28o, 3), (E[28], 3), (E[28] + .3, 10), (S[31] - .3, 10), (S[31] + .2, 3), (END - 1.6, 3), (END, 0)]
 G = GN + GAP * (1 - vsS) + env(MOM)
 LOOP_XF = 1.4
-# --- IG bed: original film audio, each section from the film on screen; the tail runs into the hook's first second (seamless loop)
-H0 = 112.0
-SEG_IG = [(0, S[5] - .05, TR, H0),
-          (S[5] - .05, S[12] - .05, TR, HIT1 - k_open),                  # Rudhra entry cue; the charge plays in sync, trailer hit on the opening frame
-          (S[12] - .05, S[14] - .05, TR, 98.0 - (S[12] - .05)),
-          (S[14] - .05, S[21] - .05, TR, 64.92 - (S[17] - .05)),       # the trailer's big hit lands on the IMAX-channel shot
-          (S[21] - .05, S[23] - .05, TR, 131.4 - (S[21] - .05)),
-          (S[23] - .05, S[27] - .05, TR, 24.0 - k_full),                # the trailer opening the LED played; its first big swell on the full screen
-          (S[27] - .05, k_rrr - .08, BAH, 185.5 - (k_lift + .15)),       # Baahubali lift scene audio, in sync with the wide lift
-          (k_rrr - .08, S[28] - .05, RRR, 34.0 - (k_leap - .05)),        # RRR interval audio, in sync with the cage leap
-          (S[28] - .05, END - LOOP_XF, TR, 193.95 - k28o),              # the trailer's loudest cue lands on the Mahesh opening
-          (END - LOOP_XF, END + .3, TR, H0 - END, 0)]
-film, INFO_IG = bed_from(SEG_IG)
-film *= (10 ** (G / 20))[:, None]
+# --- IG bed (v6.1): every shot carries ITS OWN original sound, sitting low under the narration like a documentary
+#     (Rajamouli's own voice when we see him, Sinners' own music on Sinners, Dune's on Dune, the trailer's on the trailer).
+#     Only the elevation moments lift: the music builds slowly and its big hit lands on the elevation shot.
+B_ = {n: (a, b) for n, a, b, f in SH}
+def nat_bed():
+    segs = [  # (t0, t1, source, offset so that source time = t + offset, kind)
+        (0, P_END, TR, 196.0 - B_['glimpse'][0], 'music'),                                  # poster: the Mahesh glimpse's own trailer sound, pre-lapped
+        (B_['glimpse'][0], B_['glimpse'][1], TR, 196.0 - B_['glimpse'][0], 'music'),
+        (B_['tease'][0], B_['tease'][1], SPE, 10.0 - B_['tease'][0], 'speech'),
+        (B_['rj1'][0], B_['rj1'][1], SPE, 43.4 - B_['rj1'][0], 'speech'),
+        (B_['wrap'][0], B_['wrap'][1], SPE, 43.4 - B_['rj1'][0], 'speech'),               # his voice carries on under the article
+        (B_['rj2'][0], B_['rj2'][1], SPE, 57.4 - B_['rj2'][0], 'speech'),
+        (B_['rj3'][0], B_['rj3'][1], SPE, 80.2 - B_['rj3'][0], 'speech'),
+        (B_['trishul'][0], B_['trishul'][1], TR, 141.2 - B_['trishul'][0], 'music'),
+        (B_['reveal'][0], B_['reveal'][1], TR, REV0 - B_['reveal'][0], 'music'),          # the charge in sync; the cue builds into the opening
+        (B_['verA'][0], B_['verA'][1], TR, 172.2 - B_['verA'][0], 'music'),
+        (B_['verB'][0], B_['verB'][1], TR, 172.2 - B_['verB'][0], 'music'),
+        (B_['vote'][0], B_['vote'][1], TR, 172.9 - B_['vote'][0], 'music'),
+        (B_['ice'][0], B_['ice'][1], TR, 44.3 - B_['ice'][0], 'music'),
+        (B_['battle'][0], B_['more'][1], TR, 118.0 - B_['battle'][0], 'music'),          # battle, carrying on under the +67% frame
+        (B_['imaxch'][0], B_['imaxch'][1], TR, 21.4 - B_['imaxch'][0], 'music'),
+        (B_['remaster'][0], B_['norec'][1], TR, 63.2 - B_['remaster'][0], 'music'),
+        (B_['filmedfor'][0], B_['filmedfor'][1], TR, 206.6 - B_['filmedfor'][0], 'music'),  # the trailer's own closing tag under the card
+        (B_['sinners'][0], B_['sinners'][1], SIN, 22.0 - B_['sinners'][0], 'music'),     # Sinners' own sound
+        (B_['dune1'][0], B_['dune1'][1], DUN, 0.5 - B_['dune1'][0], 'music'),            # Dune's own sound
+        (B_['dune2'][0], B_['dune2'][1], DUN, 75.5 - B_['dune2'][0], 'music'),
+        (B_['aerial'][0], B_['aerial'][1], SPE, 52.2 - B_['aerial'][0], 'speech'),
+        (B_['led1'][0], B_['led1'][1], SPE, 28.5 - B_['led1'][0], 'speech'),
+        (B_['led2'][0], B_['crowd'][1], TR, 24.0 - k_full, 'music'),                      # what the LED played: the trailer's opening, its swell on full screen
+        (B_['rjstage'][0], B_['rjstage'][1], SPE, 23.2 - B_['rjstage'][0], 'speech'),
+        (S[27] - .05, k_rrr - .08, BAH, 185.5 - (k_lift + .15), 'music'),                # Baahubali scene, in sync with the lift
+        (k_rrr - .08, S[28] - .05, RRR, 34.0 - (k_leap - .05), 'music'),                 # RRR interval, in sync with the leap
+        (S[28] - .05, END - LOOP_XF, TR, 193.95 - k28o, 'music'),                         # the trailer's biggest cue lands on the Mahesh opening
+        (END - LOOP_XF, END + .3, TR, 196.0 - B_['glimpse'][0] - END, 'music', 0)]           # tail = the second before the opening sound (loop)
+    BASE = {'music': (-16.0, 6.0), 'speech': (-19.5, 3.0)}                                  # dB under narration / lift in gaps
+    # elevation curves (music only): slow builds, the hit on the elevation frame, the tail ringing in the pause
+    MOMn = [(0, 0),
+            (S[7] - .05, -5), (S[7] + 1.5, -3), (S[8], 1), (k_open - .8, 6), (k_open - .05, 10), (k_open, 13), (k_open + 2.3, 13), (S[10], 3), (S[10] + .6, 0),
+            (kBo - .3, -3), (kBo, 6), (kBo + 1.2, 6), (S[13], 0),
+            (S[20], 0), (S[20] + .6, 3), (S[21] - .3, 3), (S[21], 0), (k21 - 3.0, 0), (k21, 8), (E[21] + .2, 8), (S[22], 2), (kdun - .1, 2), (kdun, 7), (kdun + 1.5, 6), (S[23] - .1, 0),
+            (k_band, -2), (k_full - .05, 8), (k_full, 14), (S[25] + 1.0, 14), (S[26] - .1, 4), (S[26], 0),
+            (S[27] - .05, -2), (k_lift + .25, 11), (k_rrr - .2, 9), (k_rrr, 6), (k_leap, 7), (k_leap + .6, 13), (k_mus, 10), (k_mus + .6, 12), (k_we + .6, 12), (S[28] - .1, 2),
+            (S[28] + .2, -3), (k28, 0), (k28o - .9, 6), (k28o - .05, 10), (k28o, 14), (E[28] + .3, 15), (S[31] - .3, 15), (S[31] + .3, 6), (END - 1.6, 5), (END, 0)]
+    mom = env(MOMn); out = np.zeros((NS, 2), np.float32); info = []; xf = .3
+    fac = {}
+    for si, sg in enumerate(segs):
+        t0, t1, path, off, kind = sg[:5]
+        a0, a1 = max(0, t0 - xf / 2), min(END, t1 + xf / 2); x = dec(path, a0 + off, a1 - a0)
+        n = min(len(x), int((a1 - a0) * SR)); x = x[:n]
+        if n < 10: continue
+        core = x[int((t0 - a0) * SR):int((t1 - a0) * SR)]; rms = np.sqrt((core ** 2).mean()) + 1e-9
+        fac[si] = fac[sg[5]] if len(sg) > 5 else min(10 ** (-20 / 20) / rms, 10 ** (6 / 20))   # level to -20 dBFS RMS, never lift a quiet clip more than 6 dB
+        x = x * fac[si]
+        if kind == 'speech' and n > 2.2 * SR: x = ride(x, amt=.6)
+        g = np.ones(n, np.float32); f_ = int(xf * SR)
+        if t0 > 0: g[:f_] = np.sin(np.linspace(0, np.pi / 2, f_)) ** 2
+        if t1 < END: g[-f_:] = np.cos(np.linspace(0, np.pi / 2, f_)) ** 2
+        i = int(a0 * SR); gn, gp = BASE[kind]; lvl = gn + gp * (1 - vsS[i:i + n]) + (mom[i:i + n] if kind == 'music' else 0)
+        out[i:i + n] += x * (g * 10 ** (lvl / 20))[:, None]
+        info.append((round(t0, 2), round(t1, 2), os.path.basename(path)[:14], kind, round(t0 + off, 2), round(t1 + off, 2)))
+    return out, info
+film, INFO_IG = nat_bed()
 # --- YT bed: own cleared track; surge (file 143 s) on the Mahesh opening; tail runs into the hook's first second
 MUS = R + 'music/before_the_world_wakes.mp3'; SURGE = 143.0; XF = S[23] - 2.5; A0 = 3.0
 SEG_YT = [(0, XF, MUS, A0), (XF, END - LOOP_XF, MUS, SURGE - k28o), (END - LOOP_XF, END + .3, MUS, A0 - END, 0)]
@@ -540,7 +588,7 @@ add(fxY, 'wind_ambience.wav', k28 - .2, -20, 10, k28o - k28 + 3, .8, 1.5, hit=Fa
 add(fxI, 'sub_knock', k_open + .02, -12, hit=False); add(fxI, 'boom_impact', k_full, -12); add(fxI, 'impact_big', k28o + .05, -10)
 STEM = dict(voice=voice, film=film, music=music, fxC=fxC, fxY=fxY, fxI=fxI)
 MIX = {'YT': voice + music + fxC + fxY, 'IG': voice + film + fxC + fxI, 'CLEAN': voice + fxC + fxY}
-print('IG segments (t0, t1, source, from, to):'); [print('  ', s) for s in INFO_IG]
+print('IG segments (t0, t1, source, kind, from, to):'); [print('  ', s) for s in INFO_IG]
 def write_mix(path, mix):
     mix = mix[:int(END * SR)].copy(); f5 = int(.005 * SR); mix[:f5] *= np.linspace(0, 1, f5)[:, None]; mix[-f5:] *= np.linspace(1, 0, f5)[:, None]
     tmp = TMP + '_mix.f32'; mix.astype(np.float32).tofile(tmp)
@@ -554,6 +602,10 @@ if os.environ.get('STEMS'):
     for k_, m_ in MIX.items(): write_mix(TMP + f'mix_{LG}_{k_}.wav', m_)
     sys.exit()
 WAV = {k_: TMP + f'mix_{LG}_{k_}.wav' for k_ in MIX}
+if os.environ.get('AUDIO_ONLY'):   # picture unchanged: remix the film-audio master only and mux it with the rendered picture
+    write_mix(WAV['IG'], MIX['IG'])
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', TMP + f'pic_{LG}.mp4', '-i', WAV['IG'], '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', OUT + f'Varanasi_IMAX_{LG.upper()}_film-audio_v6.1.mp4'], check=True)
+    sys.exit()
 for k_, m_ in MIX.items(): write_mix(WAV[k_], m_)
 VID = TMP + f'pic_{LG}.mp4'
 PR = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-vf', f"ass={ASS}:fontsdir={FONTS},format=yuv420p",
