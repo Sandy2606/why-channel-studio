@@ -1296,3 +1296,8 @@ Reason: hook, participation, requests and loop were being corrected after approv
 - Credits: vidIQ transcript lookup 5 (the trailer has no captions); otherwise 0.
 - EVIDENCE (v6.1, same day): the owner rejected the v6 IG mix: "one song looped" and Varanasi music under Sinners. He meant documentary-style natural sound. Every clip carries its own synced audio low under the narration (Rajamouli's own voice when he is on screen, Sinners' music on Sinners), and only the elevation shots build up to a hit. ChatGPT's brief had turned this into "cinematic underscore without competing dialogue"; the owner's own words outrank that reading. Rebuilt as per-shot segments: speech about 25 LU under the voice, music about 21 LU under, crescendos landing on each elevation frame.
 - Post copy and covers delivered (`Varanasi_Post_Copy.md`, `cover_Varanasi_EN/TE.jpg`). The covers show the IMAX 1.43 charge frame at native size with the 2.39 band marked, from 2:54.0 of the trailer (rider far away, no recognisable face). check_copy: all limits PASS.
+
+## 2026-12-22 · Kailasa: first full preview REJECTED by the owner
+- DEFECT: "photos and clips just moved here and there"; the uncut hill reads as a plain wall; explanations had no explanatory picture; no context; it did not feel like one film. The silent preview should have been stopped at the first still of the hill.
+- DEFECT: captions went back to the heavy word-by-word style although the owner had approved the light phrase captions on Varanasi v6. Start each video from the latest approved look, not from the older rule text.
+- TEST: rebuild on one locked camera (hill, three trenches, half carved, finished) made as matching pictures and first/last-frame clips: `videos/2026-12-30_kailasa/Generate_List.md`.

@@ -83,7 +83,8 @@ def ghost(im,k,ymin=0,sweepy=None):      # the real temple seen as light inside 
     f=im.astype(np.float32)*(1-.62*m[...,None])+XR*m[...,None]*.95+np.array([20,90,160],np.float32)*h[...,None];return np.clip(f,0,255).astype(np.uint8)
 # ---- type
 FD='/tmp/kfonts/';os.makedirs(FD,exist_ok=True);import shutil
-FT={'d':R+('pipeline/why_engine/engine/fonts/WhyTeluguBlack.ttf' if TE else 'brand/fonts/ArchivoBlack-Regular.ttf')};shutil.copy(FT['d'],FD)
+FT={'d':HERE+'fonts/WhyTE-SemiBold.ttf' if TE else '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf','m':HERE+'fonts/WhyTE-Medium.ttf' if TE else '/usr/share/fonts/opentype/inter/Inter-Medium.otf'};[shutil.copy(x,FD) for x in FT.values()]
+WARM=(226,238,244)   # type system approved on the Varanasi film: warm white, one gold word, soft shadow, no boxes
 _tc={}
 def tim(s,px,col=CRM):
     k=(s,px,col)
@@ -101,10 +102,8 @@ def plate(im,x,y,w,h,a=.9,col=INK,r=16):
     blit(im,m.astype(np.float32)/255,col,x,y,a)
 def chip(im,s,x,y,px=56,a=1.,col=CRM,bg=INK,anchor='l',bar=True):
     if a<=0:return
-    m,cc=tim(s,px,col);h=int(px*1.5);w=m.shape[1]+2*28+(12 if bar else 0);x=x-w//2 if anchor=='c' else x-w if anchor=='r' else x;x=max(36,min(W-36-w,x))
-    plate(im,x,y,w,h,.88*a,bg)
-    if bar: cv2.rectangle(im,(x+14,y+18),(x+20,y+h-18),AMB,-1)
-    blit(im,m,cc,x+28+(12 if bar else 0),y+(h-m.shape[0])//2,a)
+    m,cc=tim(s,px,WARM if col==CRM else col);h,w=m.shape;y=y+(int(px*1.5)-h)//2;x=x-w//2 if anchor=='c' else x-w if anchor=='r' else x;x=max(48,min(W-48-w,x))
+    pd=int(px*.9);sm=cv2.GaussianBlur(cv2.copyMakeBorder(m,pd,pd,pd,pd,cv2.BORDER_CONSTANT,value=0),(0,0),px*.22);blit(im,np.clip(sm*1.25,0,.72),(12,12,14),x-pd,y-pd+3,a);blit(im,m,cc,x,y,a)
 def pop(t,t0,t1=1e9,f=.22): return ease((t-t0)/f)*(1-ease((t-t1+f)/f))
 RECON=T_('RECREATION','ఊహాచిత్రం');SMALL=40
 def tag(im,s,a=1.): chip(im,s,48,250,SMALL,a*.92,CRM,INK,bar=False)
@@ -327,19 +326,31 @@ def frame(t):
     for i,(a,b,f,n) in enumerate(SH):
         if a<=t<b or i==len(SH)-1: return f(t,(t-a)/max(.01,b-a))
 # ---- captions (word by word, active word amber)
-ts=lambda x:f"{int(x//3600)}:{int(x%3600//60):02d}:{x%60:05.2f}";CF=ImageFont.truetype(FT['d'],100,layout_engine=ImageFont.Layout.RAQM);FN=CF.getname()[0];CS=112 if TE else 92;tw=lambda q:CF.getlength(q)*(84 if TE else 80)/100;EV=[]
+# short phrases, at most two lines, one gold key word (the style approved on Varanasi v6), a size smaller on the owner's note of Dec 22
+ts=lambda x:f"{int(x//3600)}:{int(x%3600//60):02d}:{x%60:05.2f}";CS=86 if TE else 78;CF=ImageFont.truetype(FT['d'],100,layout_engine=ImageFont.Layout.RAQM);FN='WhyTE SemiBold' if TE else 'Inter SemiBold';_as=sum(CF.getmetrics());tw=lambda q:CF.getlength(q)*CS/_as;EV=[]
+nm=lambda w:w.strip('.,!?"')
+KEY=set('కొండ గుడిని కైలాస ఉలి ఎక్కడ స్తంభాలు మనమే పై కందకాలు పది శిఖరం కొట్టేద్దామా వంతెన వదిలేయాలో రాదు పన్నెండేళ్లు ఏనుగులు రంగ్ ఏలియన్స్ సగంలోనే పంపండి పైకెత్తండి నేనెలా కామెంట్'.split() if TE else 'mountain temple Kailasa chisel where pillars smashed top trenches ten spire knock bridge leave never twelve elephants Rang aliens halfway Send up built Comment'.split())
 for n in ORD:
     ws=[w for w in WORDS if w[3]==n];bl=[];cur=[]
-    for w in ws:
-        if cur and (tw(' '.join(x[2] for x in cur+[w]))>860 or len(cur)>=4): bl.append(cur);cur=[]
+    for i,w in enumerate(ws):
         cur.append(w)
-        if w[2][-1] in '.?!' : bl.append(cur);cur=[]
+        if w[2][-1] in '.?!,' or len(cur)>=6 or tw(' '.join(x[2] for x in cur))>1450: bl.append(cur);cur=[]
     if cur: bl.append(cur)
-    for i,bk in enumerate(bl):
-        e_=bl[i+1][0][0]-.02 if i+1<len(bl) else min(bk[-1][1]+.35,(S[n+1]-.02) if n+1 in S else END)
-        for j,w in enumerate(bk):
-            a=w[0] if j else bk[0][0]-.02;b=bk[j+1][0] if j+1<len(bk) else e_
-            s=' '.join(('{\\c&H22B2FF&}'+x[2]+'{\\c&HFFFFFF&}') if q==j else x[2] for q,x in enumerate(bk));EV.append(f"Dialogue: 1,{ts(a)},{ts(b)},Cap,,0,0,0,,{{\\pos(540,1446)}}{s}")
+    mg=[]
+    for b in bl:
+        if mg and (len(b)==1 or len(mg[-1])==1) and mg[-1][-1][2][-1] not in '?!' and tw(' '.join(x[2] for x in mg[-1]+b))<1450: mg[-1]=mg[-1]+b
+        else: mg.append(b)
+    for i,b in enumerate(mg):
+        a=b[0][0]-.04;z=mg[i+1][0][0]-.06 if i+1<len(mg) else min(b[-1][1]+.35,(S[n+1]-.06) if n+1 in S else END);ww=[x[2] for x in b];ls=[ww]
+        if tw(' '.join(ww))>800: q=min(range(1,len(ww)),key=lambda j:abs(tw(' '.join(ww[:j]))-tw(' '.join(ww[j:]))));ls=[ww[:q],ww[q:]]
+        hl=False;out=[]
+        for l in ls:
+            o=[]
+            for w in l:
+                if nm(w) in KEY and not hl:o.append('{\\c&H5FAFD4&}'+w+'{\\c&HE2EEF4&}');hl=True
+                else:o.append(w)
+            out.append(' '.join(o))
+        EV.append(f"Dialogue: 1,{ts(a)},{ts(z)},Cap,,0,0,0,,{{\\an2\\pos(540,1500)\\fad(80,60)}}"+'\\N'.join(out))
 ASS=f'/tmp/k_{LG}_{PL}.ass';open(ASS,'w').write(f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -348,7 +359,7 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{FN},{CS},&H00FFFFFF,&H00FFFFFF,&H00141312,&H80000000,0,0,0,0,100,100,0,0,1,7,3,5,0,0,0,1
+Style: Cap,{FN},{CS},&H00E2EEF4,&H00E2EEF4,&H00141312,&H8C000000,0,0,0,0,100,100,0,0,1,1.6,3,2,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
