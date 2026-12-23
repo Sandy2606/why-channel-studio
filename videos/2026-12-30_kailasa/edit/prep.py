@@ -6,7 +6,7 @@ from faster_whisper import WhisperModel
 L=sys.argv[1];TE=L=='te';SR=48000;BR={'te':.15,'en':.14}[L];INM=.42;V0=.12
 def load(p,sr=SR): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',p,'-ac','1','-ar',str(sr),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).copy()
 nz=lambda s:re.sub(r'[^\w]','',s.lower().replace('\u200c',''))
-m=WhisperModel('/home/claude/models/te_med' if TE else 'small.en',device='cpu',compute_type='int8',cpu_threads=2)
+m=None if all(os.path.exists(V+f'words_{L}_{p}.json') for p in(1,2)) else WhisperModel('/home/claude/models/te_med' if TE else 'small.en',device='cpu',compute_type='int8',cpu_threads=2)
 def segs(a,thr=-41,mn=.16):
     fr=int(.01*SR);n=len(a)//fr;db=20*np.log10(np.sqrt((a[:n*fr].reshape(n,fr)**2).mean(1))+1e-9);on=db>thr;o=[];s=None;last=0
     for i in range(n):
@@ -19,7 +19,9 @@ def segs(a,thr=-41,mn=.16):
 out=[];words=[];S,E={},{};T=V0;out.append(np.zeros(int(V0*SR),np.float32));rep=[]
 for part,rng in((1,range(0,13)),(2,range(13,26))):
     a=load(V+f'raw_{L}_{part}.mp3');a16=load(V+f'raw_{L}_{part}.mp3',16000);sg=segs(a);heard=[]
-    if TE:
+    wf=V+f'words_{L}_{part}.json'
+    if os.path.exists(wf): heard=[tuple(x) for x in json.load(open(wf))]   # the voice engine's own word times
+    elif TE:
         for s,e in sg:
             r,_=m.transcribe(a16[max(0,int((s-.06)*16000)):int((e+.1)*16000)],language='te',beam_size=5,condition_on_previous_text=False,without_timestamps=True);tk=' '.join(q.text.strip() for q in r).split();n=sum(map(len,tk)) or 1;t=s
             for w in tk: d=(e-s)*len(w)/n;heard.append((w,t,t+d));t+=d

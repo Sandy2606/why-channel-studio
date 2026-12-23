@@ -36,7 +36,7 @@ SOURCES (checked Dec 22, 2026)
 Note: the years and the amount of rock are one scholar's estimates. "10,000+ trucks" is our calculation from his figure of about 1.5 to 2 million cubic feet for the trenches, at 10 tonnes a truck.
 
 CREDITS
-- Photos, Wikimedia Commons: Kailasa from above by Amitabha Gupta (CC BY 4.0), used as the base for the uncut-hill and half-carved pictures; Kailasa from the court by Rohit Sharma (CC BY-SA 4.0); Kailasa under storm clouds by Ganesh Subramaniam (CC BY-SA 4.0); Cave 30 by Pr1delhi (CC BY-SA 3.0); the bridge, court and Nandi pavilion by Zoshua Colah on Unsplash (Unsplash License).
+- Photos, Wikimedia Commons: Kailasa from above by Amitabha Gupta (CC BY 4.0), used as the base for the hill, trench and half-carved pictures; Kailasa from the court by Rohit Sharma (CC BY-SA 4.0); Cave 30, "Outer view of Cave 30 alias Chota Kailash 06" (Wikimedia Commons, [AUTHOR + LICENCE: COPY FROM ITS PAGE]); the bridge, court and Nandi pavilion by Zoshua Colah on Unsplash (Unsplash License).
 - Carving scenes: AI reconstructions made with Google Gemini and Flow.
 - Music: WHY? library.
 
@@ -60,7 +60,7 @@ Cut the wrong rock, and it never comes back.
 
 Follow for more whys, and comment yours. We'll do the research and get you the answer.
 
-Carving scenes are AI recreations. Sources and full photo credits are on YouTube. Photos: Amitabha Gupta, Rohit Sharma, Ganesh Subramaniam, Pr1delhi / Wikimedia Commons; Zoshua Colah / Unsplash.
+Carving scenes are AI recreations. Sources and full photo credits are on YouTube. Photos: Amitabha Gupta, Rohit Sharma, Wikimedia Commons; Zoshua Colah / Unsplash.
 
 #Kailasa #Ellora #IndianHistory #TempleArchitecture #WhyEveryQuestionHasAStory
 
@@ -92,7 +92,7 @@ SOURCES (checked Dec 22, 2026)
 గమనిక: ఏళ్లు, రాయి పరిమాణం ఒక పరిశోధకుడి అంచనాలు. "10,000+ లారీలు" ఆయన అంచనా (కందకాల నుంచి దాదాపు 15-20 లక్షల ఘనపు అడుగులు) ఆధారంగా, లారీకి 10 టన్నుల చొప్పున మేము వేసిన లెక్క.
 
 CREDITS
-- Photos, Wikimedia Commons: Amitabha Gupta (CC BY 4.0; base for the uncut-hill and half-carved pictures), Rohit Sharma (CC BY-SA 4.0), Ganesh Subramaniam (CC BY-SA 4.0), Pr1delhi (CC BY-SA 3.0), Unsplash: Zoshua Colah (Unsplash License).
+- Photos, Wikimedia Commons: Amitabha Gupta (CC BY 4.0; base for the hill, trench and half-carved pictures), Rohit Sharma (CC BY-SA 4.0), "Outer view of Cave 30 alias Chota Kailash 06" ([AUTHOR + LICENCE: COPY FROM ITS PAGE]), Unsplash: Zoshua Colah (Unsplash License).
 - చెక్కే సన్నివేశాలు: Google Gemini, Flow తో చేసిన AI ఊహాచిత్రాలు.
 - Music: WHY? library.
 
@@ -116,6 +116,6 @@ kailasa temple telugu, ellora caves telugu, కైలాస ఆలయం, ఎల
 
 "ఎందుకు" అని మొదలయ్యే ఏ ప్రశ్న వచ్చినా comment చేయండి. మేము research చేసి సమాధానం చెప్తాం.
 
-చెక్కే సన్నివేశాలు AI ఊహాచిత్రాలు. Sources, పూర్తి photo credits YouTubeలో ఉన్నాయి. Photos: Amitabha Gupta, Rohit Sharma, Ganesh Subramaniam, Pr1delhi / Wikimedia Commons; Zoshua Colah / Unsplash.
+చెక్కే సన్నివేశాలు AI ఊహాచిత్రాలు. Sources, పూర్తి photo credits YouTubeలో ఉన్నాయి. Photos: Amitabha Gupta, Rohit Sharma, Wikimedia Commons; Zoshua Colah / Unsplash.
 
 #కైలాసఆలయం #Ellora #TeluguReels #TeluguFacts #WhyTelugu

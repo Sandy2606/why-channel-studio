@@ -1,12 +1,16 @@
-import sys;sys.argv=[sys.argv[0],sys.argv[1],'still']
-exec(open('film.py').read().split("# ---- captions")[0])
-im=ghost(A0,1.0);im=np.clip(im.astype(np.float32)*1.06,0,255).astype(np.uint8)
-gr=np.clip((YY-1080)/420,0,1)*np.clip((1920-YY)/200+.55,0,1);im=(im*(1-.80*gr[...,None])).astype(np.uint8)
-def line(s,y,px,col):
-    f=ImageFont.truetype(FT['d'],px,layout_engine=ImageFont.Layout.RAQM)
-    while f.getlength(s)>940: px-=2;f=ImageFont.truetype(FT['d'],px,layout_engine=ImageFont.Layout.RAQM)
-    m,_=tim(s,px,col);p=cv2.copyMakeBorder(m,24,24,24,24,cv2.BORDER_CONSTANT);sh=np.clip(cv2.GaussianBlur(p,(0,0),9)*1.7,0,1);x=W//2-p.shape[1]//2;blit(im,sh,INK,x,y-24+5,.9);blit(im,cv2.dilate(p,np.ones((9,9))),INK,x,y-24);blit(im,p,col,x,y-24);return y+m.shape[0]
-y=line(T_('A TEMPLE INSIDE','కొండ లోపల'),1235,120 if TE else 100,CRM);line(T_('A MOUNTAIN?','దాగిన గుడి!'),y+34,190 if TE else 150,AMB)
-av=cv2.resize(AVT,(150,150),interpolation=cv2.INTER_AREA);av=cv2.resize(rd(R+f"brand/avatars/{'why_telugu_profile_2160.png' if TE else 'why_profile_2160.png'}"),(150,150),interpolation=cv2.INTER_AREA);cm=np.zeros((150,150),np.float32);cv2.circle(cm,(75,75),74,1.,-1,cv2.LINE_AA);cm=cm[...,None];r_=im[270:420,60:210].astype(np.float32);im[270:420,60:210]=(r_*(1-cm)+av*cm).astype(np.uint8)
-chip(im,T_('ELLORA','ఎల్లోరా'),235,305,56,1,AMB,bar=False)
-cv2.imwrite(f'../cover_Kailasa_{LG.upper()}.jpg',im,[1,94])
+"""Cover: the temple coming out of the mountain (half-carved picture), quiet premium type. python3 cover.py te|en"""
+import sys,cv2,numpy as np,os
+from PIL import Image,ImageDraw,ImageFont,ImageFilter
+L=sys.argv[1];TE=L=='te';H_=os.path.dirname(os.path.abspath(__file__))+'/';R=H_+'../../../'
+im=cv2.cvtColor(cv2.resize(cv2.imread('/home/claude/kw/img/f3400ad2-image.jpg'),(1080,1920),interpolation=cv2.INTER_AREA),cv2.COLOR_BGR2RGB).astype(np.float32)
+y=np.arange(1920)[:,None,None];im*=1-.86*np.clip((y-1120)/420,0,1)**1.2;im=np.clip(im*1.08,0,255).astype(np.uint8)
+im=Image.fromarray(im).convert('RGBA');F=H_+'fonts/WhyTE-ExtraBold.ttf' if TE else '/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'
+def t(s,yb,px,col,mx=950):
+    f=ImageFont.truetype(F,px,layout_engine=ImageFont.Layout.RAQM)
+    while f.getlength(s)>mx:px-=2;f=ImageFont.truetype(F,px,layout_engine=ImageFont.Layout.RAQM)
+    x=(1080-f.getlength(s))/2;sh=Image.new('RGBA',im.size,(0,0,0,0));ImageDraw.Draw(sh).text((x,yb),s,font=f,fill=(0,0,0,210),anchor='ls');im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)));ImageDraw.Draw(im).text((x,yb),s,font=f,fill=col,anchor='ls')
+W_,G=(244,238,226,255),(240,184,74,255)
+if TE:t('ఈ గుడి ఒకప్పుడు',1380,120,W_);t('ఒక కొండ!',1580,200,G)
+else:t('THIS TEMPLE WAS',1370,104,W_);t('A MOUNTAIN',1530,150,G)
+a=Image.open(R+f"brand/avatars/{'why_telugu_profile_2160.png' if TE else 'why_profile_2160.png'}").convert('RGBA').resize((130,130),Image.LANCZOS);m=Image.new('L',(520,520),0);ImageDraw.Draw(m).ellipse((2,2,517,517),fill=255);im.paste(a,(64,270),m.resize((130,130),Image.LANCZOS))
+im.convert('RGB').save(H_+f'../cover_Kailasa_{L.upper()}.jpg',quality=94)

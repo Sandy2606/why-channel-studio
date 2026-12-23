@@ -10,7 +10,7 @@ LG=sys.argv[1];TE=LG=='te';PL=os.environ.get('PL','YT');W,H,FPS=1080,1920,24
 STILL=[float(x) for x in sys.argv[3:]] if len(sys.argv)>2 and sys.argv[2]=='still' else []
 T_=lambda en,te:te if TE else en
 ease=lambda u:(lambda x:x*x*(3-2*x))(min(1.,max(0.,u)))
-AMB=(34,178,255);CRM=(234,241,244);INK=(10,10,10)
+AMB=(74,184,240);CRM=(234,241,244);INK=(10,10,10)
 TXT={r[0]:r[1 if TE else 2] for r in LN};HOLD={r[0]:r[3] for r in LN};ORD=[r[0] for r in LN]
 # ---- timing
 S,E,WORDS={},{},[]
@@ -37,20 +37,33 @@ A=cv2.resize(rd(K+'img/bb57ee73-image.jpg'),(W,H),interpolation=cv2.INTER_AREA);
 A2=cv2.resize(rd(K+'img/f3400ad2-image.jpg'),(W,H),interpolation=cv2.INTER_AREA);A0=rd(K+'A0.png')
 STM=rd(K+'img/storm.jpg');UC=rd(K+'img/u_court.jpg');UN=rd(K+'img/u_nandi.jpg')
 opt=lambda n,fb:rd(K+f'img/{n}.jpg') if os.path.exists(K+f'img/{n}.jpg') else rd(fb)
-UP=opt('up','/home/claude/kailasa_research/img/06.jpg');C30=opt('cave30a',K+'img/storm.jpg')
-class Clip:
+UP=opt('up','/home/claude/kailasa_research/img/06.jpg');C30=rd(K+'img/cave30.jpg')
+class Clip:          # every frame kept as JPEG in memory, so clips can also run backwards
     def __init__(s,n):
-        s.cap=cv2.VideoCapture(K+f'clips/{n}.mp4');s.i=-1;s.f=None;s.buf={}
+        cap=cv2.VideoCapture((K+'new/' if n[0]=='n' else K+'clips/')+n+'.mp4');s.f=[];s.past=n in('n3','n4');s.buf={}
+        while 1:
+            ok,f=cap.read()
+            if not ok:break
+            s.f.append(cv2.imencode('.jpg',f,[1,96])[1])
     def at(s,t):
-        k=int(min(239,max(0,round(t*24))))
-        if k in s.buf: return s.buf[k]
-        if k<s.i or k>s.i+40: s.cap.set(cv2.CAP_PROP_POS_FRAMES,k);s.i=k-1
-        while s.i<k: ok,f=s.cap.read();s.i+=1;s.f=f if ok else s.f
-        g=cv2.resize(s.f,(W,H),interpolation=cv2.INTER_LANCZOS4);bl=cv2.GaussianBlur(g,(0,0),1.6);g=cv2.addWeighted(g,1.55,bl,-.55,0)
-        if len(s.buf)>60: s.buf.clear()
+        x=max(0.,min(len(s.f)-1.,t*24));k=int(round(x))
+        if k in s.buf:return s.buf[k]
+        g=cv2.resize(cv2.imdecode(s.f[k],1),(W,H),interpolation=cv2.INTER_LANCZOS4);bl=cv2.GaussianBlur(g,(0,0),1.6);g=cv2.addWeighted(g,1.5,bl,-.5,0)
+        if s.past:g=old(g)
+        if len(s.buf)>30:s.buf.clear()
         s.buf[k]=g;return g
-CL={n:Clip(n) for n in('c1','c2','c3','c4','c5','c6')}
-def crop(im,cx,cy,w):          # 9:16 window, w = width in source pixels
+def old(im):         # the present-day white building on the far plain does not belong in the 8th century: neighbouring haze over it
+    x0,x1,y0,y1=378,500,184,222;p=im[y0:y1,x0-130:x1-130].astype(np.float32);m=np.zeros((y1-y0,x1-x0),np.float32);m[8:-8,14:-14]=1;m=cv2.GaussianBlur(m,(0,0),5)[...,None];im=im.copy();im[y0:y1,x0:x1]=(im[y0:y1,x0:x1]*(1-m)+p*m).astype(np.uint8);return im
+P1=old(cv2.resize(rd(K+'img/P1.jpg'),(W,H),interpolation=cv2.INTER_AREA));P2=old(cv2.resize(rd(K+'img/P2.jpg'),(W,H),interpolation=cv2.INTER_AREA))
+CL={n:Clip(n) for n in('c4','c5','c6','n1','n2','n3','n4')}
+PYR={}
+def crop(im,cx,cy,w):          # 9:16 window, w = width in source pixels; big photos are shrunk properly first, so fine carving does not shimmer in a move
+    k=1.
+    while w*k>1.25*W:k*=.8
+    if k<1:
+        q=(id(im),round(k,4))
+        if q not in PYR:PYR[q]=cv2.resize(im,None,fx=k,fy=k,interpolation=cv2.INTER_AREA)
+        im=PYR[q];cx,cy,w=cx*k,cy*k,w*k
     h=w*H/W;M=np.float32([[W/w,0,-(cx-w/2)*W/w],[0,W/w,-(cy-h/2)*W/w]]);return cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_AREA if w>W else cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
 def move(im,a,b,u):            # a,b=(cx,cy,w); keeps the window inside the picture
     u=ease(u);p=[a[i]+(b[i]-a[i])*u for i in range(3)];w=min(p[2],im.shape[1],im.shape[0]*W/H);h=w*H/W
@@ -75,7 +88,7 @@ ms=np.zeros((H,W),np.uint8);cv2.fillPoly(ms,[np.array([[430,560],[520,520],[620,
 ed*=ms/255.;GL=np.clip(cv2.GaussianBlur(ed,(0,0),.9)*1.25+cv2.GaussianBlur(ed,(0,0),7)*.55+cv2.GaussianBlur(ed,(0,0),26)*.5,0,255)/255.
 lum=cv2.createCLAHE(3.5,(10,10)).apply(g).astype(np.float32)/255.;lum=np.clip((lum-.12)/.70,0,1)**1.35
 MSK=cv2.GaussianBlur(cv2.erode(ms,np.ones((9,9))).astype(np.float32)/255.,(0,0),9);HALO=cv2.GaussianBlur(ms.astype(np.float32)/255.,(0,0),60)
-XR=np.array([28,150,255],np.float32)*lum[...,None]+np.array([120,170,190],np.float32)*(lum**4)[...,None]*.5
+XR=np.array([72,158,214],np.float32)*(lum[...,None]*.92)+np.array([120,150,160],np.float32)*(lum**4)[...,None]*.4
 def ghost(im,k,ymin=0,sweepy=None):      # the real temple seen as light inside the uncut rock
     m=MSK*k;h=HALO*k*.20
     if sweepy is not None: q=np.clip((sweepy-YY)/160,0,1);m=m*q;h=h*q
@@ -103,7 +116,7 @@ def plate(im,x,y,w,h,a=.9,col=INK,r=16):
 def chip(im,s,x,y,px=56,a=1.,col=CRM,bg=INK,anchor='l',bar=True):
     if a<=0:return
     m,cc=tim(s,px,WARM if col==CRM else col);h,w=m.shape;y=y+(int(px*1.5)-h)//2;x=x-w//2 if anchor=='c' else x-w if anchor=='r' else x;x=max(48,min(W-48-w,x))
-    pd=int(px*.9);sm=cv2.GaussianBlur(cv2.copyMakeBorder(m,pd,pd,pd,pd,cv2.BORDER_CONSTANT,value=0),(0,0),px*.22);blit(im,np.clip(sm*1.25,0,.72),(12,12,14),x-pd,y-pd+3,a);blit(im,m,cc,x,y,a)
+    pd=int(px*.9);sm=cv2.GaussianBlur(cv2.copyMakeBorder(m,pd,pd,pd,pd,cv2.BORDER_CONSTANT,value=0),(0,0),px*.20);blit(im,np.clip(sm*(2.1 if px<56 else 1.35),0,.8),(12,12,14),x-pd,y-pd+3,a);blit(im,m,cc,x,y,a)
 def pop(t,t0,t1=1e9,f=.22): return ease((t-t0)/f)*(1-ease((t-t1+f)/f))
 RECON=T_('RECREATION','ఊహాచిత్రం');SMALL=40
 def tag(im,s,a=1.): chip(im,s,48,250,SMALL,a*.92,CRM,INK,bar=False)
@@ -123,44 +136,60 @@ mh=np.vstack([np.array(p) for p in IND['Maharashtra']]);ELL=((np.array([mh[:,0].
 # ---- shots
 SH=[]
 def shot(a,b,f,n): SH.append((a,b,f,n))
-# 1 temple -> mountain
-k1=wd(1,T_('was','ఒకప్పుడు'));
+# one locked camera: build(f) is the whole story, 0 = untouched hill, 1 = the finished temple (real photo)
+def build(f):
+    f=min(1.,max(0.,f));B=[(0,.26,'n4',.5,2.35),(.26,.46,'n4',2.95,5.2),(.46,.72,'n3',1.55,3.75),(.72,.95,'n2',.2,5.6)];X=.028
+    if f<=.004:return P1
+    if f>.95:return mix(CL['n2'].at(5.6),A,ease((f-.95)/.045))
+    for i,(a,b,n,p,q) in enumerate(B):
+        if f<=b:
+            im=CL[n].at(p+(q-p)*(f-a)/(b-a))
+            if i==0 and f<.03:im=mix(P1,im,f/.03)
+            if i and f-a<X:im=mix(CL[B[i-1][2]].at(B[i-1][4]),im,ease((f-a)/X))
+            return im
+def warmgrade(im):   # low sun
+    return cv2.LUT(im,LUTW)
+LUTW=np.stack([np.clip(np.arange(256)*.86,0,255),np.clip(np.arange(256)*.97+1,0,255),np.clip(np.arange(256)*1.06+3,0,255)],1).astype(np.uint8)[None]
+# 1 the temple runs backwards into the mountain
+k1=wd(1,T_('was','ఒకప్పుడు'))
 def s1(t,u):
-    if t<k1-.05: return zoom(A,1+.03*(1-ease(t/.9)))
-    q=(t-k1+.05)/max(.5,(c[2]-k1)*.95);return sweep(A,A2,q/.55,True,.8) if q<.55 else sweep(A2,A0,(q-.55)/.45,True)
-s1b=lambda t:sweep(A,A0,(t-k1+.05)/max(.6,c[2]-.12-k1),True)
-shot(0,c[2],lambda t,u:s1(t,u) if t<k1-.05 else s1b(t),'1')
-k2=wd(2,T_('brought','లోపలున్న'));k2b=wd(2,T_('out','బయటకు'))
+    z=1.03
+    if t<k1-.1:return zoom(A,z)
+    return zoom(build(1-ease((t-k1+.1)/(c[2]-.1-k1+.0))),z)
+shot(0,c[2],s1,'1')
+# 2 the temple was inside all along
+k2=wd(2,T_('mountain,','కొండనే'));k2b=wd(2,T_('out','బయటకు'))
 def s2(t,u):
-    z=1+.035*ease((t-c[2])/(c[3]-c[2]));im=A0
-    if t>k2-1.0: im=ghost(im,.95*pop(t,k2-1.0,1e9,.7),0,ease((t-k2+1.0)/1.2)*2100)
-    if t>k2b-.05: im=sweep(im,A,(t-k2b+.05)/max(.7,c[3]-k2b-.05))
+    im=zoom(P1,1.03)
+    if t>k2-.15:im=ghost(im,.74*pop(t,k2-.15,1e9,.5),0,ease((t-k2+.15)/1.3)*2100)
+    if t>k2b-.1:
+        q=(t-k2b+.1)/max(.8,c[3]-k2b);im=mix(im,zoom(build(.46+.54*ease(q)),1.03),ease(q/.18))
     return im
 shot(c[2],c[3],s2,'2')
-k3=wd(3,T_('now','ఇప్పుడు'));k3a=wd(3,T_('Ellora','ఎల్లోరాలోని'))
+k3=wd(3,T_('now','ఇప్పుడు'))
 def s3(t,u):
-    im=zoom(A,1+.05*u,.5,.35).copy();chip(im,T_('KAILASA TEMPLE','కైలాస ఆలయం'),W//2,1130,88,pop(t,c[3]+.1),AMB,anchor='c',bar=False);chip(im,T_('ELLORA · CAVE 16','ఎల్లోరా · 16వ గుహ'),W//2,1285,50,pop(t,c[3]+.3),anchor='c',bar=False);return im
-def smap(t,u):
-    w=2500-(2500-820)*ease(u*1.15);cx=1350+(ELL[0]-1350)*ease(u*1.15);cy=1350+(ELL[1]-1350)*ease(u*1.15);im=np.full((H,W,3),(26,23,21),np.uint8);s=W/w
-    im=cv2.warpAffine(MAP,np.float32([[s,0,W/2-cx*s],[0,s,H*.42-cy*s]]),(W,H),flags=cv2.INTER_AREA,borderValue=(26,23,21));x,y=W/2+(ELL[0]-cx)*s,H*.42+(ELL[1]-cy)*s
-    spot(im,int(x),int(y),t,T_('ELLORA','ఎల్లోరా') if u>.35 else None);chip(im,T_('Maharashtra','మహారాష్ట్ర'),W//2,1180,54,pop(t,c[4]+.5),anchor='c');return im
+    im=move(UN,(1750,2900,2600),(1900,2450,2100),u).copy();chip(im,T_('Kailasa temple','కైలాస ఆలయం'),W//2,330,96,pop(t,c[3]+.1),AMB,anchor='c');chip(im,T_('Ellora · Cave 16','ఎల్లోరా · 16వ గుహ'),W//2,480,48,pop(t,c[3]+.3),anchor='c');return im
 shot(c[3],k3-.05,s3,'3')
 def hands(src,ss,sp=1.):
     def f(t,u,a): return zoom(CL[src].at(ss+(t-a)*sp),1.02+.03*u)
     return f
 def s3b(t,u): im=hands('c5',0,.62)(t,u,k3-.05).copy();tag(im,RECON);return im
 shot(k3-.05,c[4],s3b,'3b')
+def smap(t,u):
+    w=2500-(2500-820)*ease(u*1.15);cx=1350+(ELL[0]-1350)*ease(u*1.15);cy=1350+(ELL[1]-1350)*ease(u*1.15);im=np.full((H,W,3),(26,23,21),np.uint8);s=W/w
+    im=cv2.warpAffine(MAP,np.float32([[s,0,W/2-cx*s],[0,s,H*.42-cy*s]]),(W,H),flags=cv2.INTER_AREA,borderValue=(26,23,21));x,y=W/2+(ELL[0]-cx)*s,H*.42+(ELL[1]-cy)*s
+    spot(im,int(x),int(y),t,T_('Ellora','ఎల్లోరా') if u>.35 else None);chip(im,T_('Maharashtra','మహారాష్ట్ర'),W//2,1180,54,pop(t,c[4]+.5),anchor='c');return im
 k4=wd(4,T_('time','రాష్ట్రకూట'));k4b=wd(4,T_('chisel','ఉలి'))
 shot(c[4],k4-.05,smap,'4map')
 def s4(t,u):
-    im=ghost(zoom(A0,1.12-.08*u),0);chip(im,T_('KING KRISHNA I','రాజు కృష్ణుడు'),W//2,860,74,pop(t,k4+.1),AMB,anchor='c',bar=False);chip(im,T_('about 756-773 CE · Rashtrakuta','దాదాపు క్రీ.శ. 756-773 · రాష్ట్రకూట'),W//2,1000,46,pop(t,k4+.35),anchor='c',bar=False);return im
+    im=warmgrade(zoom(P1,1.16-.10*u,.6,.35)).copy();chip(im,T_('King Krishna I','రాజు కృష్ణుడు'),W//2,330,88,pop(t,k4+.1),AMB,anchor='c');chip(im,T_('Rashtrakuta · about 756-773 CE','రాష్ట్రకూట · దాదాపు క్రీ.శ. 756-773'),W//2,470,46,pop(t,k4+.3),anchor='c');tag(im,RECON);return im
 shot(k4-.05,k4b-.05,s4,'4')
-def s4b(t,u): im=hands('c3',0,.75)(t,u,k4b-.05).copy();tag(im,RECON);return im
-shot(k4b-.05,c[5],s4b,'4b')
 k5=wd(5,T_('where','ఎక్కడ'))
+def s4b(t,u): im=CL['n1'].at(3.35+(t-k4b+.05)*1.0).copy();tag(im,RECON);return im
+shot(k4b-.05,k5-.05,s4b,'4b')
 def s5(t,u):
-    im=dark(zoom(A0,1+.04*u),.12);spot(im,560,1640,t,T_('BOTTOM?','కిందా?'),pop(t,k5));spot(im,700,560,t+.6,T_('TOP?','పైనా?'),pop(t,k5+.35),'r');return im
-shot(c[5],c[6],s5,'5')
+    im=zoom(P1,1.03+.03*u).copy();spot(im,430,1150,t,T_('Bottom?','కింద?'),pop(t,k5));spot(im,640,640,t+.6,T_('Top?','పైన?'),pop(t,k5+.35),'r');return im
+shot(k5-.05,c[6],s5,'5')
 # 6 start at the bottom: carve, pillars, crash (the pillar clip backwards)
 k6=wd(6,T_('pillars','స్తంభాలు'));CR=E[6]+.22;WI=T_('WHAT IF?','ఇలా చేస్తే?')
 def s6a(t,u): im=zoom(CL['c4'].at(.05+(t-c[6])*.55),1.03+.03*u).copy();tag(im,WI);return im
@@ -172,54 +201,66 @@ def s6c(t,u):
     d=DN*np.clip(q/.18,0,1)*np.clip(1.25-q/1.5,.18,1)*.75;d=np.roll(d,int(-60*q),0)[...,None];im=np.clip(im*(1-d)+PUFF*.8*d,0,255).astype(np.uint8);tag(im,WI);return im
 shot(c[6],k6-.05,s6a,'6a');shot(k6-.05,CR,s6b,'6b');shot(CR,c[8],s6c,'6c')
 k8=wd(8,T_('time','ఈసారి'));k8b=wd(8,T_('top','పై'));k8c=wd(8,T_('mountain','మీరు'));k8d=wd(8,T_('Carve','చెక్కుతూ'))
-def s8a(t,u):
-    im=CL['c4'].at(6.05+2.1*ease(u*1.05)).copy()
-    for i,y in enumerate(range(0,H,6)): im[y:y+2]=(im[y:y+2]*.72).astype(np.uint8)
-    j=int((t*24)%5)*380;im[j:j+70]=np.roll(im[j:j+70],38,1);m=np.zeros((130,190),np.uint8)
-    for x in(0,80): cv2.fillPoly(m,[np.array([[x+90,5],[x+90,125],[x+8,65]])],255,cv2.LINE_AA)
-    blit(im,m/255.,CRM,440,820,.6+.4*np.sin(t*14));return im
-shot(c[8],k8-.05,s8a,'8a')
+shot(c[8],k8-.05,lambda t,u:CL['c4'].at(6.05+2.1*ease(u*1.05)),'8a')
 def s8b(t,u):
-    im=zoom(A0,1.16-.10*ease((t-k8)/1.2),.6,.28).copy();spot(im,700,560,t,T_('TOP!','పై నుంచి!'),pop(t,k8b,k8d))
-    if t>k8d-.05:
-        for i in range(5):
-            q=ease((t-k8d-.16*i+.05)/.25)
-            if q>0:
-                y=640+i*200;ov=im.copy();p=np.array([[int(540-(230+i*62)*q),y+int((230+i*62)*q*.30)],[540,y-20],[int(540+(230+i*62)*q),y-int((230+i*62)*q*.02)]]);cv2.polylines(ov,[p],False,AMB,9,cv2.LINE_AA);cv2.addWeighted(ov,.9*q,im,1-.9*q,0,im)
-    return im
-shot(k8-.05,c[9],s8b,'8b')
-# 9-10 trenches on the real photo
-sx=W/1920*1.0
-def stv(t,u,w0,w1,cx0,cy0,cx1,cy1): return move(STM,(cx0,cy0,w0),(cx1,cy1,w1),u)
-TR=[np.array([[70,1960],[440,1640],[425,1700],[250,1990],[120,2130],[0,2230],[0,2080]]),np.array([[1440,1920],[1555,1900],[1760,2560],[1800,2895],[1440,2895],[1455,2200]]),np.array([[420,2895],[930,2300],[1010,2090],[1130,2300],[1160,2500],[1130,2895]])]
-P9=dict(w=1500,cx=990,cy=1565)
+    im=zoom(P1,1.20-.12*ease((t-k8)/1.4),.6,.30).copy();spot(im,650,600,t,T_('From the top!','పై నుంచి!'),pop(t,k8b));return im
+shot(k8-.05,k8c-.05,s8b,'8b')
+A2H=rd(K+'img/f3400ad2-image.jpg');LEDGE=np.array([[70,1690],[330,1760],[690,1830],[760,1800],[1010,1700],[1230,1560]],np.float32)
+def s8c(t,u):     # carvers standing on uncut rock: their floor is the mountain itself
+    w=A2H.shape[1];q=ease(u);cx,cy,ww=650,1560+150*q,1000+60*q;im=crop(A2H,cx,cy,ww).copy();s=W/ww;a=pop(t,k8c+.35)
+    if a>0:
+        P=((LEDGE-[cx-ww/2,cy-ww*H/W/2])*s);L_=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))];n=ease((t-k8c-.35)/.7)*L_[-1];pp=np.array([[np.interp(d,L_,P[:,0]),np.interp(d,L_,P[:,1])] for d in np.linspace(0,n,60)]).round().astype(np.int32);ov=im.copy();cv2.polylines(ov,[pp],False,(10,10,12),11,cv2.LINE_AA);cv2.polylines(ov,[pp],False,AMB,5,cv2.LINE_AA);cv2.addWeighted(ov,.9*a,im,1-.9*a,0,im)
+        chip(im,T_('your floor','మీ నేల'),W//2,int(P[2][1])+30,60,a*ease((t-k8c-.8)/.3),AMB,anchor='c')
+    tag(im,RECON);return im
+shot(k8c-.05,c[9],s8c,'8c')
+# 9 three trenches open one after another in the same hill; one gold line runs round the three sides
+SC=W/1449.
+def soft(p,b=11):
+    m=np.zeros((H,W),np.uint8);cv2.fillPoly(m,[(np.array(p)*SC).round().astype(np.int32)],255);return cv2.GaussianBlur(m.astype(np.float32)/255.,(0,0),b)
+TM=[soft([(-60,860),(300,860),(660,670),(725,720),(690,890),(480,1040),(290,1290),(280,1600),(600,1830),(-60,1880)]),soft([(700,560),(1500,470),(1500,790),(1250,790),(1180,960),(640,920),(725,720)]),soft([(1165,950),(1250,770),(1500,760),(1500,1980),(780,1980),(850,1860),(960,1650),(1175,1150)])]
+RIM=[[(-10,1290),(300,1045),(700,727)],[(700,727),(1100,765),(1412,757)],[(1412,757),(1200,1430),(1035,1865)]]
+k9=[wd(9,w)-.05 for w in (T_(('deep','trenches','three'),('లోతైన','కందకాలు','తవ్వి')))];k9r=wd(9,T_('free','రాయిని'))
+DY=np.clip((YY-520)/900,0,1)*.55+np.clip(_n(120,90,41)*.16+.22,0,.45)
 def s9(t,u):
-    w=1628;x0=min(1920-w,max(0,960-w/2+80));h=w*H/W;y0=2898-h
-    im=crop(STM,x0+w/2,y0+h/2,w);s=W/w;kk=[wd(9,T_('three','మూడు')),wd(9,T_('sides','లోతైన')),wd(9,T_('free','తవ్వి'))]
-    im=mix(crop(STM,x0+w/2,y0+h/2,w),im,1);im=cv2.convertScaleAbs(im,alpha=1.22,beta=4)
-    for i,(p,n) in enumerate(zip(TR,((90),(90),(50)))):
-        q=ease((t-kk[i])/.4)
-        if q<=0: continue
-        P=((p-[x0,y0])*s).round().astype(np.int32);ov=im.copy();cv2.fillPoly(ov,[P],AMB,cv2.LINE_AA);cv2.addWeighted(ov,.40*q,im,1-.40*q,0,im);cv2.polylines(im,[P],True,AMB,4,cv2.LINE_AA)
-        ctr=[(150,1190),(870,1330),(560,1610)][i];chip(im,T_(f'{i+1} · {n} m',f'{i+1} · {n} మీ'),ctr[0],ctr[1],54,q,anchor='c',bar=False)
-    tag(im,T_('REAL · ELLORA','నిజమైన ఫోటో · ఎల్లోరా'));return im
+    live=CL['n4'].at(4.2+(t-k9[0])*.9) if t>k9[0]-.1 else None;im=zoom(CL['n4'].at(.7+(t-c[9])*1.05),1.)
+    if live is not None:
+        o=im.astype(np.float32);L_=live.astype(np.float32);du=np.zeros((H,W),np.float32)
+        for m,k0 in zip(TM+[None],k9+[k9r]):
+            q=(t-k0)/.75
+            if q<=0:continue
+            e=np.clip((q*1.45-DY)/.25,0,1)
+            if m is not None:e=e*m;du+=4*np.clip(e,0,1)*(1-np.clip(e,0,1))*.0+m*np.sin(np.pi*min(1,q))*DN*.75
+            elif q>=1:o=L_;break
+            e=e[...,None];o=o*(1-e)+L_*e
+        d=np.clip(du,0,.85)[...,None];im=np.clip(o*(1-d)+PUFF*d,0,255).astype(np.uint8)
+    im=im.copy()
+    for i,R_ in enumerate(RIM):
+        q=ease((t-k9[i]-.35)/.6)
+        if q<=0:continue
+        P=np.array(R_,np.float32)*SC;L_=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))];pp=np.array([[np.interp(d_,L_,P[:,0]),np.interp(d_,L_,P[:,1])] for d_ in np.linspace(0,q*L_[-1],40)]).round().astype(np.int32);cv2.polylines(im,[pp],False,(10,10,12),12,cv2.LINE_AA);cv2.polylines(im,[pp],False,AMB,6,cv2.LINE_AA)
+        x,y,an=[(60,560,'l'),(790,440,'c'),(1032,1150,'r')][i];chip(im,T_(('1 · 90 m','2 · 50 m','3 · 90 m')[i],('1 · 90 మీ','2 · 50 మీ','3 · 90 మీ')[i]),x,y,62,ease((t-k9[i]-.6)/.25),anchor=an)
+    tag(im,RECON);return im
 shot(c[9],c[10],s9,'9')
-k10=wd(10,T_('ten','పది'));GX,GY=100,100
-rng=np.random.default_rng(3);ordr=np.argsort(np.add.outer(np.arange(GY),np.zeros(GX)).ravel()+rng.random(GX*GY)*14)
+k10=wd(10,T_('ten','పది'))
 def s10(t,u):
-    base=zoom(CL['c1'].at(1.0+(t-c[10])*.8),1.04)
-    if t<k10-.9: im=base.copy();tag(im,RECON);return im
-    im=dark(base,.72*ease((t-k10+.9)/.4));n=int(GX*GY*ease((t-k10+.8)/1.5));q=ordr[:n];ys,xs=np.divmod(q,GX);px=(70+xs*9.4).astype(int);py=(560+ys*7.7).astype(int)
-    for dx in range(6):
-        for dy in range(4): im[py+dy,px+dx]=AMB
-    chip(im,T_('10,000+ TRUCKS','10,000+ లారీలు'),W//2,300,84,pop(t,k10),AMB,anchor='c',bar=False);chip(im,T_('each dot = one 10-tonne truck','ఒక్కో చుక్క = ఒక 10 టన్నుల లారీ'),W//2,442,42,pop(t,k10+.2),anchor='c',bar=False)
-    return im
+    im=zoom(CL['n4'].at(5.6+(t-c[10])*.62),1+.05*u,.55,.6).copy();q=ease((t-k10+.35)/.5)
+    if q>0:
+        im=dark(im,.42*q);n=int(round(10000*ease((t-k10+.25)/1.1)/100.)*100);chip(im,f'{n:,}'+('+' if n>=10000 else ''),W//2,620,190,q if n>=100 else 0,AMB,anchor='c');chip(im,T_('truckloads of rock','లారీల రాయి'),W//2,890,78,pop(t,k10+.25),anchor='c');chip(im,T_('estimate · 10 tonnes a truck','అంచనా · ఒక్కో లారీ 10 టన్నులు'),W//2,1020,42,pop(t,k10+.5)*.9,anchor='c')
+    tag(im,RECON);return im
 shot(c[10],c[11],s10,'10')
 # 11 hero
-k11=wd(11,T_('spire','శిఖరం'))
+k11=wd(11,T_('there','అదిగో'));k11a=wd(11,T_('temple','పైన'));k11b=wd(11,T_('still','కింద'))
 def s11(t,u):
-    if t<k11-.12: im=zoom(CL['c5'].at(.1+(t-c[11])*.7),1.04).copy();tag(im,RECON);return im
-    im=zoom(CL['c2'].at((t-k11+.12)*1.0),1.0+.03*ease((t-k11)/5)).copy();f=max(0,1-(t-k11+.12)/.18);im=mix(im,np.full_like(im,235),f*.5);tag(im,RECON);return im
+    if t<k11-.12: im=CL['n1'].at(6.6+(t-c[11])*1.1).copy();tag(im,RECON);return im
+    q=t-k11+.12;sp=2.2/max(1.4,k11a-k11)
+    im=CL['n3'].at(1.52+q*sp) if q*sp<2.2 else mix(CL['n3'].at(3.72),CL['n2'].at(.1+(q-2.2/sp)*.3),ease((q-2.2/sp)/.35));im=im.copy()
+    for tx,k,y in((T_('temple','గుడి'),k11a,640),(T_('mountain','కొండ'),k11b,1210)):
+        a=pop(t,k)
+        if a>0: chip(im,tx,W-56,y,92,a,AMB if y<900 else CRM,anchor='r')
+    a=pop(t,k11b-.1)
+    if a>0:
+        ov=im.copy();P=((np.array([[70,1330],[420,1480],[700,1560],[1000,1420],[1200,1260]])*W/1440.)).round().astype(np.int32);cv2.polylines(ov,[P],False,(10,10,12),11,cv2.LINE_AA);cv2.polylines(ov,[P],False,AMB,5,cv2.LINE_AA);cv2.addWeighted(ov,.85*a,im,1-.85*a,0,im)
+    tag(im,RECON);return im
 shot(c[11],c[12],s11,'11')
 k12=wd(12,T_('Shall','కొట్టేద్దామా'))
 def s12(t,u):
@@ -237,7 +278,7 @@ k14=wd(14,T_('leave','వదిలేయాలో'));k14a=wd(14,T_('and','ఏ',)
 shot(c[14],k14a+.1,lambda t,u:move(UN,(2080,3000,1050),(2060,2150,1350),u),'14a');shot(k14a+.1,c[15],lambda t,u:move(AH,(720,1050,900),(720,1250,1080),u),'14b')
 k15=[wd(15,T_('While','శిఖరం')),wd(15,T_('bridge','వంతెన')),wd(15,T_('pillars','స్తంభాలు')),wd(15,T_('elephants','ఏనుగులు')),0];k15[4]=(wd(15,'ముందే') if TE else E[15]-.02)
 def s15(t,u):
-    if t<k15[0]-.1: im=zoom(CL['c1'].at(2.2+(t-c[15])*1.),1.05).copy();tag(im,RECON);return im
+    if t<k15[0]-.1: im=zoom(CL['n2'].at(.05+(t-c[15])*.25),1.05).copy();tag(im,RECON);return im
     for i,(cl,ss,lab) in enumerate((('c5',8.3,T_('BRIDGE','వంతెన')),('c4',8.6,T_('PILLARS','స్తంభాలు')),('c6',9.0,T_('ELEPHANTS','ఏనుగులు')))):
         nx=k15[i+2]-.08
         if k15[i+1]-.08<=t<nx: im=zoom(CL[cl].at(ss+(t-k15[i+1])*.5),1.05).copy();chip(im,lab,W//2,1180,80,1,AMB,anchor='c',bar=False);return im
@@ -246,9 +287,10 @@ shot(c[15],c[16],s15,'15')
 # 16 labour time-lapse, ends on the real photo
 k16=wd(16,T_('ten','పది'));TL=c[17]-c[16]
 def s16(t,u):
-    q=t-c[16];sw=c[17]-1.75;im=CL['c1'].at(.4+q*(5.05/(sw-c[16])))
-    if t>sw: im=sweep(im,A,(t-sw)/1.55)
-    im=im.copy();a=pop(t,k16,sw+.2);chip(im,T_('10-12 YEARS','10-12 ఏళ్లు'),W//2,300,92,a,AMB,anchor='c',bar=False);chip(im,T_("an estimate · M. K. Dhavalikar",'అంచనా · ఎం.కె. ధవళీకర్'),W//2,448,42,a,anchor='c',bar=False);return im
+    q=t-c[16];sw=c[17]-1.5;im=CL['n2'].at(.1+q*(5.55/(sw-c[16]))) if t<sw else mix(CL['n2'].at(5.65),A,ease((t-sw)/.6))
+    im=im.copy();a=pop(t,k16,sw+.6);chip(im,T_('10-12 years','10-12 ఏళ్లు'),W//2,330,120,a,AMB,anchor='c');chip(im,T_("estimate · M. K. Dhavalikar",'అంచనా · ఎం.కె. ధవళీకర్'),W//2,510,42,a,anchor='c')
+    if t<sw:tag(im,RECON,1-ease((t-sw+.3)/.3))
+    return im
 shot(c[16],c[17],s16,'16')
 k17=wd(17,T_("Don't",'గుడి'));uw=UP.shape[1];us=uw/1280
 shot(c[17],k17-.05,lambda t,u:zoom(CL['c6'].at(3.0+(t-c[17])*1.1),1.02+.04*u,.6,.35),'17a')
@@ -256,29 +298,30 @@ shot(k17-.05,c[18],lambda t,u:move(UP,(600*us,600*us,300*us),(760*us,520*us,420*
 k18=wd(18,T_('painted','రంగులు'));k18b=wd(18,T_('Rang','రంగ్'))
 def s18(t,u):
     im=move(UC,(2550,1600,1150),(2640,1430,800),u) if t<k18b-.05 else move(UC,(2620,1450,900),(2500,1702,1900),(t-k18b)/2.8);im=im.copy()
-    if t>=k18b-.05: chip(im,T_('RANG MAHAL','రంగ్ మహల్'),W//2,1130,92,pop(t,k18b),AMB,anchor='c',bar=False)
+    if t>=k18b-.05: chip(im,T_('Rang Mahal','రంగ్ మహల్'),W//2,1130,92,pop(t,k18b),AMB,anchor='c',bar=False)
     elif t>k18-.05: chip(im,T_('old plaster still on the wall','గోడ మీద ఇంకా మిగిలిన పాత పూత'),W//2,300,44,pop(t,k18),anchor='c')
     return im
 shot(c[18],c[19],s18,'18')
 k19=wd(19,T_('aliens','ఏలియన్స్'))
-def s19(t,u):
-    im=zoom(A,1.10-.06*u,.5,.35)
-    if t>k19-.1:
-        q=t-k19+.1;a=pop(t,k19-.1,c[20]-.05,.18);x=540+int(20*np.sin(q*4));y=int(-120+430*ease(q/.35));ov=im.astype(np.float32);bm=np.zeros((H,W),np.float32);cv2.fillPoly(bm,[np.array([[x-90,y+30],[x+90,y+30],[x+330,1500],[x-330,1500]])],1.);bm=cv2.GaussianBlur(bm,(0,0),26)*np.clip(1.15-(YY-y)/1500,0,1)*.42*a;im=np.clip(ov*(1-bm[...,None])+np.array([190,235,160],np.float32)*bm[...,None]*1.0,0,255).astype(np.uint8)
-        cv2.ellipse(im,(x,y-26),(92,62),0,180,360,(210,205,190),-1,cv2.LINE_AA);cv2.ellipse(im,(x,y),(215,48),0,0,360,(70,72,78),-1,cv2.LINE_AA);cv2.ellipse(im,(x,y-9),(215,40),0,0,360,(128,130,136),-1,cv2.LINE_AA)
-        for i in range(-3,4): cv2.circle(im,(x+i*56,y+int(20-abs(i)*4)),9,AMB if (int(t*10)+i)%2 else (90,200,255),-1,cv2.LINE_AA)
+NIGHT=cv2.LUT(A,np.stack([np.clip(np.arange(256)*.46+10,0,255),np.arange(256)*.30,np.arange(256)*.20],1).astype(np.uint8)[None])
+def s19(t,u):     # the claim, shown as a question of light, not as a cartoon
+    im=zoom(A,1.10-.06*u,.5,.35);q=ease((t-k19+.35)/.45)
+    if q>0:
+        im=mix(im,zoom(NIGHT,1.10-.06*u,.5,.35),q);x=480+int(26*np.sin((t-k19)*1.6));b=np.zeros((H,W),np.float32);cv2.fillPoly(b,[np.array([[x-60,-20],[x+60,-20],[x+300,1700],[x-300,1700]])],1.);b=cv2.GaussianBlur(b,(0,0),30)*np.clip(1.1-YY/1750,0,1)*q;lit=zoom(A,1.10-.06*u,.5,.35).astype(np.float32)*np.array([1.05,.98,.78],np.float32)+np.array([46,40,26],np.float32);im=np.clip(im*(1-.8*b[...,None])+lit*.8*b[...,None],0,255).astype(np.uint8)
     return im
 shot(c[19],c[20],s19,'19')
 k20=wd(20,T_('smaller','దగ్గర్లోనే'));k20b=wd(20,T_('stopped','సగంలోనే'));k20c=wd(20,T_('So','గుడిని'))
 def fitw(im): return min(im.shape[1],im.shape[0]*W/H)
 def s20(t,u):
     if t<k20c-.05:
-        w=fitw(C30);im=move(C30,(C30.shape[1]*.42,C30.shape[0]*.5,w),(C30.shape[1]*.56,C30.shape[0]*.5,w*.86),(t-c[20])/(k20c-c[20])).copy()
-        chip(im,T_('SMALL KAILASA · CAVE 30','చిన్న కైలాసం · 30వ గుహ'),W//2,300,54,pop(t,k20),anchor='c');chip(im,T_('LEFT UNFINISHED','సగంలో ఆగిన పని'),W//2,1180,72,pop(t,k20b),AMB,anchor='c',bar=False);return im
-    h=C30.shape[0];return move(C30,(C30.shape[1]*.50,h*.80,fitw(C30)*.55),(C30.shape[1]*.50,h*.40,fitw(C30)*.72),(t-k20c)/(c[22]-k20c)).copy()
+        q=(t-c[20])/(k20c-c[20]);im=move(C30,(700,784,882),(1790,784,882),min(1,q*1.35)).copy()
+        chip(im,T_('Small Kailasa · Cave 30','చిన్న కైలాసం · 30వ గుహ'),W//2,1010,64,pop(t,k20,k20b),anchor='c');chip(im,T_('left unfinished','సగంలో ఆగిన పని'),W//2,1000,84,pop(t,k20b),AMB,anchor='c');return im
+    im=move(C30,(1790,784,882),(1700,760,800),(t-k20c)/(c[21]-k20c)).copy();q=ease((t-k20c)/.6);y=int(H*.40)
+    P=np.array([[40,y-60],[540,y-10],[1040,y+30]],np.int32);P[:,0]=40+(P[:,0]-40)*q;cv2.polylines(im,[P],False,(10,10,12),11,cv2.LINE_AA);cv2.polylines(im,[P],False,AMB,5,cv2.LINE_AA)
+    chip(im,T_('carved','చెక్కిన భాగం'),1024,y-330,80,pop(t,k20c+.3),AMB,anchor='r');chip(im,T_('still rock','ఇంకా రాయే'),60,y+90,76,pop(t,k20c+.9));return im
 shot(c[20],c[21],s20,'20')
 def s21(t,u):
-    im=s20(t,u);a=pop(t,wd(21,T_('Send','పంపండి'))-.1)
+    im=move(C30,(1500,1000,700),(1600,820,860),u).copy();a=pop(t,wd(21,T_('Send','పంపండి'))-.1)
     if a>0:
         plate(im,850,250,150,150,.88*a,INK,30);m=np.zeros((400,400),np.uint8);cv2.arrowedLine(m,(70,300),(320,130),255,44,cv2.LINE_AA,tipLength=.4);blit(im,cv2.resize(m,(110,110),interpolation=cv2.INTER_AREA)/255.,AMB,870,268,a)
     return im
@@ -298,8 +341,7 @@ def lookup(t):
 shot(c[22],c[23],s22,'22')
 k23=wd(23,T_('And','ఆ'));k23b=wd(23,T_('temple','గుడి'))
 def s23(t,u):
-    if t<k23-.05: return mix(lookup(t),zoom(A0,1.02),pop(t,c[23]-.02,1e9,.35))
-    return sweep(zoom(A0,1.02),zoom(A,1.02),(t-k23)/max(.6,k23b-k23+.55))
+    f=(t-c[23])/max(1.,k23b+.45-c[23]);return mix(lookup(t),zoom(build(f*f*(3-2*f) if f<1 else 1),1.02),pop(t,c[23]-.02,1e9,.3))
 shot(c[23],c[24],s23,'23')
 # 24 copper plate, then the same hand
 cu=np.zeros((H,W,3),np.float32);cu[:]=(38,30,28);px0,py0,px1,py1=90,480,990,1330
@@ -338,7 +380,7 @@ for n in ORD:
     if cur: bl.append(cur)
     mg=[]
     for b in bl:
-        if mg and (len(b)==1 or len(mg[-1])==1) and mg[-1][-1][2][-1] not in '?!' and tw(' '.join(x[2] for x in mg[-1]+b))<1450: mg[-1]=mg[-1]+b
+        if mg and (len(b)==1 or len(mg[-1])==1) and mg[-1][-1][2][-1] not in '.?!' and tw(' '.join(x[2] for x in mg[-1]+b))<1450: mg[-1]=mg[-1]+b
         else: mg.append(b)
     for i,b in enumerate(mg):
         a=b[0][0]-.04;z=mg[i+1][0][0]-.06 if i+1<len(mg) else min(b[-1][1]+.35,(S[n+1]-.06) if n+1 in S else END);ww=[x[2] for x in b];ls=[ww]
@@ -347,7 +389,7 @@ for n in ORD:
         for l in ls:
             o=[]
             for w in l:
-                if nm(w) in KEY and not hl:o.append('{\\c&H5FAFD4&}'+w+'{\\c&HE2EEF4&}');hl=True
+                if nm(w) in KEY and not hl:o.append('{\\c&H4AB8F0&}'+w+'{\\c&HE2EEF4&}');hl=True
                 else:o.append(w)
             out.append(' '.join(o))
         EV.append(f"Dialogue: 1,{ts(a)},{ts(z)},Cap,,0,0,0,,{{\\an2\\pos(540,1500)\\fad(80,60)}}"+'\\N'.join(out))
@@ -385,7 +427,7 @@ loop(MAS,k3-.1,c[4]+.1,-9,9.6,.05,.3);snd(am+'village.mp3',c[4],-13,4,k4b-c[4]+.
 loop(WND,c[5],c[6],-13,50,.2,.3);snd(sf+'heartbeat.wav',E[5],-8,0,1.5,.05,.2);snd(KN,k5,-7);snd(KN,k5+.35,-7)
 loop(MAS,c[6],CR,-8,9.6,.05,.04);snd(COL,CR-.42,-1,0,3.2,.02,1.4);snd(sf+'impact_big.wav',CR-2.17,-5,0,3.6,.3,1.2);snd(EAR,CR+.35,-14,2,2,.2,1)
 snd(sf+'woosh_tunnel.wav',c[8]-.05,-9,0,1.5,.05,.3);snd(sf+'ticker_run.wav',c[8]+.1,-11);loop(WND,k8-.1,c[9],-12,50,.2,.3,None,20);snd(KN,k8b,-3);[snd(KN,k8d+.16*i,-9) for i in range(5)];loop(MAS,k8d,c[9],-13,9.6)
-for w_ in (T_('three','మూడు'),T_('sides','లోతైన'),T_('free','తవ్వి')): snd(COL,wd(9,w_)-.4,-7,0,1.7,.02,.8)
+for w_ in k9: snd(COL,w_-.35,-7,0,1.7,.02,.8)
 loop(PIK,c[9],c[11],-12,9.6);snd(EAR,c[10],-13,0,5,.3,1);snd(sf+'ticker_run.wav',k10-.75,-9);snd(KN,k10+.1,-3)
 loop(MAS,c[11],k11-.1,-8,9.6,.05,.05);snd(sf+'riser.wav',k11-.1-2.53,-13);snd(sf+'impact_trailer.wav',k11-.1-.93,-5,0,4.4,.05,1.6);loop(MAS,k11+.5,c[12],-14,9.6,.8,.3);loop(WND,k11,c[12],-14,40,.3,.3);snd(EAR,k11+1.5,-19,0,5,.5,1)
 loop(MAS,c[12],k12,-8,9.6,.05,.03);snd(sf+'heartbeat.wav',k12+.3,-7,0,1.6,.05,.1);snd(KN,c[13],-1);snd(EAR,c[13]+.3,-11,0,2.6,.1,.6);loop(PIK,c[13]+.2,k13+.45,-15,9);snd(sf+'ui_pop.wav',k13+.3,-14)

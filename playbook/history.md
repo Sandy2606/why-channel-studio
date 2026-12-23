@@ -1301,3 +1301,9 @@ Reason: hook, participation, requests and loop were being corrected after approv
 - DEFECT: "photos and clips just moved here and there"; the uncut hill reads as a plain wall; explanations had no explanatory picture; no context; it did not feel like one film. The silent preview should have been stopped at the first still of the hill.
 - DEFECT: captions went back to the heavy word-by-word style although the owner had approved the light phrase captions on Varanasi v6. Start each video from the latest approved look, not from the older rule text.
 - TEST: rebuild on one locked camera (hill, three trenches, half carved, finished) made as matching pictures and first/last-frame clips: `videos/2026-12-30_kailasa/Generate_List.md`.
+
+## 2026-12-22 · Kailasa: rebuilt film delivered (TE 2:27, EN 2:26), awaiting the owner's score
+- TEST: one locked camera from hill to temple (pictures made as aligned edits of the real photo, clips made between them with first and last frames). The opening runs it backwards, the payoff runs it forwards.
+- TEST: explanation drawn on the real picture with one thin gold line and one word at a time (three trenches, "temple / mountain", "carved / still rock"). No boxes.
+- DEFECT: background renders are cut off after ten minutes in this workspace; start long renders detached.
+- Credits: 2,253 (voices only).

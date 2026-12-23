@@ -26,3 +26,9 @@ Left out: Aurangzeb's 1,000 men (no period record found), 2 or 4 lakh tonnes, 18
 - BLOCKED: ElevenLabs refuses every generation on its side ("Query rejected by admin query settings", code 411). Usage still 852 credits, nothing charged. Flow `NBTMgTa8qPbde0Jzl4CT`, run ONE take each: TE `G13VTns1IDnMtq8BNmM5`, `Q6lmDDY641RTijFamXvO`; EN `PygfW0qwPkwdOa5orPUP`, `sJkZheuOImoPgmFyZdY4` (about 2,100 credits). Save as `voice/raw_te_1.mp3`, `raw_te_2.mp3`, `raw_en_1.mp3`, `raw_en_2.mp3`, then `prep.py`, then `film.py` for TE/EN x YT/IG.
 - Owner's second photo set (12 pictures): not used. Several are agency stock or carry another owner's logo (iStock, Adobe Stock, Maharashtra Tourism), the rest have no source or look AI-made. Same views taken from Unsplash instead (Zoshua Colah): real bridge (line 13), victory pillar (14, 25), plaster on the wall (18).
 - Commons `Cave 30` second photo is mislabelled (shows Cave 16); only the correct one is used.
+
+## Status, Dec 22 2026, evening (final film; supersedes the BLOCKED note)
+- ElevenLabs works again: four takes, 2,253 credits. Voices match the script (word times from the engine).
+- Rebuilt on one locked camera: the owner's hill and trench pictures plus four Gemini clips, all pixel-aligned with the real photo. Clip parts not used: a wrong spire (n3 after 3.8 s), scaffolding (n2 after 5.8 s), a modern building on the far plain (covered with haze in the past scenes).
+- Cave 30: the owner's new photo, which shows finished carving above raw chiselled rock. Its author and licence still have to be copied from its Commons page into the post copy.
+- QC: -14.2 LUFS, peaks -2.4 / -2.6 dBFS, 0 dark frames, last frame matches the first, English words re-transcribed and correct. Not done: listening by ear.
