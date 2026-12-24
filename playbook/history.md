@@ -1321,3 +1321,8 @@ Reason: hook, participation, requests and loop were being corrected after approv
 - DEFECT (first test): the half-speed smoothed half used a 120 fps interpolation, which exaggerated the effect. Fixed: every made frame is held twice. Measured on export: 24 against 60 new pictures a second; 12-13 against 30-31 at half speed.
 - TEST: a tracking shot with a centred subject (background moves 30-45 px a frame) instead of a slow pan; a genuine interpolation failure (gun breaks up in made frame 69 of the rope shot); two 3D rooms rendered in Blender; full-screen shots cut from the 4K master of Tears of Steel (CC BY 3.0).
 - Credits: 710 ElevenLabs (Telugu voice, one take). English voice not generated.
+
+## 2026-12-24 · TV motion: owner's verdict on the Telugu cut, REJECTED, NOT POSTED
+- EVIDENCE: "It was just empty... I don't have a question, or an answer, or an explanation." He had never noticed the difference himself, on TV or in a theatre, and expects most viewers haven't either.
+- LESSON (EVIDENCE): the topic failed, not only the edit. The film answered a question the viewer never had. Sources proved the effect exists; nobody checked that the audience feels it. Craft could not rescue it.
+- TEST for the next topic: before any script, test or credits, the owner is asked one thing: "have you ever wondered this yourself?" No clear yes, no video.
