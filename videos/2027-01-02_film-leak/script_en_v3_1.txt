@@ -1,0 +1,25 @@
+1	Your movie comes out tomorrow! You've put millions into it. But... what if somebody copies it at the very first show?
+2	Your movie itself has to tell you... which theater it was copied in. How?
+3	Oh, and... we've hidden a secret number in this video too. If you spot it, comment it!
+4	Okay... first, you have to send the movie to the theaters. So what if someone steals the file on the way?
+5	So you... lock the file. Now even if they steal it... there's nothing to see.
+6	But there's a catch. The theaters can't see it either!
+7	So you send a separate digital key to each screen. It won't work on the screen next door. And once its time is up... it won't work here either!
+8	The lights go down. Your movie begins! Phew... so you're safe now? Look... somebody just took out a phone!
+9	Now what do you do? Write the theater's name right on the screen? Hey... it's blocking the movie! And the thief... will just wipe it off.
+10	So you hide a mark nobody can see. All the while the movie plays... the machine there keeps mixing its own number, and the time, into the picture. It's called... a forensic watermark.
+11	Here. We've hidden a mark in this picture. Can you see it?
+12	And if the phone shakes and ruins the picture? That's why the mark isn't in just one frame... it keeps coming back, through the whole movie.
+13	Okay... and what if there's no picture at all?
+14	Now listen.
+15	We hid a mark in this sound too! You heard it... you just couldn't tell.
+16	The next day. Your movie... is on everyone's phones! Now pull the mark out of that copy.
+17	No name. No city. A machine number, and a time. But... your list says where every machine is!
+18	Which of these three... did your stolen copy come from?
+19	Not the first... different machine. The third? Right machine... wrong time. So... it's the second! You got it!
+20	Think we made all this up? In 2016, it really happened... to the Indian film 24, starring Suriya!
+21	And in a report by a company called Qube... it was Bengaluru, screen three, the 9:45 morning show!
+22	So... which seat was he in? That, nobody can tell. Everyone in the hall watched the same screen. The mark gives away the theater... not the person.
+23	As for the thief... he thought he was taking home a movie. It was... evidence!
+24	So... did you find the number we hid? You saw it... you just didn't notice.
+25	Here's a small clue. Not on the screen... look on the seats!
