@@ -1307,3 +1307,11 @@ Reason: hook, participation, requests and loop were being corrected after approv
 - TEST: explanation drawn on the real picture with one thin gold line and one word at a time (three trenches, "temple / mountain", "carved / still rock"). No boxes.
 - DEFECT: background renders are cut off after ten minutes in this workspace; start long renders detached.
 - Credits: 2,253 (voices only).
+
+## 2026-12-24 · Kailasa: owner's verdict, NOT POSTED
+- EVIDENCE: "one of the weakest works of ours. I didn't like anything from the scripting or anything." Claude had scored it 8.7; that score was wrong.
+- LESSON (EVIDENCE): the script was the main fault: instructions and facts, nobody to care about, nothing at stake. Better pictures could not rescue it.
+- Topic direction from the owner: the viewer must learn something new and feel it on their own phone; no cashing in on an earlier hit; Telugu first, English a day later.
+
+## 2026-12-24 · TV motion: free visual test before any script or credits
+- TEST: one 24 fps live-action shot against the same shot interpolated to 60 fps. Picture movement per displayed frame 16 px against 5.5 px; a made-up frame beside a real one cannot be told apart by eye.
