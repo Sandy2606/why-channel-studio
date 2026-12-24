@@ -1315,3 +1315,9 @@ Reason: hook, participation, requests and loop were being corrected after approv
 
 ## 2026-12-24 · TV motion: free visual test before any script or credits
 - TEST: one 24 fps live-action shot against the same shot interpolated to 60 fps. Picture movement per displayed frame 16 px against 5.5 px; a made-up frame beside a real one cannot be told apart by eye.
+
+## 2026-12-24 · TV motion: first Telugu cut delivered, awaiting the owner's verdict
+- Owner's note: the script and the pictures shown did not match. The film was rebuilt from what the footage can prove, and the script was rewritten around those shots (script_te_v2).
+- DEFECT (first test): the half-speed smoothed half used a 120 fps interpolation, which exaggerated the effect. Fixed: every made frame is held twice. Measured on export: 24 against 60 new pictures a second; 12-13 against 30-31 at half speed.
+- TEST: a tracking shot with a centred subject (background moves 30-45 px a frame) instead of a slow pan; a genuine interpolation failure (gun breaks up in made frame 69 of the rope shot); two 3D rooms rendered in Blender; full-screen shots cut from the 4K master of Tears of Steel (CC BY 3.0).
+- Credits: 710 ElevenLabs (Telugu voice, one take). English voice not generated.
