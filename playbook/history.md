@@ -1326,3 +1326,8 @@ Reason: hook, participation, requests and loop were being corrected after approv
 - EVIDENCE: "It was just empty... I don't have a question, or an answer, or an explanation." He had never noticed the difference himself, on TV or in a theatre, and expects most viewers haven't either.
 - LESSON (EVIDENCE): the topic failed, not only the edit. The film answered a question the viewer never had. Sources proved the effect exists; nobody checked that the audience feels it. Craft could not rescue it.
 - TEST for the next topic: before any script, test or credits, the owner is asked one thing: "have you ever wondered this yourself?" No clear yes, no video.
+
+## 2026-12-24 · Film leak Short, Telugu review cut v1 (EVIDENCE)
+- 2:29, 1080x1920, -14.0 LUFS, peak -1.9 dB. Six Google Flow clips from Sandeep; our film placed on every green screen.
+- Defects found and fixed before sending: captions drawn onto a cached frame doubled up (return a copy); blended in-between frames doubled seat numbers (use optical flow or render them); stray seat plate 816 competed with the hidden seat W17.
+- Awaiting his verdict. Not posted.

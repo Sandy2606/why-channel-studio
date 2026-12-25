@@ -3,7 +3,7 @@ import sys,os,json,math,glob,random,subprocess
 _a=sys.argv;sys.argv=['x','no'];sys.path.insert(0,'/home/claude/tv')
 from film import cv2,np,txt,put,rr,plate,card,mix,dim,BG,AMB,CRM,WHT,W,H,win,fr,f4,lru_cache,chipL,cardflow,flow_cards
 import film as F;sys.argv=_a
-sys.path.insert(0,'/home/claude/leak');FPS=24;L_='/home/claude/leak/'
+sys.path.insert(0,'/home/claude/leak');import gflow;FPS=24;L_='/home/claude/leak/'
 c1=json.load(open(L_+'chunks.json'))[:70];c2=json.load(open(L_+'chunks2.json'))
 CH=[(0,c[1],c[2]) for c in c1]+[(1,c[1],c[2]) for c in c2]
 GAP={6:.45,9:.4,12:.35,14:.45,16:.35,21:.55,27:.55,32:.4,36:.45,39:2.1,43:.45,45:.25,46:3.5,49:.6,53:.4,58:.5,59:3.0,67:.8,69:.45,72:.7,78:.55,80:.35,81:1.25,84:.45,90:.12}
@@ -13,8 +13,9 @@ for i,(k,a,b) in enumerate(CH):
 END=round(t*FPS)/FPS
 u=lambda t,a,b:min(1.,max(0.,(t-a)/(b-a)));es=lambda x:x*x*(3-2*x);eo=lambda x:1-(1-x)**3;fade=lambda t,a,b,d=.2:es(u(t,a,a+d))*(1-es(u(t,b-d,b)))
 # ---- 3D sequences (rendered every 2nd or 3rd frame, blended to a smooth move)
+def sq(n,k):return _sq(n,k).copy()
 @lru_cache(40)
-def sq(n,k):
+def _sq(n,k):
     p=L_+f'seq/{n}_i/{k:04d}.jpg';im=cv2.imread(p)
     if im is None:
         g=sorted(glob.glob(L_+f'seq/{n}/*.jpg'));im=cv2.imread(g[min(len(g)-1,k//(3 if n=='glide' else 2))]) if g else (cv2.imread(L_+('Hall_reference.png' if n=='glide' else 'box.png')))
@@ -24,12 +25,11 @@ def quad(k):
     if not os.path.exists(p):return None
     q=json.load(open(p));ks=sorted(map(int,q));a=max(x for x in ks if x<=k);b=min([x for x in ks if x>=k] or [a]);r=0 if a==b else (k-a)/(b-a);return (1-r)*np.float32(q[str(a)])+r*np.float32(q[str(b)])
 def hall(k,pic,light=1.,z=1.,cy=.5):    # the hall at glide position k (0..111) with our film really on the screen
-    k0=int(k);im=sq('glide',k0);k1=min(111,k0+1)
-    if k-k0>.02 and k1!=k0:im=mix(im,sq('glide',k1),k-k0)
+    im=cv2.resize(gflow.at(round(float(k),3)),(W,H),interpolation=cv2.INTER_CUBIC)
     if light<1:im=dim(im,light)
     q=quad(k)
     if q is not None and pic is not None:
-        d=q*np.float32([W,H]);ph,pw=pic.shape[:2];x0,y0=np.floor(d.min(0)).astype(int)-2;x1,y1=np.ceil(d.max(0)).astype(int)+2;x0,y0,x1,y1=max(0,x0),max(0,y0),min(W,x1),min(H,y1)
+        d=q*np.float32([W,H]);d=d.mean(0)+(d-d.mean(0))*np.float32([1.014,1.03]);ph,pw=pic.shape[:2];x0,y0=np.floor(d.min(0)).astype(int)-2;x1,y1=np.ceil(d.max(0)).astype(int)+2;x0,y0,x1,y1=max(0,x0),max(0,y0),min(W,x1),min(H,y1)
         if pw>2000:pic=cv2.resize(pic,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA);ph,pw=pic.shape[:2]
         M=cv2.getPerspectiveTransform(np.float32([[0,0],[pw,0],[pw,ph],[0,ph]]),d-np.float32([x0,y0]));w=cv2.warpPerspective(pic,M,(x1-x0,y1-y0),flags=cv2.INTER_AREA);m=cv2.warpPerspective(np.full((ph,pw),255,np.uint8),M,(x1-x0,y1-y0)).astype(np.float32)[...,None]/255
         r=im[y0:y1,x0:x1].astype(np.float32);im[y0:y1,x0:x1]=(r*(1-m)+w*m).astype(np.uint8)
@@ -44,10 +44,17 @@ def noise(s):
 def title():
     im=dim(cv2.resize(f4('rope',10),(1920,857),interpolation=cv2.INTER_AREA),.42);pad=np.zeros((H,W,3),np.uint8);c,al=txt('రేపు విడుదల',150,(235,240,245));h,w=al.shape;y,x=(857-h)//2,(1920-w)//2;r=im[y:y+h,x:x+w].astype(np.float32);im[y:y+h,x:x+w]=np.clip(r*(1-al[...,None])+c,0,255).astype(np.uint8);return im
 CL={1:('మొదటి రోజు జనం','first-day crowd'),2:('ఫోన్ బయటికి తీస్తున్న మనిషి','the phone comes up'),3:('విసుక్కుంటున్న ప్రేక్షకులు','annoyed audience'),4:('అందరి ఫోన్లలో సినిమా','everyone\'s phones'),5:('సీట్లని వెతుకుతున్న వెలుగు','a light searches the seats'),6:('ఇంట్లో దొంగ','the thief at home')}
-HB=None
+HB=None;NC={}
+SH={}
+def shade(im,n):      # a soft dark band behind the caption, so it reads over bright footage
+    k={1:.42,4:.50,1500:.52}.get(n,.28)
+    if (k,n==1) not in SH:
+        y=np.arange(H,dtype=np.float32);c=1095 if n==1 else 1500;SH[(k,n==1)]=np.repeat(((1-k*np.exp(-((y-c)/150)**4))[:,None,None]),W,1).repeat(3,2).astype(np.float32)
+    return cv2.multiply(im,SH[(k,n==1)],dtype=cv2.CV_8U)
 def slot(n,t):
     global HB
-    p=L_+f'clips/clip{n}.mp4'
+    g=len(glob.glob(L_+f'clips/c{n}/*.jpg')) if n not in NC else NC[n];NC[n]=g
+    if g:return shade(cv2.imread(L_+f'clips/c{n}/{min(g-1,max(0,int(round(t*FPS)))):04d}.jpg'),n)
     if HB is None:HB=dim(cv2.GaussianBlur(cv2.imread(L_+'Hall_reference.png'),(0,0),20),.55)
     im=HB.copy()
     for a in range(80,1000,44):cv2.line(im,(a,420),(min(a+24,1000),420),AMB,3);cv2.line(im,(a,1180),(min(a+24,1000),1180),AMB,3)
@@ -138,7 +145,7 @@ def frame(t):
     elif t<B(33):
         q=u(t,S[32]+.1,S[32]+.8);im=full(shoot(t-B(28)),.585);put(im,'బెంగళూరు\nస్క్రీన్ 3',540,840,210,1,WHT)
         if q>0:
-            x=int(W*q);b=cv2.GaussianBlur(cv2.resize(im[560:1140,:x+1],(max(2,x//40),14)),(3,3),0) if x>60 else None
+            x=min(W-1,int(W*q));b=cv2.GaussianBlur(cv2.resize(im[560:1140,:x+1],(max(2,x//40),14)),(3,3),0) if x>60 else None
             if b is not None:im[560:1140,:x+1]=cv2.resize(b,(x+1,580),interpolation=cv2.INTER_CUBIC)
     elif t<B(37):
         im=full(walk(t-B(33),0),.395)
@@ -186,6 +193,7 @@ def frame(t):
     elif t<B(79):im=hall(GP(t,B(76),B(79),100,70),walk(t-B(76),70),.55)
     elif t<B(82):im=slot(6,t-B(79))
     else:im=hall(max(0,GP(t,B(82),END,52,-.3*46/(S[3]+.24))),title())
+    if B(28)<=t<B(30) or B(31)<=t<B(42):im=shade(im,1500)
     cap(im,t);return im
 CAP=json.load(open(L_+'cap.json'))
 HI=[(0,3),(7,10),(15,17),(22,26),(76,79),(82,91)]
@@ -195,7 +203,7 @@ def cap(im,t):
         if S[a]-.05<=t<e:
             if '||' in s:
                 p=s.split('||');s=p[0] if t<S[a]+1.75 else p[1]
-            y=1035 if any(p<=a<q for p,q in HI) else 1500;put(im,s,540,y,60,min(1,u(t,S[a]-.05,S[a]+.07)),dy=8*(1-eo(u(t,S[a]-.05,S[a]+.12))));return
+            y=1095 if n==1 else 1082 if any(p<=a<q for p,q in HI) else 1500;put(im,s,540,y,60,min(1,u(t,S[a]-.05,S[a]+.07)),dy=8*(1-eo(u(t,S[a]-.05,S[a]+.12))));return
 if __name__=='__main__':
     c=sys.argv[1]
     if c=='len':print(END,[(i,round(s,2)) for i,s in enumerate(S)])
