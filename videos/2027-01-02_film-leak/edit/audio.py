@@ -1,15 +1,23 @@
 import numpy as np,subprocess,json,sys,soundfile as sf
 sys.argv=['x','no'];sys.path.insert(0,'/home/claude/leak')
-from leak import S,E,END,CH
+from leak import S,E,END,CH,GAP,LG
 R='/home/claude/why-channel-studio/';SR=48000;n=int(END*SR)
 def ld(p,ch=2):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',p,'-ac',str(ch),'-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,ch).copy()
-db=lambda x:10**(x/20);v=[ld('raw_te.mp3',1)[:,0],ld('raw_te2.mp3',1)[:,0]]
+db=lambda x:10**(x/20);v=[ld(f'raw_{LG}.mp3',1)[:,0],ld(f'raw_{LG}2.mp3',1)[:,0]]
 ref=[np.sqrt((x[np.abs(x)>.02]**2).mean()) for x in v];v[1]*=ref[0]/ref[1];vo=np.zeros(n+SR,np.float32)
 for i,(k,a,b) in enumerate(CH):
     pv=CH[i-1] if i and CH[i-1][0]==k else None;nx=CH[i+1] if i+1<len(CH) and CH[i+1][0]==k else None;a0=max(0,a-.05,pv[2]+.02 if pv else 0);b0=min(b+.10,nx[1]-.03 if nx else b+.10)
-    c=v[k][int(a0*SR):int(b0*SR)].copy();f=int(.008*SR);c[:f]*=np.linspace(0,1,f);c[-3*f:]*=np.linspace(1,0,3*f);p=int((S[i]-(a-a0))*SR);p0=max(0,p);c=c[p0-p:];vo[p0:p0+len(c)]+=c
-sf.write('j.wav',vo[:n],SR);subprocess.run("ffmpeg -v error -y -i j.wav -af highpass=f=70,deesser=i=0.3,equalizer=f=250:t=q:w=1.2:g=-2,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=2.3:attack=8:release=120:makeup=2,loudnorm=I=-15.5:TP=-2:LRA=9 -ar 48000 -ac 1 voice_te.wav".split(),check=True)
-V=ld('voice_te.wav',1)[:n,0];V=np.pad(V,(0,n-len(V)));cat=json.load(open(R+'sfx/catalog.json'));fx=np.zeros((n+10*SR,2),np.float32)
+    j0=j1=False
+    if LG=='en':     # phrases said in one breath stay one breath
+        j0=bool(pv) and i-1 not in GAP and a-pv[2]<.12;j1=bool(nx) and i not in GAP and nx[1]-b<.12
+        if j0:a0=(pv[2]+a)/2
+        if j1:b0=(b+nx[1])/2
+    c=v[k][int(a0*SR):int(b0*SR)].copy();f=int(.008*SR)
+    if not j0:c[:f]*=np.linspace(0,1,f)
+    if not j1:c[-3*f:]*=np.linspace(1,0,3*f)
+    p=int((S[i]-(a-a0))*SR);p0=max(0,p);c=c[p0-p:];vo[p0:p0+len(c)]+=c
+sf.write('j.wav',vo[:n],SR);subprocess.run("ffmpeg -v error -y -i j.wav -af highpass=f=70,deesser=i=0.3,equalizer=f=250:t=q:w=1.2:g=-2,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=2.3:attack=8:release=120:makeup=2,loudnorm=I=-15.5:TP=-2:LRA=9 -ar 48000 -ac 1 voice_LG.wav".replace('voice_LG','voice_'+LG).split(),check=True)
+V=ld(f'voice_{LG}.wav',1)[:n,0];V=np.pad(V,(0,n-len(V)));cat=json.load(open(R+'sfx/catalog.json'));fx=np.zeros((n+10*SR,2),np.float32)
 def hit(name,t,g,ln=None,at=None):
     x=ld(R+'sfx/'+cat[name]['file']);m=np.abs(x).max(1);k=int(np.argmax(np.convolve(m,np.ones(240)/240,'same')));th=m[max(0,k-5760):k+1];w=np.where(th>.35*m[k])[0];k=max(0,k-5760)+(w[0] if len(w) else 0)
     if at is not None:k=int(at*SR)
@@ -54,10 +62,10 @@ for a,b,l in((S[14]-.1,S[15],.4),(B(26),B(28),.0),(E[39]-.1,E[39]+1.6,.2),(B(44)
 rms=np.sqrt(np.convolve(V**2,np.ones(4800)/4800,'same'));mu*=(g*(1-.45*np.clip(rms/.05,0,1)))[:,None]
 X=V[:,None]*np.ones((1,2))+fx[:n]+mu+DM[:n,None];sf.write('mix.wav',X/2,SR,subtype='FLOAT')
 j=subprocess.run('ffmpeg -hide_banner -i mix.wav -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null -'.split(),capture_output=True,text=True).stderr;q=json.loads(j[j.rindex('{'):])
-subprocess.run(['ffmpeg','-v','error','-y','-i','mix.wav','-af',f"volume={-14-float(q['input_i'])}dB,alimiter=limit=0.80:level=false:attack=3:release=60",'-ar','48000','mix_te.wav'],check=True)
-o=subprocess.run('ffmpeg -hide_banner -i mix_te.wav -af ebur128=peak=true -f null -'.split(),capture_output=True,text=True).stderr;print([l.strip() for l in o.splitlines()[-12:] if 'I:' in l or 'Peak:' in l],'raise',q['input_i'])
+subprocess.run(['ffmpeg','-v','error','-y','-i','mix.wav','-af',f"volume={-14-float(q['input_i'])}dB,alimiter=limit=0.80:level=false:attack=3:release=60",'-ar','48000',f'mix_{LG}.wav'],check=True)
+o=subprocess.run('ffmpeg -hide_banner -i mix_LG.wav -af ebur128=peak=true -f null -'.replace('mix_LG','mix_'+LG).split(),capture_output=True,text=True).stderr;print([l.strip() for l in o.splitlines()[-12:] if 'I:' in l or 'Peak:' in l],'raise',q['input_i'])
 # can the number still be read out of the finished mix, after the export codec?
 import marks_sound as ms
-for lab,cmd in(('mix','mix_te.wav'),('aac','chk.m4a')):
-    if lab=='aac':subprocess.run('ffmpeg -v error -y -i mix_te.wav -c:a aac -b:a 256k chk.m4a'.split(),check=True)
+for lab,cmd in(('mix',f'mix_{LG}.wav'),('aac','chk.m4a')):
+    if lab=='aac':subprocess.run('ffmpeg -v error -y -i mix_LG.wav -c:a aac -b:a 256k chk.m4a'.replace('mix_LG','mix_'+LG).split(),check=True)
     y=ld(cmd,1)[:,0][p-200:p+len(d)+400];r=ms.read(y);print(lab,'reads',r[0],'weakest',round(float(np.abs(r[1]).min()),1))

@@ -1331,3 +1331,9 @@ Reason: hook, participation, requests and loop were being corrected after approv
 - 2:29, 1080x1920, -14.0 LUFS, peak -1.9 dB. Six Google Flow clips from Sandeep; our film placed on every green screen.
 - Defects found and fixed before sending: captions drawn onto a cached frame doubled up (return a copy); blended in-between frames doubled seat numbers (use optical flow or render them); stray seat plate 816 competed with the hidden seat W17.
 - Awaiting his verdict. Not posted.
+
+## 2026-12-24 · Film leak Short, delivered (EVIDENCE)
+- Owner verdict on the Telugu cut: "Yeah, I like it. Make the other versions too."
+- Delivered: TE 2:29 and EN 2:33, each for YouTube and Instagram (-14.0 LUFS, peak -1.9 dB), two covers, post copy. The sound mark reads 472 in all four files.
+- Disclosure: YES (six realistic AI-generated shots).
+- Cover note: the actor on the cinema screen was thrown out of focus (BR-08, and he could be mistaken for someone in 24).

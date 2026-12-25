@@ -23,6 +23,9 @@ def fin(o,extra=1.):
 SL={1:(6.59,.6,7.2),2:(2.26,3.42,5.3),3:(1.53,2.95,4.7),4:(2.85,3.45,6.1),5:(3.54,3.2,6.75),6:(5.45,3.0,8.45)}
 QA={80:[(152,120),(200,98),(386,291),(347,332)],88:[(78,122),(127,99),(316,292),(278,334)],96:[(8,118),(62,95),(247,290),(203,332)],104:[(-50,118),(5,95),(188,285),(142,332)],112:[(-108,118),(-52,95),(127,280),(80,330)],120:[(-178,118),(-122,92),(57,276),(10,326)],128:[(-250,118),(-190,90),(-10,276),(-60,326)]}
 QB={80:[(765,95),(855,62),(1130,340),(1035,375)],88:[(645,95),(735,62),(1010,340),(915,375)],96:[(528,85),(612,55),(890,340),(800,375)],104:[(425,82),(520,52),(805,340),(707,375)],112:[(318,86),(410,56),(690,345),(592,382)],120:[(204,86),(300,56),(578,345),(480,380)],128:[(85,88),(185,58),(468,345),(370,385)],136:[(-22,90),(78,54),(360,345),(262,385)],144:[(-130,92),(-30,50),(253,345),(155,390)],152:[(-243,92),(-143,50),(140,342),(42,390)]}
+LG=os.environ.get('LG','te');OD='clips/en_c' if LG=='en' else 'clips/c'
+if LG=='en':SL={int(k):(d,)+SL[int(k)][1:] for k,d in json.load(open('slots_en.json')).items()}
+if LG=='en':SL[1]=(SL[1][0],.6,8.6);SL[4]=(SL[4][0],3.34,6.15);SL[3]=(SL[3][0],2.9,4.87)
 def src(n,i,N):
     d,a,b=SL[n];x=(a+(b-a)*i/max(1,N-1))*24;k=int(x);return k,x-k
 def boxfit():      # smooth box of the cinema screen over the whole clip (left, top, bottom are never covered)
@@ -35,7 +38,7 @@ def scr(F,n):
         cs=np.where(m.sum(0)>40)[0];x0=cs[0];x1=cs[-1];col=m[:,x0+15:x0+110];rs=np.where(col.sum(1)>50)[0];P.append((x0,rs[0],rs[-1],x1))
     return np.float32(P)
 def run(n,test=False):
-    F=rd(n);N=round(SL[n][0]*24);os.makedirs(f'clips/c{n}',exist_ok=True);T=np.arange(len(F));Q=None
+    F=rd(n);N=round(SL[n][0]*24);os.makedirs(f'{OD}{n}',exist_ok=True);T=np.arange(len(F));Q=None
     if n in(1,2):
         P=scr(F,n);pf=[np.polyval(np.polyfit(T[8:],P[8:,j],3),T) for j in range(3)];w=T<64 if n==2 else T>=0;ar=np.median((P[w,3]-P[w,0])/(P[w,2]-P[w,1]));print(n,'aspect',ar)
         x0,y0,y1=pf;x1=x0+(y1-y0)*ar;Q=lambda k:[[x0[k],y0[k]],[x1[k],y0[k]],[x1[k],y1[k]],[x0[k],y1[k]]]
@@ -68,6 +71,6 @@ def run(n,test=False):
                 gr=s_(g-r,6,20)*s_(g,60,100);wh=s_(g,165,190)*s_(g-r,-6,3);a=np.maximum(gr,wh);a=cv2.morphologyEx(a.astype(np.float32),cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))*pl
                 near=cv2.dilate(pl,np.ones((61,61),np.uint8));ds=despill(o);o=o*(1-near[...,None])+ds*near[...,None];o=o*(1-a[...,None])+(w*.92+g[...,None]*.10)*a[...,None]
         else:o=f
-        cv2.imwrite(f'/tmp/f{n}_{i:03d}.jpg' if test else f'clips/c{n}/{i:04d}.jpg',fin(o),[1,95])
+        cv2.imwrite(f'/tmp/f{n}_{i:03d}.jpg' if test else f'{OD}{n}/{i:04d}.jpg',fin(o),[1,95])
 if __name__=='__main__':
     for n in map(int,sys.argv[1].split(',')):run(n,len(sys.argv)>2)

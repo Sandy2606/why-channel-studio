@@ -34,3 +34,6 @@ EN `line: ALL` (888 credits). TE `line: ALL` (915 credits) stops mid-beat 15 at 
 
 ## Varanasi IMAX Short (Dec 21 2026), tag `varanasi_short`
 4 clips, narrator only, eleven_v4, one take per half per language (`line: 1-16` and `17-31` of the locked v3 scripts in `videos/2026-12-28_varanasi-imax/`). `tts_prompt` is the exact text sent (numbers spelled out; in Telugu IMAX/VFX/LED/RRR written as spoken: ఐమ్యాక్స్, వీఎఫ్ఎక్స్, ఎల్ఈడీ, ఆర్ఆర్ఆర్; mild ST-08 tags on lines 1, 5, 10, 27, 31). 2,537 credits. Raw lengths: EN 67.4 + 85.6 s, TE 68.1 + 95.7 s.
+
+## Film leak Short (Dec 24 2026), tag `film_leak_short`
+4 clips, narrator only, eleven_v4, two takes per language. TE take 1 (`line: 1-21`) stops partway through line 21; take 2 (`21-25`) completes it. TE 1,379 credits, EN 1,211. Phrase timings: `videos/2027-01-02_film-leak/edit/chunks*.json`.

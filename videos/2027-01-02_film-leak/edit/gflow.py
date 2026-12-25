@@ -7,10 +7,6 @@ def wp(i,f,s):
     u=f.copy()
     for _ in range(4):u=cv2.remap(f,X-s*u[...,0],Y-s*u[...,1],1,borderMode=cv2.BORDER_REPLICATE)
     return cv2.remap(i,X-s*u[...,0],Y-s*u[...,1],cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
-for k in range(0,111,3):
-    a,b=R(k),R(k+3);A,B=g(a),g(b);f=D.calc(A,B,None);r=D.calc(B,A,None);cv2.imwrite(f'seq/glide_i/{k:04d}.jpg',a,[1,96])
-    for j in(1,2):
-        s=j/3;p=wp(a,f,s);q=wp(b,r,1-s);d=cv2.GaussianBlur(cv2.absdiff(p,q).max(2).astype(np.float32),(0,0),2)[...,None];w=1-s;m=cv2.addWeighted(p,w,q,1-w,0).astype(np.float32);n=(p if s<.5 else q).astype(np.float32);t=np.clip((d-6)/14,0,1);cv2.imwrite(f'seq/glide_i/{k+j:04d}.jpg',(m*(1-t)+n*t).astype(np.uint8),[1,96])
 from functools import lru_cache
 R=lru_cache(6)(lambda k:cv2.imread(f'/home/claude/leak/seq/glide/{k:04d}.jpg'))
 @lru_cache(3)

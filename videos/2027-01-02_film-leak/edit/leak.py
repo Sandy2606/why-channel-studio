@@ -3,13 +3,17 @@ import sys,os,json,math,glob,random,subprocess
 _a=sys.argv;sys.argv=['x','no'];sys.path.insert(0,'/home/claude/tv')
 from film import cv2,np,txt,put,rr,plate,card,mix,dim,BG,AMB,CRM,WHT,W,H,win,fr,f4,lru_cache,chipL,cardflow,flow_cards
 import film as F;sys.argv=_a
+sys.path.insert(0,'/home/claude/leak')
+from lang import LG,PF,CAPS,SPL,patch
+txt=patch(F)
 sys.path.insert(0,'/home/claude/leak');import gflow;FPS=24;L_='/home/claude/leak/'
 c1=json.load(open(L_+'chunks.json'))[:70];c2=json.load(open(L_+'chunks2.json'))
 CH=[(0,c[1],c[2]) for c in c1]+[(1,c[1],c[2]) for c in c2]
+if LG=='en':CH=[(int(c[0]>45),c[1],c[2]) for c in json.load(open(L_+'chunks_en.json'))]
 GAP={6:.45,9:.4,12:.35,14:.45,16:.35,21:.55,27:.55,32:.4,36:.45,39:2.1,43:.45,45:.25,46:3.5,49:.6,53:.4,58:.5,59:3.0,67:.8,69:.45,72:.7,78:.55,80:.35,81:1.25,84:.45,90:.12}
 S,E=[],[];t=.10
 for i,(k,a,b) in enumerate(CH):
-    S.append(t);t+=b-a;E.append(t);nx=CH[i+1] if i+1<len(CH) else None;t+=GAP.get(i,min(.32,max(.10,nx[1]-b)) if nx and nx[0]==k else .3)
+    S.append(t);t+=b-a;E.append(t);nx=CH[i+1] if i+1<len(CH) else None;t+=GAP.get(i,min(.32,max(.10 if LG=='te' else 0,nx[1]-b)) if nx and nx[0]==k else .3)
 END=round(t*FPS)/FPS
 u=lambda t,a,b:min(1.,max(0.,(t-a)/(b-a)));es=lambda x:x*x*(3-2*x);eo=lambda x:1-(1-x)**3;fade=lambda t,a,b,d=.2:es(u(t,a,a+d))*(1-es(u(t,b-d,b)))
 # ---- 3D sequences (rendered every 2nd or 3rd frame, blended to a smooth move)
@@ -53,8 +57,8 @@ def shade(im,n):      # a soft dark band behind the caption, so it reads over br
     return cv2.multiply(im,SH[(k,n==1)],dtype=cv2.CV_8U)
 def slot(n,t):
     global HB
-    g=len(glob.glob(L_+f'clips/c{n}/*.jpg')) if n not in NC else NC[n];NC[n]=g
-    if g:return shade(cv2.imread(L_+f'clips/c{n}/{min(g-1,max(0,int(round(t*FPS)))):04d}.jpg'),n)
+    g=len(glob.glob(L_+f'clips/{'en_' if LG=='en' else ''}c{n}/*.jpg')) if n not in NC else NC[n];NC[n]=g
+    if g:return shade(cv2.imread(L_+f'clips/{'en_' if LG=='en' else ''}c{n}/{min(g-1,max(0,int(round(t*FPS)))):04d}.jpg'),n)
     if HB is None:HB=dim(cv2.GaussianBlur(cv2.imread(L_+'Hall_reference.png'),(0,0),20),.55)
     im=HB.copy()
     for a in range(80,1000,44):cv2.line(im,(a,420),(min(a+24,1000),420),AMB,3);cv2.line(im,(a,1180),(min(a+24,1000),1180),AMB,3)
@@ -140,16 +144,16 @@ def frame(t):
     elif t<B(28):im=slot(2,t-B(26))
     elif t<B(30):
         q=t-B(29);im=full(shoot(t-B(28)),.585);a=es(u(q,.75,.95))
-        if a>0:im=dim(im,1-.25*a);put(im,'బెంగళూరు\nస్క్రీన్ 3',540,840,210,a,WHT)
+        if a>0:im=dim(im,1-.25*a);put(im,'బెంగళూరు\nస్క్రీన్ 3',540,840,210 if LG=='te' else 184,a,WHT)
     elif t<B(31):im=slot(3,t-B(30))
     elif t<B(33):
-        q=u(t,S[32]+.1,S[32]+.8);im=full(shoot(t-B(28)),.585);put(im,'బెంగళూరు\nస్క్రీన్ 3',540,840,210,1,WHT)
+        q=u(t,S[32]+.1,S[32]+.8);im=full(shoot(t-B(28)),.585);put(im,'బెంగళూరు\nస్క్రీన్ 3',540,840,210 if LG=='te' else 184,1,WHT)
         if q>0:
             x=min(W-1,int(W*q));b=cv2.GaussianBlur(cv2.resize(im[560:1140,:x+1],(max(2,x//40),14)),(3,3),0) if x>60 else None
             if b is not None:im[560:1140,:x+1]=cv2.resize(b,(x+1,580),interpolation=cv2.INTER_CUBIC)
     elif t<B(37):
         im=full(walk(t-B(33),0),.395)
-        for k in range(8):
+        for k in range(int((B(36)-S[35]-.6)/.62)):
             t0=S[35]+.35+k*.62;a=fade(t,t0,t0+.72,.3)*(1 if t<B(36) else 0)
             if a>0:put(im,'M472 · 09:45',540,1180-420*u(t,t0,t0+.72),64,a*.85*(1-u(t,t0+.1,t0+.72)),AMB,'i')
         a=es(u(t,S[36],S[36]+.3));put(im,'Forensic Watermark',540,300,76,a,WHT,'i')
@@ -195,15 +199,20 @@ def frame(t):
     else:im=hall(max(0,GP(t,B(82),END,52,-.3*46/(S[3]+.24))),title())
     if B(28)<=t<B(30) or B(31)<=t<B(42):im=shade(im,1500)
     cap(im,t);return im
-CAP=json.load(open(L_+'cap.json'))
+CAP=json.load(open(L_+'cap.json')) if LG=='te' else CAPS
+@lru_cache(200)
+def fitpx(s):
+    p=60
+    while p>44 and max(F.ImageFont.truetype(F.FT['i'],p).getlength(l) for l in s.replace('*','').split('\n'))>970:p-=1
+    return p
 HI=[(0,3),(7,10),(15,17),(22,26),(76,79),(82,91)]
 def cap(im,t):
     for n,(a,b,s) in enumerate(CAP):
         e=min(E[b]+.3,S[CAP[n+1][0]]-.04 if n+1<len(CAP) else END)
         if S[a]-.05<=t<e:
             if '||' in s:
-                p=s.split('||');s=p[0] if t<S[a]+1.75 else p[1]
-            y=1095 if n==1 else 1082 if any(p<=a<q for p,q in HI) else 1500;put(im,s,540,y,60,min(1,u(t,S[a]-.05,S[a]+.07)),dy=8*(1-eo(u(t,S[a]-.05,S[a]+.12))));return
+                p=s.split('||');s=p[sum(t>=S[a]+q-.05 for q in SPL[a])]
+            y=1095 if n==1 else 1082 if any(p<=a<q for p,q in HI) else 1500;put(im,s,540,y,60 if LG=='te' else fitpx(s),min(1,u(t,S[a]-.05,S[a]+.07)),dy=8*(1-eo(u(t,S[a]-.05,S[a]+.12))));return
 if __name__=='__main__':
     c=sys.argv[1]
     if c=='len':print(END,[(i,round(s,2)) for i,s in enumerate(S)])
