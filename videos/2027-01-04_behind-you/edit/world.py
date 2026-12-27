@@ -129,7 +129,7 @@ rl=load(SFX+[f for f in('rain_light_loop.wav','rain_light_loop.mp3','amb/rain_li
 for k,a in enumerate((40,130,230,320)):
     x=loop(np.roll(rl,int(k*len(rl)/4.3)),N);f=hr(a)
     for c in(0,1):R[:,c]+=fftconvolve(x,f[:,c])[:N]
-R=np.stack([F(R[:,c],2,4800,'low')-.55*F(R[:,c],1,[1700,4200],'band') for c in(0,1)],1);R/=rms(R);th=F(load('edit/amb/rain.mp3'),2,260,'low')[int(13.6*SR):int(19.5*SR)];th*=np.minimum(1,np.minimum(np.linspace(0,6,len(th)),np.linspace(4,0,len(th))));th/=abs(th).max()
+R=np.stack([.8*F(R[:,c],1,1000,'low')+.22*R[:,c] for c in(0,1)],1);R/=rms(R);th=F(load('edit/amb/rain.mp3'),2,260,'low')[int(13.6*SR):int(19.5*SR)];th*=np.minimum(1,np.minimum(np.linspace(0,6,len(th)),np.linspace(4,0,len(th))));th/=abs(th).max()
 dr=load('edit/amb/drone.mp3');dr=dr+F(dr,2,[180,900],'band')*1.8;dr/=rms(dr);d1=loop(dr,N,3.);d2=np.roll(d1,int(.017*SR));DR=np.stack([d1,d2],1)
 clk=np.zeros((N+SR,2));u=.6
 while u<TOT-.3:
