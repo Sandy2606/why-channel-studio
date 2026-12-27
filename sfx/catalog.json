@@ -1127,5 +1127,53 @@
   "dur": 6.0,
   "use": "low knuckle knocks on a heavy wooden door",
   "note": ""
+ },
+ "night_rain": {
+  "file": "amb/night_rain.mp3",
+  "source": "ElevenLabs Sound Effects v3, generated for WHY? (flow 7zV9fpyxGGVWlbQ2JbLA), Dec 27 2026",
+  "license": "ElevenLabs paid plan, commercial use",
+  "dur": 22,
+  "use": "rain heard indoors at night, one distant thunder roll",
+  "note": ""
+ },
+ "night_drone": {
+  "file": "amb/night_drone.mp3",
+  "source": "ElevenLabs Sound Effects v3, generated for WHY? (flow 7zV9fpyxGGVWlbQ2JbLA), Dec 27 2026",
+  "license": "ElevenLabs paid plan, commercial use",
+  "dur": 22,
+  "use": "low dark suspense drone, no melody (loop)",
+  "note": ""
+ },
+ "night_breath": {
+  "file": "amb/night_breath.mp3",
+  "source": "ElevenLabs Sound Effects v3, generated for WHY? (flow 7zV9fpyxGGVWlbQ2JbLA), Dec 27 2026",
+  "license": "ElevenLabs paid plan, commercial use",
+  "dur": 10,
+  "use": "close male breathing, faint; needs shaping",
+  "note": ""
+ },
+ "night_creak": {
+  "file": "amb/night_creak.mp3",
+  "source": "ElevenLabs Sound Effects v3, generated for WHY? (flow 7zV9fpyxGGVWlbQ2JbLA), Dec 27 2026",
+  "license": "ElevenLabs paid plan, commercial use",
+  "dur": 5,
+  "use": "old wooden door creaking open",
+  "note": ""
+ },
+ "night_clock": {
+  "file": "amb/night_clock.mp3",
+  "source": "ElevenLabs Sound Effects v3, generated for WHY? (flow 7zV9fpyxGGVWlbQ2JbLA), Dec 27 2026",
+  "license": "ElevenLabs paid plan, commercial use",
+  "dur": 10,
+  "use": "old wall clock ticking (loop)",
+  "note": ""
+ },
+ "night_heart": {
+  "file": "amb/night_heart.mp3",
+  "source": "ElevenLabs Sound Effects v3, generated for WHY? (flow 7zV9fpyxGGVWlbQ2JbLA), Dec 27 2026",
+  "license": "ElevenLabs paid plan, commercial use",
+  "dur": 10,
+  "use": "slow low heartbeat",
+  "note": ""
  }
 }
