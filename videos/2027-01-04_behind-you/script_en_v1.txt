@@ -1,0 +1,21 @@
+1	Don't look behind you.
+2	Did you hear that? Somebody... just walked past, right behind you!
+3	But there's nobody there. All you have... is two tiny speakers in your ears. So how did those footsteps... come from behind?
+4	No earphones? Then the steps probably just came out of your phone. Put some on and listen... you'll hear the difference!
+5	Okay... let's try something small. Listen to this click.
+6	Right in the middle, yeah? Now... the same click.
+7	It jumped to the left! But we didn't make it louder, or softer. We only sent it to your right ear... a little late. How late? Not even a thousandth of a second!
+8	If somebody really calls you from the left... the sound hits your left ear first. Then it bends around your head... and gets to the right ear a moment later. From that tiny gap... your brain works out the direction.
+9	So that's left and right sorted. But those footsteps... were behind you!
+10	And here's the real problem. A sound straight ahead of you... reaches both ears together. A sound straight behind you... also reaches both ears together! So how does your brain know... which is which?
+11	Go on... touch your ear.
+12	Those folds aren't just there for show! They change a sound from the front... one way. And a sound from behind... another way. That change... is the address your brain reads!
+13	Hard to believe? In 1998, scientists in the Netherlands put molds in people's ears... and changed the shape of those folds. And just like that... they couldn't tell properly if a sound was coming from above, or below.
+14	But as the days went by... their brains learned the new ears too!
+15	So now do you see... how we fooled you? We sent those footsteps... through a dummy's ears!
+16	Here it is. They played sounds from 710 spots around this dummy's head, and measured how each one changed at its ears. We added those measurements... to our footsteps.
+17	Didn't feel like it was behind you? That's not your fault. Those are the dummy's ears... not yours!
+18	In a Dolby Atmos theater... you don't need a dummy's ears. There are real speakers all around you, and above you. That's why the rain... really falls from the top!
+19	So... all that reached your ears was two sounds. The person standing behind you... was made by your brain!
+20	One last test. Close your eyes. We'll knock three times. The third one... where is it?
+21	Comment your answer. Want to hear it again? Okay... but this time too...
