@@ -8,7 +8,7 @@ def pr(t,a,b):return clamp((t-a)/(b-a))
 def io(p):return p*p*(3-2*p)
 def back(p):p-=1;return 1+2.7*p**3+1.7*p*p
 C=lambda h:tuple(int(h[i:i+2],16)/255 for i in(0,2,4))
-SKIN,SKIND,HAIR,RED,REDD=C('c98a5c'),C('a86c43'),C('1d1a22'),C('b5412f'),C('8f2f25');CREAM,GOLD=C('f6ecd6'),C('ffc64a')
+SKIN,SKIND,HAIR,RED,REDD=C('c98a5c'),C('a86c43'),C('1d1a22'),C('b5412f'),C('8f2f25');CREAM,GOLD=C('f4f1ea'),C('ffb224')
 LEO,LEOD,SPOT=C('e0a040'),C('b87828'),C('4a2c18');EYE=C('d8ff6a')
 def smooth(c,p,closed=True):
     n=len(p);c.new_path();c.move_to(*p[0])
@@ -209,8 +209,24 @@ def floor(c,cx=0,cy=0,z=1.):
     c.save();c.translate(W/2,H/2);c.scale(z,z);c.translate(-750-cx,-1000-cy);c.set_source_surface(TOP);c.paint();c.restore()
 def dark(c,x,y,r,a):
     g=cairo.RadialGradient(x,y,r*.35,x,y,r);g.add_color_stop_rgba(0,.01,.03,.05,0);g.add_color_stop_rgba(1,.01,.03,.05,a);c.set_source(g);c.paint()
-def q_mark(c,x,y,a,sc,t):write(c,'?',x,y+math.sin(t*4)*6,150,a,(255,198,74),sc)
+def hook(c):                                           # the Why? mark, from brand/avatars/pfp.js
+    c.new_path();c.move_to(100,200);c.line_to(100,175);c.curve_to(100,155,126.7,151.6,146,128.6);c.arc_negative(100,90,60,math.atan2(38.6,46),math.atan2(5.23,-59.77)-2*PI)
+def mark(c,x,y,s,a=1,rot=0,dxy=(0,0),da=1,t=0,ds=1,ha=1):
+    if a<=0 or s<=0:return
+    c.save();c.translate(x,y);c.rotate(rot);c.scale(s,s);c.translate(-100,-164)
+    if a<1:c.push_group()
+    c.set_line_cap(1);c.set_line_join(1)
+    if ha>0:
+        c.push_group();hook(c);p=c.copy_path()
+        for w,al,o in((86,.07,9),(74,.12,8),(64,.2,6)):c.save();c.translate(o*.6,o);c.new_path();c.append_path(p);c.set_line_width(w);c.set_source_rgba(0,.01,.03,al);c.stroke();c.restore()
+        c.new_path();c.append_path(p);c.set_line_width(61.5);c.set_source_rgb(1,1,1);c.stroke_preserve();c.set_line_width(58);c.set_source_rgb(*CREAM);c.stroke();c.pop_group_to_source();c.paint_with_alpha(ha)
+    X,Y=100+dxy[0]/s,290+dxy[1]/s
+    if da>0:glow(c,X,Y,(150+12*math.sin(t*6))*ds,GOLD,.55*da);dot(c,X+3,Y+6,40*ds,40*ds,(0,.01,.03),.3*da);dot(c,X,Y,38*ds,38*ds,GOLD,da)
+    if a<1:c.pop_group_to_source();c.paint_with_alpha(a)
+    c.restore()
+def q_mark(c,x,y,a,sc,t):mark(c,x,y+math.sin(t*4)*6,sc*.46,a,0,(0,0),1,t)
 # ---------------------------------------------------------------- story
+QA,QB,QW=J['q'];ARR=QB+.5
 snap1=E(8)-.55;snap2=S(16)+.75;snap3=E(40)+.35
 CUTS=[S(18)-.32,S(28)-.22,S(32)-.28,S(38)-.22]          # front | top | front | top | back of head
 def flash(t,t0,d=.5):return clamp(1-(t-t0)/d) if t>=t0 else 0
@@ -233,7 +249,7 @@ def frontA(c,t):
     # first frame already shows the danger behind him
     a=1-pr(t,1.35,1.7)
     if a>0:eyes(c,880,930,1.0*a+.01,a,t+.6,84)
-    lk=look_at(t,[(0,(0,0)),(.7,(.9,-.1)),(1.5,(-.8,0)),(2.2,(1,0)),(3.0,(.5,.1)),(3.7,(0,0)),(4.3,(-.8,0)),(5.2,(0,.2)),(6.6,(0,0)),(S(10)-.1,(.2,-.4)),(S(12),(-1,0)),(S(13)-.1,(1,0)),(S(13)+.35,(-1,0)),(S(14),(1,0)),(S(14)+.6,(-1,0)),(S(15),(0,0)),(snap2,(-.7,0)),(S(17)+.0,(.9,0)),(S(17)+.65,(-.9,0))])
+    lk=look_at(t,[(0,(0,0)),(.7,(.9,-.1)),(1.5,(-.8,0)),(2.2,(1,0)),(3.0,(.5,.1)),(3.7,(0,0)),(4.3,(-.8,0)),(5.2,(0,.2)),(QA-.25,(0,-.9)),(QB,(.8,-.3)),(S(6)-.15,(0,0)),(S(10)-.1,(.2,-.4)),(S(13)-.1,(-1,-.3)),(S(13)+.15,(1,-.3)),(S(14)+.05,(-1,.5)),(S(14)+.35,(1,.5)),(S(14)+1.0,(0,0)),(S(15),(0,0)),(snap2,(-.7,0)),(S(17)+.0,(.9,0)),(S(17)+.65,(-.9,0))])
     e2=back(pr(t,snap1-.02,snap1+.18)) if t>=snap1 else 0;e1=back(pr(t,snap2-.02,snap2+.18)) if t>=snap2 else 0
     mood='fear' if t<snap1+.1 or S(12)<t<snap2 else 'calm'
     hits=[S(9)+.1,S(11)+.1,S(11)+.45];l2=max([flash(t,snap1)]+[flash(t,h+.42,.4) for h in hits]+[flash(t,S(17)+.75)]);l1=max(flash(t,snap2),flash(t,S(17)+.1))
@@ -241,15 +257,15 @@ def frontA(c,t):
     ms=1.05+.10*io(pr(t,0,5.6));mx,my=540,900
     if dk<.98:
         jump=-14*math.sin(PI*pr(t,snap1,snap1+.22))-14*math.sin(PI*pr(t,snap2,snap2+.22)) if t>8 else 0
-        man(c,mx,my+jump,ms,t,lk,blink(t,[2.0,5.0,9.0,12.2,18.0]),mood,e1,e2,l1,l2,.05*lk[0] if t>11 else 0,io(pr(t,S(15),S(15)+.3))*(t<snap2) if t>S(15) else 0,max(io(pr(t,S(5)-.1,S(5)+.2))*(t<S(6)),io(pr(t,S(7),S(7)+.3))*(t<snap1)))
+        man(c,mx,my+jump,ms,t,lk,blink(t,[2.0,5.0,QA+1.2,S(12)-.2,S(16)]),mood,e1,e2,l1,l2,.05*lk[0] if t>11 else 0,io(pr(t,S(15),S(15)+.3))*(t<snap2) if t>S(15) else 0,max(io(pr(t,S(5)-.1,S(5)+.2))*(t<S(6))*(t<QA-.3 or t>ARR-.06),io(pr(t,S(7),S(7)+.3))*(t<snap1)))
         for h in hits:
             k=pr(t,h,h+.45);ring(c,1500,820,lerp(330,760,k),(1-pr(t,h+.4,h+.6))*pr(t,h,h+.08),PI,.42,12)
         # one ear: could be from anywhere
         for i,(gx,gy,t0) in enumerate(((180,700,S(13)-.05),(900,660,S(13)+.2),(170,1230,S(14)+.1),(910,1230,S(14)+.4))):
             a=pr(t,t0,t0+.15)*(1-pr(t,E(14)+.1,E(14)+.35))
             if a:q_mark(c,gx,gy,a,back(pr(t,t0,t0+.25)),t+i)
-        if S(5)-.45<t<S(6):                              # "you": the viewer's own hand comes in
-            k=back(pr(t,S(5)-.45,S(5)));ear(c,lerp(1000,800,k)-55,lerp(1700,1190,k)-20,1.1,1,.3);hand(c,lerp(1000,800,k),lerp(1700,1190,k),1.15,1,.05*math.sin(t*9))
+        if S(5)-.45<t<S(5)+.95:                          # "you": the viewer's own hand comes in
+            k=back(pr(t,S(5)-.45,S(5)))-1.6*io(pr(t,S(5)+.5,S(5)+.95));ear(c,lerp(1000,800,k)-55,lerp(1700,1190,k)-20,1.1,1,.3);hand(c,lerp(1000,800,k),lerp(1700,1190,k),1.15,1,.05*math.sin(t*9))
         for t0,sn,sd in((S(7)-.05,snap1,1),(S(15)+.05,snap2,-1)):
             r=reach(t,t0,sn,sd,mx+sd*(164*ms),my-14*ms)
             if r:
@@ -258,6 +274,14 @@ def frontA(c,t):
         for sn in(snap1,snap2):
             sd=1 if sn==snap1 else -1;k=pr(t,sn,sn+.5)
             if 0<k<1:ring(c,mx+sd*200*ms,my-14,40+190*k,(1-k),None,PI,8)
+    if QA-.35<t<S(6)+.1:                                 # the Why? question: its hook IS the ear he is missing
+        dm=io(pr(t,QA-.35,QA-.05))*(1-io(pr(t,QB,ARR)));c.set_source_rgba(*C('0a0a0a'),.66*dm);c.paint()
+        k=io(pr(t,QB-.02,ARR));d=pr(t,QA-.32,QA+.02);ex,ey=mx+194*ms,my+18*ms;u=back(d)
+        bx,by=lerp(540,ex,k)+150*math.sin(k*PI),lerp(lerp(-500,780,u),ey,k)-120*math.sin(k*PI)
+        kd=io(pr(t,QB-.02,QB+.42));drop=back(pr(t,QA+.1,QA+.32)) if t>QA+.1 else 0
+        mark(c,bx,by,lerp(2.35,.60*ms,k),1-pr(t,ARR,ARR+.14),.05*math.sin(t*2.2)*(1-k)-.9*math.sin(k*PI),(0,0),drop*(1-pr(t,QB-.02,QB+.02)),t,drop)
+        if 0<kd<1:                                       # the amber dot leaves: it is the sound
+            yy=780+126*2.35;px,py=lerp(540,1260,kd),yy-420*math.sin(kd*PI*.6);glow(c,px,py,260,GOLD,.6);dot(c,px,py,lerp(89,34,kd),lerp(89,34,kd),GOLD)
     if dk>0:
         c.set_source_rgba(.008,.02,.03,dk*.985);c.paint();b=blink(t,[S(6)+.75,S(6)+1.05])
         if dk>.7:
@@ -287,7 +311,7 @@ def topview(c,t,part):
             arc=[(X+math.cos(PI-PI*u)*212*sc,Y-math.sin(PI*u)*205*sc) for u in np.linspace(0,io(k),30)]
             if k>.03:
                 c.new_path();[c.line_to(*p) for p in arc];c.set_dash([4,22]);c.set_line_cap(1);c.set_line_width(10);c.set_source_rgba(*GOLD,.85);c.stroke();c.set_dash([])
-                glow(c,*arc[-1],90,GOLD,.9);dot(c,*arc[-1],15,15,CREAM)
+                glow(c,*arc[-1],90,GOLD,.9);dot(c,*arc[-1],19,19,GOLD);dot(c,arc[-1][0]-5,arc[-1][1]-6,6,6,CREAM)
         c.restore()
         a=pr(t,S(19)-.1,S(19)+.2)*(1-pr(t,S(22)-.2,S(22)))
         write(c,'ఎడమ',X-165,Y+165,44,a);write(c,'కుడి',X+165,Y+165,44,a*pr(t,S(21),S(21)+.3))
@@ -355,7 +379,12 @@ def shot(c,i,t):[lambda:frontA(c,t),lambda:topview(c,t,1),lambda:relief(c,t),lam
 _g=np.random.default_rng(1);GR=cv2.GaussianBlur(_g.normal(0,1,(H//2+40,W//2+40)).astype(np.float32),(0,0),.8);GR=cv2.resize(GR/GR.std(),(W+80,H+80));GR=np.clip(128+GR*9,0,255).astype(np.uint8);GR3=cv2.merge([GR]*3)
 CAP=[]
 for k,(l,a,b,x) in enumerate(P):
-    n=S(k+1) if k+1<len(P) else b+.9;CAP.append((a-.04,min(n-.05,b+.25),x))
+    n=S(k+1) if k+1<len(P) else b+.9;CAP.append((a-.04,min(n-.05,b+.25),J['w'][k]))
+CAP.append((QA-.04,QB+.3,QW))
+def caption(c,ws,t,y,a,px=54):                         # small caption, the word being spoken in amber
+    wd=[label(w,px)[1]-60 for w,_ in ws];g=px*.27;x=540-(sum(wd)+g*(len(wd)-1))/2
+    for i,((w,t0),q) in enumerate(zip(ws,wd)):
+        on=t>=t0-.03 and (i+1==len(ws) or t<ws[i+1][1]-.03);write(c,w,x+q/2,y,px,a,(255,178,36) if on else (244,241,234));x+=q+g
 def frame(t):
     s,c=surf();i=sum(t>=x for x in CUTS);shot(c,i,t)
     near=min(CUTS,key=lambda x:abs(x-t));d=t-near              # torn paper sheet sweeps across each scene change
@@ -363,7 +392,7 @@ def frame(t):
         y=lerp(-420,H+420,pr(d,-.2,.2));r=np.random.default_rng(int(near*100));h=620
         smooth(c,[(-80,y-h+r.uniform(-30,30))]+[(x,y-h+r.uniform(-34,34)) for x in range(0,W+100,90)]+[(W+80,y+h)]+[(x,y+h+r.uniform(-34,34)) for x in range(W,-100,-90)]);cut(c,C('0c202c'),2.2,.35)
     for a,b,x in CAP:
-        if a<=t<b:write(c,x,540,1545-6*(1-pr(t,a,a+.12)),50,pr(t,a,a+.1)*(1-pr(t,b-.08,b)))
+        if a<=t<b:caption(c,x,t,1545-6*(1-pr(t,a,a+.12)),pr(t,a,a+.1)*(1-pr(t,b-.08,b)))
     if t>DUR-.35:c.set_source_rgba(0,0,0,pr(t,DUR-.35,DUR-.02));c.paint()
     s.flush();a=np.ndarray((H,W,4),np.uint8,s.get_data())[...,:3];g=int(t*12);ox,oy=(g*37)%80,(g*53)%80
     a=cv2.addWeighted(a,1,GR3[oy:oy+H,ox:ox+W],.36,-46.1);return a[...,::-1]

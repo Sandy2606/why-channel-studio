@@ -12,3 +12,9 @@
 - Score written to the picture in `gt/sound.py`: low plucked strings = leopard, marimba = ears being built, celesta run = sound travelling round the head (left to right), one short major-key phrase for the false relief, bassoon for the third ear.
 - Instruments: FluidR3 GM samples via github.com/gleitz/midi-js-soundfonts (CC BY 3.0; credit in post copy). Fetch `<name>-mp3.js` into /tmp/sf before running.
 - Credits: 63 for five sounds; 2,913 of the approved 3,000 used.
+
+## Left/right and Why? identity (Dec 27, second review: "everything else is good")
+- Anything on the left plays only in the left channel, anything on the right only in the right; moving sounds glide without a break. Narration stays centred except "one here, one there". Check with `gt/check_lr.py`.
+- Why? identity: central question "Why do we have only two ears?" after the hook. The Why? hook flies in, asks it, and becomes the outline of the missing ear; its amber dot is the sound that travels to the ears. All on-screen question marks are the Why? mark. Captions: small, spoken word in amber.
+- Payoff to build in the second half: the finished ear answers the question and the "?" becomes "!".
+- Credits: 22 for the question line; 2,935 of the approved 3,000 used.
