@@ -1111,5 +1111,21 @@
   "alt": "amb/hampi_grass_bigcat_b.mp3",
   "source": "ElevenLabs SFX v3 (generated for WHY? Hampi, Dec 14 2026, flow vh9U1xDpxsb4jHxVchrc), owned output",
   "use": "Dry grass in wind, one low big-cat breath, faint crickets"
+ },
+ "footsteps_leather_stone": {
+  "file": "footsteps_leather_stone.mp3",
+  "source": "ElevenLabs Sound Effects v3, generated for WHY? (flow 7zV9fpyxGGVWlbQ2JbLA), Dec 27 2026",
+  "license": "ElevenLabs paid plan, commercial use",
+  "dur": 12.04,
+  "use": "one man walking slowly, leather soles on gritty stone (story sound)",
+  "note": ""
+ },
+ "door_knock_low": {
+  "file": "door_knock_low.mp3",
+  "source": "ElevenLabs Sound Effects v3, generated for WHY? (flow 7zV9fpyxGGVWlbQ2JbLA), Dec 27 2026",
+  "license": "ElevenLabs paid plan, commercial use",
+  "dur": 6.0,
+  "use": "low knuckle knocks on a heavy wooden door",
+  "note": ""
  }
 }
