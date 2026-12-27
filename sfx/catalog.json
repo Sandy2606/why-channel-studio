@@ -1175,5 +1175,35 @@
   "dur": 10,
   "use": "slow low heartbeat",
   "note": ""
+ },
+ "leopard_paws_leaves": {
+  "file": "leopard_paws_leaves.mp3",
+  "dur": 8.05,
+  "use": "Big-cat paws on dry leaves, 11 separate steps",
+  "source": "ElevenLabs Sound Effects v3, generated for WHY? (flow 7zV9fpyxGGVWlbQ2JbLA), Dec 27 2026"
+ },
+ "leopard_growl_close": {
+  "file": "leopard_growl_close.mp3",
+  "dur": 4.05,
+  "use": "Close low big-cat growl; main growl 0.6-1.7 s",
+  "source": "ElevenLabs Sound Effects v3, generated for WHY? (flow 7zV9fpyxGGVWlbQ2JbLA), Dec 27 2026"
+ },
+ "leopard_sawing_call": {
+  "file": "leopard_sawing_call.mp3",
+  "dur": 6.03,
+  "use": "One rough big-cat call at 2.0-2.8 s",
+  "source": "ElevenLabs Sound Effects v3, generated for WHY? (flow 7zV9fpyxGGVWlbQ2JbLA), Dec 27 2026"
+ },
+ "cardboard_puppet_foley": {
+  "file": "cardboard_puppet_foley.mp3",
+  "dur": 6.03,
+  "use": "Card taps, creaks and rustles for paper-cut scenes",
+  "source": "ElevenLabs Sound Effects v3, generated for WHY? (flow 7zV9fpyxGGVWlbQ2JbLA), Dec 27 2026"
+ },
+ "forest_night_quiet": {
+  "file": "amb/forest_night_quiet.mp3",
+  "dur": 14.03,
+  "use": "Quiet forest night with soft crickets; keep low",
+  "source": "ElevenLabs Sound Effects v3, generated for WHY? (flow 7zV9fpyxGGVWlbQ2JbLA), Dec 27 2026"
  }
 }
