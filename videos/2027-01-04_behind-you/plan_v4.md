@@ -7,3 +7,4 @@ Owner, Dec 27, on the first sound cut: concept good, but "most of the time it wa
 - edit/world.py builds it; edit/pack_world.py makes the review file. 2:37, about -14 LUFS.
 - Credits: 221 for this round; 2,451 of the approved 3,000 so far.
 - Not checked by ear.
+- Fix found on the way: the raw KEMAR data carries the dummy's ear-canal resonance and the test speaker's tone, which made every placed sound thin around 2 to 4 kHz. world.py now applies diffuse-field equalisation (average over all 710 directions). Use this for any later 3D sound.

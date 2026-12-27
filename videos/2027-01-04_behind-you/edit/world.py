@@ -11,8 +11,15 @@ F=lambda x,n,f,t:sosfiltfilt(butter(n,f,t,fs=SR,output='sos'),x)
 rms=lambda x:np.sqrt((x**2).mean())
 h=slab.HRTF.kemar();v=np.array(h.sources.vertical_polar,float)
 D={int(round(v[i][0]))%360:h.data[i].data for i in range(len(v)) if abs(v[i][1])<.1}   # 90 left, 180 behind, 270 right
+# diffuse-field equalisation: divide out what all 710 directions share (ear canal, test speaker); same filter on both ears, so timing is untouched
+def _eq():
+    n=4096;M=np.mean([abs(np.fft.rfft(d.data,n,axis=0))**2 for d in h.data],0).mean(1);f=np.fft.rfftfreq(n,1/SR);S=np.array([M[(f>=q/1.12)&(f<=q*1.12+12)].mean() for q in f])
+    ref=S[(f>300)&(f<3000)].mean();g=np.sqrt(ref/S);g=np.clip(g,10**(-16/20),10**(12/20));g[f<120]=g[f>=120][0];g[f>14000]=g[f<=14000][-1]
+    lm=np.log(np.concatenate([g,g[-2:0:-1]]));c=np.fft.ifft(lm).real;w=np.zeros(n);w[0]=1;w[1:n//2]=2;w[n//2]=1;mp=np.fft.ifft(np.exp(np.fft.fft(c*w))).real[:1024];mp*=np.hanning(2048)[1024:];return mp
+_q=_eq();_all=[np.stack([fftconvolve(d.data[:,c],_q)[:1400] for c in(0,1)],1) for d in h.data];_k=np.sqrt(2/np.mean([(y**2).sum() for y in _all]));_all=[y*_k for y in _all]
+D={int(round(v[i][0]))%360:_all[i] for i in range(len(v)) if abs(v[i][1])<.1}
 def elev(e):
-    i=min(range(len(v)),key=lambda i:(abs(((v[i][0]+180)%360)-180)+abs(v[i][1]-e)));print('elevation used',v[i][:2]);return h.data[i].data
+    i=min(range(len(v)),key=lambda i:(abs(((v[i][0]+180)%360)-180)+abs(v[i][1]-e)));print('elevation used',v[i][:2]);return _all[i]
 def hr(a):
     a%=360;lo=int(a//5*5);w=(a-lo)/5;return D[lo%360]*(1-w)+D[(lo+5)%360]*w
 def spat(x,a0,a1=None,room=1.,f0=None):
@@ -100,7 +107,7 @@ steps(A[(3,2)]+.25,140,215,6,g0=.45,g1=.6)                                      
 steps(A[(4,1)]+.9,150,190,5,g0=.7,g1=.7);steps(A[(4,2)]+.3,70,290,7,.52,.6,.7)   # flat, then all round
 itd(Z[(5,1)]+.35,0);itd(Z[(5,1)]+1.05,0);itd(Z[(6,1)]+.35,.66);itd(Z[(6,1)]+1.05,.66)
 itd(Z[(7,2)]+.12,.66,.42);itd(A[(7,3)]+1.35,.66,.30)
-put(spat(wh,92),Z[(8,1)]+.02,.17)                                                # the call from the left
+put(spat(wh,92),Z[(8,1)]+.02,.27)                                                # the call from the left
 put(spat(wh,92),A[(8,2)]+.9,.045);steps(A[(8,3)]+.2,95,120,4,.6,.35,.45)
 steps(Z[(9,1)]-.25,165,185,2,.62,.8,.95)
 put(spat(breath(),182),A['b']+.6,1.2);put(spat(breath(),182),Z['b']-.6,1.9);steps(Z['b']+1.15,190,190,1,g0=.55)
@@ -108,8 +115,8 @@ put(spat(kn,0),Z[(10,1)]+.22,1.5);put(spat(kn,180),Z[(10,2)]+.22,1.9);put(spat(b
 steps(Z[(12,2)]+.12,0,0,1,g0=.75);steps(Z[(12,3)]+.12,180,180,1,g0=1.)
 up,dn=elev(60),elev(-40)
 ta=F(rng.standard_normal(int(.09*SR)),2,[900,14000],'band')*np.linspace(1,0,int(.09*SR))**2;ta/=abs(ta).max()
-for k in range(3):put(spat(ta,0,f0=up,room=.3),A[(13,4)]+.45+k*.2,.16);put(spat(ta,0,f0=dn,room=.3),A[(13,4)]+2.1+k*.2,.16)
-for k in range(3):put(spat(ta,0,f0=up,room=.3),A[(14,1)]+2.0+k*.2,.15)
+for k in range(3):put(spat(ta,0,f0=up,room=.3),A[(13,4)]+.45+k*.2,.32);put(spat(ta,0,f0=dn,room=.3),A[(13,4)]+2.1+k*.2,.32)
+for k in range(3):put(spat(ta,0,f0=up,room=.3),A[(14,1)]+2.0+k*.2,.30)
 n=int((Z['c']+2.9-A['c']-.5)/.5);gs=np.linspace(.28,.72,n)                      # he comes closer
 for k in range(n):put(spat(ST[(k*3+1)%10],182+k*22/n),A['c']+.5+k*.5+rng.uniform(-.015,.015),gs[k])
 put(spat(breath(),215),Z['c']+.55,2.2)
@@ -129,7 +136,7 @@ rl=load(SFX+[f for f in('rain_light_loop.wav','rain_light_loop.mp3','amb/rain_li
 for k,a in enumerate((40,130,230,320)):
     x=loop(np.roll(rl,int(k*len(rl)/4.3)),N);f=hr(a)
     for c in(0,1):R[:,c]+=fftconvolve(x,f[:,c])[:N]
-R=np.stack([.8*F(R[:,c],1,1000,'low')+.22*R[:,c] for c in(0,1)],1);R/=rms(R);th=F(load('edit/amb/rain.mp3'),2,260,'low')[int(13.6*SR):int(19.5*SR)];th*=np.minimum(1,np.minimum(np.linspace(0,6,len(th)),np.linspace(4,0,len(th))));th/=abs(th).max()
+R=np.stack([.6*F(R[:,c],1,1500,'low')+.4*R[:,c] for c in(0,1)],1);R/=rms(R);th=F(load('edit/amb/rain.mp3'),2,260,'low')[int(13.6*SR):int(19.5*SR)];th*=np.minimum(1,np.minimum(np.linspace(0,6,len(th)),np.linspace(4,0,len(th))));th/=abs(th).max()
 dr=load('edit/amb/drone.mp3');dr=dr+F(dr,2,[180,900],'band')*1.8;dr/=rms(dr);d1=loop(dr,N,3.);d2=np.roll(d1,int(.017*SR));DR=np.stack([d1,d2],1)
 clk=np.zeros((N+SR,2));u=.6
 while u<TOT-.3:
@@ -177,3 +184,7 @@ def db(y):return round(20*np.log10(rms(y)+1e-9),1)
 W2=world*duck[:,None]
 for k,g in S:
     a,b_=int(A[k]*SR),int(Z[k]*SR);c=int((Z[k]+g)*SR);s=W2[b_:c];print(k,round(A[k],1),'voice',db(vo[a:b_]),'world under',db(W2[a:b_]),'| pause',round(g,2),'L/R',db(s[:,0]),db(s[:,1]),'pk',abs(s).max().round(2))
+from scipy.signal import welch
+def bands(n,y):
+    y=y[int(50*SR):int(54*SR)];y=y.mean(1) if y.ndim>1 else y;f,p=welch(y,SR,nperseg=4096);print('LAYER',n,'level',db(y),[round(10*np.log10(p[(f>=a)&(f<b)].sum()/p.sum()+1e-9),1) for a,b in((60,200),(200,800),(800,1700),(1700,4200),(4200,9000))])
+bands('rain',R*rain[:,None]*1.4);bands('drone',DR*dron[:,None]*1.4);bands('clock',clk[:N]*clkg[:,None]*1.4);bands('events',E*1.4)
