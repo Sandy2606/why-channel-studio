@@ -86,7 +86,7 @@ o=f'''# Copy Raju · "Why does he check your ₹500 like that?" · post copy (st
 
 ## Before publishing
 1. **Files:** `CopyRaju_TE_YouTube.mp4`, `CopyRaju_TE_Instagram.mp4` (Jan 6); `CopyRaju_EN_YouTube.mp4`, `CopyRaju_EN_Instagram.mp4` (Jan 7); covers `cover_CopyRaju_TE.jpg`, `cover_CopyRaju_EN.jpg`.
-2. **Lengths:** TE {D.get('te','?')}, EN {D.get('en','?')} (Shorts limit 3 minutes, PLT-01).
+2. **Lengths:** TE {D.get("te","1:54.5")}, EN {D.get("en","1:48.9")} (Shorts limit 3 minutes, PLT-01).
 3. **Altered or synthetic content: No** (PUB-05): stylised 3D paper animation, your own cloned voice, a score written for this video.
 4. **Related video:** none. This is a standalone Short.
 5. **Pin the comment** given in each YouTube block.

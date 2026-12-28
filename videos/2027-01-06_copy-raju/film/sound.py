@@ -169,7 +169,7 @@ W_*=1.12*(1-.40*k)[:,None];U*=(.76*(1-.40*k))[:,None];gn=np.ones(N)
 for p in Q:
     if p[2]>DUR:break
     m=slice(int(p[1]*SR),int(p[2]*SR));dd=10*np.log10((V[m]**2).mean()/((W_+U)[m]**2).mean())
-    if dd<8:gn[m]=10**(-min(6,8-dd)/20)
+    if dd<11:gn[int((p[1]-.05)*SR):int((p[2]+.05)*SR)]=10**(-min(11,11-dd)/20)
 wn=np.hanning(int(.12*SR));gn=fftconvolve(np.pad(gn,len(wn),'edge'),wn/wn.sum(),'same')[len(wn):-len(wn)];W_*=gn[:,None];U*=gn[:,None]
 fo=np.ones(N);f=int(.05*SR);fo[-f:]=np.linspace(1,0,f);M=(V+W_+U)*fo[:,None]
 r=lambda b,m:round(20*np.log10(np.sqrt((b[m]**2).mean())+1e-9),1);m=ev>.05;print('under speech dB: voice',r(V,m),'world',r(W_,m),'score',r(U,m),'| gaps: world',r(W_,~m),'score',r(U,~m))

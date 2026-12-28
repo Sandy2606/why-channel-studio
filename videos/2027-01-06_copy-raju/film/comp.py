@@ -20,7 +20,7 @@ def src(f):                                                       # graded pose:
     a=cv2.imread(f)
     if a.shape[1]<W:a=cv2.resize(a,(W,H),interpolation=cv2.INTER_LANCZOS4);a=cv2.addWeighted(a,1.35,cv2.GaussianBlur(a,(0,0),1.4),-.35,0)
     s=cv2.resize(cv2.subtract(a,(168,168,168)),None,fx=.25,fy=.25,interpolation=cv2.INTER_AREA);b=cv2.addWeighted(cv2.GaussianBlur(s,(0,0),10),.55,cv2.GaussianBlur(s,(0,0),38),.6,0)
-    a=cv2.add(a,cv2.resize(b,(a.shape[1],a.shape[0])));h=cv2.cvtColor(a,cv2.COLOR_BGR2HSV);h[...,1]=cv2.LUT(h[...,1],np.clip(np.arange(256)*.99,0,255).astype(np.uint8));return cv2.LUT(cv2.cvtColor(h,cv2.COLOR_HSV2BGR),np.clip(255*(np.arange(256)/255)**.94,0,255).astype(np.uint8))
+    a=cv2.add(a,cv2.resize(b,(a.shape[1],a.shape[0])));h=cv2.cvtColor(a,cv2.COLOR_BGR2HSV);h[...,1]=cv2.LUT(h[...,1],np.clip(np.arange(256)*(1.55 if '/c/t' in f and 'touch' not in f else .99),0,255).astype(np.uint8));return cv2.LUT(cv2.cvtColor(h,cv2.COLOR_HSV2BGR),np.clip(255*(np.arange(256)/255)**.94,0,255).astype(np.uint8))
 def pick(k,t):
     f=mp(k)[0][1]
     for a,g in mp(k):
@@ -65,15 +65,20 @@ def blit(o,s,px,col,x,y,al):
 def capw(ws,px=56):return sum(lab(w,px,(244,241,234))[3] for w,_ in ws)+px*.27*(len(ws)-1)
 CAP=[]
 for k,(l,a,b,x) in enumerate(J['p']):
-    n=S(k+1) if k+1<len(J['p']) else b+.9;ws=J['w'][k];b=min(n-.05,b+.25);m=math.ceil(capw(ws)/880);g=[]
+    n=S(k+1) if k+1<len(J['p']) else b+.9;ws=J['w'][k];b=min(n-.05,b+.25);m=math.ceil(capw(ws)/790);g=[]
     for w in ws:
-        if not g or(len(g)<m and capw(g[-1]+[w])>min(880,capw(ws)/m*1.12)):g.append([w])
+        if not g or(len(g)<m and capw(g[-1]+[w])>min(790,capw(ws)/m*1.12)):g.append([w])
         else:g[-1].append(w)
     for i,x in enumerate(g):CAP.append((a-.04 if i==0 else x[0][1]-.04,b if i+1==len(g) else g[i+1][0][1]-.05,x))
+@functools.lru_cache(64)
+def _pl(tw):
+    m=np.zeros((60,W//4),np.float32);cv2.rectangle(m,(int((540-tw/2)/4),24),(int((540+tw/2)/4),36),1.,-1);m=cv2.GaussianBlur(m,(0,0),7);return cv2.resize(m/max(m.max(),1e-6),(W,240))
+def shade_(o,y,tw,al):                                            # a soft shadow under the words, never a box
+    y0=int(y-120);k=255-cv2.convertScaleAbs(_pl(int(tw)//20*20),alpha=255*.52*al);o[y0:y0+240]=cv2.multiply(o[y0:y0+240],cv2.merge([k]*3),scale=1/255.)
 def caption(o,t):
     for a,b,ws in CAP:
         if a<=t<b:
-            px=56;y=1610 if C2<=t<CZ+.3 else 1500 if CR<=t<A['sees'] else 1420 if CD<=t<CO else 1545;al=pr(t,a,a+.1)*(1-pr(t,b-.08,b));wd=[lab(w,px,(244,241,234))[3] for w,_ in ws];g=px*.27;x=540-(sum(wd)+g*(len(wd)-1))/2
+            px=56;y=1610 if C2<=t<CZ+.3 else 1500 if CR<=t<A['sees'] else 1420 if CD<=t<CO else 1545;al=pr(t,a,a+.1)*(1-pr(t,b-.08,b));wd=[lab(w,px,(244,241,234))[3] for w,_ in ws];g=px*.27;tw=sum(wd)+g*(len(wd)-1);x=540-tw/2;shade_(o,y,tw,al)
             for i,((w,t0),q) in enumerate(zip(ws,wd)):on=t>=t0-.03 and(i+1==len(ws) or t<ws[i+1][1]-.03);blit(o,w,px,(255,178,36) if on else (246,243,236),x+q/2,y-6*(1-pr(t,a,a+.12)),al);x+=q+g
 # ---------------------------------------------------------------- small graphics on top of the pictures
 TX=lambda te,en:te if LG=='te' else en
@@ -165,6 +170,7 @@ def frame(t,cap=True):
             a=view(a,z*(1+.12*(1-pr(t,r['t0'],r['t0']+.7))**3),cx,cy);w=1-pr(t,r['t0'],r['t0']+.30)
             if w>0:a=cv2.addWeighted(a,1,np.full_like(a,(150,215,255)),.55*w*pr(t,r['t0']-.01,r['t0']+.06),0)
         else:a=view(a,z,cx,cy)
+        if r['src'] in('thread','two','three','photo'):a=cv2.convertScaleAbs(a,alpha=.86)
         if r.get('memory'):g=cv2.cvtColor(a,cv2.COLOR_BGR2GRAY);a=cv2.addWeighted(a,.34,cv2.merge([cv2.convertScaleAbs(g,alpha=.80),cv2.convertScaleAbs(g,alpha=.97),cv2.convertScaleAbs(g,alpha=1.08)]),.70,0)
         if n=='lady':a=cv2.convertScaleAbs(a,alpha=.04+.96*io(pr(t,r['t0'],r['t0']+.5)))
         if n=='fan':

@@ -1339,3 +1339,10 @@ Reason: hook, participation, requests and loop were being corrected after approv
 - Cover note: the actor on the cinema screen was thrown out of focus (BR-08, and he could be mistaken for someone in 24).
 
 - **EVIDENCE (Dec 27, 2026, "Behind You").** Sound-only and Blender versions were rejected as plain or slow. The paper-cut film told in the GT Explains way (the viewer builds the answer, each fix creates the next problem) was liked. User's notes that improved it: redesign the sound whenever the script or style changes; put left and right fully on their own side; work the Why? mark into the story (the "?" hook became the ear, its dot became the sound). Not yet published, so no performance data.
+
+## 2026-12-28 · Copy Raju (why the shopkeeper checks a ₹500 note): delivered, awaiting the owner's verdict (EVIDENCE)
+- Delivered: TE 1:54.5 and EN 1:48.9, each for YouTube and Instagram; two covers; post copy. Credits: 2,192 of the 2,400 approved (voices and two sounds).
+- TEST: a 3D paper world rendered in Blender as stop-motion (12 poses a second, about 490 pictures). Clips are rendered in their own time and one cut list (`film/cuts.py`) fits them to each language, so English needed only one new picture (the bank sign).
+- Owner's note on the opening: "the pacing is slow. Make it a little bit faster." Voice 1.17x (Telugu), pauses cut, walking music faster. A silent beat before the light reveal was kept on purpose.
+- DEFECTS found and fixed: the first fake note used the genuine watermark and thread; the thread colours washed out on the teal set; captions were hard to read on pale paper (now a soft shadow, never a box); the sound limiter let AAC peaks reach -1.0 dBFS (now -2.2).
+- DEFECT: background renders stop when the session pauses. Make them resumable, one file per picture, and copy finished pictures to a second folder.
