@@ -1337,3 +1337,5 @@ Reason: hook, participation, requests and loop were being corrected after approv
 - Delivered: TE 2:29 and EN 2:33, each for YouTube and Instagram (-14.0 LUFS, peak -1.9 dB), two covers, post copy. The sound mark reads 472 in all four files.
 - Disclosure: YES (six realistic AI-generated shots).
 - Cover note: the actor on the cinema screen was thrown out of focus (BR-08, and he could be mistaken for someone in 24).
+
+- **EVIDENCE (Dec 27, 2026, "Behind You").** Sound-only and Blender versions were rejected as plain or slow. The paper-cut film told in the GT Explains way (the viewer builds the answer, each fix creates the next problem) was liked. User's notes that improved it: redesign the sound whenever the script or style changes; put left and right fully on their own side; work the Why? mark into the story (the "?" hook became the ear, its dot became the sound). Not yet published, so no performance data.

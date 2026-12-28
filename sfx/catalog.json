@@ -1205,5 +1205,11 @@
   "dur": 14.03,
   "use": "Quiet forest night with soft crickets; keep low",
   "source": "ElevenLabs Sound Effects v3, generated for WHY? (flow 7zV9fpyxGGVWlbQ2JbLA), Dec 27 2026"
+ },
+ "finger_snap": {
+  "file": "finger_snap.mp3",
+  "dur": 2.04,
+  "use": "One dry finger snap",
+  "source": "ElevenLabs Sound Effects v3, generated for WHY? (flow 7zV9fpyxGGVWlbQ2JbLA), Dec 27 2026"
  }
 }

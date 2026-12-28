@@ -2,7 +2,7 @@
 import cairo,cv2,json,math,sys,subprocess,functools,numpy as np
 from PIL import Image,ImageDraw,ImageFont
 W,H,FPS=1080,1920,24;PI=math.pi
-J=json.load(open('time.json'));P=J['p'];DUR=J['dur'];S=lambda k:P[k][1];E=lambda k:P[k][2]
+import os;LG=os.environ.get('LG','te');PLAT=os.environ.get('PLAT','yt');J=json.load(open(f'time_{LG}.json'));P=J['p'];DUR=J['dur'];S=lambda k:P[k][1];E=lambda k:P[k][2]
 clamp=lambda x,a=0.,b=1.:max(a,min(b,x));lerp=lambda a,b,k:a+(b-a)*k
 def pr(t,a,b):return clamp((t-a)/(b-a))
 def io(p):return p*p*(3-2*p)
@@ -42,16 +42,17 @@ def glow(c,x,y,r,col,a):
 @functools.lru_cache(256)
 def label(s,px,col=(246,236,214),wt=600):
     f=ImageFont.truetype('/home/claude/why-channel-studio/fonts/NotoSansTelugu.ttf',px) if FT is None else ImageFont.truetype(FT,px)
-    try:f.set_variation_by_axes([wt,100])
+    try:f.set_variation_by_axes([wt,100] if LG=='te' else [28,wt])
     except Exception:pass
     w=int(f.getlength(s))+60;h=int(px*2.1);m=Image.new('L',(w,h));ImageDraw.Draw(m).text((w//2,h//2),s,font=f,fill=255,anchor='mm')
     a=np.asarray(m,np.float32)/255;b=np.clip(cv2.GaussianBlur(a,(0,0),px*.14)*1.5,0,1)*.75;al=a+b*(1-a);o=np.zeros((h,w,4),np.uint8);
     for i in range(3):o[...,i]=col[2-i]*a
     o[...,3]=al*255;o=np.ascontiguousarray(o);return cairo.ImageSurface.create_for_data(o,cairo.FORMAT_ARGB32,w,h),w,h
-import glob,os
-FT=next((f for f in glob.glob('/home/claude/**/NotoSansTelugu.ttf',recursive=True)),None)
+_B='/home/claude/why-channel-studio/brand/fonts/';FT=_B+('NotoSansTelugu.ttf' if LG=='te' else 'library/English/Inter/Inter[opsz,wght].ttf')
+EN={'ఎడమ':'LEFT','కుడి':'RIGHT','ఎడమ చెవి':'Left ear','కుడి చెవి':'Right ear','మొత్తం పట్టీ = సెకనులో వెయ్యో వంతు':'Whole bar = 1/1000 of a second','ఒకేసారి':'together','ముందు నుంచి':'from the front','వెనక నుంచి':'from behind','2 చెవులు':'2 ears','ఎడమ, కుడి':'left, right','మడతలు':'Folds','ముందు, వెనక, పైన':'front, behind, above','ఫ్రెండ్‌కి పంపండి':'Send this to a friend'}
 def write(c,s,x,y,px=44,a=1,col=(246,236,214),sc=1):
     if a<=0:return
+    if LG=='en':s=EN.get(s,s)
     im,w,h=label(s,px,col);c.save();c.translate(x,y);c.scale(sc,sc);c.set_source_surface(im,-w/2,-h/2);c.paint_with_alpha(a);c.restore()
 # ---------------------------------------------------------------- night forest, drawn once
 def surf(w=W,h=H):s=cairo.ImageSurface(cairo.FORMAT_ARGB32,w,h);return s,cairo.Context(s)
@@ -94,26 +95,41 @@ def woods(c,t,cx=0,z=1.,a=0,b=5,mid=None):
         c.set_source_surface(s,0,0);c.paint();c.restore()
         if mid and mid[0]==i:mid[1]()
 # ---------------------------------------------------------------- the ear
+FD=[0.]                                               # how far the ears are folded (0 flat, 1 folded)
+def folds(c,p,lit=0,sh=.12):                          # rim, inner ridge, bowl, front flap: p = progress of each, 0..1
+    k=lambda u,v:tuple(lerp(a,b,lit*.7) for a,b in zip(u,v));LT=C('dba173')
+    for i,(pts,col,h) in enumerate((([(-12,-50),(-6,-68),(18,-84),(56,-74),(70,-34),(60,6),(46,28),(38,24),(48,2),(55,-30),(44,-58),(20,-64),(4,-44)],k(LT,GOLD),(20,-60)),
+        ([(6,-20),(22,-26),(31,-6),(24,20),(8,28),(-4,10)],k(C('7d4a2c'),GOLD),(12,2)),
+        ([(28,-50),(42,-42),(46,-20),(40,10),(26,36),(12,42),(10,34),(24,26),(33,4),(34,-18),(26,-34),(12,-36),(14,-44)],k(LT,GOLD),(34,-10)),
+        ([(-13,-12),(2,-9),(9,2),(4,14),(-12,18)],k(SKIN,GOLD),(-12,2)))):
+        q=clamp(p*4-[0,2,1,3][i]) if not isinstance(p,(list,tuple)) else p[i]
+        if q<=0:continue
+        q=back(q);c.save();c.translate(*h);c.scale(max(.02,q),max(.02,min(1,.4+.6*q)));c.translate(-h[0],-h[1]);smooth(c,pts);cut(c,col,sh if i!=1 else 0,.35 if i!=1 else 0)
+        if i==1:dot(c,3,4,8,10,C('2a1512'))
+        c.restore()
 def ear(c,x,y,s,side,lit=0,rot=0):                    # side: 1 = attached at its left edge (screen right ear)
     c.save();c.translate(x,y);c.rotate(rot);c.scale(side*s,s)
     if lit:glow(c,28,0,170,GOLD,lit*.8)
     smooth(c,[(-12,-58),(18,-84),(56,-74),(70,-34),(58,8),(38,34),(30,66),(6,78),(-12,52)]);cut(c,tuple(lerp(u,v,lit*.75) for u,v in zip(SKIN,GOLD)),.8,.35)
-    smooth(c,[(2,-38),(22,-58),(44,-48),(48,-22),(34,8),(14,34),(2,28)]);cut(c,tuple(lerp(u,v,lit*.6) for u,v in zip(SKIND,GOLD)),0,.0);c.restore()
+    
+    if FD[0]>0:folds(c,FD[0],lit)
+    else:smooth(c,[(2,-38),(22,-58),(44,-48),(48,-22),(34,8),(14,34),(2,28)]);cut(c,tuple(lerp(u,v,lit*.6) for u,v in zip(SKIND,GOLD)),0,.0)
+    c.restore()
 def slot(c,x,y,s,side,t,a):
     if a<=0:return
     c.save();c.translate(x,y);c.scale(side*s,s);k=.6+.4*math.sin(t*7);glow(c,28,0,150,GOLD,.4*a*k)
     smooth(c,[(-12,-58),(18,-84),(56,-74),(70,-34),(58,8),(38,34),(30,66),(6,78),(-12,52)]);c.set_dash([16,12],-t*40);c.set_line_width(6);c.set_line_cap(1);c.set_source_rgba(*GOLD,a*(.6+.4*k));c.stroke();c.set_dash([]);c.restore()
-def hand(c,x,y,s=1.,side=1,rot=0):                    # the viewer's hand; pinch point at x,y, arm leaves to the lower right (side=1)
-    c.save();c.translate(x,y);c.scale(side*s,s);c.rotate(rot);H1,H2=C('8d5a3a'),C('7a4c30')
+def hand(c,x,y,s=1.,side=1,rot=0,col=('8d5a3a','7a4c30','2f6f8f')):                    # the viewer's hand; pinch point at x,y, arm leaves to the lower right (side=1)
+    c.save();c.translate(x,y);c.scale(side*s,s);c.rotate(rot);H1,H2=C(col[0]),C(col[1])
     limb(c,[(8,-10),(84,-62),(176,-20)],50,H2);limb(c,[(12,20),(104,-18),(196,30)],52,H1)
     smooth(c,[(120,-60),(220,-70),(300,20),(330,130),(270,200),(190,170),(120,90)]);cut(c,H1,1.2,.12)
     limb(c,[(210,170),(130,192),(74,146)],48,H1);limb(c,[(200,120),(126,128),(92,96)],46,H2,.3);limb(c,[(210,60),(130,62),(70,52)],48,H1,.4);limb(c,[(205,165),(104,160),(22,40)],50,H1,.5)
-    c.save();c.translate(290,150);c.rotate(.75);c.rectangle(-10,-105,120,210);cut(c,CREAM,1.2,.3);c.rectangle(90,-125,900,250);cut(c,C('2f6f8f'),1.4,.2);c.restore();c.restore()
+    c.save();c.translate(290,150);c.rotate(.75);c.rectangle(-10,-105,120,210);cut(c,CREAM,1.2,.3);c.rectangle(90,-125,900,250);cut(c,C(col[2]),1.4,.2);c.restore();c.restore()
 # ---------------------------------------------------------------- the man, facing us
 def man(c,x,y,s,t,look=(0,0),lid=1.,mood='fear',eL=None,eR=None,litL=0,litR=0,tilt=0,sL=0,sR=0):
     sk=1 if mood=='fear' else 0;x+=math.sin(t*47)*1.6*sk;br=math.sin(t*(5 if sk else 2.4))*5
     c.save();c.translate(x,y);c.scale(s,s)
-    smooth(c,[(-420,1400),(-372,700),(-318,420+br),(-250,318+br),(-110,262+br),(0,250+br),(110,262+br),(250,318+br),(318,420+br),(372,700),(420,1400)]);cut(c,RED,1.8,.22)
+    smooth(c,[(-430,2500),(-420,1400),(-372,700),(-318,420+br),(-250,318+br),(-110,262+br),(0,250+br),(110,262+br),(250,318+br),(318,420+br),(372,700),(420,1400),(430,2500)]);cut(c,RED,1.8,.22)
     smooth(c,[(-74,120),(-70,250),(0,320),(70,250),(74,120)]);cut(c,SKIND,.6,.05)
     for q in(-1,1):smooth(c,[(q*66,226+br),(q*128,250+br),(q*92,350+br),(0,322+br),(q*30,290+br)]);cut(c,REDD,.8,.25)
     c.rotate(tilt)
@@ -228,7 +244,8 @@ def q_mark(c,x,y,a,sc,t):mark(c,x,y+math.sin(t*4)*6,sc*.46,a,0,(0,0),1,t)
 # ---------------------------------------------------------------- story
 QA,QB,QW=J['q'];ARR=QB+.5
 snap1=E(8)-.55;snap2=S(16)+.75;snap3=E(40)+.35
-CUTS=[S(18)-.32,S(28)-.22,S(32)-.28,S(38)-.22]          # front | top | front | top | back of head
+CUTS=[S(18)-.32,S(28)-.22,S(32)-.28,S(38)-.22,S(43)-.22,S(49)-.2,S(51)-.3,S(54)-.25,S(61)-.25,S(64)-.3]
+LOOP=E(76)+.3; SN=[S(69)+.25,S(69)+.85,E(70)+.38,E(74)+.1]      # finger snaps: left, right, left (the test), right
 def flash(t,t0,d=.5):return clamp(1-(t-t0)/d) if t>=t0 else 0
 def look_at(t,keys):
     v=keys[0][1]
@@ -358,29 +375,191 @@ def relief(c,t):
 def backhead(c,t):
     woods(c,t,60,1.15,0,4);s=1.25;X,Y=540,860;q=pr(t,snap3,snap3+.5);wob=.06*math.exp(-q*3)*math.sin(q*22) if t>snap3 else 0
     c.save();c.translate(X,Y);c.scale(s,s);c.rotate(wob)
-    smooth(c,[(-420,1400),(-372,700),(-318,420),(-250,318),(-110,262),(0,250),(110,262),(250,318),(318,420),(372,700),(420,1400)]);cut(c,RED,1.8,.22)
+    smooth(c,[(-430,2500),(-420,1400),(-372,700),(-318,420),(-250,318),(-110,262),(0,250),(110,262),(250,318),(318,420),(372,700),(420,1400),(430,2500)]);cut(c,RED,1.8,.22)
     smooth(c,[(-74,120),(-70,270),(0,290),(70,270),(74,120)]);cut(c,SKIND,.5,.05);smooth(c,[(-120,262),(0,226),(120,262),(100,318),(0,300),(-100,318)]);cut(c,REDD,.8,.25)
-    for d in(-1,1):ear(c,d*166,-10,1,d,0)
+    gl=io(pr(t,S(42)-.05,S(42)+.2))*(.65+.35*math.sin(t*9));[ear(c,d*166,-10,1+.1*gl,d,gl) for d in(-1,1)]
     smooth(c,[(-184,-60),(-206,-160),(-168,-262),(-60,-318),(60,-312),(172,-256),(206,-150),(184,-20),(160,90),(96,168),(0,182),(-96,168),(-160,90),(-184,-20)]);cut(c,HAIR,1.5,.3)
     for k in range(-3,4):line(c,[(k*14,-250),(k*46,-90),(k*36,110)],5,C('3a3444'),.7)
     slot(c,-28,-20,1.15,1,t,io(pr(t,S(39)-.1,S(39)+.2))*(t<snap3))
     if t>=snap3:
-        k=back(pr(t,snap3-.02,snap3+.2));ear(c,-28,-20,1.15*k,1,flash(t,snap3,.8))
+        k=back(pr(t,snap3-.02,snap3+.2));u=max(0,t-S(41)-.06);ear(c,-28+620*u,-20-760*u+2300*u*u,1.15*k,1,flash(t,snap3,.8),9*u)
     c.restore();r=reach(t,S(40)-.15,snap3,1,X-35,Y-25,0,(520,900))
     if r:
         if t<snap3:ear(c,r[0],r[1],1.15*s,1,.25)
         hand(c,r[0]+90,r[1]+36,1.15)
     k=pr(t,snap3,snap3+.5)
     if 0<k<1:ring(c,X,Y-20,50+230*k,1-k,None,PI,8)
-    a=pr(t,snap3+.45,snap3+.6)
+    if S(41)-.25<t<S(41)+.5:v=back(pr(t,S(41)-.25,S(41)+.04))-1.5*io(pr(t,S(41)+.12,S(41)+.5));hand(c,lerp(1200,600,v),lerp(1500,850,v),1.15,1,-.35*pr(t,S(41)+.02,S(41)+.1))
+    a=pr(t,snap3+.45,snap3+.6)*(1-pr(t,S(41)-.1,S(41)+.05))
     if a:q_mark(c,890,560,a,back(pr(t,snap3+.45,snap3+.7))*1.3,t)
     dark(c,540,860,1250,.72)
-def shot(c,i,t):[lambda:frontA(c,t),lambda:topview(c,t,1),lambda:relief(c,t),lambda:topview(c,t,2),lambda:backhead(c,t)][i]()
+def leaf(c,x,y,s,rot,col='3c7a58'):
+    c.save();c.translate(x,y);c.rotate(rot);c.scale(s,s);smooth(c,[(-30,0),(-10,-15),(18,-12),(34,0),(16,13),(-12,14)]);cut(c,C(col),.6,.3);c.move_to(-26,0);c.line_to(28,0);c.set_line_width(2);c.set_source_rgba(1,1,1,.25);c.stroke();c.restore()
+def wave(c,x,y,w,h,f,p,col=GOLD):
+    n=70;m=max(2,int(n*p));c.new_path();[c.line_to(x+w*i/n,y-h*f(i/n)) for i in range(m)];c.set_line_width(8);c.set_line_cap(1);c.set_line_join(1);c.set_source_rgb(*col);c.stroke()
+WA=lambda u:math.sin(u*38)*(.35+.65*math.sin(u*PI))*(.75+.25*math.sin(u*9));WB=lambda u:math.sin(u*38)*math.sin(u*PI)*(.16+.55*abs(math.sin(u*7.5)))*.8
+def along(p,k):
+    L=[math.dist(p[i],p[i+1]) for i in range(len(p)-1)];d=k*sum(L)
+    for i,l in enumerate(L):
+        if d<=l:return lerp(p[i][0],p[i+1][0],d/l),lerp(p[i][1],p[i+1][1],d/l)
+        d-=l
+    return p[-1]
+def closeup(c,t):                                      # the ear itself, seen from his side: front is on the left
+    c.set_source_rgb(*C('8f5b3b'));c.paint();z=1+.05*pr(t,CUTS[4],CUTS[5]);c.save();c.translate(540,760);c.scale(z,z);c.translate(-540,-760)
+    smooth(c,[(-200,-200),(1300,-200),(1300,2200),(860,2200),(900,1560),(830,1290),(880,900),(800,420),(520,240),(300,330),(250,620),(190,830),(120,640),(60,330),(-200,250)]);cut(c,HAIR,2.4,.2)
+    for k in range(6):line(c,[(560+k*95,-40),(850+k*60,420),(960+k*45,1100)],5,C('3a3444'),.6)
+    s=6.1;X,Y=372,760;f0=S(43)+.02;p=clamp((t-f0)/1.05)
+    f1,f2=S(44)+.15,S(46)+.1;h1,h2=S(45)-.05,S(47)-.05;lit=max(flash(t,h1,.8),flash(t,h2,.8))*.45
+    c.save();c.translate(X,Y);c.scale(s,s);smooth(c,[(-12,-58),(18,-84),(56,-74),(70,-34),(58,8),(38,34),(30,66),(6,78),(-12,52)]);cut(c,tuple(lerp(u,v,lit) for u,v in zip(SKIN,GOLD)),.55,.3);folds(c,p,lit,.22);c.restore()
+    for i in range(4):                                 # crease lines glow just before each fold
+        a=flash(t,f0+i*.26,.4)
+        if a:glow(c,[640,600,560,370][i],[420,700,860,780][i],230,GOLD,.45*a)
+    L=lambda x,y:(X+x*s,Y+y*s)
+    A=[(-120,700),L(26,-8),L(38,-14),L(28,14),L(8,-14),L(3,4)];B=[(1250,640),L(66,-34),L(48,-78),L(10,-72),L(24,-30),L(20,10),L(3,4)]
+    for P_,a0,a1 in((A,f1+.7,h1+.35),(B,f2,h2+.35)):
+        if a0<t<a1+.15:
+            k=pr(t,a0,a1);k=1-(1-k)**1.25
+            if k<.45:[ring(c,P_[0][0],P_[0][1],max(5,math.dist(P_[0],along(P_,k))-i*55),.7*(1-i*.3),0 if P_ is A else PI,.35,9) for i in range(3)]
+            for i in range(9):q=along(P_,max(0,k-i*.018));dot(c,*q,17-i*1.5,17-i*1.5,GOLD,.5-.05*i)
+            q=along(P_,k);glow(c,*q,150,GOLD,.9);dot(c,*q,24,24,GOLD);dot(c,q[0]-6,q[1]-7,7,7,CREAM)
+    c.restore()
+    for x,h,fn,nm in((285,h1,WA,'ముందు నుంచి'),(795,h2,WB,'వెనక నుంచి')):
+        a=pr(t,h-.05,h+.25)
+        if a>0:
+            u=back(a);c.save();c.translate(x,1360);c.scale(max(u,.01),max(u,.01));c.rectangle(-225,-105,450,210);cut(c,C('12303d'),1.4,.25);write(c,nm,0,-66,40);wave(c,-190,28,380,58,fn,pr(t,h+.1,h+.75));c.restore()
+    dark(c,540,860,1350,.62)
+def found(c,t):                                        # behind, not in front
+    X,Y,sc=540,800,.9;floor(c,0,0,1.02+.05*pr(t,CUTS[5],CUTS[6]));k=io(pr(t,S(50)-.08,S(50)+.22))
+    if k:
+        g=cairo.LinearGradient(0,Y+100,0,1750);g.add_color_stop_rgba(0,*GOLD,.08*k);g.add_color_stop_rgba(1,*GOLD,.55*k);c.set_operator(cairo.OPERATOR_ADD);c.set_source(g);c.new_path();c.move_to(X,Y+90);c.line_to(X-330,2000);c.line_to(X+330,2000);c.close_path();c.fill();c.set_operator(cairo.OPERATOR_OVER)
+    leotop(c,X,1270,.78+.1*math.sin(PI*pr(t,S(50),S(50)+.4)),0,t,1 if k else .35,0);mantop(c,X,Y,sc,.35+.3*math.sin(t*8),.35+.3*math.sin(t*8),1)
+    for yy,a in((555,1-pr(t,S(49)+.05,S(49)+.3)),(955,1-pr(t,S(50)-.1,S(50)+.1))):
+        if a>0:q_mark(c,X,yy+30,a,1.1,t)
+    dark(c,540,930,1300,.6)
+def search(c,t):
+    z=1.12+.07*pr(t,CUTS[6],CUTS[7]);woods(c,t,0,z);k=io(pr(t,S(51)-.1,S(52)+.1))
+    if k<1:leoface(c,540,lerp(470,1300,k),1.25,t,.12+.8*k)
+    st=S(52)+.75;lk=look_at(t,[(0,(0,-.7)),(st,(-1,0)),(st+.55,(1,0)),(S(53)+.05,(-1,.1)),(S(53)+.5,(1,.1)),(S(53)+.95,(0,-1))])
+    man(c,540,lerp(985,920,k),lerp(1.,1.12,k),t,lk,blink(t,[st+.42]),'fear',1,1,0,0,.07*lk[0])
+    a=pr(t,S(53)-.05,S(53)+.1)
+    if a:q_mark(c,890,600,a,back(pr(t,S(53)-.05,S(53)+.2))*1.3,t)
+    u=(t-S(53)-.1)/.8
+    if u>0:u=min(u,1);leaf(c,560+70*math.sin(u*7)*(1-u*.5),lerp(-60,585,u),1.5,2.2*math.sin(u*6)*(1-u))
+    dark(c,540,860,1250,.8)
+def treetop(c,t):
+    up=io(pr(t,S(54)-.2,S(54)+.4));z=1.08+.08*io(pr(t,S(58),S(59)+.4));run=max(0,t-S(60)-.02);c.save();c.translate(540,900);c.scale(z,z);c.translate(-540,-900)
+    c.save();c.translate(0,-520*(1-up)*.35);woods(c,t,20,1.1);c.restore();c.translate(0,-620*(1-up))
+    lk=(0,-.95) if t>S(58) else look_at(t,[(0,(-.6,-.2)),(S(55),(.7,-.4)),(S(56),(-.5,-.6))]);fl=max(flash(t,S(57)+1.55,1.3),flash(t,S(58)+.05,.9))
+    rx=-1500*run*run*1.6-260*run;mx=540+rx;my=1140-abs(math.sin(run*15))*46*(run>0)
+    if mx>-420:man(c,mx,my,.74,t,(-1,-.1) if run else lk,1,'fear' if t>S(58)-.05 else 'calm',1,1,fl,fl,(.12 if run else 0))
+    for i in range(7):                                 # dust and leaves behind him
+        q=run-i*.05
+        if 0<q<.9:leaf(c,470-i*95+80*q,1500-200*math.sin(q*3+i)+260*q*q,1.4,i+q*7,'2f6350')
+    sw=math.sin(t*2.6)*4+18*flash(t,S(56),.5)*math.sin(t*34)
+    smooth(c,[(1400,560+sw*.3),(900,600+sw),(420,612+sw),(60,585+sw),(-60,560+sw),(60,628+sw),(420,668+sw),(900,682+sw),(1400,720)]);cut(c,C('0f2a36'),2.2,.22)
+    leoside(c,590,424+sw,.92,t*.35 if t<S(58) else S(58)*.35,-1,.0)
+    r=np.random.default_rng(11)
+    for i in range(20):x=r.uniform(-40,1120);leaf(c,x,628+sw+r.uniform(-34,60),r.uniform(1.6,2.6),r.uniform(0,6)+.1*math.sin(t*2+i)+.35*flash(t,S(56),.5)*math.sin(t*30+i),['2c6a55','235846','3c7a58'][i%3])
+    for i in range(11):
+        u=(t-S(56)+.12-i*.17)/2.1
+        if 0<u<1:leaf(c,140+(i*331)%820+70*math.sin(u*6+i),660+u*1000,1.2,u*8+i,['3c7a58','2c6a55'][i%2])
+    d0=S(57)+.75
+    for q in(-1,1):                                    # the sound comes down to both ears
+        k=pr(t,d0,d0+.8)
+        if 0<k<1:x,y=lerp(430,540+q*128,io(k)),lerp(640,1130,k*k*.6+k*.4);[dot(c,lerp(430,x,1-j*.05),lerp(640,y,1-j*.05),15-j,15-j,GOLD,.45-.05*j) for j in range(8)];glow(c,x,y,130,GOLD,.9);dot(c,x,y,20,20,GOLD)
+    a=pr(t,S(60)+.6,S(60)+.8)
+    if a:q_mark(c,250,235,a,back(a)*1.05,t)
+    c.restore();dark(c,540,860,1300,.66)
+def hpts(n=60):
+    p=[(100,200-25*i/6) for i in range(6)]
+    for i in range(12):u=i/12;v=1-u;p.append((v**3*100+3*v*v*u*100+3*v*u*u*126.7+u**3*146,v**3*175+3*v*v*u*155+3*v*u*u*151.6+u**3*128.6))
+    a0,a1=math.atan2(38.6,46),math.atan2(5.23,-59.77)-2*PI
+    return p+[(100+60*math.cos(lerp(a0,a1,i/42)),90+60*math.sin(lerp(a0,a1,i/42))) for i in range(43)]
+HP=hpts()
+def bang(c,x,y,s,m,t,a=1,drop=1):                      # the Why? mark: m=0 is "?", m=1 is "!"
+    c.save();c.translate(x,y);c.scale(s,s);c.translate(-100,-164);n=len(HP)-1;q=[(lerp(p[0],100,m),lerp(p[1],200-200*i/n,m)) for i,p in enumerate(HP)];c.set_line_cap(1);c.set_line_join(1);c.push_group()
+    for w,al,o in((86,.07,9),(74,.12,8),(64,.2,6),(60,0,0)):
+        c.new_path();[c.line_to(u+o*.6,v+o) for u,v in q];c.set_line_width(w);c.set_source_rgba(*((0,.01,.03,al) if al else (*CREAM,1)));c.stroke()
+    c.pop_group_to_source();c.paint_with_alpha(a)
+    if drop>0:glow(c,100,290,(160+60*m*abs(math.sin(t*5)))*1.1,GOLD,.6);dot(c,100,290,38*drop,38*drop,GOLD)
+    c.restore()
+def built(c,t):
+    c.set_source_rgb(*C('0e2230'));c.paint();c.save();c.translate(540,700);c.rotate(t*.12)
+    for i in range(14):c.rotate(PI/7);c.new_path();c.move_to(0,0);c.line_to(1700,-150);c.line_to(1700,150);c.close_path();c.set_source_rgba(*C('1b3f50'),.75);c.fill()
+    c.restore();glow(c,540,700,760,GOLD,.28);t1=S(63)-.12;k=back(pr(t,S(61)-.1,S(61)+.25));m=io(pr(t,t1,t1+.42))
+    if m<1:c.push_group();c.save();c.translate(540,690);c.rotate(.05*math.sin(t*3));g=5.0*k*(1-.35*m);ear(c,-28*g,0,g,1,.25+.6*m);c.restore();c.pop_group_to_source();c.paint_with_alpha(1-m)
+    if m>0:x1=E(63)-.55;bang(c,540,690,lerp(1.4,2.5,back(pr(t,t1,t1+.45))),back(pr(t,x1,x1+.32)) if t>x1 else 0,t,m,back(pr(t,t1+.3,t1+.5)) if t>t1+.3 else 0)
+    r=np.random.default_rng(5)
+    for i in range(46):
+        u=t-S(61)-r.uniform(0,.35);vx,vy,ro=r.uniform(-520,520),r.uniform(-1500,-700),r.uniform(-6,6);cl=['ffb224','f4f1ea','3f7283','b5412f'][i%4]
+        if u>0:
+            x,y=540+vx*u,760+vy*u*.8+560*u*u
+            if y<2000:c.save();c.translate(x,y);c.rotate(ro*u);c.scale(1,abs(math.cos(u*5+i))+.15);c.rectangle(-17,-11,34,22);cut(c,C(cl),.5,.2);c.restore()
+    for i,(a_,b_) in enumerate((('2 చెవులు','ఎడమ, కుడి'),('మడతలు','ముందు, వెనక, పైన'))):
+        u=pr(t,S(62)-.05+i*.45,S(62)+.25+i*.45)
+        if u>0:
+            y=1245+i*112;c.save();c.translate(540-(1-back(u))*900,y);c.rectangle(-420,-46,840,92);cut(c,C('12303d'),1.3,.3);c.rectangle(-420,-46,14,92);c.set_source_rgb(*GOLD);c.fill();write(c,a_,-235,0,46,1,(255,178,36));write(c,b_,150,0,44);c.restore()
+def point(c,x,y,s,side):                               # his own hand, one finger pointing outwards
+    c.save();c.translate(x,y);c.scale(side*s,s);limb(c,[(330,560),(210,150)],120,RED,1);limb(c,[(212,165),(190,95)],84,SKIN,.8);limb(c,[(170,60),(20,34)],40,SKIN,.8)
+    smooth(c,[(120,20),(200,6),(254,50),(250,120),(190,150),(128,120)]);cut(c,SKIN,1,.2)
+    for i in range(3):limb(c,[(128+i*8,66+i*30),(186,70+i*28)],32,SKIND,.3)
+    c.restore()
+import importlib.util as _iu
+_s=_iu.spec_from_file_location('cta','/home/claude/why-channel-studio/pipeline/style_v2/cta_card.py');CTA=_iu.module_from_spec(_s);_s.loader.exec_module(CTA);TC=S(64)-.2
+def game(c,t):
+    if t>=LOOP+.02:frontA(c,0);c.set_source_rgba(.008,.02,.03,1-io(pr(t,LOOP+.02,DUR-.12)));c.paint();return
+    woods(c,t,0,1.14);mx,my,ms=540,900,1.12;dk=max(io(pr(t,S(66)-.1,S(66)+.35))*(1-io(pr(t,S(67)-.1,S(67)+.25)))*.97,io(pr(t,S(76)-.1,S(76)+.3)))
+    shut=pr(t,S(68)+.1,S(68)+.22)*(1-pr(t,S(72)-.3,S(72)-.18));tl_=0
+    for tt_,q in((SN[0],-1),(SN[1],1),(SN[2],-1)):tl_+=q*.09*io(pr(t,tt_+.03,tt_+.16))*(1-io(pr(t,tt_+(.42 if tt_!=SN[2] else 2.),tt_+(.62 if tt_!=SN[2] else 2.3))))
+    lk=look_at(t,[(0,(0,0)),(S(64)+.3,(.8,0)),(S(65),(0,0)),(SN[3],(1,0)),(S(75)+.5,(-1,.1)),(S(76)-.3,(1,.1))]);md='happy' if S(72)-.1<t<S(74) else 'fear' if t>S(75) else 'calm'
+    le=max(io(pr(t,S(65),S(65)+.3))*(1-pr(t,S(67)-.1,S(67)+.2))*(.6+.25*math.sin(t*6)),flash(t,SN[0]+.03,.5),flash(t,SN[2]+.03,1.2));ri=max(io(pr(t,S(65),S(65)+.3))*(1-pr(t,S(67)-.1,S(67)+.2))*(.6+.25*math.sin(t*6)),flash(t,SN[1]+.03,.5),flash(t,SN[3]+.03,.6))
+    bob=8*math.sin(t*9) if md=='happy' else 0;man(c,mx,my+bob,ms,t,lk,1-shut,md,1,1,le,ri,tl_)
+    if S(64)-.1<t<S(65)+.5:k=io(pr(t,S(64)-.05,S(64)+.45))-1.3*io(pr(t,S(65)+.05,S(65)+.5));hand(c,lerp(1250,mx+262*ms,k),lerp(1500,my+22+7*math.sin(t*8),k),1.05,1,0,('c98a5c','a86c43','b5412f'))
+    for tt_,q in((SN[0],-1),(SN[1],1),(SN[2],-1),(SN[3],1)):
+        if tt_==SN[3]:continue
+        if tt_-.35<t<tt_+.75:
+            k=back(pr(t,tt_-.35,tt_-.05))-1.2*io(pr(t,tt_+.35,tt_+.75));hx,hy=540+q*lerp(760,330,k),700+30*(tt_==SN[2]);hand(c,hx,hy+(10 if t>tt_ else 0),.95,q,.12 if t>tt_ else 0);u=pr(t,tt_,tt_+.4)
+            if 0<u<1:
+                for i in range(7):a=-PI/2+(i-3)*.42;c.new_path();c.move_to(hx+math.cos(a)*(34+70*u),hy-20+math.sin(a)*(34+70*u));c.line_to(hx+math.cos(a)*(60+110*u),hy-20+math.sin(a)*(60+110*u));c.set_line_width(9);c.set_line_cap(1);c.set_source_rgba(*GOLD,1-u);c.stroke()
+                ring(c,hx,hy,60+330*u,1-u,0 if q<0 else PI,.7,9)
+    if S(71)-.1<t<S(72)-.1:k=back(pr(t,S(71)-.1,S(71)+.22))-1.3*io(pr(t,S(72)-.45,S(72)-.12));point(c,lerp(300,90,k),lerp(1900,960,k),1.0,1)
+    a=pr(t,E(70)-.1,E(70)+.1)*(1-pr(t,S(72)-.35,S(72)-.2))
+    if a and t<S(72):c.save();c.translate(540,300-(1-back(a))*160);c.rectangle(-300,-48,600,96);cut(c,C('12303d'),1.3,.3);c.rectangle(-300,-48,14,96);c.set_source_rgb(*GOLD);c.fill();write(c,'ఫ్రెండ్‌కి పంపండి',6,0,48,1);c.restore()
+    if S(72)-.1<t<S(74)+.1:                              # ten tries, then the score as a comment
+        f=1-pr(t,S(74)-.1,S(74)+.1);n=(t-S(72))/.13
+        for i in range(10):
+            u=back(pr(t,S(72)-.1+i*.03,S(72)+.12+i*.03));on=n>i and i!=2 and i!=6;x=540+(i-4.5)*84;dot(c,x+2,304,30*u,30*u,(0,.01,.03),.35*f);dot(c,x,300,29*u,29*u,GOLD if on else C('35596a'),f)
+            if on:glow(c,x,300,70,GOLD,.35*f)
+        u=pr(t,S(73)-.05,S(73)+.2)
+        if u>0:
+            c.save();c.translate(540,425);c.scale(back(u),back(u));c.push_group();CTA.rrect(c,-150,-52,300,104,40);cut(c,CREAM,1.2,.2);write(c,'8 / 10',-28,0,54,1,(16,34,48));c.translate(98,4);h=1+.14*math.sin(t*12);c.scale(h,h);c.new_path();c.move_to(0,24);c.curve_to(-46,-8,-24,-40,0,-16);c.curve_to(24,-40,46,-8,0,24);c.set_source_rgb(*GOLD);c.fill();c.pop_group_to_source();c.paint_with_alpha(f);c.restore()
+    if dk>0:
+        c.set_source_rgba(.008,.02,.03,dk*.985);c.paint()
+        if t<S(67)+.3:                                   # in the dark only the ears still work
+            for q in(-1,1):FDs=1;glow(c,mx+q*196*ms,my-14,240,GOLD,.55*dk);c.push_group();ear(c,mx+q*164*ms,my-14*ms,ms,q,.75);c.pop_group_to_source();c.paint_with_alpha(dk)
+        elif t>S(76)-.1:eyes(c,880,930,1.0*back(pr(t,S(76)+.25,S(76)+.5))+.001,pr(t,S(76)+.25,S(76)+.4),.5,84)
+    if TC<t<S(66)+.1:CTA.draw(c,t,TC,PLAT,LG,y=CY,t_out=S(66)-.22)
+    dark(c,540,860,1250,.72)
+CY=300
+def shot(c,i,t):
+    FD[0]=1. if i>=5 and not (i==10 and t>=LOOP+.02) else 0.
+    [lambda:frontA(c,t),lambda:topview(c,t,1),lambda:relief(c,t),lambda:topview(c,t,2),lambda:backhead(c,t),lambda:closeup(c,t),lambda:found(c,t),lambda:search(c,t),lambda:treetop(c,t),lambda:built(c,t),lambda:game(c,t)][i]()
 _g=np.random.default_rng(1);GR=cv2.GaussianBlur(_g.normal(0,1,(H//2+40,W//2+40)).astype(np.float32),(0,0),.8);GR=cv2.resize(GR/GR.std(),(W+80,H+80));GR=np.clip(128+GR*9,0,255).astype(np.uint8);GR3=cv2.merge([GR]*3)
 CAP=[]
 for k,(l,a,b,x) in enumerate(P):
     n=S(k+1) if k+1<len(P) else b+.9;CAP.append((a-.04,min(n-.05,b+.25),J['w'][k]))
 CAP.append((QA-.04,QB+.3,QW))
+def capw(ws):return sum(label(w,54)[1]-60 for w,_ in ws)+15*(len(ws)-1)
+def split(cs):                                         # a long line becomes two or three short captions
+    o=[]
+    for a,b,ws in cs:
+        n=math.ceil(capw(ws)/900);g=[];tot=capw(ws)/n
+        for w in ws:
+            if not g or (len(g)<n and capw(g[-1]+[w])>min(900,tot*1.12)):g.append([w])
+            else:g[-1].append(w)
+        for i,x in enumerate(g):o.append((a if i==0 else x[0][1]-.04,b if i+1==len(g) else g[i+1][0][1]-.05,x))
+    return o
+CAP=split(CAP)
 def caption(c,ws,t,y,a,px=54):                         # small caption, the word being spoken in amber
     wd=[label(w,px)[1]-60 for w,_ in ws];g=px*.27;x=540-(sum(wd)+g*(len(wd)-1))/2
     for i,((w,t0),q) in enumerate(zip(ws,wd)):
@@ -393,16 +572,15 @@ def frame(t):
         smooth(c,[(-80,y-h+r.uniform(-30,30))]+[(x,y-h+r.uniform(-34,34)) for x in range(0,W+100,90)]+[(W+80,y+h)]+[(x,y+h+r.uniform(-34,34)) for x in range(W,-100,-90)]);cut(c,C('0c202c'),2.2,.35)
     for a,b,x in CAP:
         if a<=t<b:caption(c,x,t,1545-6*(1-pr(t,a,a+.12)),pr(t,a,a+.1)*(1-pr(t,b-.08,b)))
-    if t>DUR-.35:c.set_source_rgba(0,0,0,pr(t,DUR-.35,DUR-.02));c.paint()
     s.flush();a=np.ndarray((H,W,4),np.uint8,s.get_data())[...,:3];g=int(t*12);ox,oy=(g*37)%80,(g*53)%80
     a=cv2.addWeighted(a,1,GR3[oy:oy+H,ox:ox+W],.36,-46.1);return a[...,::-1]
 if __name__=='__main__':
     if sys.argv[1]=='sheet':
-        T=[float(x) for x in sys.argv[2].split(',')];n=7;w,h=360,640;o=Image.new('RGB',(w*n,h*math.ceil(len(T)/n)))
+        T=[float(eval(x)) for x in sys.argv[2].split(',')];n=7;w,h=360,640;o=Image.new('RGB',(w*n,h*math.ceil(len(T)/n)))
         for i,t in enumerate(T):o.paste(Image.fromarray(frame(t)).resize((w,h)),(i%n*w,i//n*h))
         o.save('/tmp/sheet.jpg',quality=88)
     else:
         i,n=int(sys.argv[2]),int(sys.argv[3]);N=int(DUR*FPS);a,b=N*i//n,N*(i+1)//n
-        p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-threads','1','-preset','veryfast','-crf','17','-pix_fmt','yuv420p',f'/tmp/p{i}.mp4'],stdin=subprocess.PIPE)
+        p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-threads','1','-preset','veryfast','-crf','17','-pix_fmt','yuv420p',f'/tmp/{LG}_{PLAT}_{i}.mp4'],stdin=subprocess.PIPE)
         for f in range(a,b):p.stdin.write(np.ascontiguousarray(frame(f/FPS)).tobytes())
         p.stdin.close();sys.exit(p.wait())

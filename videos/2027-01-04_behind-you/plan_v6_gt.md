@@ -18,3 +18,9 @@
 - Why? identity: central question "Why do we have only two ears?" after the hook. The Why? hook flies in, asks it, and becomes the outline of the missing ear; its amber dot is the sound that travels to the ears. All on-screen question marks are the Why? mark. Captions: small, spoken word in amber.
 - Payoff to build in the second half: the finished ear answers the question and the "?" becomes "!".
 - Credits: 22 for the question line; 2,935 of the approved 3,000 used.
+
+## Finished (Dec 27, approved by Sandeep: "Yes, go ahead")
+- Four exports from `gt/build.sh <te|en> <yt|ig>`: TE 1:45.7, EN 1:47.6, about -14 LUFS, peaks at or below -2.0 dB. Covers: `gt/cover.py`. Copy: `BehindYou_Post_Copy.md`.
+- Requests: subscribe/follow card (silent, 1:26), share tag at the finger-snap game, spoken comment request with a heart on the score bubble, loop back into frame one.
+- Checks: speech check on both languages, left/right measured, first and last frames compared. Not checked by ear.
+- Credits this round: Telugu lines 10-17 378, English 815, finger snap 3. Total for this video 4,131 of 4,135 approved.

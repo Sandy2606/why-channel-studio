@@ -1,12 +1,13 @@
 # Paper-forest soundtrack: every element of the picture has its own sound. python3 sound.py
 # leopard = padded paws on dry leaves + low plucked strings | ears = card snap + rising marimba | sound wave = celesta run | trouble = growl, tremolo
-import re,json,base64,subprocess,functools,os
+import re,json,base64,subprocess,functools,os,sys
+LG,PLAT=sys.argv[1:3]
 src=open('../edit/world.py').read().split('# ---------- narration')[0].replace("SFX='../../sfx/'","SFX='../../../sfx/'");exec(src)
-P=json.load(open('time.json'));DUR=P['dur'];QA,QB,_=P['q'];P=P['p'];ARR=QB+.5;S=lambda k:P[k][1];E=lambda k:P[k][2];N=int(DUR*SR)
-s1,s2,s3=E(8)-.55,S(16)+.75,E(40)+.35;CUTS=[S(18)-.32,S(28)-.22,S(32)-.28,S(38)-.22]
+P=J=json.load(open(f'time_{LG}.json'));DUR=P['dur'];QA,QB,_=P['q'];P=P['p'];ARR=QB+.5;S=lambda k:P[k][1];E=lambda k:P[k][2];N=int(DUR*SR)
+s1,s2,s3=E(8)-.55,S(16)+.75,E(40)+.35;CUTS=[S(18)-.32,S(28)-.22,S(32)-.28,S(38)-.22,S(43)-.22,S(49)-.2,S(51)-.3,S(54)-.25,S(61)-.25,S(64)-.3];LOOP=E(76)+.3;SN=[S(69)+.25,S(69)+.85,E(70)+.38,E(74)+.1]
 V,W_,U=np.zeros((N,2)),np.zeros((N,2)),np.zeros((N,2))      # voice, world, score
-vo=load('voice.wav')[:N];_v=np.zeros(N);_v[S(17)*0==0 and slice(0,len(vo))]=vo;V[:]=_v[:,None]
-m17=json.load(open('time.json'))['w'][17][2][1]-.05;tv=np.arange(N)/SR;on17=(tv>S(17)-.08)&(tv<E(17)+.12);lf=np.clip((tv-(m17-.02))/.04,0,1);V[on17,0]*=1.3*(1-lf[on17]);V[on17,1]*=1.3*lf[on17]      # "one here" from the left, "one there" from the right
+vo=load(f'voice_{LG}.wav')[:N];_v=np.zeros(N);_v[S(17)*0==0 and slice(0,len(vo))]=vo;V[:]=_v[:,None]
+w17=J['w'][17];m17=w17[next(i for i,x in enumerate(w17) if x[0].endswith(','))+1][1]-.05;tv=np.arange(N)/SR;on17=(tv>S(17)-.08)&(tv<E(17)+.12);lf=np.clip((tv-(m17-.02))/.04,0,1);V[on17,0]*=1.3*(1-lf[on17]);V[on17,1]*=1.3*lf[on17]      # "one here" from the left, "one there" from the right
 def put(b,x,t,g=1.):
     if x.ndim==1:x=np.stack([x,x],1)*.75
     i=int(t*SR);j=max(0,-i);i=max(0,i);n=min(len(x)-j,N-i)
@@ -51,7 +52,7 @@ put(W_,spat(nz(load(SFX+'woosh_air.wav')),0),CUTS[0]-.4,.18)
 def lowp(b,a,c,f):                                                                                     # the world closes, then opens when he gets an ear
     y=np.stack([F(b[:,k],2,f,'lowpass') for k in(0,1)],1);t=np.arange(N)/SR;k=np.clip((t-a)/.5,0,1)*(1-1/(1+np.exp(-(t-c)*60)));b[:]=b*(1-k[:,None])+y*k[:,None]*.9
 night=load(SFX+'amb/forest_night_quiet.mp3','afftdn=nr=24:nf=-38,highpass=f=180');x=int(1.5*SR);lp=np.concatenate([night[:-x],night[-x:]*np.linspace(1,0,x)+night[:x]*np.linspace(0,1,x)]);night=np.tile(np.concatenate([lp,night[x:]]),5)[:N]
-t=np.arange(N)/SR;env=np.interp(t,[0,CUTS[0]-.2,CUTS[0]+.2,CUTS[1]-.2,CUTS[1]+.2,CUTS[2]-.2,CUTS[2]+.2,CUTS[3]-.2,CUTS[3]+.2,DUR],[1,1,0,0,1,1,.2,.2,1,1])
+t=np.arange(N)/SR;env=np.interp(t,sum([[x-.2,x+.2] for x in CUTS],[0])+[DUR],[1,1,0,0,1,1,.2,.2,1,1,.15,.15,.15,.15,1,1,1,1,0,0,.8,.8])
 W_+=np.stack([night,np.roll(night,4000)],1)*(nz(night,.0075)/np.where(night==0,1,night)*env)[:,None]
 lowp(W_,S(6)-.15,s1-.01,300)
 # ---------- score: sampled instruments (FluidR3 GM), placed on the picture
@@ -107,12 +108,69 @@ go=lambda t:ss((t-QB)/.45)
 put(W_,side(ps,QB-.12,go),QB-.12,.5);put(W_,side(nz(load(SFX+'woosh_air.wav')),QB-.45,go),QB-.45,.22)
 for i,n in enumerate(('A4','D5','E5','A5')):x=fade(note(CE,n)[:int(.7*SR)],.002,.3);put(U,side(x,QB+i*.11,go),QB+i*.11,.14)
 tap(ARR,1,1.1,1);pl(MB,'D5',ARR,.22,1)
+# ---------- second half
+def put_s(b,x,t,az,g,**k):put(b,spat(x,az,**k),t,g)
+UP=elev(60);wd=S(41)+.04
+put(W_,rus,S(41)-.2,.4);tap(wd,0,1.3);put(W_,side(ps,wd,lambda t:ss((t-wd)/.5)),wd,.5)                    # third ear flicked away
+for i,n in enumerate(('Ab4','F4','D4','B3')):pl(PZ,n,wd+i*.07,.2,.3*i,.5)
+pl(MB,'D5',S(42)+.02,.24,-1);pl(MB,'D5',S(42)+.2,.24,1)                                                   # the ears he already has
+f0=S(43)+.02
+for i,n in enumerate(('D4','F4','A4','D5')):pl(MB,n,f0+i*.26+.08,.26,0);pl(PZ,n,f0+i*.26+.08,.14,0,.6);tap(f0+i*.26+.02,i+1,1.);put(W_,rus,f0+i*.26-.05,.45)
+h1,h2=S(45)-.05,S(47)-.05                                                                               # same note, two directions, two different colours
+nt=fade(note(CE,'D5')[:int(1.1*SR)],.002,.3)+.6*fade(note(MB,'D5')[:int(1.1*SR)],.002,.3)
+put_s(U,nt,S(44)+.15,0,.16);put_s(U,nt,h1,0,.42);pl(CE,'A5',h1+.02,.12)
+dk_=F(nt,2,1100,'lowpass')*1.5;put_s(U,nt,S(46)+.1,180,.16);put_s(U,dk_,h2,180,.5)
+pl(PZ,'D3 A3 D4',S(48)+.02,.24);put(W_,spat(fade(call,.05,.3),180),S(50)-.03,.75);pl(PZ,'D3 D4 A4',S(50)+.02,.3);pl(TI,'D2',S(50)+.02,.26)
+for i in range(3):paw(S(51)+.02+i*.374,180,.9-.2*i)
+prowl(S(51)+.02,3,.374,.22)                                                                            # ...and it stops. nothing but the night
+for i in range(5):put(W_,spat(TAP[(3+i)%len(TAP)],0,room=.3,f0=UP),S(53)+.2+i*.13,.16)
+pl(CL,'D4',S(53)+.02,.10,0,.22);pl(CL,'Ab4',S(53)+.24,.12,0,.45)
+for i,n in enumerate(('D3','F3','A3','D4','F4','A4','D5')):pl(PZ,n,S(54)-.12+i*.085,.22,0,.6)
+put(W_,ps,S(54)-.15,.4)
+for i,t_ in enumerate(np.arange(S(56)-.12,S(56)+.75,.13)):put(W_,spat(F(PW[(i*3)%len(PW)],2,900,'highpass'),[-25,30,0][i%3],room=.4,f0=UP),t_,.62-.05*i)      # leaves moving above
+d0=S(57)+.75
+for i,n in enumerate(('D6','A5','F5','D5','A4')):put(U,spat(fade(note(CE,n)[:int(.8*SR)],.002,.3),0,f0=UP if i<3 else None),d0+i*.17,.17)
+pl(MB,'D4 A4',d0+.82,.24);pl(MB,'D4 F4 A4 D5',S(58)+.03,.16)
+put(W_,spat(fade(grow[int(.6*SR):int(2.0*SR)],.08,.4),0,f0=UP),S(59)+.05,.95);pl(TR,'D3 Ab3 D4',S(59)-.02,.13,0,1.2)
+rn=S(60)+.02;f_run=lambda t:-ss((t-rn)/.75)
+for i,n in enumerate(('D4','Eb4','E4','F4','Gb4','G4','Ab4','A4','Bb4','B4')):put(U,side(fade(note(PZ,n)[:int(.5*SR)],.002,.15),rn+i*.075,f_run),rn+i*.075,.24)
+for i in range(6):put(W_,side(PW[(i*2)%len(PW)],rn+i*.14,f_run),rn+i*.14,.8);tap(rn+i*.14,i,.5,-min(1,i*.22))
+put(W_,side(nz(load(SFX+'woosh_air.wav')),rn-.3,f_run),rn-.3,.3)
+pl(BN,'Ab2',S(60)+.62,.2,0,.2);pl(BN,'D3',S(60)+.86,.22,0,.4)                                              # the chiruta, puzzled
+c0=S(61)-.08;pl(TI,'D2',c0,.34)
+for i,n in enumerate(('D4','Gb4','A4','D5','Gb5')):pl(MB,n,c0+i*.055,.26,-.6+.3*i);pl(CE,n.replace('4','6').replace('5','6') if i<3 else n,c0+.05+i*.055,.10,.6-.3*i)
+for i in range(7):tap(S(61)+.1+i*.11,5+i,.35,[-1,.6,-.3,1,0,-.7,.4][i])
+for i,n in enumerate(('D3 A3','A3 Gb4')):tap(S(62)-.02+i*.45,1+i,.8);pl(PZ,n,S(62)+i*.45,.24)
+t1=S(63)-.12
+for i,n in enumerate(('A4','B4','Db5')):pl(CE,n,t1+i*.12,.14)
+x1=E(63)-.5;pl(MB,'A3 D4 Gb4 A4 D5',x1,.24);pl(CE,'D6 Gb6',x1+.03,.13);pl(TI,'D2',x1,.36);pl(PZ,'D3 D4',x1,.3);tap(x1,0,1.2)      # "?" becomes "!": the opening phrase resolves
+put(W_,rus,S(64)+.1,.4)
+for i,(n,p) in enumerate((('A4',-1),('D5',1),('Gb5',-1),('A5',1))):pl(CE,n,S(65)+.05+i*.3,.13,p)
+pl(CE,'D5',S(66)+.2,.2,-1);pl(CE,'D5',S(66)+.55,.2,1);pl(MB,'D4',S(66)+.2,.16)
+sn=load(SFX+'finger_snap.mp3','highpass=f=120');ip=int(np.argmax(abs(sn)));sn=fade(sn[max(0,ip-900):ip+9000],.004,.08);sn=sn/abs(sn).max()*.62
+for t_,p,g in((SN[0],-1,.8),(SN[1],1,.8),(SN[2],-1,1.),(SN[3],1,.75)):put(W_,pan(sn,p),t_-900/SR,g)
+pl(PZ,'D3 A3',S(71)+.05,.24,-1);tap(S(71)+.1,2,.7,-1)
+for i,n in enumerate(('D4','E4','Gb4','G4','A4','B4','Db5','D5','E5','Gb5')):
+    if i not in(2,6):pl(MB,n,S(72)+i*.13,.12,-1+2*i/9,.6)
+tap(S(73),1,.8);pl(CE,'D6 A5',S(73)+.05,.13);pl(MB,'D4 A4',S(73)+.05,.18)
+paw(S(75)+.5,L_,1.2);pl(PZ,'D3',S(75)+.5,.24,-1);paw(S(75)+.9,180,1.1)
+pl(PZ,'D2 D3',S(76)+.05,.3);pl(TR,'D3 Ab3',S(76)+.02,.08,0,1.3)
+import importlib.util as iu
+_s=iu.spec_from_file_location('cta','../../../pipeline/style_v2/cta_card.py');_c=iu.module_from_spec(_s);_s.loader.exec_module(_c)
+for nm,t_,g in _c.events(S(64)-.2,PLAT):
+    fp=next((SFX+nm+x for x in('','.wav','.mp3') if os.path.isfile(SFX+nm+x)),None);print('cta',nm,round(t_,2),g,bool(fp))
+    if fp:put(W_,nz(load(fp))[:int(1.2*SR)],t_,.22)
 # ---------- balance: everything steps back under the voice
 ev=np.sqrt(np.maximum(0,F(np.pad(vo,(0,N-len(vo)))**2,1,4,'lowpass')));k=np.clip(ev/.07,0,1)
 W_*=(1-.42*k)[:,None];U*=(.62*(1-.38*k))[:,None]
-fo=np.ones(N);f=int(.3*SR);fo[-f:]=np.linspace(1,0,f);M=(V+W_+U)*fo[:,None]
+gn=np.ones(N)                                           # keep every phrase at least 7 dB clear of the effects and music
+for p in P:
+    m=slice(int(p[1]*SR),int(p[2]*SR));dd=10*np.log10((V[m]**2).mean()/((W_+U)[m]**2).mean())
+    if dd<7:gn[m]=10**(-min(5,7-dd)/20)
+wn=np.hanning(int(.12*SR));gn=fftconvolve(np.pad(gn,len(wn),'edge'),wn/wn.sum(),'same')[len(wn):-len(wn)];W_*=gn[:,None];U*=gn[:,None]
+fo=np.ones(N);f=int(.06*SR);fo[-f:]=np.linspace(1,0,f);M=(V+W_+U)*fo[:,None]
 r=lambda b,m:round(20*np.log10(np.sqrt((b[m]**2).mean())+1e-9),1);m=ev>.05;print('under speech dB: voice',r(V,m),'world',r(W_,m),'score',r(U,m),'| gaps: world',r(W_,~m),'score',r(U,~m))
 for i,p in enumerate(P):
     a=slice(int(p[1]*SR),int(p[2]*SR));d=r(V,a)-r(W_+U,a)
-    if d<9:print('tight',i,round(d,1),p[3])
-sf.write('/tmp/mix.wav',M/max(1,abs(M).max()/.95),SR);sf.write('/tmp/bed.wav',np.clip(W_+U,-1,1),SR)
+    if d<6:print('tight',i,round(d,1),p[3])
+sf.write(f'/tmp/mix_{LG}_{PLAT}.wav',M/max(1,abs(M).max()/.95),SR);sf.write(f'/tmp/bed_{LG}_{PLAT}.wav',np.clip(W_+U,-1,1),SR)
