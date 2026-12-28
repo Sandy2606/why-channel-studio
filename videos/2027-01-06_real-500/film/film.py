@@ -96,7 +96,7 @@ def paper(outlet,date,lines,mark):
     return np.asarray(p)[...,::-1].copy(),box
 def news(o,t,t0,card,tm,y=560,rot=-1.6,t1=1e9):
     im,b=paper(*card);im=im.copy();u=pr(t,tm,tm+.45)
-    if u>0:x0,y0,x1,y1=[int(v) for v in b];x1=int(lerp(x0,x1,io(u)));im[y0:y1,x0:x1]=cv2.multiply(im[y0:y1,x0:x1],np.full_like(im[y0:y1,x0:x1],(95,205,255)),scale=1/255.)
+    if u>0:x0,y0,x1,y1=[int(v) for v in b];x1=max(x0+2,int(lerp(x0,x1,io(u))));im[y0:y1,x0:x1]=cv2.multiply(im[y0:y1,x0:x1],np.full_like(im[y0:y1,x0:x1],(95,205,255)),scale=1/255.)
     h,w=im.shape[:2];q=1-(1-pr(t,t0,t0+.38))**3;M=cv2.getRotationMatrix2D((w/2,h/2),rot*(1+1.6*(1-q)),1+.02*pr(t,t0,t0+5));M[:,2]+=(540-w/2,y+(1-q)*1250);m=cv2.warpAffine(np.full((h,w),255,np.uint8),M,(W,H),flags=cv2.INTER_LINEAR);a=cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_LINEAR)
     sh=cv2.resize(cv2.GaussianBlur(cv2.resize(m,(W//4,H//4)),(0,0),7),(W,H));sh=np.roll(sh,18,0);o=cv2.multiply(o,cv2.merge([255-cv2.convertScaleAbs(sh,alpha=.62)]*3),scale=1/255.);k=m[...,None].astype(np.float32)/255;return (o*(1-k)+a*k).astype(np.uint8)
 def ticks(o,t,names,times,y=250,t1=1e9):

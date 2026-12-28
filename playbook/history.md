@@ -1348,3 +1348,12 @@ Reason: hook, participation, requests and loop were being corrected after approv
 - DEFECT: background renders stop when the session pauses. Make them resumable, one file per picture, and copy finished pictures to a second folder.
 - OWNER'S VERDICT on the delivered film (Dec 28, 2026): NOT APPROVED, do not post. "It was too fast and there is no reality connection it feels like a make up story than the real note story"; "the note doesn't feel real". Causes: an invented "Bank of Why?" note stood in for the real ₹500 for about 100 seconds, Raju was fictional, the real facts came only at the end, and the voice was sped up 1.17x.
 - TEST for the rebuild: film a genuine ₹500 note for the three checks; hang the story on a real case (Belagavi, March 16, 2026: a shopkeeper's suspicion led police to 495 fake notes); return the voice to natural speed.
+
+## 2026-12-28 · The real ₹500 (rebuild of Copy Raju): delivered, awaiting the owner's verdict (EVIDENCE)
+- Delivered: TE 2:08.5 and EN 2:02.5, each for YouTube and Instagram; two covers; post copy. -13.9 LUFS; peaks -1.7 (TE) and -2.2 dBFS (EN). Instagram differs from YouTube only in the Follow card.
+- Score: none given. Claude's own scores have been wrong before (Kailasa), so the owner's verdict is the score.
+- Approved before production: a free look sample on genuine notes, then script v1 with the voice cost.
+- TEST: genuine ₹500 footage and photos for the three checks, a real case (Belagavi, March 16, 2026) as the story, voice at natural speed with longer pauses, and a first and last frame that match for the loop.
+- Limits: the watermark in the light is drawn onto a genuine note and labelled; shop and bazaar shots are labelled illustrations; the news reports do not say what made the shopkeeper suspicious, so the film does not either.
+- DEFECTS found and fixed: the shopkeeper walks out of the stock clip after 4.4 s (only that part is used); stamp text, labels and photo credit overlapped; English word timing missed spoken dates.
+- Credits: 1,830 for the voices (1,769 approved, the rest from what was left of the earlier 2,400).
