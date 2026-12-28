@@ -6,3 +6,10 @@ Full review, scripts, sound and render plan: https://claude.ai/artifact/JJandngv
 - Render plan (estimate 6-8 h): 12 poses/s, static plates once, only moving regions re-rendered.
 - Opening clue: faint hard-edged mark on the lift, then tilt in front light; the thread stays green.
 - 0 credits spent. Limit proposed: 2,400.
+
+## Opening delivered for review (Dec 27, 2026): Telugu, lines 1-3, 25.6 s
+- Approved by the user: script v2, 3D paper look, up to 2,400 credits ("free hand").
+- Run from the video folder: film/voice.py te, film/shots.py te <shop1|shop2|bank|desk|opp|raju>, film/sound.py te yt <end>, film/comp.py te yt video <end>, film/mux.sh. Needs bpy, OpenEXR, soundfile and FluidR3 samples in /tmp/sf.
+- Measured: 124 poses, 23-29 s each (moving poses at 75% size, held poses full size); 53 min. Rest of the film: about 560 poses, about 4 h (estimate).
+- Credits: Telugu voice 1,057, two sounds 16; 1,073 of 2,400.
+- Second half of the voice has no word times from ElevenLabs yet: fetch again or align before the scenes for lines 10-18.

@@ -66,7 +66,7 @@ for k,(l,a,b,x) in enumerate(J['p']):
 def caption(o,t):
     for a,b,ws in CAP:
         if a<=t<b:
-            px=56;y=1610 if C2<=t<CZ+.3 else 1500 if t>=CR else 1545;al=pr(t,a,a+.1)*(1-pr(t,b-.08,b));wd=[lab(w,px,(244,241,234))[3] for w,_ in ws];g=px*.27;x=540-(sum(wd)+g*(len(wd)-1))/2
+            px=56;y=1610 if C2<=t<CZ+.3 else 1500 if t>=CR else 1420 if CD<=t<CO else 1545;al=pr(t,a,a+.1)*(1-pr(t,b-.08,b));wd=[lab(w,px,(244,241,234))[3] for w,_ in ws];g=px*.27;x=540-(sum(wd)+g*(len(wd)-1))/2
             for i,((w,t0),q) in enumerate(zip(ws,wd)):on=t>=t0-.03 and(i+1==len(ws) or t<ws[i+1][1]-.03);blit(o,w,px,(255,178,36) if on else (246,243,236),x+q/2,y-6*(1-pr(t,a,a+.12)),al);x+=q+g
 def frame(t):
     if t<C2:a=view(src(pick('shop1',t)),1+.10*io(pr(t,.45,S(2)-.1))*(1-io(pr(t,S(2)+.02,S(2)+.45)))+.03*pr(t,S(2)+.45,C2),.5,.50)
@@ -89,7 +89,7 @@ def frame(t):
                     d=np.hypot(_x*4-540,_y*4-cy);m=np.clip((R-d)/46,0,1);rim=np.clip(1-abs(R-d-20)/52,0,1);m=cv2.resize(m,(W,H))[...,None];rim=cv2.resize(rim,(W,H))[...,None];a=(a*(1-m)+b*m+rim*np.array((36,150,235),np.float32)*.85).clip(0,255).astype(np.uint8)
                 else:a=b
     elif t<CO:
-        st=S(11)+.13;sh=math.exp(-(t-st)*16)*math.sin((t-st)*70)*9 if t>st else 0;a=view(src(pick('desk',t)),1.015+.035*io(pr(t,CD,CO)),.62,.47,0,sh)
+        st=S(11)+.13;sh=math.exp(-(t-st)*16)*math.sin((t-st)*70)*9 if t>st else 0;a=view(src(pick('desk',t)),1.015+.035*io(pr(t,CD,CO)),.62,.47,0,sh);a=cv2.convertScaleAbs(a,alpha=1.14)
     elif t<CR:
         u=pr(t,CO,CR);z=1+.10*u+2.4*pr(t,CR-.38,CR)**2.6;a=view(src(pick('opp',t)),z,.5,.462)
     else:
