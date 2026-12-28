@@ -13,7 +13,7 @@ Before each publishing pass, re-verify any limit the copy depends on and record 
 - **[PLT-02]** (P) **Instagram hashtags:** at most 5 per post or Reel caption. Status: CONFIRMED as an Instagram announcement (Instagram's @creators account on Threads, reported by Social Media Today on 2025-12-18; rolled out gradually), checked 2026-11-10. No official Help Center page was found in this check.
 - **[PLT-03]** (P) **Instagram caption:** 2,200 characters or fewer. Status: SECONDARY (third-party guides, 2026), checked 2026-11-10; the user's rule since Nov 10 (→ PUB-02).
 - **[PLT-04]** (P) **YouTube tags:** 500 characters or fewer in total (Status: SECONDARY). Role in discovery (Status: CONFIRMED, YouTube Help "Add tags to videos", support.google.com/youtube/answer/146402, checked 2026-11-10): the title, thumbnail and description matter more; tags "play a minimal role" except for commonly misspelled content; excessive tags in a description break spam policy.
-- **[PLT-05]** (P) **YouTube title:** 100 characters or fewer. Status: SECONDARY, checked 2026-11-10.
+- **[PLT-05]** (P) **YouTube title:** 100 characters or fewer. Status: CONFIRMED, YouTube Help "Upload YouTube videos" (support.google.com/youtube/answer/57407), checked 2026-12-27. The description limit on the same page is 5,000 characters; the YouTube Data API counts 5,000 bytes (SECONDARY), and Telugu letters take 3 bytes each, so keep a Telugu description under 5,000 bytes.
 - **[PLT-06]** (P) **Instagram Reels length:** the channel posts the same full video as on YouTube, under 3:00 (→ FMT-01, FMT-09). Re-check Instagram's current Reel length limit before relying on anything over 3:00. Status: NEEDS RE-CHECK.
 
 - **[PLT-09]** (P) **YouTube altered or synthetic content.**
@@ -29,11 +29,11 @@ The QC scripts read their limits only from this block; no script keeps its own c
 {
   "recheck_after_days": 30,
   "limits": {
-    "short_max_seconds":    {"value": 180,  "rule": "PLT-01", "status": "CONFIRMED",  "source": "https://support.google.com/youtube/answer/15424877", "checked": "2026-11-10"},
-    "ig_hashtags_max":      {"value": 5,    "rule": "PLT-02", "status": "CONFIRMED",  "source": "Instagram @creators on Threads, via https://www.socialmediatoday.com/news/instagram-implements-new-limits-on-hashtag-use/808309/", "checked": "2026-11-10"},
-    "ig_caption_max_chars": {"value": 2200, "rule": "PLT-03", "status": "SECONDARY",  "source": "third-party guides (2026); no official page found", "checked": "2026-11-10"},
-    "yt_tags_max_chars":    {"value": 500,  "rule": "PLT-04", "status": "SECONDARY",  "source": "third-party guides (2026); YouTube Help 146402 gives no number", "checked": "2026-11-10"},
-    "yt_title_max_chars":   {"value": 100,  "rule": "PLT-05", "status": "SECONDARY",  "source": "third-party guides (2026)", "checked": "2026-11-10"}
+    "short_max_seconds":    {"value": 180,  "rule": "PLT-01", "status": "CONFIRMED",  "source": "https://support.google.com/youtube/answer/15424877", "checked": "2026-12-27"},
+    "ig_hashtags_max":      {"value": 5,    "rule": "PLT-02", "status": "CONFIRMED",  "source": "Instagram @creators on Threads, via https://www.socialmediatoday.com/news/instagram-implements-new-limits-on-hashtag-use/808309/", "checked": "2026-12-27"},
+    "ig_caption_max_chars": {"value": 2200, "rule": "PLT-03", "status": "SECONDARY",  "source": "third-party guides (2026); no official page found", "checked": "2026-12-27"},
+    "yt_tags_max_chars":    {"value": 500,  "rule": "PLT-04", "status": "SECONDARY",  "source": "third-party guides (2026); YouTube Help 146402 gives no number", "checked": "2026-12-27"},
+    "yt_title_max_chars":   {"value": 100,  "rule": "PLT-05", "status": "CONFIRMED",  "source": "https://support.google.com/youtube/answer/57407", "checked": "2026-12-27"}
   }
 }
 ```

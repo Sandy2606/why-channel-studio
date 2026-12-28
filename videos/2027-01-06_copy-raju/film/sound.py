@@ -165,7 +165,7 @@ rub(tn_,.35,.5);pl(GT,'D3',tn_,.17);pl(GT,'B2',ag+.02,.17);pl(GT,'Gb3',ag+.36,.1
 # ---------- balance
 ev=np.sqrt(np.maximum(0,F(np.pad(vo,(0,max(0,N-len(vo))))[:N]**2,1,4,'lowpass')));k=np.clip(ev/.07,0,1)
 ir=rng.normal(0,1,(int(.7*SR),2))*np.exp(-np.arange(int(.7*SR))/SR*8)[:,None];ir=np.stack([F(ir[:,c],2,4200,'lowpass') for c in(0,1)],1);ir/=np.sqrt((ir**2).sum(0));U+=.15*np.stack([fftconvolve(U[:,c],ir[:,c])[:N] for c in(0,1)],1)
-W_*=(1-.40*k)[:,None];U*=(.62*(1-.40*k))[:,None];gn=np.ones(N)
+W_*=1.12*(1-.40*k)[:,None];U*=(.76*(1-.40*k))[:,None];gn=np.ones(N)
 for p in Q:
     if p[2]>DUR:break
     m=slice(int(p[1]*SR),int(p[2]*SR));dd=10*np.log10((V[m]**2).mean()/((W_+U)[m]**2).mean())
