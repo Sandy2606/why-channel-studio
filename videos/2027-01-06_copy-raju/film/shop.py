@@ -66,19 +66,20 @@ def clear():
         m=o.data if o.type=='MESH' else None;bpy.data.objects.remove(o,do_unlink=True)
         if m:bpy.data.meshes.remove(m)
     LIVE.clear()
-def pose(nx=0,ny=-1.35,nz=3.45,rot=-.045,rz=0.,rx=0.,bow=.18,look=(0,1),lid=0.,brow=(0,0),hd=(0,0,0),offer=0.,hold=1):
+def pose(nx=0,ny=-1.35,nz=3.45,rot=-.045,rz=0.,rx=0.,bow=.18,look=(0,1),lid=0.,brow=(0,0),hd=(0,0,0),offer=0.,hold=1,tag='fake_open',thr=1,thumb=None):
     clear();pre=set(bpy.data.objects);h=HEAD;h.location=(hd[0],0,h['base']+hd[1]);h.rotation_euler=(0,hd[2],0)
     for o in IRIS:o.location=(look[0]*.17,0,2.0+look[1]*.12)
     for o in LID:o.location=(0,0,2.0-.22*lid)
     for o,b in zip(BROW,brow):o.location=(0,0,2.0+b*.14)
     E=bpy.data.objects.new('RIG',None);bpy.context.collection.objects.link(E)
-    n=note(0,0,0,.82,0,'fake_open',real=False,bend=lambda x,z:bow*np.sin(x*.7+.6)+.05*z);n.parent=E
+    n=note(0,0,0,.82,0,tag,real=False,thread=bool(thr),bend=lambda x,z:bow*np.sin(x*.7+.6)+.05*z);n.parent=E
     H=set(bpy.data.objects)
     for q in(-1,1):                                                              # hands ride on the note
         wr=(q*3.55,-1.55)
         card(sm([(wr[0]-.42,wr[1]-.2),(wr[0]+.42,wr[1]-.2),(wr[0]+.5,wr[1]+.55),(wr[0]+.2,wr[1]+1.05),(wr[0]-.3,wr[1]+1.05),(wr[0]-.52,wr[1]+.5)]),.5,SK,.05,.25,.4)
         for k in range(4):
             a=(wr[0]+q*(.38-.02*k),wr[1]+.42+k*.27);b=(wr[0]-q*(.42+.06*math.sin(k*1.2)),wr[1]+.50+k*.255);card(cap([a,((a[0]+b[0])/2,(a[1]+b[1])/2+.05),b],.29,.25),-.18-.12*bow,SK,.03,.13,.14,d=.05)
+    if thumb is not None:card(cap([(3.35,-1.9+thumb),(3.0,-1.05+thumb),(2.92,-.25+thumb)],.62,.46),-.42,SK,.04,.24,.25,d=.035);card(cap([(2.93,-.42+thumb),(2.92,-.28+thumb)],.26,.27),-.66,P('dba57e',trans=.05),.02,.04,.12,d=.03)
     for o in set(bpy.data.objects)-H:o.parent=E
     E.location=(nx,ny,nz);E.rotation_euler=(rx,rot,rz);bpy.context.view_layer.update()
     if hold:

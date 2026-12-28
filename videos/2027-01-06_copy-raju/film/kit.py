@@ -110,7 +110,7 @@ def shoot(name):
     import time
     t=time.time();s=bpy.context.scene;s.render.filepath=name;bpy.ops.render.render(write_still=True);return time.time()-t
 # ------------------------------------------------ our invented note: ink image + light-transmission image (thin paper = more light)
-def note_tex(tag='real',feat=('wm','thread','lines'),w=1800,h=840,draw=1.,num=1,tint=1.,front=False):
+def note_tex(tag='real',feat=('wm','thread','lines'),w=1800,h=840,draw=1.,num=1,tint=1.,front=False,mk=1.):
     def surf():s=cairo.ImageSurface(cairo.FORMAT_RGB24,w,h);c=cairo.Context(s);c.scale(2,2);return s,c
     C=lambda q:tuple(int(q[i:i+2],16)/255 for i in(0,2,4));s,c=surf();c.set_source_rgb(*C('e4e6d2'));c.paint()
     g=cairo.LinearGradient(0,0,900,0);g.add_color_stop_rgba(0,*C('d9c9a0'),.35*tint);g.add_color_stop_rgba(.5,*C('cfe0d2'),.5*tint);g.add_color_stop_rgba(1,*C('e2b98c'),.45*tint);c.set_source(g);c.paint();c.set_line_width(1.1)
@@ -123,7 +123,10 @@ def note_tex(tag='real',feat=('wm','thread','lines'),w=1800,h=840,draw=1.,num=1,
         c.set_font_size(34);c.move_to(796,74);c.set_source_rgb(*C('8e4029'));c.show_text('500');c.set_font_size(17);c.move_to(486,356);c.set_source_rgb(*C('1f5a5c'));c.show_text('BANK OF WHY?  SAMPLE')
     if 'drawnwm' in feat:
         c.save();c.translate(208,204);c.scale(.98,.98);c.translate(-100,-164);c.set_line_cap(1);c.push_group()
-        c.new_path();c.move_to(100,200);c.line_to(100,175);c.curve_to(100,155,126.7,151.6,146,128.6);c.arc_negative(100,90,60,math.atan2(38.6,46),math.atan2(5.23,-59.77)-2*PI);c.set_line_width(56);c.set_source_rgb(*C('c39a5c'));c.stroke();c.arc(100,290,35,0,2*PI);c.fill();c.pop_group_to_source();c.paint_with_alpha(.30);c.restore()
+        c.new_path();c.move_to(100,200);c.line_to(100,175);c.curve_to(100,155,126.7,151.6,146,128.6);c.arc_negative(100,90,60,math.atan2(38.6,46),math.atan2(5.23,-59.77)-2*PI);c.set_line_width(56);c.set_source_rgb(*C('c39a5c'))
+        if mk<1:c.set_dash([480*min(1,mk*1.15),999],0)
+        c.stroke();c.set_dash([])
+        if mk>.86:c.arc(100,290,35,0,2*PI);c.fill();c.pop_group_to_source();c.paint_with_alpha(.30);c.restore()
     if 'lines' in feat:
         for q in(0,1):
             for i in range(5):y=160+i*26;x=6 if q==0 else 850;c.set_line_width(6);c.set_line_cap(1);c.move_to(x+4,y+8);c.line_to(x+42,y-8);c.set_source_rgb(*C('1d4f50'));c.stroke()
@@ -141,15 +144,19 @@ def note_tex(tag='real',feat=('wm','thread','lines'),w=1800,h=840,draw=1.,num=1,
     if 'wm' in feat:a=cv2.GaussianBlur(a,(0,0),5)
     if front:a=(66+(a.astype(float)-87)*.10).clip(0,255).astype(np.uint8)
     tp=f'{TMP}/{tag}_t.png';cv2.imwrite(tp,a);return ip,tp
+_tc={}
+def thcol(h):
+    if h not in _tc:_tc[h]=simple('th'+h,h,.8,0,.22,0)
+    return _tc[h]
 def thread_mat(real,mix=None):
     return simple('th','1f6fe0' if real else '1f9a5a',.5,.15,0,.2)
-def note(cx,y,cz,s=1.,rot=0,tag='real',bend=None,real=True,thread=True,rz=0,rx=0):
+def note(cx,y,cz,s=1.,rot=0,tag='real',bend=None,real=True,thread=True,rz=0,rx=0,tcol=None,tn=7):
     """9.0 x 4.2 units at s=1"""
     ip,tp=(f'{TMP}/{tag}_ink.png',f'{TMP}/{tag}_t.png')
     e=bpy.data.objects.new('n',None);bpy.context.collection.objects.link(e);R=[(-4.5,-2.1),(4.5,-2.1),(4.5,2.1),(-4.5,2.1)]
     b=bend or (lambda x,z:.18*np.sin(x*.7+.6)+.05*z)
     o=card(R,0,paper('e4e6d2',img=ip,tmap=tp,bump=.25,scale=.8,trans=.3),0,0,d=.14,uvbox=(-4.5,-2.1,4.5,2.1),bend=b);o.parent=e
     if thread:
-        for k in range(7):
-            z=-1.95+k*.62;t=card([(-.58,z),(-.41,z),(-.41,z+.34),(-.58,z+.34)],-.012,thread_mat(real),0,0,d=.1,bend=b);t.parent=e
+        for k in range(tn):
+            z=-1.95+k*.62;t=card([(-.58,z),(-.41,z),(-.41,z+.34),(-.58,z+.34)],-.012,thcol(tcol) if tcol else thread_mat(real),0,0,d=.1,bend=b);t.parent=e
     e.location=(cx,y,cz);e.scale=(s,s,s);e.rotation_euler=(rx,rot,rz);return e

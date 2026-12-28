@@ -54,7 +54,7 @@ def cursor(c, x, y, press=0.0, a=1.0):
 def ripple(c, x, y, t, tc):
     u = prog(t, tc, tc + 0.45)
     if 0 < u < 1:
-        c.set_source_rgba(1, 1, 1, 0.45 * (1 - u)); c.set_line_width(4); c.arc(x, y, 18 + 60 * e_out(u), 0, 2 * math.pi); c.stroke()
+        c.set_source_rgba(1, 1, 1, 0.45 * (1 - u)); c.set_line_width(4); c.new_path(); c.arc(x, y, 18 + 60 * e_out(u), 0, 2 * math.pi); c.stroke()
 
 def bell_icon(c, x, y, s, ring=0.0, filled=False, col=(1, 1, 1)):
     c.save(); c.translate(x, y); c.rotate(math.radians(18 * math.sin(ring * math.pi * 6) * (1 - ring))); c.scale(s, s)
