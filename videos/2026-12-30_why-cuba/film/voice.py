@@ -33,6 +33,8 @@ for n,i0,i1 in RAW:
                 m=m1
             else:m+=1
         out_.append(y[p0:]);A.append((i,np.concatenate(out_),w0))
+DROP={'te':[11],'en':[]}[l]   # TE 11: owner heard a slip in this sentence
+A=[a for i,a in enumerate(A) if i not in DROP]
 GAP=json.load(open(f'film/gaps_{l}.json')) if __import__('os').path.exists(f'film/gaps_{l}.json') else {}
 lead=.30;y=[np.zeros(int(lead*SR))];t=lead;out=[];WT=[]
 for k,(i,s,w) in enumerate(A):

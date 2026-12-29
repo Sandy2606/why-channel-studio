@@ -16,3 +16,11 @@ Rules read at main 17b7665. Owner approved script v2 with three corrections, Dec
 | assets/u2_1962_a.jpg | National Archives, San Cristóbal No. 2, Nov 1, 1962 | Not for the reveal: shows the site being removed |
 | Press conference | White House, YouTube hi01ITCt71A | Needed from owner: two short parts |
 | USS Maine, 2015 flag, Castro, Bay of Pigs | To collect | Rights per picture |
+
+## Opening preview (Dec 28, evening)
+- TE "ఇక్కడ ఇదే మొదటి పేలుడు కాదు" removed: a slip in the take, confirmed by the owner. Current edit: TE 2:45, EN 2:41.
+- Trump clips received (White House video, 56:20–57:40). The quote ends on "No."; his next remark is given straight after by the narration and on screen.
+- Map: NASA Black Marble (2016) and Copernicus Sentinel-2 (Feb 16, 2026). Credit both. The picture is from before the strike; do not present it as damage.
+- Distance: 145 km is the usual "90 miles". Measured on Natural Earth coastlines, the nearest points are about 150 km apart. Show "about" on the map in line 4.
+- News at 9 PM CT: ABC reports officials told lawmakers there was no evidence of an imminent attack (sources). Supports line 18; script unchanged.
+- Code: film/opening.py, film/opening_sound.py, film/opening_mux.sh, film/satellite.py. Music: two low notes, FluidR3 GM samples (CC BY 3.0).

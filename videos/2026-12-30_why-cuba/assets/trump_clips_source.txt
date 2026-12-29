@@ -1,0 +1,21 @@
+Trump clips - White House press conference
+Source: "President Trump Hosts a Press Conference, Dec. 28, 2026" - The White House (YouTube)
+URL: https://www.youtube.com/watch?v=hi01ITCt71A
+No TV channel copy used. The "TEXT POTUS..." lower-third is in the White House source video itself.
+
+01-trump-did-we-find-a-statement-1080p.mp4
+  1920x1080, 14.6s
+  Clip range in source video: 56:31.5 - 56:46.1
+  Quote (YouTube captions 56:36.7 - 56:41.0, starts ~5.2s into the clip):
+  "Did we find a statement, somewhere along the line they will be attacking? No."
+
+02-trump-if-it-doesnt-happen-to-our-satisfaction-1080p.mp4
+  1920x1080, 13.2s
+  Clip range in source video: 57:18.5 - 57:31.7
+  Quote (YouTube captions 57:23.5 - 57:26.6, starts ~5.0s into the clip):
+  "And if it doesn't happen to our satisfaction, we're not finished."
+
+00-source-section-56-20-to-57-40-1080p-original-stream.mp4
+  Bonus: 1920x1080, 80.1s, source range 56:20 - 57:40, original stream copy (no re-encode),
+  containing both quotes in context, in case you want to re-cut yourself.
+  Clips 01 and 02 were cut frame-accurately from this section (H.264 CRF 16).
