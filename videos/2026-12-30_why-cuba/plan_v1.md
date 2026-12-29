@@ -57,5 +57,7 @@ No AI-made strike, explosion or leader footage. No party or leader is judged; ev
 | U-2 photo, Oct 14, 1962; 90 miles | National Archives |
 | Oil blockade and blackouts, 2026 | PBS/AP; CNN |
 
-**Still to check before voicing:** Hyderabad–Warangal road distance; Maine-to-war dates against a primary record; any change in the news.
+Checked: Hyderabad–Warangal about 145 km by road (Rome2Rio); Maine Feb 15, 1898, cause never settled, war declared Apr 25 (US Naval History and Heritage Command; USNI).
+
+**Recheck before voicing and before upload:** every 2026 line, because the news is still moving.
 **Rights to confirm before use:** Trump clip (use a US government copy, not a TV channel's), 2026 drone photos, Castro and embassy photos.
