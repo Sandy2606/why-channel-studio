@@ -76,21 +76,21 @@ def podium(s,cx,h,cy0=0):                                         # upper part o
     v=cv2.warpAffine(a,np.float32([[k,0,-x*k],[0,k,-cy0*k]]),(W,VH),flags=cv2.INTER_CUBIC);b=cv2.GaussianBlur(v,(0,0),1.3);v=cv2.addWeighted(v,1.35,b,-.35,0)
     o[:VH]=(v*(1-FD)+np.array((13,11,10))*FD).astype(np.uint8);return o
 A0=16.45;CS=E(2)+.33;off=CS-A0                                    # footage time = film time - off, sound and picture together
-QW=[('Did',16.56),('we',16.84),('find',17.04),('a',17.38),('statement,',18.54),('somewhere',18.80),('along',19.20),('the',19.42),('line,',19.56),('they',19.76),('will',19.84),('be',20.02),('attacking?',20.18)];NO=20.66
+QW=[[('Did',16.70),('we',16.84),('find',17.02),('a',17.36),('statement,',18.38)],[('somewhere',18.78),('along',19.16),('the',19.40),('line,',19.52)],[('they',19.72),('will',19.82),('be',19.98),('attacking?',20.12)]];NO=20.62
+QB=[[('we’ll',62.18),('see',62.34),('what',62.46),('happens.',62.62)],[('And',63.42),('if',63.66),('it',63.76),('doesn’t',63.86),('happen',64.12)],[('to',64.42),('our',64.62),('satisfaction,',64.78)],[('we’re',65.60),('not',65.92),('finished.',66.10)]]
+def karaoke(o,s,L,px,y,step,al=1.):                              # the word he is saying is amber, then it hands over to the next
+    fl=[t for l in L for _,t in l];n=0
+    for i,l in enumerate(L):
+        wd=[lab(w,px,CR)[3] for w,_ in l];g=px*.27;x=540-(sum(wd)+g*(len(l)-1))/2;k=al*pr(s,l[0][1]-.16,l[0][1]-.04)
+        for (w,t0),q in zip(l,wd):
+            e=fl[n+1] if n+1<len(fl) else t0+9;on=t0-.03<=s<e-.03;blit(o,w,px,AM if on else CR if s>=t0 else (150,149,145),x+q/2,y+i*step,k);x+=q+g;n+=1
 def quote(o,s):
-    L=[QW[:5],QW[5:9],QW[9:]];big=LG=='en';px=62 if big else 38;y=1290 if big else 1545
-    al=1-pr(s,NO+.0,NO+.1) if big else 1
-    if big:
-        for i,l in enumerate(L):
-            if s<l[0][1]-.1:continue
-            wd=[lab(w,px,CR)[3] for w,_ in l];g=px*.27;x=540-(sum(wd)+g*(len(l)-1))/2
-            for (w,t0),q in zip(l,wd):blit(o,w,px,CR,x+q/2,y+i*88,al*(1 if s>=t0-.04 else .0));x+=q+g
-    else:
-        for i,(l,a) in enumerate((('వాళ్లు దాడి చేస్తారని చెప్పే',16.56),('ప్రకటన ఎక్కడైనా దొరికిందా?',18.5))):
-            text(o,l,64,540,1270+i*96,CR,pr(s,a,a+.15)*(1-pr(s,NO,NO+.1)))
-        text(o,'“Did we find a statement, somewhere',33,540,1500,(206,204,198),pr(s,16.56,16.7));text(o,'along the line they will be attacking? No.”',33,540,1548,(206,204,198),pr(s,16.56,16.7))
-    if s>=NO-.02:
-        k=pop(s,NO-.02);text(o,TX('లేదు.','No.'),int(132*min(1.0,.7+.3*k)),540,1330 if LG=='te' else 1370,AM,pr(s,NO-.02,NO+.06))
+    al=1-pr(s,NO-.06,NO+.02);big=LG=='en';karaoke(o,s,QW,60 if big else 50,1290 if big else 1262,86 if big else 68,al)
+    if not big:
+        for i,(l,a) in enumerate((('వాళ్లు దాడి చేస్తారని చెప్పే ప్రకటన',16.6),('మాకు ఎక్కడైనా దొరికిందా?',18.4))):text(o,l,44,540,1490+i*64,(222,219,212),pr(s,a,a+.15)*al)
+    if s>=NO-.04:
+        k=pop(s,NO-.04);text(o,'No.',int(150*min(1.0,.72+.28*k)),540,1345,AM,pr(s,NO-.04,NO+.03))
+        if not big:text(o,'లేదు.',76,540,1490,CR,pr(s,NO,NO+.08))
 # ---------------------------------------------------------------- title and the two photos
 TFN=ROOT+'brand/fonts/'+('NotoSansTelugu.ttf' if LG=='te' else 'ArchivoBlack-Regular.ttf');ARC=ROOT+'brand/fonts/ArchivoBlack-Regular.ttf'
 @functools.lru_cache(60)

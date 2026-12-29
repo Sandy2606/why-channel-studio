@@ -1357,3 +1357,9 @@ Reason: hook, participation, requests and loop were being corrected after approv
 - Limits: the watermark in the light is drawn onto a genuine note and labelled; shop and bazaar shots are labelled illustrations; the news reports do not say what made the shopkeeper suspicious, so the film does not either.
 - DEFECTS found and fixed: the shopkeeper walks out of the stock clip after 4.4 s (only that part is used); stamp text, labels and photo credit overlapped; English word timing missed spoken dates.
 - Credits: 1,830 for the voices (1,769 approved, the rest from what was left of the earlier 2,400).
+
+## 2026-12-29 · Why Cuba Short, delivered (EVIDENCE)
+- Owner approved the opening and asked for one change: Trump's subtitles follow his voice, the spoken word in yellow. Used in both clips.
+- Voices 2,592 credits (one take each). One slip in the Telugu take ("పేనుడు") was cut by removing the sentence.
+- QC found three defects after rendering: a map label under a second text line, a boom tail covering "How?", a low hit covering "bombs". The label had passed a still check taken a second too early.
+- [TEST] Check stills at the moment each scene's last text appears, not mid-scene. Not a rule until the owner approves it.
