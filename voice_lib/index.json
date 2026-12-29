@@ -14778,5 +14778,1328 @@
   "tag": "behind_you_short",
   "speaker": "narrator",
   "line": "11-20"
+ },
+ {
+  "lang": "te",
+  "text": "అమెరికా క్యూబా మీద బాంబులు వేసింది!",
+  "file": "voice_lib/te/f796f34e3a1a.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "మరి క్యూబా దాడి చేస్తామని చెప్పిందా?",
+  "file": "voice_lib/te/82f97119f83f.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "ట్రంప్ మాటల్లోనే వినండి.",
+  "file": "voice_lib/te/674a4b03fdac.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "కానీ \"ఏదో ఒక రోజు ఏదో జరిగేదని గట్టి సంకేతాలు ఉన్నాయి\" అనీ అన్నారు.",
+  "file": "voice_lib/te/50ef247add19.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "మరి అమెరికా ఎందుకు దాడి చేసింది?",
+  "file": "voice_lib/te/54dc3d9f6bd6.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "సాక్ష్యాలు చూద్దాం...",
+  "file": "voice_lib/te/a01ec7e228b1.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "జడ్జి మీరే.",
+  "file": "voice_lib/te/4a0d1771ae90.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "ఫ్లోరిడా నుంచి క్యూబాకి నూట నలభై ఐదు కిలోమీటర్లే.",
+  "file": "voice_lib/te/2aa3ffe0833c.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "దాదాపు హైదరాబాద్ నుంచి వరంగల్ అంత దూరం!",
+  "file": "voice_lib/te/9d03b3ff14eb.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "బాంబులు పడింది ఇక్కడ...",
+  "file": "voice_lib/te/3d2d963f808b.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "హవానా హార్బర్.",
+  "file": "voice_lib/te/dd8731148c62.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "ఇక్కడ ఇదే మొదటి పేలుడు కాదు.",
+  "file": "voice_lib/te/ce8b20513e95.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "పద్దెనిమిది వందల తొంభై ఎనిమిది.",
+  "file": "voice_lib/te/b479111dbb19.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "ఇదే హార్బర్‌లో ఒక అమెరికా యుద్ధనౌక పేలింది.",
+  "file": "voice_lib/te/f7816b86621c.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "ఎలా?",
+  "file": "voice_lib/te/0493a9e640e1.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "ఈరోజుకీ తేలలేదు.",
+  "file": "voice_lib/te/7edb4274adb3.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "తర్వాత అమెరికా యుద్ధం చేసి, క్యూబాని పాలిస్తున్న స్పెయిన్‌ని పంపేసింది.",
+  "file": "voice_lib/te/b4786d72a2b2.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "అరవై ఏళ్ల తర్వాత, ఫిడెల్ కాస్ట్రో అధికారంలోకి వచ్చాడు.",
+  "file": "voice_lib/te/6f53f9121d57.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "అమెరికా కంపెనీల ఆస్తుల్ని స్వాధీనం చేసుకున్నాడు.",
+  "file": "voice_lib/te/4de2d78c6729.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "అమెరికా శత్రువు సోవియట్ యూనియన్‌తో చేతులు కలిపాడు.",
+  "file": "voice_lib/te/f63cfef4b213.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "శత్రుత్వం అక్కడ మొదలైంది.",
+  "file": "voice_lib/te/d5ff320d0422.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "అతన్ని దించాలని అమెరికా చేయించిన దాడి మూడు రోజుల్లో విఫలమైంది.",
+  "file": "voice_lib/te/d701bcff26a1.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "ఏడాదిన్నర తర్వాత...",
+  "file": "voice_lib/te/4b54012784d5.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "అమెరికా భయపడిందే జరిగింది.",
+  "file": "voice_lib/te/1e6a6f906283.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "శాన్ క్రిస్టోబాల్.",
+  "file": "voice_lib/te/cb5bac742d2f.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "గూఢచారి విమానం తీసిన ఫోటో ఇది.",
+  "file": "voice_lib/te/6dad10b35f63.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "ఏం కనిపిస్తోంది?",
+  "file": "voice_lib/te/9a6584ee33c0.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "ఇవి మిస్సైల్ ట్రైలర్లు.",
+  "file": "voice_lib/te/f5a384ce56e3.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "సోవియట్ మిస్సైల్ స్థావరం!",
+  "file": "voice_lib/te/bf480aaa1107.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "ప్రపంచం అణుయుద్ధం అంచుదాకా వెళ్లొచ్చింది.",
+  "file": "voice_lib/te/607f1ae4f9c0.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "రెండు వేల పదిహేనులో రాజీపడ్డారు.",
+  "file": "voice_lib/te/3ed203951a20.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "ఎంబసీలు తెరుచుకున్నాయి.",
+  "file": "voice_lib/te/fda35957d87d.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "కానీ ఈ ఏడాది ట్రంప్ ఒత్తిడి పెంచారు.",
+  "file": "voice_lib/te/938edb1aac5d.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "ఆంక్షలు పెట్టి, ట్యాంకర్లని ఆపి, క్యూబాకి చాలావరకు చమురు ఆపేశారు.",
+  "file": "voice_lib/te/d86322590565.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "ఇప్పుడు...",
+  "file": "voice_lib/te/b43aa66c8957.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "బాంబులు.",
+  "file": "voice_lib/te/95347825280e.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "కారణం...",
+  "file": "voice_lib/te/89f5eaf915db.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "డ్రోన్లు, మిస్సైళ్లు అన్నారు.",
+  "file": "voice_lib/te/bdc006f38a27.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "ఇది ఆయన ప్రభుత్వం చూపించిన ఫోటో.",
+  "file": "voice_lib/te/2eae04cdb263.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "రెండిటినీ మూడు ప్రశ్నలు అడుగుదాం.",
+  "file": "voice_lib/te/87c101b63652.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "ఫోటోల్లో ఏం కనిపిస్తోంది?",
+  "file": "voice_lib/te/3c7d8f365b9f.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "అప్పుడు మిస్సైల్ స్థావరం.",
+  "file": "voice_lib/te/809169920cc1.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "ఇప్పుడు డ్రోన్లు.",
+  "file": "voice_lib/te/0f613aaf7e6e.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "అమెరికాని చేరగలవా?",
+  "file": "voice_lib/te/5d39c4599ab2.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "అప్పటి మిస్సైల్ చేరగలదు.",
+  "file": "voice_lib/te/d7b2f115d442.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "ఈ డ్రోన్?",
+  "file": "voice_lib/te/71c2414d0a50.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "ఈ ఫోటోలతో చెప్పలేమంటున్నారు నిపుణులు.",
+  "file": "voice_lib/te/9329f5ff4bba.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "వెంటనే దాడి చేయబోతున్నారా?",
+  "file": "voice_lib/te/20caa0578f81.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "అది...",
+  "file": "voice_lib/te/55fee6deb36d.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "ఏ ఫోటోలోనూ కనిపించదు.",
+  "file": "voice_lib/te/9f262592b2e3.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "మీరు చూడని ఫోటోలు ఉన్నాయంటున్నారు ట్రంప్.",
+  "file": "voice_lib/te/2a20b6859dac.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "అమెరికాపై దాడి చేసే ఆయుధాలు కొనలేదు, తయారు చేయలేదు అంటోంది క్యూబా.",
+  "file": "voice_lib/te/863c5dc71e71.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "ఇది అంతర్జాతీయ చట్టాల ఉల్లంఘన అన్నారు ఐక్యరాజ్యసమితి చీఫ్.",
+  "file": "voice_lib/te/37d13ff3e962.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "మన ఇండియా తీవ్ర ఆందోళన చెప్పింది...",
+  "file": "voice_lib/te/7d24697c3507.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "కానీ నేరుగా ఖండించలేదు.",
+  "file": "voice_lib/te/20b5e84a75ca.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "మార్కెట్లు కుప్పకూలాయా?",
+  "file": "voice_lib/te/ba07157d1c51.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "లేదు!",
+  "file": "voice_lib/te/8362bbf3e615.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "చమురు ధర కూడా చివరికి తగ్గింది.",
+  "file": "voice_lib/te/9a79d65e7245.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "కానీ క్రూయిజ్ కంపెనీల షేర్లు రెండు, మూడు శాతం పడ్డాయి.",
+  "file": "voice_lib/te/e1346205d6f9.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "చలికాలంలో వాళ్లకి కరేబియనే కీలకం.",
+  "file": "voice_lib/te/d092c7199488.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "మరి ఎందుకు?",
+  "file": "voice_lib/te/60584062a975.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "ట్రంప్ చెప్పిన కారణం...",
+  "file": "voice_lib/te/0206ccae54df.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "డ్రోన్లు, మిస్సైళ్లు.",
+  "file": "voice_lib/te/dff13350f6b7.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "కావాలంటున్నది, \"స్వేచ్ఛా క్యూబా\".",
+  "file": "voice_lib/te/24a7a36972da.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "ఇంకా చూపించనిది...",
+  "file": "voice_lib/te/c92e5a457b1c.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "వెంటనే ముప్పు ఉందనే రుజువు.",
+  "file": "voice_lib/te/d8aead85cd03.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "అమెరికాతో దౌత్య సంబంధాలు తెంచుకుంది క్యూబా.",
+  "file": "voice_lib/te/4d06857d9f87.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "ట్రంప్?",
+  "file": "voice_lib/te/91535bd0db11.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "దాడి కాగానే, వాళ్లు తిరిగి కొడితే తప్ప ఇంకో దాడికి చూడటం లేదన్నారు.",
+  "file": "voice_lib/te/f84d1a236bd3.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "కొన్ని గంటలకే...",
+  "file": "voice_lib/te/814e7774ad1a.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "ఇప్పటివరకు బయటకొచ్చిన ఆధారాలు ఈ దాడిని సమర్థించడానికి సరిపోతాయా?",
+  "file": "voice_lib/te/81981823ef6b.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "మీరేమనుకుంటున్నారు?",
+  "file": "voice_lib/te/8b87de1300db.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "కామెంట్‌లో చెప్పండి.",
+  "file": "voice_lib/te/f31f550ebe7e.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "te",
+  "text": "ఎందుకంటే డిసెంబర్ ఇరవై ఎనిమిది, తెల్లవారకముందే...",
+  "file": "voice_lib/te/1237e9df818a.mp3",
+  "voice": "Sandeep Telugu (YudnU7tnCElqOrj11puE)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "America just bombed Cuba!",
+  "file": "voice_lib/en/ef9f3c3fa265.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "But did Cuba ever say it was going to attack?",
+  "file": "voice_lib/en/82132ce7813d.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "Listen to Trump himself.",
+  "file": "voice_lib/en/2858f0bf9c2e.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "But he also said there was \"a very strong indication\" that something would have happened, at some point.",
+  "file": "voice_lib/en/703c4b5d3d2f.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "So why did America attack?",
+  "file": "voice_lib/en/e14172dd1c0b.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "Let's look at the evidence...",
+  "file": "voice_lib/en/a5f33d6b6748.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "and you be the judge.",
+  "file": "voice_lib/en/9afb01fed1c3.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "From Florida to Cuba, it's just a hundred and forty-five kilometres.",
+  "file": "voice_lib/en/dde276bc6417.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "If there were a road, you'd be there in two hours.",
+  "file": "voice_lib/en/e007a269f381.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "This is where the bombs fell...",
+  "file": "voice_lib/en/a062de403261.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "Havana harbour.",
+  "file": "voice_lib/en/022bf30d1d62.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "And this isn't its first explosion.",
+  "file": "voice_lib/en/49df893e7841.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "Eighteen ninety-eight.",
+  "file": "voice_lib/en/42e313c55b03.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "In this same harbour, an American warship blows up.",
+  "file": "voice_lib/en/57407ab04ba6.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "How?",
+  "file": "voice_lib/en/679e0442fd8d.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "Still not settled.",
+  "file": "voice_lib/en/0f97621d1d70.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "America then went to war, and drove out Spain, which ruled Cuba.",
+  "file": "voice_lib/en/583840ed369e.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "Sixty years later, Fidel Castro takes power.",
+  "file": "voice_lib/en/bdd962d863ee.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "He seizes the property of American companies.",
+  "file": "voice_lib/en/383273987223.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "And joins hands with America's rival, the Soviet Union.",
+  "file": "voice_lib/en/664b272deb83.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "That's where they became enemies.",
+  "file": "voice_lib/en/1e0216eab267.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "An American-backed invasion to remove him failed in three days.",
+  "file": "voice_lib/en/8c6365f64483.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "A year and a half later...",
+  "file": "voice_lib/en/64698629e860.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "America's fear came true.",
+  "file": "voice_lib/en/6f12ec61bcd6.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "San Cristóbal.",
+  "file": "voice_lib/en/577085faf733.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "A spy plane took this photo.",
+  "file": "voice_lib/en/25e31273b4f1.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "What do you see?",
+  "file": "voice_lib/en/a31c2493124b.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "Those are missile trailers.",
+  "file": "voice_lib/en/4c751ffde8eb.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "A Soviet missile base!",
+  "file": "voice_lib/en/fb7b81a4a0c6.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "The world went to the edge of nuclear war...",
+  "file": "voice_lib/en/4c9b0122d9b3.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "and back.",
+  "file": "voice_lib/en/6d8a818e168a.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "In twenty fifteen, the two made peace.",
+  "file": "voice_lib/en/43182259eacf.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "The embassies opened again.",
+  "file": "voice_lib/en/770de6b823c7.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "But this year, Trump turned up the pressure.",
+  "file": "voice_lib/en/840cb6cf747b.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "With sanctions, and by stopping tankers, he cut off most of Cuba's oil.",
+  "file": "voice_lib/en/920ba07e8e82.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "And now...",
+  "file": "voice_lib/en/be96037925ee.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "bombs.",
+  "file": "voice_lib/en/82ccab24b1ae.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "The reason, he says, is drones and missiles.",
+  "file": "voice_lib/en/787dcd49d42f.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "This is a photo his government released.",
+  "file": "voice_lib/en/6dda4d238c89.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "So let's ask both photos three questions.",
+  "file": "voice_lib/en/a0fe7da7a1bf.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "What do the photos show?",
+  "file": "voice_lib/en/5f4a0050b288.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "Back then, a missile base.",
+  "file": "voice_lib/en/8268091b801a.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "Now, drones.",
+  "file": "voice_lib/en/037793ba1a47.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "Could they reach America?",
+  "file": "voice_lib/en/1f3cc1da8b88.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "That missile could.",
+  "file": "voice_lib/en/e7d632a41b1a.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "This drone?",
+  "file": "voice_lib/en/bb3851fb3c39.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "Experts say these photos can't tell us.",
+  "file": "voice_lib/en/24b91dbc83ae.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "Were they about to attack?",
+  "file": "voice_lib/en/a4429250abe0.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "That...",
+  "file": "voice_lib/en/951bd7f68abf.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "no photo can show.",
+  "file": "voice_lib/en/7790d3e425cf.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "Trump says he has pictures we'll never see.",
+  "file": "voice_lib/en/b03beb651529.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "Cuba says it has never bought or built weapons to attack America.",
+  "file": "voice_lib/en/081786fc0ea1.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "The UN chief called this a violation of international law.",
+  "file": "voice_lib/en/99e6514a8650.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "India said it was deeply concerned...",
+  "file": "voice_lib/en/8ef5ce63733c.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "but didn't directly condemn it.",
+  "file": "voice_lib/en/fb8f77361119.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "So did the markets crash?",
+  "file": "voice_lib/en/8fa0619138db.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "No!",
+  "file": "voice_lib/en/06665f2f0242.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "Even oil ended the day lower.",
+  "file": "voice_lib/en/904fe6368d92.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "But cruise company shares fell two to three percent.",
+  "file": "voice_lib/en/1dfc3d9ea930.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "In winter, the Caribbean matters most to them.",
+  "file": "voice_lib/en/641b0e01b281.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "So, why the attack?",
+  "file": "voice_lib/en/90147aa8e65b.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "The reason Trump gives: drones and missiles.",
+  "file": "voice_lib/en/43f5dbb5b37f.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "What he says he wants: a \"free Cuba\".",
+  "file": "voice_lib/en/1638c98231e5.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "What we still haven't been shown...",
+  "file": "voice_lib/en/58a0d3f4474d.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "is proof of an immediate threat.",
+  "file": "voice_lib/en/c8429a8eadeb.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "Cuba has cut diplomatic ties with America.",
+  "file": "voice_lib/en/1182c9df78fe.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "And Trump?",
+  "file": "voice_lib/en/22d50e098254.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "Right after the strike, he said he wasn't looking for another, unless Cuba hits back.",
+  "file": "voice_lib/en/dfc0d4f58904.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "A few hours later...",
+  "file": "voice_lib/en/d806a868c2b6.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "So is the evidence made public so far enough to justify this attack?",
+  "file": "voice_lib/en/3c192aeaf53d.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "What do you think?",
+  "file": "voice_lib/en/c9c9e7effee3.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "Tell us in the comments.",
+  "file": "voice_lib/en/fb15951e0877.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
+ },
+ {
+  "lang": "en",
+  "text": "Because on December twenty-eighth, before sunrise...",
+  "file": "voice_lib/en/b243eb5d2918.mp3",
+  "voice": "Sandeep English (grcC6bYJfJbBq5S549Id)",
+  "model": "eleven_v4",
+  "source": "Why Cuba Short, Dec 28 2026",
+  "tag": "why_cuba"
  }
 ]
