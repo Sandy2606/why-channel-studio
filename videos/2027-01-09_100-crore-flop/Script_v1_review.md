@@ -128,7 +128,7 @@ So can a film that collects less... be the bigger hit? **One was!**
 
 **17.** 2026లో... ఇరుముడి. వసూళ్లు, వార్ టూ కంటే తక్కువే. కానీ తెలుగు హక్కులు... పదిహేను కోట్లే! ట్రేడ్ అంచనా ప్రకారం... ఐదు రోజుల్లోనే షేర్, **నలభై ఐదు కోట్లు!**
 
-2026. Irumudi. It collected less than War 2. But the Telugu rights cost... just fifteen crores! By trade estimates, the share in just five days... **forty-five crores!**
+Then came Irumudi, in 2026. It collected less than War 2. But the Telugu rights cost... just fifteen crores! By trade estimates, the share in just five days... **forty-five crores!**
 
 *On screen:* Worldwide totals side by side, about 240 against 300+. Then 15 bundles become 45. 'TRADE ESTIMATE · 2026'.
 
