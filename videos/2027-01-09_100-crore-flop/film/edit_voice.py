@@ -29,7 +29,7 @@ for n,ln in PARTS:
             if lo[m]:
                 q=m
                 while q<len(lo) and lo[q]:q+=1
-                edge=q>=len(lo)-1;lim=12 if edge else 36
+                edge=q>=len(lo)-1;lim=12 if edge else (8 if i==1 else 36)
                 if q-m>lim:cuts.append((m+lim//2 if not edge else m+lim,q-(lim-lim//2) if not edge else len(lo)))
                 m=q
             else:m+=1
@@ -38,7 +38,10 @@ for n,ln in PARTS:
             res.append(s[p*h:c0*h]);d=(c1-c0)*h/SR
             new=[x-d if v[1]>c0*h/SR else x for x,v in zip(new,wt)];p=c1
         if p*h<len(s):res.append(s[p*h:])
-        s=np.concatenate(res);f=220;s[:f]*=np.linspace(0,1,f);s[-f:]*=np.linspace(1,0,f)
+        s=np.concatenate(res)
+        if i==1:
+            sf.write("/tmp/l1.wav",s,SR);s=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i","/tmp/l1.wav","-af","atempo=1.08","-f","f32le","-"],capture_output=True).stdout,np.float32).astype(float).copy();new=[x/1.08 for x in new]
+        f=220;s[:f]*=np.linspace(0,1,f);s[-f:]*=np.linspace(1,0,f)
         T.append({'line':i,'start':round(t,2),'end':round(t+len(s)/SR,2),'words':[[w[0],round(t+x,2)] for w,x in zip(wt,new)]})
         out.append(s);g=HOLD.get(i,.32);out.append(np.zeros(int(g*SR)));t+=len(s)/SR+int(g*SR)/SR;k=j+1
     assert k==len(ws),(n,k,len(ws))
