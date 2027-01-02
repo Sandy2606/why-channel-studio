@@ -1363,3 +1363,12 @@ Reason: hook, participation, requests and loop were being corrected after approv
 - Voices 2,592 credits (one take each). One slip in the Telugu take ("పేనుడు") was cut by removing the sentence.
 - QC found three defects after rendering: a map label under a second text line, a boom tail covering "How?", a low hit covering "bombs". The label had passed a still check taken a second too early.
 - [TEST] Check stills at the moment each scene's last text appears, not mid-scene. Not a rule until the owner approves it.
+
+## Why flop / War 2 gross vs share Short (Jan 2 2027): final
+- EVIDENCE: the owner rejected two looks. Rendered desk: "doesn't feel anywhere good". Stock crowd (Holi) as a picture that shrinks: "feels like some random video". He said only the Naga Vamsi part was interesting: a real person, a real film, real numbers.
+- EVIDENCE: his own opening fixed it: the real clip first, then check whether it is true. Investigation beat explanation.
+- DEFECT caught before delivery: the interview cut began and ended on the interviewer, under Naga Vamsi's name. Check the first and last frames of every supplied clip.
+- DEFECT caught before delivery: `impact_big.wav` peaks 2.2 s in, so short trims were nearly silent. `hit()` in `film/sound3.py` lands a recording's loudest point on the cue.
+- DEFECT caught before delivery: Noto Sans Telugu has no "approximately equal" sign.
+- TEST: the 43 to 36 GST reveal as the signature visual. Score: waiting for the owner.
+- Credits: 2,852 for both voices.

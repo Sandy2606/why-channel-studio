@@ -1,23 +1,20 @@
-# Scene sheet: version 2 look (2 January 2027)
+# Scene sheet: final version (2 January 2027)
+Opening and structure are the owner's: Naga Vamsi's clip first, then "is it true?", then gross, net, share with recent Telugu films. Looks 1 (desk) and 2 (shrinking crowd) were rejected; their code stays only for reuse.
 
-The desk and computer-made bundles are dropped (user: "doesn't feel anywhere good").
-
-**Idea: the screen is the money.** Full frame height = Rs 100 crore and the scale never changes. Cuts remove picture. An amber line marks what the buyer paid.
+**World:** one real cinema (Pexels 8262688). Every film plays on its screen. One money meter below it does the sums for all four films.
 
 | Lines | Picture |
 |---|---|
-| 1 | Celebrating crowd fills the frame; at "loss" it is cut to 58, short of the line at 70 |
-| 2 | Pull back: that picture is on a cinema screen and you are in the seat |
-| 3 | Into the screen: Charminar from the air; the line is drawn at 70; above it profit, below it loss |
-| 4 | The crowd rises from 0 to 100 and passes the line |
-| 5-6 | Rs 500 notes, knock, door. A Rs 118 ticket whose top 15% is GST grows into the frame; that slice leaves |
-| 7 | Knock. The theatre (real hall), then its 27 leaves |
-| 8-9 | Silent count with five ticks; 58; the gap of 12 turns red |
-| 10-11 | Third knock; the door opens on drums and the Rs 100 crore banner |
-| 12 | Producer and buyer side by side |
-| 13-14 | War 2 trailer on the cinema screen; Naga Vamsi interview; 35-40 against a line at 68, 18 returned, a gap remains |
-| 15-16 | Irumudi: 45 against a line at 15; then both films side by side |
-| 17-19 | Full frame again with share and price unknown; the friend's poster on a phone; back into frame one |
+| 1 | Interview, subtitled. He is on screen from source 12.40 to 18.20 s; outside that the clip cuts to the interviewer, so those frames are held |
+| 2-3 | His 35-40 against the report's 43; "Who is right?"; your ticket |
+| 4-6 | War 2 on the screen; gross 64, GST falls out, theatres fall out, share stays "?" |
+| 7 | **Signature:** the 43, the small print (INC GST), the top 18/118 of the number turns to sparks, 43 counts down to 36, and it locks into his range |
+| 8-9 | Price 68, 18 returned, 10-15 gap; producer keeps 50, income not profit |
+| 10-11 | Raja Saab: Hit or Flop buttons with a 2 s countdown; share stops short of 126 |
+| 12 | Mana Shankara Vara Prasad Garu passes its line (channel card at the start) |
+| 13 | Irumudi: the 15 is counted out seven times |
+| 14 | All four films on one page |
+| 15-16 | The friend's chat: poster, this video, two questions; fly into the sent video = frame 1 |
 
-Footage: Pexels 34580610, 35327333, 8262688, 29719766, 12269199, 15534764, 18070270, 6406024, 7657446. War 2 trailer (YRF) and greatandhra interview, short excerpts. Source clips are not stored in this public repository.
-Build: `film/film2.py`, `film/sound2.py`, `film/render2.sh` (run from the video folder).
+Figures: T2BLive final reports (gross and share including GST); shares shown are our estimate, share / 1.18. Rights: War 2 from Naga Vamsi; others trade valuations, tax basis not stated. On screen: "Trade estimates", "our estimate".
+Build: `film/edit3.py`, `film/film3.py`, `film/sound3.py`, `film/render3.sh`. Trailers and interview are not stored in this public repository.
