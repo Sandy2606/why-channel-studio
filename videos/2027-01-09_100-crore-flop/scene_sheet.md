@@ -1,29 +1,23 @@
-# Scene sheet: 100 crore flop (Jan 2, 2027)
-One desk, one pile, three knocks. Real footage outside; the desk is rendered with a genuine 500-rupee note's photo on every bundle.
-| Lines | On screen | Status |
-|---|---|---|
-| 1-5 | Phone poster, loss on the desk, contract, release crowd, 100 bundles, first knock | Opening preview made |
-| 6 | Door opens on a real ticket: price and GST part. 15 bundles leave. 100 to 85 | To make |
-| 7 | Second knock. Real hall and projector. 27 bundles leave, "illustrative, agreements vary". 85 to 58 | To make |
-| 8-9 | Two silent seconds over the small pile. Then SHARE 58 beside PAID 70, twelve empty outlines | To make |
-| 10-11 | Third knock, louder. The door opens: the same street crowd, drums, the poster | To make |
-| 12 | The contract again: 70 received on his side, 58 back on yours | To make |
-| 13 + clip | War 2 trailer shots, then Naga Vamsi, 29:54-30:00 of the interview, subtitled word by word | To make |
-| 14 | 68 paid, 35-40 back, 18 returned; a gap still shows | To make |
-| 15-16 | Irumudi 15 to 45, TRADE ESTIMATES. Two equal shares, then the two prices. Small Subscribe/Follow card | To make |
-| 17-19 | Poster seen from the desk; the phone buzzes; "share?" is sent; the poster fills the frame = frame 1 | To make |
+# Scene sheet: version 2 look (2 January 2027)
 
-## Interview clip (used words)
-"konnadi 68 kotlu. daaniki 35, 40 kotlu share chesindi. paapam vaallu pilichi naaku 18 kotlu venakki ichchaaru." He says 68, 35-40 and 18 himself, so line 14 keeps only its last sentence.
+The desk and computer-made bundles are dropped (user: "doesn't feel anywhere good").
 
-## Assets
-| Asset | Source |
+**Idea: the screen is the money.** Full frame height = Rs 100 crore and the scale never changes. Cuts remove picture. An amber line marks what the buyer paid.
+
+| Lines | Picture |
 |---|---|
-| Interview | greatandhra, youtube.com/watch?v=H7YS5_VXNtw (owner supplied) |
-| Trailer | YRF Telugu, youtube.com/watch?v=d1wsPSV_lQs (owner supplied) |
-| Street crowd | Pexels 34580610, Hemant Singh Bisht |
-| Phone | Pexels 7657446, Cup of Couple |
-| Door | Pexels 6406024, Pavel Danilyuk |
-| Genuine note for bundles | Pexels 4112783, Parth Patel |
-| Drums (line 11) | Pexels 12269199, Justin James |
-| Sounds | studio sfx; amb_crowd licence still unrecorded in the catalogue |
+| 1 | Celebrating crowd fills the frame; at "loss" it is cut to 58, short of the line at 70 |
+| 2 | Pull back: that picture is on a cinema screen and you are in the seat |
+| 3 | Into the screen: Charminar from the air; the line is drawn at 70; above it profit, below it loss |
+| 4 | The crowd rises from 0 to 100 and passes the line |
+| 5-6 | Rs 500 notes, knock, door. A Rs 118 ticket whose top 15% is GST grows into the frame; that slice leaves |
+| 7 | Knock. The theatre (real hall), then its 27 leaves |
+| 8-9 | Silent count with five ticks; 58; the gap of 12 turns red |
+| 10-11 | Third knock; the door opens on drums and the Rs 100 crore banner |
+| 12 | Producer and buyer side by side |
+| 13-14 | War 2 trailer on the cinema screen; Naga Vamsi interview; 35-40 against a line at 68, 18 returned, a gap remains |
+| 15-16 | Irumudi: 45 against a line at 15; then both films side by side |
+| 17-19 | Full frame again with share and price unknown; the friend's poster on a phone; back into frame one |
+
+Footage: Pexels 34580610, 35327333, 8262688, 29719766, 12269199, 15534764, 18070270, 6406024, 7657446. War 2 trailer (YRF) and greatandhra interview, short excerpts. Source clips are not stored in this public repository.
+Build: `film/film2.py`, `film/sound2.py`, `film/render2.sh` (run from the video folder).

@@ -5,3 +5,6 @@
 - English voice: 982 + 1,070 = 2,052 credits, approved Jan 2, 2027 ("Yes go ahead"). Checked word by word.
 - Total 3,925 credits. Edited length with the interview: TE 2:05, EN 2:04.
 - Measured rate Jan 2, 2027: about 1 credit per character including tags.
+
+## Visual direction changed, 2 January 2027
+The user rejected the desk opening ("doesn't feel anywhere good"). Any desk or bundle description above is superseded by `scene_sheet.md`: the screen itself is the money, real footage only. Script, voices and facts are unchanged. Telugu full film made for review; not yet approved.
