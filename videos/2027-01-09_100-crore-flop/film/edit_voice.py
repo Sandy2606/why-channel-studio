@@ -23,7 +23,10 @@ for n,ln in PARTS:
         need=max(1,len(L[i-1])-1)
         j=k+need-1
         while re.sub(r'[^\w\u0c00-\u0c7f]','',ws[j][0])!=end:j+=1
-        seg=ws[k:j+1];a0=max(0,seg[0][1]-.06);a1=(ws[j+1][1]-.05) if j+1<len(ws) else len(a)/SR
+        seg=ws[k:j+1]
+        if i==14:                                       # he says 68, 35-40 and 18 himself: keep only the last sentence
+            c0=next(q for q,w in enumerate(seg) if w[0]==('దాంతో' if l=='te' else 'And'));seg=seg[c0:]
+        a0=max(0,seg[0][1]-.06);a1=(ws[j+1][1]-.05) if j+1<len(ws) else len(a)/SR
         s=a[int(a0*SR):int(a1*SR)].copy();h=441;r=np.sqrt((s[:len(s)//h*h].reshape(-1,h)**2).mean(1));lo=r<.008;keep=[];cuts=[];m=0
         while m<len(lo):
             if lo[m]:
@@ -40,12 +43,15 @@ for n,ln in PARTS:
         if p*h<len(s):res.append(s[p*h:])
         s=np.concatenate(res)
         if i==1:
-            sf.write("/tmp/l1.wav",s,SR);s=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i","/tmp/l1.wav","-af","atempo=1.08","-f","f32le","-"],capture_output=True).stdout,np.float32).astype(float).copy();new=[x/1.08 for x in new]
+            sf.write("/tmp/l1.wav",s,SR);s=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i","/tmp/l1.wav","-af","atempo="+("1.08" if l=="te" else "1.16")+"","-f","f32le","-"],capture_output=True).stdout,np.float32).astype(float).copy();new=[x/(1.08 if l=="te" else 1.16) for x in new]
         f=220;s[:f]*=np.linspace(0,1,f);s[-f:]*=np.linspace(1,0,f)
         T.append({'line':i,'start':round(t,2),'end':round(t+len(s)/SR,2),'words':[[w[0],round(t+x,2)] for w,x in zip(wt,new)]})
-        out.append(s);g=HOLD.get(i,.32);out.append(np.zeros(int(g*SR)));t+=len(s)/SR+int(g*SR)/SR;k=j+1
+        out.append(s);g=.25 if i==13 else HOLD.get(i,.32);out.append(np.zeros(int(g*SR)));t+=len(s)/SR+int(g*SR)/SR;k=j+1
+        if i==13:
+            c=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss','12.32','-t','6.25','-i','/home/claude/clips/01-naga-vamsi-interview-29-42-30-13.mp4','-vn','-af','highpass=f=80','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).astype(float).copy();c*=.1/np.sqrt((c[abs(c)>.01]**2).mean());f=900;c[:f]*=np.linspace(0,1,f);c[-f:]*=np.linspace(1,0,f)
+            T.append({'line':'clip','start':round(t,2),'end':round(t+len(c)/SR,2),'words':[]});out+=[c,np.zeros(int(.45*SR))];t+=(len(c)+int(.45*SR))/SR
     assert k==len(ws),(n,k,len(ws))
 v=np.concatenate(out);sf.write('/tmp/v.wav',v,SR)
 subprocess.run(['ffmpeg','-v','error','-y','-i','/tmp/v.wav','-af','acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120,loudnorm=I=-15:TP=-2:LRA=9','-ar',str(SR),f'film/voice_{l}.wav'],check=True)
 json.dump(T,open(f'film/time_{l}.json','w'),ensure_ascii=False)
-print('dur',round(t,1));[print(x['line'],x['start'],x['end'],x['words'][0][0],'…',x['words'][-1][0]) for x in T]
+print('dur',round(t,1));[print(x['line'],x['start'],x['end'],x['words'][0][0] if x['words'] else 'INTERVIEW','…',x['words'][-1][0] if x['words'] else '') for x in T]
